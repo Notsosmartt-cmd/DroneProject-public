@@ -58,10 +58,21 @@ lifecycle_changed: 2026-11-22
 - **Camera view:** the stock x500's front propeller shows in the top right of the forward camera's frame.
 - **Gazebo window:** aborted once when started at the same moment as the server; starting it after the world runs avoided it.
 
+## C++ node and offboard safety: findings (2026-12-03, phase 4)
+- **MAVSDK v4.3.0** release `.deb` for Ubuntu 24.04 has no package dependencies and works unpacked with `dpkg-deb -x` into a home folder (two library links added by hand), so no sudo is needed. API: `Mavsdk{Configuration{ComponentType::CompanionComputer}}`, `add_any_connection`, `first_autopilot`, `Offboard::set_velocity_body`.
+- **MAVSDK's Offboard plugin re-sends the last setpoint on its own** until `Offboard::stop()` (which also requests Hold) or until the plugin is destroyed. A node that "stops sending" by not calling it keeps PX4 in Offboard. The node destroys the plugin to go quiet without a mode request (pilot takeover), and calls stop() for a deliberate Hold.
+- **PX4 v1.18 on node death:** killing or freezing a companion-type MAVSDK node gives "Connection to mission computer lost" and "Failsafe activated", then Hold (with `COM_OBL_RC_ACT` 5). 10 of 10 kill tests held at 2.15-2.26 m.
+- **Pilot takeover:** switching PX4 out of Offboard is seen by the node within one 50 ms loop; it lets go and never re-requests Offboard.
+- **Velocity setpoints alone** let the hover height creep down a few centimetres per session.
+- Node loop on the PC: 20 Hz, median step 50.0 ms, 99th percentile 50.2 ms.
+
+## The simulated drone
+The simulation flies PX4's stock `x500_mono_cam` (a 2 kg, 500 mm quad with a forward camera), not a QAV250. How the model works and what a QAV250 model would take: [[references/drone-gazebo-vehicle-models]]. All the session's decisions with reasons: [[journal/drone-simulation-session-2026-12-03]].
+
 ## The owner's PC (checked 2026-11-22)
 - Intel i9-13900K, 64 GB RAM, NVIDIA RTX 5060 Ti (16 GB) and AMD RX 6700 XT.
 - WSL2 with Ubuntu 24.04 installed. WSL sees 32 threads and 31 GB. The NVIDIA GPU shows inside WSL (`/dev/dxg`, `nvidia-smi`), and the Linux GUI (WSLg) works.
-- gcc 13, cmake and ninja are installed in WSL. On 2026-12-03 the PX4 source was downloaded and Gazebo Harmonic installed; QGroundControl v5.1.5 is installed on Windows; MAVSDK is not installed yet.
+- gcc 13, cmake and ninja are installed in WSL. On 2026-12-03 the PX4 source was downloaded and Gazebo Harmonic installed; QGroundControl v5.1.5 is installed on Windows; MAVSDK v4.3.0 is unpacked in WSL `~/opt/mavsdk`.
 - The PX4 docs (read 2026-11-22) list Ubuntu 22.04 and 24.04 as supported. 24.04 is their CI and release target, and it goes with Gazebo Harmonic.
 - Two GPUs: tested 2026-12-03. Gazebo did not pick the AMD card; it fell back to the CPU until `GALLIUM_DRIVER=d3d12` was set (findings above).
 
@@ -152,3 +163,5 @@ lifecycle_changed: 2026-11-22
 - [[references/drone-onboard-ai-and-companion-computers]]
 - [[concepts/flight-firmware-and-companion-control]]
 - [[journal/drone-qav250-bench-log]]
+- [[references/drone-gazebo-vehicle-models]]
+- [[journal/drone-simulation-session-2026-12-03]]
