@@ -1,0 +1,21 @@
+# Simulation-only PX4 parameters, applied by sim/gazebo/run_sim.sh at every start
+# (PX4's SITL start script turns PX4_PARAM_<name>=<value> into "param set <name> <value>").
+# Names and option values checked against PX4 v1.18.0's parameters.xml on 2026-12-03.
+# Format: NAME VALUE  # comment
+
+# Offboard loss: PX4 declares offboard lost 1 s after setpoints stop (v1.18 default 1.0), then holds.
+COM_OF_LOSS_T 1.0
+COM_OBL_RC_ACT 5        # 5 = Hold mode (0 Position, 3 Return, 4 Land)
+
+# No radio in simulation: allow Offboard without manual control. Bit 2 = Offboard. Simulation only;
+# the real drone keeps 0 so losing the radio always triggers the radio-loss failsafe.
+COM_RCL_EXCEPT 4
+
+# Geofence around home: 40 m out, 20 m up, then Return (v1.18 defaults are 0 = off, action Hold).
+GF_MAX_HOR_DIST 40
+GF_MAX_VER_DIST 20
+GF_ACTION 3             # 3 = Return mode
+
+# Speed limits behind the node's own caps (1.5 m/s, 30 deg/s). v1.18 defaults 12 m/s and 60 deg/s.
+MPC_XY_VEL_MAX 3.0
+MPC_YAWRAUTO_MAX 45     # yaw rate limit in autonomous modes, deg/s

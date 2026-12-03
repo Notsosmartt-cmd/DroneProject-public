@@ -8,7 +8,7 @@ sources:
   - https://docs.px4.io/main/en/dev_setup/dev_env_windows_wsl.html
   - https://docs.px4.io/main/en/dev_setup/dev_env_linux_ubuntu.html
 created: 2026-11-22T00:00:00Z
-updated: 2026-11-22T00:00:00Z
+updated: 2026-12-03T00:00:00Z
 summary: >-
   How the PX4 simulation is put together on the owner's PC, how its data is viewed, when the Raspberry Pi 4 joins in, which OS the Pi runs and why, what this PC can run, and what ROS 2 is and why this build does not use it yet.
 provenance:
@@ -22,14 +22,48 @@ lifecycle_changed: 2026-11-22
 
 # Drone simulation setup, data views and the Pi 4's role
 
-> Written 2026-11-22. Nothing here has been run yet. The phased plan with exit tests is `docs/SIM_PLAN.md`. Install commands go in `docs/SIM_SETUP.md` once they have worked. Hub: [[projects/drone/drone-project-overview]].
+> Written 2026-11-22, updated 2026-12-03. Simulation phase 1 passed on 2026-12-03 (findings below). The phased plan, exit tests and local setup checklist are in `docs/SIM_PLAN.md`. Commands that have worked are in `docs/SIM_SETUP.md`. Hub: [[projects/drone/drone-project-overview]].
+
+## Decision: one flight simulator, Gazebo with PX4 (2026-12-03)
+- **Gazebo Harmonic with PX4 SITL** in WSL is the only flight simulator. **Blender** stays as the tool that renders labelled training images; it has no physics or PX4, so the two do different jobs rather than overlap.
+- **Why not Isaac Sim with Pegasus:** Pegasus's install docs cover Ubuntu 22.04 (Isaac Sim 4.2 at the time; a release for Isaac Sim 5.1 exists), so Windows plus PX4 in WSL is untested; NVIDIA's requirements page names the RTX 4080 and 5080 class with 16 GB, and the RTX 5060 Ti has the memory but is a slower card; Pegasus's built-in worlds are grid rooms, a hospital, an office and a warehouse, and NVIDIA forum answers say outdoor scenes must be imported. It would be the one tool that both flies and makes realistic images, at the cost of a Linux install and moving the shirt, people and scenes over as USD.
+- **How Blender compares:** Blender's Cycles traces light like a photograph; Isaac's RTX renderer is close to it; Gazebo's rendering is game-like. So the shirt classifier is judged on Blender renders and real video, and Gazebo tests flight behaviour and lock logic.
+- **Moving assets:** Gazebo animated people ("actors") use COLLADA or BVH files, and Blender 5.3 no longer exports COLLADA (checked 2026-12-03), so the Blender walking people don't move into Gazebo directly. Static objects can go as OBJ or glTF (native glTF support is recent, per a 2026 Gazebo forum thread). Isaac Sim reads USD, which Blender exports, though shaders, particle grass and node-built geometry would need converting.
+- **Ready-made worlds:** PX4 v1.18.0 ships default, aruco, baylands, forest, lawn, ridge, rover, walls, windy, moving_platform and some lab and underwater worlds; Gazebo Fuel has more models. None is a realistic park.
+- **Downloaded 2026-12-03:** PX4 v1.18.0 source in WSL `~/PX4-Autopilot` (2.9 GB, all submodules). Its setup script (`Tools/setup/ubuntu.sh`, 251 lines) adds the Gazebo package source, installs Gazebo Harmonic and installs PX4's Python packages with `--break-system-packages`; `--no-nuttx` skips the Pixhawk firmware and ESP32 toolchains. It needs sudo, which in this WSL install asks for a password. The owner ran it on 2026-12-03 and it finished; it installed Gazebo Harmonic (Gazebo Sim 8.15.0, with development libraries). PX4 reads `PX4_GZ_WORLD`, `PX4_GZ_WORLDS`, `PX4_GZ_MODEL_POSE`, `PX4_GZ_STANDALONE` and `HEADLESS` when it starts Gazebo (`px4-rc.gzsim`), which lets the project keep its own worlds in the repo.
+
+## First simulated flights: findings (2026-12-03)
+- **Flights:** `make px4_sitl gz_x500` and `PX4_GZ_WORLD=lawn make px4_sitl gz_x500_mono_cam` each took off to the default 2.5 m, held and landed, disarming by themselves. Logs: one `.ulg` per armed period under `build/px4_sitl_default/rootfs/log/<date>/`, named in UTC.
+- **Graphics card:** with no setting, Gazebo's renderer was `llvmpipe` (CPU). `GALLIUM_DRIVER=d3d12` moved it to `D3D12 (NVIDIA GeForce RTX 5060 Ti)` (from `~/.gz/rendering/ogre2.log`). With it, the real-time factor was 0.9999 with the window open, and 0.9995 headless.
+- **Arming:** PX4 v1.18.0 defaults `NAV_DLL_ACT` to 2 and then refuses to arm with no ground station ("No connection to the GCS"). Set to 0 only for the phase 1 tests and set back; later phases have QGroundControl or the node as the link.
+- **Two Gazebos:** a separately opened Gazebo window with a world loaded captured PX4's connection. `GZ_PARTITION=px4sim` keeps PX4's Gazebo on its own message network.
+- **Camera (`x500_mono_cam`):** topic `/world/<world>/model/x500_mono_cam_0/link/camera_link/sensor/camera/image`; 1280 x 960 RGB; 1.74 rad (99.7°) horizontal field of view; fx = fy = 539.94 px; 30 Hz set in the model (delivered rate not measured).
+- **Lawn world:** an empty flat green plane with a sky; the project world has to add people and objects.
+- **Python access:** Gazebo's Python bindings (`gz.transport13`, `gz.msgs10`) come with Gazebo and can read camera frames.
+
+## QGroundControl and logs: findings (2026-12-03, phase 2)
+- **QGroundControl v5.1.5** for Windows from the stable download page; the installer is not code-signed, but its SHA-256 matched the official GitHub release. Its installer adds a firewall rule, and it listens on UDP 14550.
+- **Connection without network changes:** PX4 is told to send to the WSL gateway address (the Windows host as WSL sees it) on port 14550: `mavlink start -u 14557 -r 4000000 -t <gateway> -o 14550`. QGroundControl connected at once and PX4 accepted it as the ground station. This replaces the PX4 docs' method (a UDP link in QGroundControl to the WSL address, port 18570) and makes mirrored networking unnecessary for now.
+- **Confirming actions in v5.1.5:** takeoff, land and mode changes need the confirm button held, not clicked.
+- **Position and Altitude modes** were refused with no joystick ("currently not available"): they need stick input. The guided actions (Takeoff, Hold, Land) work without one.
+- **Logs:** simulation PX4 logs from startup to shutdown (`SDLOG_MODE` = 1), so a long session makes a large file (1,743 s, 387 MB). pyulog and matplotlib come with PX4's setup script; `tools/ulog_plot.py` plots height, climb rate, mode and arming. One `vehicle_status` sample had a bad timestamp, which the script filters out. (`SDLOG_MODE` = 1 means from boot until disarm.)
+
+## Project world: findings (2026-12-03, phase 3)
+- **Walking figures:** the Gazebo Fuel model "actor" by Mingfei (CC BY 4.0, 11.2 MB) has walk, run, sit and talk animations and is coloured by plain material colours, so a royal-blue top is a colour swap in `walk.dae` (its "sweater-green" material). Its jeans are dark blue: a colour check has to sample the torso.
+- **World:** `shirt_lawn`, generated by `sim/gazebo/make_world.py` from PX4's lawn world: target on a 9 m arc (-35° to +35°, 1.0 m/s), a green-top figure crossing at 4.5 m, a box the target passes behind.
+- **Actor positions are not published** by Gazebo Harmonic on the pose topics (the drone is): actors are placed from their script and the clock wherever they are drawn. Truth for the figures is computed from the script (`tools/actor_truth.py`) and matched the camera image within 1-3 px.
+- **Gazebo smooths actor motion between sparse waypoints** (easing in and out of a 14 m leg, up to about 0.4 m off straight-line timing); a waypoint every 0.25 m removes it.
+- **PX4's launcher resets `PX4_GZ_WORLDS`** to its own folder when it starts Gazebo, so a project world in the repo is run by starting Gazebo first and launching PX4 with `PX4_GZ_STANDALONE=1`.
+- **Parameters by environment:** PX4's SITL start script applies `PX4_PARAM_<name>=<value>` variables as `param set`, which loads a parameter file without editing PX4.
+- **Camera view:** the stock x500's front propeller shows in the top right of the forward camera's frame.
+- **Gazebo window:** aborted once when started at the same moment as the server; starting it after the world runs avoided it.
 
 ## The owner's PC (checked 2026-11-22)
 - Intel i9-13900K, 64 GB RAM, NVIDIA RTX 5060 Ti (16 GB) and AMD RX 6700 XT.
 - WSL2 with Ubuntu 24.04 installed. WSL sees 32 threads and 31 GB. The NVIDIA GPU shows inside WSL (`/dev/dxg`, `nvidia-smi`), and the Linux GUI (WSLg) works.
-- gcc 13, cmake and ninja are installed in WSL. PX4, Gazebo, MAVSDK and QGroundControl are not installed yet.
+- gcc 13, cmake and ninja are installed in WSL. On 2026-12-03 the PX4 source was downloaded and Gazebo Harmonic installed; QGroundControl v5.1.5 is installed on Windows; MAVSDK is not installed yet.
 - The PX4 docs (read 2026-11-22) list Ubuntu 22.04 and 24.04 as supported. 24.04 is their CI and release target, and it goes with Gazebo Harmonic.
-- Two GPUs: if Gazebo renders black or slowly, the WSL graphics layer may have picked the AMD card. `MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA` is the usual fix. This is inferred and untested.
+- Two GPUs: tested 2026-12-03. Gazebo did not pick the AMD card; it fell back to the CPU until `GALLIUM_DRIVER=d3d12` was set (findings above).
 
 ## How the simulation is built
 - **PX4 SITL:** the real PX4 flight code (estimator, controllers, modes, failsafes, parameters) compiled for the PC. The Pixhawk's hardware is not simulated, but its flight logic is.
@@ -69,10 +103,10 @@ lifecycle_changed: 2026-11-22
 ## When the Pi 4 is used
 | Phase (from `docs/SIM_PLAN.md`) | Pi 4 |
 |---|---|
-| S1-S4: simulator, C++ offboard, scripted target, detector in the loop | Not needed |
-| S5: Pi benchmark (any time) | YOLO11n and YOLOv8n on NCNN at 320 and 416 px, on recorded video. Gate: 5 FPS, 250 ms median, 400 ms p95. It decides Camera Module 3 or the AI Camera. Record the cooling fitted, because it changes the result. |
-| S6: Pi in the loop | The node and detector run on the Pi, over Ethernet. The PC sends simulated frames to it and the Pi sends MAVLink back to SITL. WSL's private network address needs either an extra PX4 MAVLink stream aimed at the Pi or WSL mirrored networking. |
-| S7 onward | Companion computer on the Pixhawk's TELEM2. Bench with props off first. |
+| 0-6: install, first flight, ground station, project world, C++ node, scripted target, detector in the loop | Not needed |
+| 7: Pi benchmark (any time), then Pi speed fed back into the sim | YOLO11n and YOLOv8n on NCNN at 320 and 416 px, on recorded video. Gate: 5 FPS, 250 ms median, 400 ms p95. It decides Camera Module 3 or the AI Camera. Record the cooling fitted, because it changes the result. |
+| 8: Pi in the loop | The node and detector run on the Pi, over Ethernet. The PC sends simulated frames to it and the Pi sends MAVLink back to SITL. WSL's private network address needs either an extra PX4 MAVLink stream aimed at the Pi or WSL mirrored networking. |
+| 9 onward | Companion computer on the Pixhawk's TELEM2. Bench with props off first. |
 
 ## Decision: Raspberry Pi OS Lite (64-bit) on the Pi 4 Model B (2026-11-22)
 - **Why:**

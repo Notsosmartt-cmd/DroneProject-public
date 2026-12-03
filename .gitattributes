@@ -1,0 +1,4 @@
+# Files read by bash or Gazebo inside WSL keep Linux line endings on every checkout
+*.sh      text eol=lf
+*.params  text eol=lf
+*.sdf     text eol=lf
