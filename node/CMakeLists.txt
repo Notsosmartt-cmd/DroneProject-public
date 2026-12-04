@@ -12,9 +12,11 @@ add_compile_options(-Wall -Wextra -Wpedantic)
 add_library(node_core STATIC
   src/config.cpp
   src/control/controller.cpp
+  src/control/altitude_hold.cpp
   src/safety/state_machine.cpp
   src/log/csv_log.cpp
   src/target/sweep_source.cpp
+  src/target/udp_source.cpp
 )
 target_include_directories(node_core PUBLIC src)
 

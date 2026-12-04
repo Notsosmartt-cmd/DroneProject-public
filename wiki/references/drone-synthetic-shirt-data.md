@@ -13,7 +13,7 @@ sources:
   - https://static.makehumancommunity.org/mpfb.html
   - https://link.springer.com/doi/10.1007/s11633-013-0740-y
 created: 2026-12-02T00:00:00Z
-updated: 2026-12-02T00:00:00Z
+updated: 2026-12-03T00:00:00Z
 summary: >-
   Whether the shirt can be modeled in 3D and rendered into training images on the owner's PC instead of hand collection, what others have published, a proposed pipeline, and the experiment that would show whether it works.
 provenance:
@@ -233,6 +233,143 @@ The file is a set of parts saved in Blender 2.76: two 8 m grass patches, four tr
 
 Ten images, no failed views, every scored label borne out by the mask render. Ray casts skip the grass tufts, so labels rest on the mask check. A two-image trial rendered at about 13.5 s an image; the cause of the difference was not measured. Version 1 classifier: target accepted 8 of 10, others 5 of 29, of which 3 of 10 were the same cloth without print.
 
+## First real shirt data (2026-12-03)
+The owner supplied 2 phone videos and 20 photos (iPhone, recorded 2026-12-03). Kept local, out of git: `sources/downloads/target_shirt_2026-12-03/`, with a MANIFEST.md listing every file. The originals carry GPS; the derived files were written without metadata.
+
+- **Videos:** one wearer in the shirt on a lawn, filmed through a window, so the camera is a few metres up as planned for window footage. IMG_2415: 1080p, about 60 fps variable, 168 s. IMG_2416: 4K 30 fps, 217 s. Both H.264, SDR, portrait. Working copies are 1080 x 1920 at a constant 30 fps with no audio; clips cut to the stretches with the wearer in view (52-128 s and 53-177 s). Frames every 0.5 s: 153 and 249 in those stretches, plus 10 empty-scene frames from each video.
+- **Stock YOLO11n person scan** (confidence 0.25), measured: at 1280 input, a person in 83 of the 153 and 173 of the 249 frames, with no frame holding two boxes. At 640 input, about the same count, plus 11 frames with two boxes and at least one false box.
+- **Review, every frame (2026-12-03):** the wearer is in view in 265 frames. The detector boxed 256, all correct, no false boxes. Of the 9 missed, 3 show the wearer plainly (behind a reflection in the glass, small beside the building, behind bushes), 1 is half cut off by the edge and 5 are slivers at the edge. 3 boxes hold only legs. Labels are written as YOLO files (class 1 target, as in the rendered data), with empty files for the 157 frames with nobody in view (`sim/shirt_render/real_label.py`).
+- **What it shows:** the print and sleeve lettering are clear on the worn shirt from this height. IMG_2416 is hazy, with glare bands from the glass.
+
+**First classifier and colour check on the real crops** (`sim/shirt_render/real_score.py`; v1 model, thresholds 0.87 and 0.12 set on rendered validation crops, not retuned). 253 crops with the shirt in the box, all the target. View tagged by eye: front means the heart print is in view, even partly.
+
+| Crops | Classifier | Colour check |
+|---|---|---|
+| All | 68.4% | 79.1% |
+| IMG_2415, clear glass (81) | 71.6% | 97.5% |
+| IMG_2416, hazy glass (172) | 66.9% | 70.3% |
+| Front (94) | 98.9% | 74.5% |
+| Side (65) | 76.9% | 87.7% |
+| Back (69) | 20.3% | 89.9% |
+| Bent or crouched (25) | 64.0% | 44.0% |
+
+- On renders the same classifier found 95.5% of targets, and most rendered views are from behind. On real backs it finds 20%. So its rendered score on backs came from something renders have and the real shirt does not, which fits the fabric shortcut found by the blank-shirt check (inferred). On real footage it behaves mostly like a detector for the heart print.
+- Shrinking each crop so the person is 110 px tall, near the smallest rendered training crops, changed the totals by 2 points or less.
+- The colour check loses most in haze (97.5% against 70.3%) and on front views, where the white print covers much of the torso it measures.
+- Wrong accepts are still unmeasured: nobody else is in this footage.
+- **Shirt blue, measured 2026-12-03** (median hue / saturation / brightness of blue pixels): flat photos indoors, front 224 / 96 / 30, back 222 / 76 / 38; worn outdoors through clear glass (IMG_2415 crops) 218 / 70 / 33; through hazy glass (IMG_2416) 222 / 45 / 19. Hue holds within about 6; saturation and brightness move a lot with light and glass, so renders should vary those widely and keep hue near 218-224.
+- For the design: a lock taken on a front view can be held through back views by the tracker, but recognising the wearer again from behind would fail with this model. The version 2 renders, where every top shares the same cloth, are meant to remove the shortcut. Score any new model on these crops.
+- **Limits:** one day, one wearer, one outfit, nobody else in view, through glass, from a phone and not the drone camera. Consecutive frames are near-duplicates. It can measure targets found, by pose and lighting, but not wrong accepts.
+- **Photos:** all flat on a tiled floor in indoor light. Front views (2417-2422, a dog in most; 2422 square on with both sleeves' lettering up), front with white paper sheets (2423, 2424), back views (2425-2428, 2433), fabric close-ups (2429-2431), seam (2432), heart print close-ups (2434, 2435), crumpled (2436). These are for the render model (textures, colour, cloth grain, and size if the paper is a known size), not for classifier training. The training design uses only crops of the shirt being worn.
+
+## Shirt measured and textures rebuilt from the photos (2026-12-03)
+**Measured** from the flat-lay photos, straightened on the square floor tiles (grout crossings picked by eye, fit within 1-4 px). One tile is 32.8 cm, from the top edge of a US Letter sheet (21.59 cm) lying flat in IMG_2423; that rests on one edge, so roughly plus or minus 4%. These replace the inferred sizes above.
+
+| Dimension | Measured | Was inferred |
+|---|---|---|
+| Chest, laid flat (lower body) | 54.5 cm (IMG_2423), 55.7 (IMG_2422) | about 62 |
+| Length, top of back collar to hem | 70.2 cm | about 75 |
+| Front neckline seam to hem | about 61.5 cm | — |
+| Sleeve, drop-shoulder seam to cuff | 51-54 cm (four views) | about 58 |
+| Sleeve laid flat, width | 16-18 cm | — |
+| Heart print | 44.3 x 38.0 cm, top 18.3 cm below the top of the back collar | 46 x 40 |
+
+**Textures** (`sim/shirt_render/make_textures_real.py`, output `sim/shirt_render/out/real/`, not in git):
+- Light: a smooth light field fitted to the floor tiles is divided out, and colours become reflectance by comparing with the tiles, whose reflectance comes from the white sheet (taken as 0.88). Folds stay in. Mean cloth colour after this, sRGB 4 / 26 / 76; the hand-set value used before was 14 / 45 / 112.
+- Torso front from IMG_2422, back from IMG_2428, cut side seam to side seam in the layout `people.py` expects.
+- **Sleeve lettering, rebuilt from all usable photos:** each flat sleeve face is lined up on a reference copy by SIFT feature matching (searching only the matching half of each photo, since both sleeves carry similar lettering), then combined by per-pixel median, which drops the dog, glare and fold shade where other views are clear. Faces used: wearer's left front 5 photos, right front 5, left back 3 (IMG_2425 had too few matches), right back 4. IMG_2417 and 2418 (dog on the sleeves) and 2433 (ultra-wide lens) were left out. The back face is then slid along the sleeve until lettering crossing the outer fold lines up with the front (match 0.57 left, 0.72 right). Result: `out/real/sleeves_unrolled.png`.
+- Print-free versions for the "same cloth, no print" lookalike: the front is the real back panel, mirrored, so no heart-shaped wash is left; sleeve lettering is filled from surrounding cloth plus real grain.
+- `people.py` now reads the cloth colour and print-free textures from the chosen texture folder (`SHIRT_TEXTURES`).
+- Known flaw: a small light patch where one sleeve meets the shoulder seam, from floor showing at the edge of a flat sleeve.
+
+## Window twin: renders of the real footage's setting (2026-12-03)
+`sim/shirt_render/window_twin.py` renders the target alone on a lawn with a white rail fence, a white wall and trees casting shade, December early-afternoon sun (about 32 degrees, an estimate), camera 4-5 m up and 9-12 m back, portrait 1080 x 1920 with a 22 degree view (an estimate for the phone zoomed about 2x). The person walks, stands or holds the arms out, facing any way. 90 scenes in the first round, the same seed for each texture set. `twin_score.py` runs the stock detector (1280 input), cuts crops as for the real footage and scores them with the first classifier (threshold 0.87). A camera response (exposure, saturation) is fitted so the shirt's blue matches IMG_2415 (saturation 70, brightness 33), and a glass stand-in is fitted on top to match IMG_2416 (45, 19); both fits land within 1 point. After that fit the colour check is no longer an independent test.
+
+| Back views accepted by the classifier | Clear glass | Hazy glass |
+|---|---|---|
+| Real footage (26 and 43 crops) | 38.5% | 9.3% |
+| Renders, textures from the photos (29) | 69.0% | 65.5% |
+| Renders, earlier hand-made textures (29) | 79.3% | 72.4% |
+
+Front views: 100% in every case (real 100% and 98.4%). Side views: renders 91-97%, real 68% and 81%.
+
+- The textures from the photos bring the renders closer to the real footage than the earlier textures in every condition, but a large gap is left on back views.
+- **Colour is not the cause:** with the shirt's blue matched to the real footage, rendered backs are still accepted far more often than real ones.
+- A first try with a 44 degree lens and the camera 2-4 m away looked down much more steeply than the real footage; rendered backs were then accepted 91%. Fixing the camera alone removed most of that gap.
+- Differences still visible side by side: the wearer's long, full hair over the collar against a short bob; wide-leg trousers against close-fitting legs; arms down or hands in pockets in many real back views; renders cleaner and more evenly lit; the real hazy video is much softer than the glass stand-in.
+- Round two (below) added MPFB hair, trousers and mocap poses.
+
+### Second round: real hair, trousers and motion capture (2026-12-03)
+Same scenes, 240 per set this time (same seed; camera, light and heading identical in all three), textures from the photos. Person: MPFB `punkduck_alpha7_curly` hair and `elvs_male_trouser` trousers, picked by eye as closest to the real back views; poses from the Bandai Namco motion clips (walk, walk-turn, standing). Sources and method: [[references/drone-people-models-and-mocap]]. Camera and glass were fitted again for each set (fits within 0.7 points).
+
+| Back views accepted by the classifier | Clear glass | Hazy glass |
+|---|---|---|
+| Real footage (26 and 43 crops) | 38.5% | 9.3% |
+| Renders, old person: short cap hair, close-fitting legs, scripted walk (86) | 72.1% | 69.8% |
+| Renders, MPFB hair and trousers, scripted walk (85) | 61.2% | 56.5% |
+| Renders, MPFB hair and trousers, mocap poses (85) | 57.6% | 58.8% |
+
+Side views: real 68.2% and 81.4%; renders 97.5 / 96.3 / 92.5% (clear) and 98.7 / 98.8 / 93.8% (hazy) for the three sets. Front views 100% in every set.
+
+- With about 85 back crops per set, one standard error is about 5 points.
+- Hair and trousers lowered back-view acceptance by 11-13 points, the largest single step so far.
+- Mocap poses made no clear further difference on backs (-3.6 and +2.3 points, inside the noise) and lowered side views by about 5 points.
+- The clear-glass gap is now 19 points (57.6% against 38.5%), down from 31 at 90 scenes and 34 for the old person at 240.
+- **Hazy glass is still far off** (59% against 9.3%). The real hazy video is soft and low in contrast, with glare bands; the stand-in fits colour only, not softness.
+- Seen side by side: the rendered trousers come out almost white after the exposure fit, while the real ones are mid grey-khaki; the rendered sleeve lettering is crisper than in the real footage.
+- Planned then: fit blur and contrast loss for the hazy glass to the real footage, darken the trouser colour to match, then score again. Only when renders and footage score alike is it worth generating overcast and other conditions in bulk.
+
+### Third round: blur, trouser colour, no long hair (2026-12-03)
+Long hair was then dropped from the rendered target (owner's call). `twin_score.py` gained two variants with blur fitted to the real footage: the shirt area's sharpness (edge strength over contrast, on the person crop scaled to 256 px tall) is 0.456 in the clear video and 0.305 in the hazy one; renders were already as sharp as the clear video (camera blur 0-0.25 px) and needed 0.75 px more blur after the glass stand-in to reach 0.33. Trousers were darkened from (150, 140, 124) to (77, 72, 64): rendered trousers measured 66% brightness against 34% real after the exposure fit.
+
+| Back views accepted (85-86 crops per set) | Clear | Hazy, colour only | Hazy, colour and blur |
+|---|---|---|---|
+| Real footage | 38.5% | 9.3% | 9.3% |
+| Old person | 72.1% | 69.8% | 72.1% |
+| Long hair, light trousers, mocap | 57.6% | 58.8% | 57.6% |
+| No long hair, light trousers, mocap | 66.3% | 57.0% | 61.6% |
+| No long hair, dark trousers, mocap | 68.6% | 53.5% | 61.6% |
+
+- **Blur is not the cause** of the hazy gap: matching the real softness left hazy backs at 58-72% against 9.3%.
+- Long hair had been hiding part of the shirt back; without it, back acceptance rose about 9 points (clear). Trouser colour made no clear difference.
+- What is left points at the setting: the hazy video (IMG_2416) shows mulch and patchy grass behind the person in its back views, with the person larger in frame (median box 729 px tall against 402 in IMG_2415), while the window twin copies the IMG_2415 lawn; and the lighting check ([[references/drone-render-assets-and-lighting]]) found the rendered lawn about twice too bright, flat and without texture, so the background around every crop is near white after exposure matching.
+
+
+### Fourth round: shirt cut fitted to the flat-lay photos (2026-12-03)
+The shirt's cut was fitted to the real outline (method and numbers: `docs/SHIRT_BUILD_SPEC.md`, [[references/drone-3d-model-methods-from-videos]]): boxier chest, hem hanging straight, longer sleeves tapering to the cuff. Same scenes and person as the last row above (no long hair, dark trousers, mocap). Scored with the faster `twin_score.py` (same results as before on a check set; about 2 minutes a set instead of 19).
+
+| Back views accepted (86 crops) | Clear | Hazy, colour and blur |
+|---|---|---|
+| Real footage | 38.5% | 9.3% |
+| Before the cut was fitted | 68.6% | 61.6% |
+| Cut fitted to the photos | 51.2% | 41.9% |
+
+Side views: 92.4% (clear) against 68.2% real. Fronts 100%. The fitted cut is the largest single step toward the real footage so far (17-20 points on backs); the clear-glass gap is now 13 points. The setting (lawn brightness, texture, shade, sky) is the next suspect.
+
+### Fifth round: Poly Haven sky and lawn, sun from the left (2026-12-04)
+`window_twin.py` gained `--sky` (lamp, sunny, overcast or one Poly Haven sky; the sky's own sun lights the scene, turned to the chosen azimuth and scaled to the same light on the ground), `--ground` (noise, lawn or one Poly Haven texture: colour tinted to the real lawn, roughness, normal, height as bump, large soft patches against tiling), `--sun-az`, `--styles` (motion styles) and `--save-blend` (builds one scene and saves it for opening in Blender). Sky and ground picks use their own random stream, so the scenes stay the same. The real clear-glass frames show the sun low from the camera's left (the building wall facing the camera in shade, the wearer's front lit), not behind the person as before; the sun now comes from 295-345 degrees (camera's left and slightly behind), which matched the shirt's shade share best in a 24-scene test (17% against 22% real; 320-360 degrees gave 6%).
+
+| Measure (`light_check.py`) | Real IMG_2415 | Flat lawn, lamp | Poly Haven sky and lawn |
+|---|---|---|---|
+| Grass hue / saturation / brightness | 88 / 51% / 34% | 96 / 35% / 71% | 84 / 38% / 49% |
+| Grass detail | 0.25 | 0.01 | 0.20 |
+| Lawn sun-to-shade spread | 2.13 | 1.57 | 1.75 |
+| Frame brightness p2 / p50 / p98 | 40 / 101 / 222 | 131 / 242 / 255 | 57 / 136 / 255 |
+| Shirt in shade / shirt light spread | 22% / 2.57 | 14% / 2.36 | 13% / 2.21 |
+
+A tone-curve camera fitted to both the shirt and the lawn (`twin_score.py --lawn-ref`) was tried and dropped: it hit the edge of its range and crushed the highlights (p98 121). The lawn's reflectance was lowered instead, toward real grass (about as dark on camera as the navy shirt).
+
+| Accepted by the classifier (240 scenes) | Clear backs | Hazy backs (with blur) | Clear sides |
+|---|---|---|---|
+| Real footage | 38.5% | 9.3% | 68.2% |
+| Fitted cut, sun behind the person, flat lawn (fourth round) | 51.2% | 41.9% | 92.4% |
+| Same, sun from the left | 59.3% | 51.2% | 89.9% |
+| Same, sun from the left, Poly Haven sky and lawn | 65.1% | 44.2% | 87.3% |
+
+- Each step is near the ±5-point noise. The sun from the left lights the shirt's back better, and better-lit backs are accepted more often. The realistic sky and lawn brought the measured light closer to the footage and side views a little closer, but did not bring back views closer: **looking more like the footage has not, so far, made the classifier behave like it does on the footage.**
+- Still unlike the footage, seen side by side (`out/window_twin_vs_real.jpg`): the building wall is a blank white slab that clips to white in sun (real: a textured wall in shade, a roof, shrubs and trees); no window frame or reflection in the foreground; real lawn mowing stripes and fallen leaves.
+- The walking poses include the "active" and "youthful" motion styles, which swing the arms high; `--styles normal,feminine,masculine,masculinity` keeps relaxed walks only (492 walk, 1,146 turn, 3,392 stand poses).
+- Which way to go next is open: more of the real setting (the wall, objects, window), or accept that the remaining back-view gap comes from the real crops themselves (real cloth folds and wear, the wearer's build) and move to training data with real crops in the mix.
 ## Prior work
 No project was found, in a few searches, that does exactly this (one owner's shirt, rendered, to train a following drone).
 

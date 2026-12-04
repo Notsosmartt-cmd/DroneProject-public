@@ -173,3 +173,30 @@ def aim(cam, position, target):
 def render_to(path):
     bpy.context.scene.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
+
+
+def auto_expose(path, target=0.40, rounds=2):
+    """Camera auto-exposure stand-in: a quick quarter-size preview (8 samples) is metered, centre-weighted, and the
+    view exposure is set so mean display brightness comes near `target` (0.40 is about the real window video's median
+    brightness, 101 of 255). Returns the exposure in stops. Clamped to -3..+5 stops."""
+    scene = bpy.context.scene
+    keep = scene.render.resolution_percentage, scene.cycles.samples, scene.cycles.use_denoising
+    scene.render.resolution_percentage, scene.cycles.samples, scene.cycles.use_denoising = 25, 8, False
+    for _ in range(rounds):
+        render_to(path)
+        image = bpy.data.images.load(str(path))
+        w, h = image.size
+        px = np.empty(w * h * 4, dtype=np.float32)
+        image.pixels.foreach_get(px)
+        bpy.data.images.remove(image)
+        rgb = px.reshape(h, w, 4)[..., :3]
+        luma = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+        weight = np.ones_like(luma)
+        weight[h // 4:3 * h // 4, w // 4:3 * w // 4] = 3.0
+        mean = float((luma * weight).sum() / weight.sum())
+        step = math.log2(target / max(mean, 1e-3)) * 2.2          # display brightness goes roughly as light^(1/2.2)
+        scene.view_settings.exposure = float(np.clip(scene.view_settings.exposure + step, -3.0, 5.0))
+        if abs(step) < 0.15:
+            break
+    scene.render.resolution_percentage, scene.cycles.samples, scene.cycles.use_denoising = keep
+    return round(scene.view_settings.exposure, 2)

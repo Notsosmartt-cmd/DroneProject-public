@@ -64,10 +64,10 @@
 
     <model name="hide_box">
       <static>true</static>
-      <pose>6.5 4.0 1.0 0 0 0</pose>
+      <pose>6.5 2.5 1.0 0 0 0</pose>
       <link name="link">
-        <collision name="collision"><geometry><box><size>0.8 1.6 2.0</size></box></geometry></collision>
-        <visual name="visual"><geometry><box><size>0.8 1.6 2.0</size></box></geometry><material><diffuse>0.45 0.42 0.38 1</diffuse><ambient>0.45 0.42 0.38 1</ambient></material></visual>
+        <collision name="collision"><geometry><box><size>0.8 1.2 2.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.8 1.2 2.0</size></box></geometry><material><diffuse>0.45 0.42 0.38 1</diffuse><ambient>0.45 0.42 0.38 1</ambient></material></visual>
       </link>
     </model>
     <model name="far_box">

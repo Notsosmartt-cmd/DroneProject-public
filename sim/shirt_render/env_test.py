@@ -2,12 +2,19 @@
 
     blender --background --disable-autoexec ../environments/<name>/scene.blend --python env_test.py -- --stills 10
 
+People (updated 2026-12-04): shirt textures from the owner's photos and the cut fitted to them (people.py defaults);
+MPFB trousers on everyone (several styles, colour per still); short MPFB hair or the plain cap per person (no long
+hair); motion-capture poses from mocap_poses.py in relaxed styles; the target role moves between the long-sleeve
+people each still, so body, hair and trousers carry no information about which one is the target. Camera: 66 degree
+view at 1536 x 864 (Camera Module 3 standard lens, tracking resolution).
+
 Writes ../environments/<name>/test/ (images and meta.json in the same form walk_scene.py writes).
 The downloaded file is never saved over.
 """
 import argparse
 import json
 import math
+import os
 import random
 import sys
 import time
@@ -23,19 +30,29 @@ from env_common import (DOWN, aim, cast, daylight, match_render, new_camera, per
                         render_to, setup_cycles, surfaces_below)
 from env_compose import COMPOSE  # noqa: E402
 from env_scenes import SCENES  # noqa: E402
-from people import Person  # noqa: E402
+from people import TEXTURES, Person  # noqa: E402
+from sky_common import Sky, kind_of, pool  # noqa: E402
 
 args = argparse.ArgumentParser()
 args.add_argument("--stills", type=int, default=10)
 args.add_argument("--seed", type=int, default=7)
 args.add_argument("--samples", type=int, default=32)
+args.add_argument("--out", default="test", help="output folder name beside scene.blend (test = the 2026-12-02 run)")
+args.add_argument("--width", type=int, default=1536)
+args.add_argument("--height", type=int, default=864)
+args.add_argument("--mocap", default=str(Path(__file__).resolve().parent / "out" / "mocap_poses.json"),
+                  help="pose library from mocap_poses.py, or 'none' for the scripted walk")
+args.add_argument("--styles", default="normal,feminine,masculine,masculinity", help="motion styles to use, or all")
+args.add_argument("--sky", default="scene", help="scene (its own lighting) or Poly Haven light kinds to mix, e.g. "
+                  "sun,low_sun,overcast (training scenes use training skies, testing scenes the held-out ones)")
+args.add_argument("--plain", action="store_true", help="people as before 2026-12-04: no trousers or hair assets, scripted walk")
 args = args.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
 NAME = Path(bpy.data.filepath).parent.name
 CFG = SCENES[NAME]
-OUT = Path(bpy.data.filepath).parent / "test"
+OUT = Path(bpy.data.filepath).parent / args.out
 OUT.mkdir(exist_ok=True)
-W, H = 1280, 720
+W, H = args.width, args.height
 random.seed(args.seed)
 start = time.time()
 
@@ -50,20 +67,41 @@ if CFG["match"]:
 
 SKIN = [(222, 182, 160), (196, 150, 124), (150, 108, 84), (104, 70, 52)]
 HAIR = [(22, 17, 14), (46, 30, 22), (112, 76, 44)]
-LEGS = [(60, 66, 78), (30, 32, 38), (72, 92, 128), (140, 128, 104)]
-CAST = {   # name: height, gender, sleeves, role
+LEGS = [(60, 66, 78), (30, 32, 38), (72, 92, 128), (140, 128, 104), (77, 72, 64), (110, 112, 116), (52, 58, 46)]
+CAST = {   # name: height, gender, sleeves, role (the target role moves between the long-sleeve people each still)
     "p1": (1.78, 1.0, "long", "target"), "p4": (1.81, 1.0, "long", "blue_long_exact"),
     "p3": (1.67, 0.0, "long", "color"), "s2": (1.84, 1.0, "short", "color"),
 }
-people = {}
+MPFB_DATA = Path(os.environ["APPDATA"]) / "Blender Foundation" / "Blender" / "5.3" / "extensions" / ".user" / "blender_org" / "mpfb" / "data"
+TROUSERS = ["elvs_male_trouser", "mindfront_male_trousers_1", "mindfront_female_trousers_1", "punkduck_male_classic_jeans",
+            "elvs_jeans_straight_leg", "cortu_cargo_pants", "toigo_wool_pants", "mindfront_male_trousers_2"]
+SHORT_HAIR = [None, "culturalibre_hair_14", "elvs_short_side_do", "cortu_short_messy_hair", "elvs_grump_hair",
+              "littleright_bobcut_hair", "toigo_blunt_bob"]               # None: the plain cap
+dress = random.Random(args.seed + 3)                                      # outfit picks off the main stream
+people, outfit = {}, {}
 for name, (height, gender, sleeves, _) in CAST.items():
-    people[name] = Person(name, {"height": height, "gender": gender, "top": (128, 130, 134), "sleeves": sleeves,
-                                 "skin": SKIN[1], "hair": HAIR[0], "legs": LEGS[0], "shoes": (35, 36, 40)})
+    spec = {"height": height, "gender": gender, "top": (128, 130, 134), "sleeves": sleeves,
+            "skin": SKIN[1], "hair": HAIR[0], "legs": LEGS[0], "shoes": (35, 36, 40)}
+    pants, hair = dress.choice(TROUSERS), dress.choice(SHORT_HAIR)
+    if not args.plain:
+        spec["pants_asset"] = MPFB_DATA / "clothes" / pants / f"{pants}.mhclo"
+        if hair:
+            spec["hair_asset"] = MPFB_DATA / "hair" / hair / f"{hair}.mhclo"
+    outfit[name] = {"trousers": None if args.plain else pants, "hair": None if args.plain else hair}
+    people[name] = Person(name, spec)
     people[name].show(False)
+LONG = [n for n, c in CAST.items() if c[2] == "long"]
+library = None if args.plain or args.mocap == "none" else json.loads(Path(args.mocap).read_text())
+STYLES = None if args.styles == "all" else set(args.styles.split(","))
+by_kind = {k: [p for p in library["poses"] if p["kind"] == k and (STYLES is None or p["clip"].split("_")[2] in STYLES)]
+           for k in ("walk", "turn", "stand")} if library else {}
+poser = random.Random(args.seed + 4)
 build_seconds = round(time.time() - start, 1)
 bpy.context.view_layer.update()
 
 TOP = CFG["z"][1] + 60
+sky = None if args.sky == "scene" else Sky(scene)
+looks = random.Random(args.seed + 5)                   # sky picks off the main stream
 setup_cycles(args.samples, W, H)
 cam = new_camera("test_cam")
 scene.camera = cam
@@ -168,7 +206,7 @@ def label(shown):
     for name in shown:
         person = people[name]
         points, probes = [], []
-        for obj in (person.top, person.under):
+        for obj in (person.top, person.under, *getattr(person, "extras", [])):
             ev = obj.evaluated_get(dg)
             co = np.empty(len(ev.data.vertices) * 3)
             ev.data.vertices.foreach_get("co", co)
@@ -209,22 +247,37 @@ for i in range(args.stills):
     for person in people.values():
         person.show(False)
     spots = place(focus, azimuth, (eye - focus).length)
+    order = LONG[:]
+    poser.shuffle(order)                               # who wears the target, the same cloth without print, a colour
+    roles = {n: ("target", "blue_long_exact", "color")[min(k, 2)] for k, n in enumerate(order)} if not args.plain else {}
+    poses = {}
     for name, (x, y, z) in spots.items():
         person = people[name]
         person.show(True)
         colours = {"skin": random.choice(SKIN), "hair": random.choice(HAIR), "legs": random.choice(LEGS)}
-        role = CAST[name][3]
+        role = roles.get(name, CAST[name][3])
         if role == "color":
             person.restyle(role, top=random.choice([(24, 24, 26), (150, 34, 36), (206, 205, 200), (40, 84, 52)]), grain=0.6, **colours)
         else:
             person.restyle(role, shirt=(random.uniform(0.9, 1.3), random.uniform(0.8, 1.0), 0.5), **colours)
         towards_camera = math.degrees(math.atan2(eye.y - y, eye.x - x)) + 90        # heading 0 faces -Y
         turn = random.choices([180, 90, -90, 0], [0.5, 0.15, 0.15, 0.2])[0]
-        person.walk(random.random(), random.uniform(0.7, 1.1))
+        step = (random.random(), random.uniform(0.7, 1.1))                      # drawn either way: same scenes
+        if library:
+            kind = poser.choice(["walk", "turn", "walk", "stand"])
+            chosen = poser.choice(by_kind[kind])
+            person.mocap(chosen["p"], library["joints"])
+            poses[name] = f'{chosen["clip"]}@{chosen["frame"]}'
+        else:
+            person.walk(*step)
         person.stand_on_ground((x, y), towards_camera + turn + random.uniform(-35, 35))
         person.rig.location.z += z
     aim(cam, eye, target)
-    if CFG["daylight"]:
+    sky_name = None
+    if sky:
+        sky_name = looks.choice(pool(looks.choice(args.sky.split(",")), CFG["use"]))
+        sky.use(sky_name, looks.uniform(0, 360))
+    elif CFG["daylight"]:
         daylight(random.uniform(-180, 180), random.uniform(35, 65))
     labels = label(list(spots))
     search = round(time.time() - t, 1)
@@ -237,12 +290,15 @@ for i in range(args.stills):
         x0, y0, x1, y1 = (int(round(v)) for v in item["box"])
         item["mask_share"] = round(float(mask[y0:y1, x0:x1].mean()), 3) if x1 > x0 and y1 > y0 else 0.0
     mask_seconds = round(time.time() - t, 2)
-    meta.append({"file": f"still_{i:04d}", "kind": "still", "ground": NAME, "light": "scene",
+    meta.append({"file": f"still_{i:04d}", "kind": "still", "ground": NAME,
+                 "light": kind_of(sky_name) if sky_name else "scene", "sky": sky_name,
                  "camera_height_m": round(eye.z - focus.z, 2), "camera": [round(v, 2) for v in eye],
                  "focus": [round(v, 2) for v in focus], "people": labels, "placed": len(spots),
-                 "search_attempts": attempts, "search_seconds": search, "seconds": seconds, "mask_seconds": mask_seconds})
+                 "search_attempts": attempts, "search_seconds": search, "seconds": seconds, "mask_seconds": mask_seconds,
+                 "roles": {n: people[n].role for n in spots}, "poses": poses})
     print("STILL", i, len(spots), len(labels), search, meta[-1]["seconds"], flush=True)
     (OUT / "meta.json").write_text(json.dumps({"width": W, "height": H, "scene": NAME, "use": CFG["use"], "seed": args.seed,
                                                "view_transform": scene.view_settings.view_transform, "build_seconds": build_seconds,
-                                               "failed_views": failed, "images": meta}, indent=1))
+                                               "failed_views": failed, "outfits": outfit, "mocap": None if library is None else args.mocap,
+                                               "styles": args.styles, "textures": str(TEXTURES), "images": meta}, indent=1))
 print("DONE", NAME, len(meta), "stills", failed, "failed", round(time.time() - start, 1), "s", flush=True)

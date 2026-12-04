@@ -12,10 +12,15 @@ const char* to_string(State s)
     return "?";
 }
 
-void StateMachine::stop(const std::string& why)
+void StateMachine::drop(const std::string& why, bool px4_still_offboard)
 {
-    state_ = State::Stopped;
-    stop_reason_ = why;
+    reason_ = why;
+    if (p_.standby) {
+        state_ = State::Idle;
+        wait_for_offboard_off_ = px4_still_offboard;
+    } else {
+        state_ = State::Stopped;
+    }
 }
 
 double StateMachine::coast_scale(double now_s) const
@@ -33,14 +38,19 @@ State StateMachine::update(double now_s, bool target_seen, bool offboard_active,
         return state_;
     }
     if (!link_ok && state_ != State::Idle) {
-        stop("link to PX4 lost");
+        reason_ = "link to PX4 lost";
+        state_ = State::Stopped;  // final even in standby
         return state_;
     }
     if (state_ == State::Idle) {
         if (!offboard_active) {
+            wait_for_offboard_off_ = false;
             return state_;
         }
-        was_offboard_ = true;
+        if (wait_for_offboard_off_) {
+            return state_;  // still the Offboard we just left (or a mode change in flight): do not re-engage
+        }
+        ++engagements_;
         if (target_seen) {
             state_ = State::Tracking;
         } else {
@@ -49,8 +59,8 @@ State StateMachine::update(double now_s, bool target_seen, bool offboard_active,
         }
         return state_;
     }
-    if (was_offboard_ && !offboard_active) {
-        stop("PX4 left Offboard (pilot or failsafe)");
+    if (!offboard_active) {
+        drop("PX4 left Offboard (pilot or failsafe)", false);
         return state_;
     }
 
@@ -64,7 +74,7 @@ State StateMachine::update(double now_s, bool target_seen, bool offboard_active,
     }
     const double unseen = now_s - lost_since_;
     if (unseen >= p_.lost_stop_s) {
-        stop("target lost for " + std::to_string(p_.lost_stop_s) + " s");
+        drop("target lost for " + std::to_string(p_.lost_stop_s) + " s", true);
     } else if (unseen >= p_.lost_coast_s) {
         state_ = State::Holding;
     }

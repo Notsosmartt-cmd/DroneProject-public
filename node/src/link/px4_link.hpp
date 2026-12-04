@@ -26,12 +26,15 @@ public:
     bool wait_ready(double timeout_s);     // PX4 health checks pass (position estimate and so on)
     bool arm_and_takeoff(double alt_m, double timeout_s);  // simulation only (config auto_takeoff)
     bool start_offboard();                 // streams zero setpoints first, as PX4 requires
-    bool send_velocity(double forward_m_s, double yaw_rate_deg_s);
+    bool send_velocity(double forward_m_s, double yaw_rate_deg_s, double down_m_s = 0.0);
     void stop_offboard();                  // asks PX4 for Hold, then release()
     // Stop all setpoint traffic without asking PX4 for any mode. MAVSDK's Offboard plugin re-sends the last
     // setpoint by itself until stopped (found in phase 4), so not calling send_velocity() is not enough:
     // the plugin is destroyed here. Used when the pilot has taken over, so their mode choice stands.
     void release();
+    // Standby only: make a fresh Offboard plugin after release(), so zero setpoints can stream again and the pilot
+    // can select Offboard. Call it only once PX4 is out of Offboard.
+    void resume();
 
 private:
     std::unique_ptr<mavsdk::Mavsdk> mavsdk_;

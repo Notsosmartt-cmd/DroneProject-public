@@ -3,6 +3,7 @@
 The shirt construction follows mpfb_shirt.py (body surface cut with flat planes and
 loosened), then keeps the skeleton weights so each person can walk.
 """
+import json
 import math
 import os
 from pathlib import Path
@@ -13,9 +14,22 @@ from mathutils import Matrix, Vector, kdtree, noise
 from bl_ext.blender_org.mpfb.services.humanservice import HumanService
 
 OUT = Path(__file__).resolve().parent / "out"
-TEXTURES = Path(os.environ.get("SHIRT_TEXTURES", OUT))     # which shirt textures the target wears
-HEM_SHARE, HEM_A, HEM_B = 0.47, 0.215, 0.150
+# which shirt textures the target wears: the ones built from the owner's photos (make_textures_real.py) when present
+TEXTURES = Path(os.environ.get("SHIRT_TEXTURES", OUT / "real" if (OUT / "real" / "torso_front.png").exists() else OUT))
+BLANK = TEXTURES / "blank" if (TEXTURES / "blank").is_dir() else OUT / "blank"
+# Shirt cut. Fitted 2026-12-03 to the flat-lay photos with shirt_profile.py + shirt_outline.py (flat-outline overlap,
+# torso 0.909 -> 0.939, sleeves 0.744 -> 0.880); before that: 0.215 / 0.150 hem, 0.91 sleeve end, 0.020 taper from 0.35,
+# chest 1.0 from 0.17 to 0.34.
+HEM_SHARE, HEM_A, HEM_B = 0.47, 0.1849, 0.129          # hem height (share of body height); hem ellipse half-axes, m
+SLEEVE_END = 1.13                                         # sleeve cut, as a share of the way from elbow to wrist
+SLEEVE_R, SLEEVE_TAPER = 0.076, 0.040                     # sleeve radius at the shoulder (m) and how much it narrows
+SLEEVE_TAPER_FROM = 0.1                                   # where along the arm (0 shoulder, 1 wrist) the narrowing starts
+CHEST_SCALE = 1.2                                         # chest girth the shirt grows to, relative to the hem ellipse
+CHEST_FROM, CHEST_TO = 0.10, 0.24                         # the body of the shirt widens from this depth below the neck to this (m)
 SHIRT_BASE, RIB_BLUE = (14, 45, 112), (13, 40, 100)      # SHIRT_BASE must match make_textures.py
+if (TEXTURES / "base.json").exists():                     # textures from make_textures_real.py carry their own
+    _base = json.loads((TEXTURES / "base.json").read_text())
+    SHIRT_BASE, RIB_BLUE = tuple(_base["shirt_base"]), tuple(_base["rib"])
 FLAT_HALF, TEX_LENGTH = 0.31, 0.85          # must match make_textures.py
 ARM = ("upperarm", "lowerarm", "wrist")
 TORSO = ("spine", "clavicle", "shoulder", "breast", "root", "pelvis", "upperleg", "neck")
@@ -67,6 +81,11 @@ class Person:
             "proportions": 0.5, "height": 0.55, "cupsize": 0.35, "firmness": 0.5,
             "race": {"asian": 0.33, "caucasian": 0.34, "african": 0.33}})
         rig = HumanService.add_builtin_rig(body, "default")
+        # optional MPFB hair and trousers (.mhclo from the asset packs), fitted to this body and skinned to the rig
+        extras = []
+        for key, kind, subdiv in (("hair_asset", "Hair", 0), ("pants_asset", "Clothes", 1)):
+            if spec.get(key):
+                extras.append((key, HumanService.add_mhclo_asset(str(spec[key]), body, asset_type=kind, subdiv_levels=subdiv)))
         bpy.context.view_layer.update()
         dg = bpy.context.evaluated_depsgraph_get()
         for mod in body.modifiers:
@@ -88,6 +107,8 @@ class Person:
         self.mesh, self.keep, self.bone_of, self.rig = mesh, keep, bone_of, rig
         self.objects = []
         self._build()
+        for key, obj in extras:
+            self._adopt(key, obj)
         bpy.data.objects.remove(body, do_unlink=True)
         rig.name = name
         rig.scale = (self.k,) * 3
@@ -130,6 +151,61 @@ class Person:
         self.objects.append(obj)
         return obj
 
+    def _adopt(self, key, obj):
+        """Re-parent an MPFB clothes or hair object to the rig the way _attach does (rig space, no parent inverse).
+
+        Trousers take the person's legs colour; hair keeps its own alpha cards, tinted to the hair colour."""
+        bpy.context.view_layer.update()
+        to_rig = self.rig.matrix_world.inverted() @ obj.matrix_world
+        obj.parent = None
+        obj.data.transform(to_rig, shape_keys=True)
+        obj.matrix_world = Matrix.Identity(4)
+        obj.parent = self.rig
+        obj.matrix_parent_inverse = Matrix.Identity(4)
+        skin = [m for m in obj.modifiers if m.type == "ARMATURE"]
+        if skin:
+            skin[0].object = self.rig
+        else:
+            obj.modifiers.new("skin", "ARMATURE").object = self.rig
+        obj["person"] = self.name
+        self.extras = getattr(self, "extras", []) + [obj]
+        if key == "pants_asset":
+            # under the shirt, pull the trousers in toward the body so they cannot poke through it; they keep their
+            # waistband, so a lifted hem shows trousers, not an open tube (a cut below the hem did, seen from above)
+            under = [v for v in obj.data.vertices if self.place(v.co).z > self.hem_z - 0.04]
+            if under:
+                cy = sum(v.co.y for v in under) / len(under)
+                for v in under:
+                    v.co.x *= 0.88
+                    v.co.y = cy + (v.co.y - cy) * 0.88
+                for key in (obj.data.shape_keys.key_blocks if obj.data.shape_keys else []):
+                    for v in under:
+                        key.data[v.index].co = v.co
+            obj.data.materials.clear()
+            obj.data.materials.append(self.paint["legs"])
+        else:
+            for mat in obj.data.materials:
+                tree = mat.node_tree
+                bsdf = next((n for n in tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+                link = next((l for l in tree.links if bsdf and l.to_socket == bsdf.inputs["Base Color"]), None)
+                if link is None:
+                    continue
+                tint = tree.nodes.new("ShaderNodeMix")
+                tint.data_type, tint.blend_type = "RGBA", "MULTIPLY"
+                sockets = {s.identifier: s for s in tint.inputs}
+                result = next(s for s in tint.outputs if s.identifier == "Result_Color")
+                sockets["Factor_Float"].default_value = 1.0
+                tree.links.new(link.from_socket, sockets["A_Color"])
+                tree.links.new(result, bsdf.inputs["Base Color"])
+                self.hair_tints = getattr(self, "hair_tints", []) + [sockets["B_Color"]]
+            self._tint_hair(self.spec["hair"])
+        self.objects.append(obj)
+
+    def _tint_hair(self, rgb):
+        """The pack textures are mid-brown; scale them so the hair comes out near rgb."""
+        for socket in getattr(self, "hair_tints", []):
+            socket.default_value = (*[min(1.0, c * 3.0) for c in linear(rgb)], 1)
+
     def _build(self):
         spec, mesh, bone_of = self.spec, self.mesh, self.bone_of
         height = spec["height"]
@@ -137,7 +213,8 @@ class Person:
         elbows = {s: self.joint(f"lowerarm01.{s}") for s in "LR"}
         neck = self.joint("neck01")
         collar_front, collar_back = neck.z - 0.030, neck.z + 0.022
-        hem_z = HEM_SHARE * height
+        self.collar_front = collar_front
+        hem_z = self.hem_z = HEM_SHARE * height
         split_z = self.joint("upperleg01.L").z + 0.015
         short = spec["sleeves"] == "short"
 
@@ -173,7 +250,7 @@ class Person:
                 point, normal = arms[s][0].lerp(elbows[s], 0.68), (elbows[s] - arms[s][0]).normalized()
                 beyond = [f for f in bm.faces if f[arm_layer] == number and along_arm(f.calc_center_median(), s)[0] > 0.18]
             else:
-                point, normal = elbows[s].lerp(wrist, 0.91), (wrist - elbows[s]).normalized()
+                point, normal = elbows[s].lerp(wrist, SLEEVE_END), (wrist - elbows[s]).normalized()
                 beyond = [f for f in bm.faces if f[arm_layer] == number and along_arm(f.calc_center_median(), s)[0] > 0.75]
             cut(bm, beyond, point, normal)
         cut(bm, [f for f in bm.faces if f[arm_layer] == 0], Vector((0, 0, split_z)), Vector((0, 0, -1)))
@@ -200,8 +277,8 @@ class Person:
         for v in bm.verts:
             number = vertex_arm(v)
             if number == 0:
-                w = ramp(neck.z - v.co.z, 0.17, 0.34)
-                rho = math.hypot(v.co.x / HEM_A, (v.co.y - torso_y) / HEM_B)
+                w = ramp(neck.z - v.co.z, CHEST_FROM, CHEST_TO)
+                rho = math.hypot(v.co.x / (HEM_A * CHEST_SCALE), (v.co.y - torso_y) / (HEM_B * CHEST_SCALE))
                 if 0.3 < rho < 1.0:
                     grow = 1 + (1 / rho - 1) * w * 0.92
                     v.co.x *= grow
@@ -209,7 +286,7 @@ class Person:
             else:
                 t, centre, _ = along_arm(v.co, "L" if number == 1 else "R")
                 radial = v.co - centre
-                want = (0.076 - 0.020 * ramp(t, 0.35, 0.8)) - 0.016 * ramp(t, 0.84, 0.95)
+                want = (SLEEVE_R - SLEEVE_TAPER * ramp(t, SLEEVE_TAPER_FROM, 0.8)) - 0.016 * ramp(t, 0.84, 0.95)
                 if short:
                     want = 0.066
                 if radial.length and radial.length < want:
@@ -230,7 +307,8 @@ class Person:
             for v in new_verts:
                 start = start_of[parent[v]]
                 rho = math.hypot(start.x / HEM_A, (start.y - torso_y) / HEM_B) or 1.0
-                target = Vector((start.x / rho * 1.02, torso_y + (start.y - torso_y) / rho * 1.02))
+                spread = max(1.02 / rho, 1.0)              # cloth hangs straight or flares out, never tucks in under the hips
+                target = Vector((start.x * spread, torso_y + (start.y - torso_y) * spread))
                 xy = start.xy.lerp(target, min(1.0, f * 1.6))
                 v.co = (xy.x, xy.y, split_z + (hem_z - split_z) * f)
                 start_of[v] = start
@@ -417,7 +495,7 @@ class Person:
         bsdf = nodes["Principled BSDF"]
         printed = next(n for n in nodes if n.type == "TEX_IMAGE")
         blank = nodes.new("ShaderNodeTexImage")
-        blank.image = bpy.data.images.load(str(OUT / "blank" / f"{slot}.png"), check_existing=True)
+        blank.image = bpy.data.images.load(str(BLANK / f"{slot}.png"), check_existing=True)
         blank.extension = printed.extension
 
         def mix():
@@ -511,6 +589,66 @@ class Person:
             down = Matrix.Rotation(rad(sign * 31), 3, "Y")
             self._turn(f"upperarm01.{side}", rx(19 * swing) @ down)
             self._turn(f"lowerarm01.{side}", rx(-(12 + 16 * max(0.0, -swing))))
+
+    def mocap(self, points, joints):
+        """Pose the body from one motion-capture pose (mocap_poses.py: joint positions, body facing -Y, Z up).
+
+        Each mapped bone is swung so it points along the matching segment; the hips and chest are also turned so
+        the line across them matches. Clavicles, twist bones, hands and the head keep their rest pose."""
+        P = {n: Vector(x) for n, x in zip(joints, points)}
+        bones, pose = self.rig.data.bones, self.rig.pose.bones
+        rest = {b.name: b.matrix_local.copy() for b in bones}
+        posed = {}
+
+        def frame(side, up):
+            z = up.normalized()
+            x = (side - z * side.dot(z)).normalized()
+            return Matrix((x, z.cross(x), z)).transposed()
+
+        def mid(a, b):
+            return (a + b) / 2
+
+        swing = {"spine05": ("Spine", "Chest"), "spine04": ("Spine", "Chest"), "spine03": ("Chest", "Neck"),
+                 "spine02": ("Chest", "Neck"), "neck01": ("Neck", "Head"), "neck02": ("Neck", "Head"), "neck03": ("Neck", "Head")}
+        for s in "LR":
+            swing.update({f"upperarm01.{s}": (f"UpperArm_{s}", f"LowerArm_{s}"), f"lowerarm01.{s}": (f"LowerArm_{s}", f"Hand_{s}"),
+                          f"upperleg01.{s}": (f"UpperLeg_{s}", f"LowerLeg_{s}"), f"lowerleg01.{s}": (f"LowerLeg_{s}", f"Foot_{s}"),
+                          f"foot.{s}": (f"Foot_{s}", f"Toes_{s}")})
+
+        def visit(bone):
+            name = bone.name
+            link = (posed[bone.parent.name] @ rest[bone.parent.name].inverted() @ rest[name]) if bone.parent else rest[name]
+            m0 = link.copy()
+
+            def head(other):          # where another bone's head is now, if nothing between them has turned yet
+                return (m0 @ rest[name].inverted() @ rest[other]).translation
+
+            turn = None
+            if name == "root":
+                src = frame(P["UpperLeg_L"] - P["UpperLeg_R"], P["Spine"] - mid(P["UpperLeg_L"], P["UpperLeg_R"]))
+                hips = mid(head("upperleg01.L"), head("upperleg01.R"))
+                turn = src @ frame(head("upperleg01.L") - head("upperleg01.R"), head("spine04") - hips).inverted()
+            elif name == "spine01":
+                src = frame(P["UpperArm_L"] - P["UpperArm_R"], P["Neck"] - P["Chest"])
+                turn = src @ frame(head("upperarm01.L") - head("upperarm01.R"), head("neck01") - head("spine01")).inverted()
+            elif name in swing:
+                a, b = swing[name]
+                turn = m0.col[1].xyz.rotation_difference(P[b] - P[a]).to_matrix()
+            m = m0
+            if turn is not None:
+                h = m0.translation.copy()
+                m = Matrix.Translation(h) @ turn.to_4x4() @ Matrix.Translation(-h) @ m0
+            posed[name] = m
+            pb = pose[name]
+            pb.rotation_mode = "QUATERNION"
+            pb.rotation_quaternion = (link.inverted() @ m).to_quaternion()
+            pb.location = (0, 0, 0)
+            for child in bone.children:
+                visit(child)
+
+        for bone in bones:
+            if bone.parent is None:
+                visit(bone)
 
     def stand_on_ground(self, location, heading):
         """Put the person at (x, y) facing heading degrees (0 faces -Y), lowest foot on the ground."""

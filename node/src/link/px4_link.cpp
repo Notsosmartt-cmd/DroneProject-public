@@ -98,7 +98,7 @@ bool Px4Link::start_offboard()
     return true;
 }
 
-bool Px4Link::send_velocity(double forward_m_s, double yaw_rate_deg_s)
+bool Px4Link::send_velocity(double forward_m_s, double yaw_rate_deg_s, double down_m_s)
 {
     if (!offboard_) {
         return false;  // released: never send again in this run
@@ -106,7 +106,7 @@ bool Px4Link::send_velocity(double forward_m_s, double yaw_rate_deg_s)
     Offboard::VelocityBodyYawspeed v{};
     v.forward_m_s = static_cast<float>(forward_m_s);
     v.right_m_s = 0.0f;
-    v.down_m_s = 0.0f;
+    v.down_m_s = static_cast<float>(down_m_s);
     v.yawspeed_deg_s = static_cast<float>(yaw_rate_deg_s);
     return offboard_->set_velocity_body(v) == Offboard::Result::Success;
 }
@@ -122,4 +122,11 @@ void Px4Link::stop_offboard()
 void Px4Link::release()
 {
     offboard_.reset();
+}
+
+void Px4Link::resume()
+{
+    if (!offboard_ && system_) {
+        offboard_ = std::make_unique<Offboard>(system_);
+    }
 }

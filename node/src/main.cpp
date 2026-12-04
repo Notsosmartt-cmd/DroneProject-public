@@ -5,6 +5,10 @@
 //
 // Signals: Ctrl-C or SIGTERM stops cleanly and asks PX4 for Hold. SIGKILL or a stalled loop stops the setpoints
 // without warning; PX4's offboard-loss failsafe (COM_OF_LOSS_T, COM_OBL_RC_ACT) must then take over.
+//
+// standby = true: tracking turns on and off with the pilot's Offboard switch. Selecting Offboard engages it (holding
+// the height it was engaged at); selecting any other mode hands the aircraft back and the node waits again. A 3 s
+// target loss also returns it to waiting (after asking PX4 for Hold, with on_lost_stop = hold).
 #include <atomic>
 #include <chrono>
 #include <csignal>
@@ -14,11 +18,13 @@
 #include <thread>
 
 #include "config.hpp"
+#include "control/altitude_hold.hpp"
 #include "control/controller.hpp"
 #include "link/px4_link.hpp"
 #include "log/csv_log.hpp"
 #include "safety/state_machine.hpp"
 #include "target/sweep_source.hpp"
+#include "target/udp_source.hpp"
 
 namespace {
 std::atomic<bool> g_stop_requested{false};
@@ -71,10 +77,32 @@ int main(int argc, char** argv)
     SafetyParams sp;
     sp.lost_coast_s = cfg.num("lost_coast_s", sp.lost_coast_s);
     sp.lost_stop_s = cfg.num("lost_stop_s", sp.lost_stop_s);
+    sp.standby = cfg.flag("standby", sp.standby);
+    const bool lost_asks_hold = cfg.str("on_lost_stop", "hold") == "hold";
 
     Controller controller(cp);
     StateMachine safety(sp);
-    SweepSource source(cfg.num("sweep_period_s", 12.0), cfg.num("sweep_amplitude", 0.4), cfg.str("dropouts", ""));
+    SweepSource sweep(cfg.num("sweep_period_s", 12.0), cfg.num("sweep_amplitude", 0.4), cfg.str("dropouts", ""));
+    const std::string source_kind = cfg.str("source", "sweep");
+    ImageGeometry geom;
+    geom.width = cfg.num("image_width", geom.width);
+    geom.height = cfg.num("image_height", geom.height);
+    geom.desired_box_fraction = cfg.num("box_height_target", geom.desired_box_fraction);
+    UdpSource udp(static_cast<int>(cfg.num("udp_port", 15550)), cfg.num("udp_max_age_s", 0.3), geom);
+    if (source_kind == "udp" && !udp.open()) {
+        std::cerr << "cannot open UDP port " << cfg.num("udp_port", 15550) << "\n";
+        return 1;
+    }
+    if (source_kind != "udp" && source_kind != "sweep") {
+        std::cerr << "unknown source " << source_kind << " (sweep | udp)\n";
+        return 2;
+    }
+    const bool hold_alt = cfg.flag("hold_altitude", true);
+    AltitudeParams ap;
+    ap.target_m = cfg.num("hold_alt_m", cfg.num("takeoff_alt_m", ap.target_m));
+    ap.gain = cfg.num("alt_gain", ap.gain);
+    ap.max_speed = cfg.num("max_vertical_m_s", ap.max_speed);
+    AltitudeHold altitude(ap);
     const double loop_hz = cfg.num("loop_hz", 20.0);
     const double run_s = cfg.num("run_s", 0.0);
 
@@ -117,6 +145,9 @@ int main(int argc, char** argv)
     } else {
         say(seconds_since(t0), "waiting for the pilot to switch to Offboard");
     }
+    if (sp.standby) {
+        say(seconds_since(t0), "standby on: Offboard engages tracking, any other mode hands back");
+    }
 
     const auto period = std::chrono::duration<double>(1.0 / loop_hz);
     auto next = Clock::now();
@@ -151,13 +182,39 @@ int main(int argc, char** argv)
             track_t0 = t;
             say(t, "Offboard active");
         }
-        const Sighting s = track_t0 >= 0 ? source.at(t - track_t0) : Sighting{};
-        const State st = safety.update(t, s.seen, offboard, px4.link_ok());
-        if (st != prev) {
-            say(t, std::string("state ") + to_string(prev) + " -> " + to_string(st) +
-                       (st == State::Stopped ? " (" + safety.stop_reason() + ")" : ""));
-            prev = st;
+        Sighting s;
+        if (source_kind == "udp") {
+            udp.poll(t);
+            s = udp.latest(t);
+        } else if (track_t0 >= 0) {
+            s = sweep.at(t - track_t0);
         }
+        const State st = safety.update(t, s.seen, offboard, px4.link_ok());
+        const bool was_active = prev == State::Tracking || prev == State::Lost || prev == State::Holding;
+        if (st != prev) {
+            const bool dropped = st == State::Stopped || (was_active && st == State::Idle);
+            say(t, std::string("state ") + to_string(prev) + " -> " + to_string(st) +
+                       (dropped ? " (" + safety.reason() + ")" : ""));
+        }
+        if (prev == State::Idle && safety.sends_setpoints()) {
+            say(t, "tracking engaged (" + std::to_string(safety.engagements()) + ")");
+            if (sp.standby && hold_alt) {
+                altitude.set_target(px4.relative_alt_m());
+                say(t, "holding " + std::to_string(altitude.target()) + " m");
+            }
+        }
+        if (was_active && st == State::Idle) {
+            // Standby: hand the aircraft back. After a target loss, ask for Hold if configured; after the pilot's
+            // own mode change, send no mode request so their choice stands.
+            if (safety.dropped_for_target_loss() && lost_asks_hold) {
+                say(t, "standby: asking PX4 for Hold; select Offboard again to re-engage");
+                px4.stop_offboard();
+            } else {
+                say(t, "standby: setpoints stopped, PX4 keeps the pilot's mode; select Offboard again to re-engage");
+                px4.release();
+            }
+        }
+        prev = st;
 
         Command cmd;
         if (st == State::Tracking) {
@@ -175,20 +232,36 @@ int main(int argc, char** argv)
         row.error_x = s.error_x;
         row.error_h = s.error_h;
         row.state = to_string(st);
+        if (source_kind == "udp") {
+            const UdpLine& l = udp.last_line();
+            row.capture_s = l.t;  // simulation time of the sighting (truth bridge)
+            if (s.seen) {
+                row.box_cx = l.u;
+                row.box_cy = l.v;
+                row.box_h = l.h;
+                row.true_px = l.u;
+                row.true_py = l.v;
+            }
+        }
+        const double down = hold_alt ? altitude.down_speed(px4.relative_alt_m()) : 0.0;
         if (safety.sends_setpoints()) {
-            row.sent = px4.send_velocity(cmd.forward_m_s, cmd.yaw_rate_deg_s);
+            row.sent = px4.send_velocity(cmd.forward_m_s, cmd.yaw_rate_deg_s, down);
             row.command_sent_s = seconds_since(t0);
             row.yaw_rate_cmd = cmd.yaw_rate_deg_s;
             row.forward_cmd = cmd.forward_m_s;
-        } else if (st == State::Idle && px4.in_air()) {
-            // Before Offboard, stream zero setpoints so the pilot (or the request above) can switch to it.
-            row.sent = px4.send_velocity(0.0, 0.0);
+        } else if (safety.ready_to_engage() && !offboard && px4.in_air()) {
+            // Out of Offboard: stream zero setpoints so the pilot (or the request above) can switch to it.
+            // Never while PX4 is still in an Offboard the node has just left, or the stream would keep it there.
+            if (sp.standby) {
+                px4.resume();
+            }
+            row.sent = px4.send_velocity(0.0, 0.0, down);
         }
+        row.identity_mode = source_kind == "udp" ? "truth" : "sweep";
         log.write(row);
 
         if (st == State::Stopped) {
-            const bool target_lost = safety.stop_reason().rfind("target lost", 0) == 0;
-            if (target_lost && cfg.str("on_lost_stop", "hold") == "hold") {
+            if (safety.dropped_for_target_loss() && lost_asks_hold) {
                 say(t, "asking PX4 for Hold and stopping setpoints");
                 px4.stop_offboard();
             } else {

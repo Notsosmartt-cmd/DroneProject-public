@@ -73,6 +73,56 @@ def project(point, drone_xyz=(0.0, 0.0, 0.0), drone_yaw=0.0):
     return CX - FX * left / fwd, CY - FX * dz / fwd
 
 
+def project_full(point, drone_xyz, drone_quat):
+    """Pixel (u, v) of a world point for the forward camera of a drone in any attitude, and its forward
+    distance in metres, or None if behind the camera. drone_quat is (w, x, y, z), Gazebo world frame
+    (x forward at spawn, y left, z up); the camera is fixed to the body, looking along body +x."""
+    w, x, y, z = drone_quat
+    # rotation matrix body -> world
+    r = ((1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)),
+         (2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)),
+         (2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)))
+    d = [point[k] - drone_xyz[k] for k in range(3)]
+    body = [sum(r[i][k] * d[i] for i in range(3)) for k in range(3)]  # world -> body: R^T d
+    fwd, left, up = (body[k] - CAM_OFFSET[k] for k in range(3))
+    if fwd <= 0.1:
+        return None
+    return CX - FX * left / fwd, CY - FX * up / fwd, fwd
+
+
+def load_boxes(world_sdf):
+    """Axis-aligned static boxes in the world (name, centre, size), for line-of-sight checks."""
+    boxes = []
+    for model in ET.parse(world_sdf).getroot().iter("model"):
+        size = model.find("./link/collision/geometry/box/size")
+        pose = model.findtext("pose")
+        if size is None or pose is None:
+            continue
+        c = [float(v) for v in pose.split()[:3]]
+        s = [float(v) for v in size.text.split()]
+        boxes.append((model.get("name"), c, s))
+    return boxes
+
+
+def segment_hits_box(a, b, centre, size):
+    """True if the segment a-b passes through the axis-aligned box (slab test)."""
+    t0, t1 = 0.0, 1.0
+    for k in range(3):
+        lo, hi = centre[k] - size[k] / 2, centre[k] + size[k] / 2
+        d = b[k] - a[k]
+        if abs(d) < 1e-12:
+            if a[k] < lo or a[k] > hi:
+                return False
+            continue
+        ta, tb = (lo - a[k]) / d, (hi - a[k]) / d
+        if ta > tb:
+            ta, tb = tb, ta
+        t0, t1 = max(t0, ta), min(t1, tb)
+        if t0 > t1:
+            return False
+    return True
+
+
 if __name__ == "__main__":
     actors = load_actors(sys.argv[1])
     for t in (float(v) for v in sys.argv[2:]):

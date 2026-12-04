@@ -14,7 +14,9 @@ Layout (Gazebo world frame, x forward from the take-off point, y left, metres):
   drone takes off at the origin facing +x (PX4's default spawn);
   target walks an arc of radius 9 m from -35 to +35 degrees and back, about 1 m/s;
   crosser walks the line x = 4.5 from y = -7 to +7 and back, about 1.3 m/s, between drone and target;
-  a 0.8 x 1.6 x 2 m box at (6.5, 4.0) hides the target near the +35 degree end of its arc.
+  a 0.8 x 1.2 x 2 m box at (6.5, 2.5) hides the target for about 1.8 s, twice per lap, seen from a 2.5 m hover at
+  the origin (computed with tools/actor_truth.py). The first box (0.8 x 1.6 m at 6.5, 4.0) sat at the end of the arc
+  and hid the target for 4.2 s, longer than the node's 3 s timeout; moved in phase 5.
 """
 import math
 import shutil
@@ -209,7 +211,7 @@ def main():
     crossing = [(4.5, -7.0), (4.5, 7.0)]
     actors = "\n".join([actor("target_blue", "actor_blue", arc, 1.0),
                         actor("crosser_green", "actor_green", crossing, 1.3, delay=3.0)])
-    objects = "\n".join([box("hide_box", 6.5, 4.0, 0.8, 1.6, 2.0, "0.45 0.42 0.38"),
+    objects = "\n".join([box("hide_box", 6.5, 2.5, 0.8, 1.2, 2.0, "0.45 0.42 0.38"),
                          box("far_box", 14.0, -3.0, 1.0, 1.0, 1.0, "0.35 0.35 0.40")])
     WORLD.parent.mkdir(parents=True, exist_ok=True)
     WORLD.write_text(WORLD_TEMPLATE.format(objects=objects, actors=actors), encoding="utf-8", newline="\n")
