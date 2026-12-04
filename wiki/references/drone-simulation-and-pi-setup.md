@@ -8,7 +8,7 @@ sources:
   - https://docs.px4.io/main/en/dev_setup/dev_env_windows_wsl.html
   - https://docs.px4.io/main/en/dev_setup/dev_env_linux_ubuntu.html
 created: 2026-11-22T00:00:00Z
-updated: 2026-12-03T00:00:00Z
+updated: 2026-12-04T00:00:00Z
 summary: >-
   How the PX4 simulation is put together on the owner's PC, how its data is viewed, when the Raspberry Pi 4 joins in, which OS the Pi runs and why, what this PC can run, and what ROS 2 is and why this build does not use it yet.
 provenance:
@@ -169,10 +169,24 @@ The simulation flies PX4's stock `x500_mono_cam` (a 2 kg, 500 mm quad with a for
 - **Setup:**
   - In Raspberry Pi Imager, set the hostname, user, SSH key and time zone.
   - Connect by Ethernet and give the Pi a fixed address on the router.
-  - Check the RAM with `free -h`; the Pi 4 came in 1, 2, 4 and 8 GB, and its size is not recorded yet.
+  - The owner's Pi has 4 GB (`free -h`, 2026-12-04).
   - Install build tools and OpenCV, then MAVSDK (built on the Pi, or an arm64 package if one exists).
   - The UART set-up for TELEM2 is in [[references/drone-onboard-ai-and-companion-computers]].
 - **Not chosen:** Ubuntu Server, which is only worth it for ROS 2 (below). Its camera support is weaker.
+
+## The Pi on the bench: direct cable to the PC (set up 2026-12-04)
+- **What it is:** a Raspberry Pi 4 Model B Rev 1.2 with 4 GB (3.7 GB usable), Raspberry Pi OS Lite 64-bit (Debian 12 bookworm, kernel 6.12), hostname `drone`, user `drone`, 29 GB SD card. 36.5 °C idle, no throttling flags.
+- **Cable and addresses:**
+  - It is on a direct Ethernet cable to the PC's 2.5 GbE port (link at 1 Gbps). The PC's side is fixed at 192.168.50.1.
+  - Nothing hands out addresses on a direct cable, so the Pi sat without one and could not be found by name. The Pi now has a fixed 192.168.50.2/24 with no gateway or DNS (NetworkManager, "Wired connection 1"); it kept it through a reboot.
+- **Login:** `ssh drone@192.168.50.2`. The PC also has a key for it (`~/.ssh/drone_pi`). `sudo` asks no password.
+- **Internet:**
+  - The Pi has no Wi-Fi set up. It reaches the internet through a small web proxy on the PC, `tools/pi_proxy.py`, which listens only on 192.168.50.1:3128 and needs no admin rights. It works only while it runs on the PC: `python -I tools/pi_proxy.py`.
+  - The Pi's apt (`/etc/apt/apt.conf.d/80pc-proxy`), pip, git and curl (`/etc/environment`) point at it.
+  - Tested: apt update from both repositories, git installed, HTTPS to PyPI and GitHub.
+  - It carries web traffic only: no ping and no time sync. The clock and time zone (America/New_York) were set from the PC.
+  - Windows' own connection sharing was not used: it would move the PC's port to 192.168.137.1, which the PC's hotspot already uses.
+- **Found missing (2026-12-04):** no camera detected, UART not enabled (no `/dev/serial0`), cmake and MAVProxy not installed.
 
 ## What ROS 2 is, and why this build skips it for now
 - **What it is:** ROS 2 (Robot Operating System 2) is not an operating system. It is a set of libraries and tools that runs on Linux and lets a robot's software be split into separate programs, called nodes, that pass typed messages to each other. It is open source.
