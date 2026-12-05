@@ -1,0 +1,9 @@
+{
+ "name": "cls_v3_a",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Step 1 classifier, three labels by what the crop shows, from version 3 batch a only.",
+ "train": [{"pool": "v3", "split": "train", "batches": ["a"]}],
+ "val": [{"pool": "v3", "split": "val", "batches": ["a"]}],
+ "test": [{"pool": "v3", "split": "test", "batches": ["a"]}]
+}

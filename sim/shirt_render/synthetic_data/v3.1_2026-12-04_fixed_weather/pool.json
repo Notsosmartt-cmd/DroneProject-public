@@ -1,0 +1,46 @@
+{
+ "version": "v3.1_2026-12-04_fixed_weather",
+ "created": "2026-12-04",
+ "replaces": "v3_2026-12-04_evidence_labels (deprecated: identification-pass material fault)",
+ "scheme": "evidence3",
+ "generator": {
+  "script": "env_render.py with --weather mix --camera --no-target 0.25; prepare_v3.py for crops and labels",
+  "fixes": [
+   "identification pass replaces materials slot by slot (env_common.id_pass); guarded by check_id_pass.py"
+  ],
+  "changes_from_v3": [
+   "weather (weather.py): clear 45%, haze 15%, fog 8%, rain 10%, snow 7%, dawn/dusk 8%, high sun 7%; own random stream",
+   "8 more Poly Haven skies for weather (misty, sunrise and sunset, cloudy), misty_farm_road and golf_course_sunrise held out",
+   "wet surfaces in rain, settled snow, denser snow",
+   "camera effects baked in: motion blur 2-10 px (40% of stills), sensor noise (50%), JPEG quality 35-85 (50%)",
+   "25% of stills without the target (v3: 18%)",
+   "per-person fog transmittance recorded; label rule may use min_transmittance"
+  ],
+  "unchanged_from_v3": "cast of ten MPFB bodies, roles and shared cloth, motion-capture poses (45% facing away), scenes and test-only scenes, camera 3-8 m up and 4-18 m away at 66 degrees, 1536 x 864, 32 samples, auto-exposure, AgX",
+  "rendering": "render_queue.py, runs of 15 stills, up to three processes, pinned to performance cores (--pin)"
+ },
+ "scenes": {
+  "train_and_val": [
+   "pine_ridge",
+   "grassland",
+   "city_day",
+   "grass_trees"
+  ],
+  "test_only": [
+   "summer_garden",
+   "winter_forest",
+   "desert_highway"
+  ]
+ },
+ "skies": "training and held-out skies of sky_common.LIGHT, plus sky_common.WEATHER_SKIES for weather",
+ "label_rule": {
+  "min_area_128": 300,
+  "min_print_128": 30,
+  "effective_print": true,
+  "blur_scale_px": 8,
+  "max_overlap": 0.2,
+  "meaning": "Counts are visible pixels inside the detector box, scaled to the 128 px classifier crop. Print-bearing area under min_area_128: cant_tell. Target: readable print = print_128 x fog transmittance / (1 + motion blur px / blur_scale_px); at least min_print_128: target, else cant_tell. Anyone else: not_target. Other people filling more than max_overlap of the box: dropped.",
+  "set_from": "batch calib of v3.1, 2026-12-04: 100 stills (Pine Ridge and City, weather mix plus 10 fog stills each), 309 matched people (60 targets). Back-view targets showed print_128 median 26.6 (10th percentile 13.6), sides 74, fronts 144; non-targets 0. Every back-view target and every fogged or blurred target was looked at by eye at 128 px: sleeve lettering is readable from about 30 readable-print pixels; fog at transmittance 0.42-0.71 and blur of 7 px or more wash out small print. Under this rule: fronts 16 target, sides 14 target and 2 can't tell, backs 7 target and 18 can't tell. Print area threshold kept at 300 (targets' 5th percentile 251, others' 187); 4.5% of crops had others over 20% of the box."
+ },
+ "label_rule_note": "set from batch calib of this version"
+}

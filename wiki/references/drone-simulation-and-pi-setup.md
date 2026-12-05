@@ -186,7 +186,22 @@ The simulation flies PX4's stock `x500_mono_cam` (a 2 kg, 500 mm quad with a for
   - Tested: apt update from both repositories, git installed, HTTPS to PyPI and GitHub.
   - It carries web traffic only: no ping and no time sync. The clock and time zone (America/New_York) were set from the PC.
   - Windows' own connection sharing was not used: it would move the PC's port to 192.168.137.1, which the PC's hotspot already uses.
-- **Found missing (2026-12-04):** no camera detected, UART not enabled (no `/dev/serial0`), cmake and MAVProxy not installed.
+- **Found missing (2026-12-04):** no camera detected (none fitted). Since then the UART is set up for TELEM2 (`/dev/serial0` → `ttyAMA0`, pins 8 and 10, Bluetooth off), and MAVProxy, cmake and the detector runtime are installed.
+
+## Finding: the first Pi power supply sagged under load (2026-12-04)
+- **What happened:** a black 5.1 V USB-C supply with an inline on/off switch gave 12 under-voltage warnings. In a 60 s full-load test the CPU dropped to 600 MHz within 2 s. The temperature stayed under 50 °C, so it was not heat.
+- **Fix:** an Apple 20 W USB-C adapter passed the same test (1,500 MHz in 61 of 61 samples, no warnings). Inline switches add contact resistance, a known cause of this; the supply itself was not tested apart from its switch.
+- **Why it matters:** an under-volted Pi runs at under half speed, which would have failed the detector benchmark for the wrong reason. The Pi now logs throttle-flag changes to `/var/log/pi-power.log` and shows a notice at login.
+- **HDMI to a TV** draws almost nothing and was not the cause. htop looks garbled on the TV because the bare text console lacks its Unicode characters (`htop --no-unicode` or a Terminus console font fix that); over SSH it is fine.
+
+## Decision input: Pi 4 detector benchmark passed (2026-12-04)
+- **Measured:** YOLO11n and YOLOv8n through NCNN on the Pi 4, one frame at a time, 1,000 frames of the window video after warm-up, clean power, 1,500 MHz throughout. Every number, with the timing breakdown and the heat soak timeline: [[references/drone-pi4-bench-metrics]]. Commands in `docs/SIM_SETUP.md` (Phase 7).
+  - YOLO11n 320 px: 9.2 FPS, median 107 ms, p95 121 ms. YOLO11n 416 px: 5.7 FPS, 174 ms, 187 ms.
+  - YOLOv8n 320 px: 8.6 FPS, 115 ms, 127 ms. YOLOv8n 416 px: 5.5 FPS, 181 ms, 197 ms.
+- **Gate** (320 px: 5 FPS, 250 ms median, 400 ms p95): passed by both models with room to spare. Under the plan this points to Camera Module 3 rather than the AI Camera.
+- **Rough detection check** on 31 hand-labelled frames: YOLO11n at 320 px found the wearer in 26, YOLOv8n at 320 px in 17; no boxes in 32 empty frames. Too few frames to settle the model, but YOLO11n was both faster and better here.
+- **Heat soak:** 20 minutes on all four cores, flat at 56-59 °C from minute 2, no throttling. Cooling fitted not recorded yet.
+- **Not measured yet:** the full loop (camera capture, tracker, shirt classifier, MAVLink) and temperatures inside the airframe.
 
 ## What ROS 2 is, and why this build skips it for now
 - **What it is:** ROS 2 (Robot Operating System 2) is not an operating system. It is a set of libraries and tools that runs on Linux and lets a robot's software be split into separate programs, called nodes, that pass typed messages to each other. It is open source.

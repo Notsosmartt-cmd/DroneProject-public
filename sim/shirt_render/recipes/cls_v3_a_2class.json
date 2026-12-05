@@ -1,0 +1,10 @@
+{
+ "name": "cls_v3_a_2class",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Step 1 classifier from version 3 batch a, labels by what the crop shows. can't tell is left out (class map drop): batch a has 9 such training crops and none in val, too few to learn, and a class missing from val would mislabel validation in the trainer. Use cls_v3_a.json (three classes) once renders produce enough can't-tell crops.",
+ "map": {"v3": {"cant_tell": "drop"}},
+ "train": [{"pool": "v3", "split": "train", "batches": ["a"]}],
+ "val": [{"pool": "v3", "split": "val", "batches": ["a"]}],
+ "test": [{"pool": "v3", "split": "test", "batches": ["a"]}]
+}

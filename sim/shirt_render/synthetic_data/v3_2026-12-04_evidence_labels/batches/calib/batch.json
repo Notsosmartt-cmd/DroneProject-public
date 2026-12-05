@@ -1,0 +1,38 @@
+{
+ "batch": "calib",
+ "version": "v3_2026-12-04_evidence_labels",
+ "purpose": "set the label rule's thresholds; not for training",
+ "rendered": "2026-12-04",
+ "generator": "env_render.py (seed per scene below), prepare_v3.py",
+ "scenes": {
+  "city_day": {
+   "stills": 40,
+   "seed": 902
+  },
+  "pine_ridge": {
+   "stills": 40,
+   "seed": 901
+  }
+ },
+ "labels": {
+  "train": {
+   "target": 57,
+   "not_target": 175,
+   "missed by the detector": 19,
+   "two people in the crop": 7,
+   "cant_tell": 1
+  },
+  "val": {
+   "not_target": 26,
+   "target": 7,
+   "two people in the crop": 2,
+   "missed by the detector": 1
+  },
+  "test": {}
+ },
+ "withdrawn": {
+  "date": "2026-12-04",
+  "reason": "rendered with the identification-pass material fault (found 2026-12-04): after a person's first identification pass every face of the shirt used the front panel, so the heart print showed on backs and sleeves, trousers rendered wrong, and the pass itself counted print on backs; the label rule set from it is suspect",
+  "fix": "env_common.id_pass replaces material slots in place instead of materials.clear() (verified: face slots unchanged, render identical before and after the pass)"
+ }
+}

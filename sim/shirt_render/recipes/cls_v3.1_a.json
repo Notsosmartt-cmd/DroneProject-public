@@ -1,0 +1,33 @@
+{
+ "name": "cls_v3.1_a",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Step 1 classifier, three labels by what the crop shows, version 3.1 batch a.",
+ "train": [
+  {
+   "pool": "v3.1",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.1",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.1",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ]
+}

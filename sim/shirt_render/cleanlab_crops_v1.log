@@ -1,0 +1,95 @@
+Fitting OOD estimator based on provided features ...
+{
+ "crops": 19943,
+ "method": "cleanlab core (confident learning, out-of-fold scores; kNN outliers on pretrained features)",
+ "label: flagged": 105,
+ "label: flagged share by split": {
+  "train": 0.0043,
+  "val": 0.008,
+  "test": 0.008
+ },
+ "label: flagged share by person kind": {
+  "black_long": 0.0209,
+  "blue_long": 0.0011,
+  "blue_long_f": 0.0019,
+  "blue_long_m": 0.0015,
+  "blue_short": 0.0006,
+  "grey_short": 0.0171,
+  "navy_long": 0.0062,
+  "red_long": 0.0417,
+  "target": 0.0056,
+  "target_f": 0.0048,
+  "target_short_m": 0.0107,
+  "white_long": 0.0192
+ },
+ "outlier: flagged": 200,
+ "outlier: flagged share by split": {
+  "train": 0.0077,
+  "val": 0.0159,
+  "test": 0.0178
+ },
+ "outlier: flagged share by person kind": {
+  "black_long": 0.0348,
+  "blue_long": 0.0044,
+  "blue_long_f": 0.0044,
+  "blue_long_m": 0.0081,
+  "blue_short": 0.0122,
+  "grey_short": 0.058,
+  "navy_long": 0.0031,
+  "red_long": 0.0347,
+  "target": 0.0094,
+  "target_f": 0.0066,
+  "target_short_m": 0.0125,
+  "white_long": 0.0447
+ },
+ "out-of-fold accuracy by group (threshold 0.5)": {
+  "other black_long": [
+   287,
+   0.826
+  ],
+  "other blue_long": [
+   2740,
+   0.993
+  ],
+  "other blue_long_f": [
+   2697,
+   0.986
+  ],
+  "other blue_long_m": [
+   2715,
+   0.99
+  ],
+  "other blue_short": [
+   1636,
+   0.995
+  ],
+  "other grey_short": [
+   293,
+   0.884
+  ],
+  "other navy_long": [
+   323,
+   0.975
+  ],
+  "other red_long": [
+   288,
+   0.788
+  ],
+  "other white_long": [
+   313,
+   0.869
+  ],
+  "target target": [
+   2878,
+   0.968
+  ],
+  "target target_f": [
+   2887,
+   0.973
+  ],
+  "target target_short_m": [
+   2886,
+   0.964
+  ]
+ }
+}

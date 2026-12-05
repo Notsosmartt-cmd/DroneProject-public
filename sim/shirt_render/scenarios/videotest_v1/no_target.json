@@ -1,0 +1,96 @@
+{
+ "name": "no_target",
+ "version": "videotest_v1",
+ "scene": "summer_garden",
+ "fps": 15,
+ "seconds": 24,
+ "seed": 1209,
+ "weather": "clear",
+ "camera": {
+  "mode": "follow",
+  "distance_m": 9,
+  "height_m": 6,
+  "bearing_deg": 0,
+  "lag_s": 0.8,
+  "max_speed": 3.0,
+  "max_acc": 2.0,
+  "wobble_m": 0.05,
+  "watch": "a"
+ },
+ "people": [
+  {
+   "id": "a",
+   "role": "blue_long_exact",
+   "body": "b01",
+   "start": [
+    0,
+    0
+   ],
+   "face": "camera",
+   "plan": [
+    {
+     "stand": 3
+    },
+    {
+     "walk_to": [
+      0,
+      8
+     ]
+    },
+    {
+     "walk_to": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "role": "blue_long",
+   "body": "b03",
+   "start": [
+    -3,
+    3
+   ],
+   "face": "camera",
+   "plan": [
+    {
+     "walk_to": [
+      3,
+      6
+     ]
+    },
+    {
+     "walk_to": [
+      -3,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "role": "navy_long",
+   "body": "b05",
+   "start": [
+    3,
+    1
+   ],
+   "face": "camera",
+   "plan": [
+    {
+     "stand": 6
+    },
+    {
+     "walk_to": [
+      -1.5,
+      9
+     ]
+    }
+   ]
+  }
+ ],
+ "props": [],
+ "tests": "look-alikes only, including the same cloth without print: no lock at all"
+}

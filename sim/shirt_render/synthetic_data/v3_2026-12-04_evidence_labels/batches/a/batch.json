@@ -1,0 +1,302 @@
+{
+ "batch": "a",
+ "version": "v3_2026-12-04_evidence_labels",
+ "purpose": "first training and test batch",
+ "rendered": "2026-12-04, 02:55-10:48",
+ "generator": "env_render.py (seed per scene below; each run's random stream is seed + its first still number), prepare_v3.py with the pool's label rule",
+ "how it was rendered": "Pine Ridge, City 0-201, Desert Highway, Summer Garden, Winter Forest and Grass and trees 0-155 in one Blender process per scene, one scene after another; City crashed twice and Grass and trees once (Blender memory growth), and the rest was rendered from 09:14 by render_queue.py in runs of 10-15 stills, three processes at once. Runs listed per scene where they used part files; images and labels are made the same way throughout.",
+ "scenes": {
+  "pine_ridge": {
+   "stills": 400,
+   "use": "training",
+   "seed": 201,
+   "samples": 32,
+   "runs (start, stills, rng seed)": [],
+   "splits": [
+    "train",
+    "val"
+   ]
+  },
+  "city_day": {
+   "stills": 400,
+   "use": "training",
+   "seed": 202,
+   "samples": 32,
+   "runs (start, stills, rng seed)": [
+    [
+     347,
+     2,
+     549
+    ],
+    [
+     349,
+     15,
+     551
+    ],
+    [
+     364,
+     15,
+     566
+    ],
+    [
+     379,
+     15,
+     581
+    ],
+    [
+     394,
+     6,
+     596
+    ]
+   ],
+   "splits": [
+    "train",
+    "val"
+   ]
+  },
+  "desert_highway": {
+   "stills": 120,
+   "use": "testing",
+   "seed": 203,
+   "samples": 32,
+   "runs (start, stills, rng seed)": [],
+   "splits": [
+    "test"
+   ]
+  },
+  "summer_garden": {
+   "stills": 120,
+   "use": "testing",
+   "seed": 204,
+   "samples": 32,
+   "runs (start, stills, rng seed)": [],
+   "splits": [
+    "test"
+   ]
+  },
+  "winter_forest": {
+   "stills": 120,
+   "use": "testing",
+   "seed": 205,
+   "samples": 32,
+   "runs (start, stills, rng seed)": [],
+   "splits": [
+    "test"
+   ]
+  },
+  "grass_trees": {
+   "stills": 200,
+   "use": "training",
+   "seed": 206,
+   "samples": 32,
+   "runs (start, stills, rng seed)": [
+    [
+     156,
+     15,
+     362
+    ],
+    [
+     171,
+     15,
+     377
+    ],
+    [
+     186,
+     14,
+     392
+    ]
+   ],
+   "splits": [
+    "train",
+    "val"
+   ]
+  },
+  "grassland": {
+   "stills": 100,
+   "use": "training",
+   "seed": 207,
+   "samples": 32,
+   "runs (start, stills, rng seed)": [
+    [
+     10,
+     15,
+     217
+    ],
+    [
+     15,
+     10,
+     222
+    ],
+    [
+     25,
+     15,
+     232
+    ],
+    [
+     29,
+     11,
+     236
+    ],
+    [
+     40,
+     15,
+     247
+    ],
+    [
+     44,
+     11,
+     251
+    ],
+    [
+     55,
+     15,
+     262
+    ],
+    [
+     59,
+     15,
+     266
+    ],
+    [
+     74,
+     15,
+     281
+    ],
+    [
+     89,
+     11,
+     296
+    ]
+   ],
+   "splits": [
+    "train",
+    "val"
+   ]
+  }
+ },
+ "labels": {
+  "train": {
+   "target": 708,
+   "not_target": 2267,
+   "missed by the detector": 333,
+   "two people in the crop": 99,
+   "cant_tell": 9
+  },
+  "val": {
+   "not_target": 260,
+   "target": 83,
+   "missed by the detector": 40,
+   "two people in the crop": 11
+  },
+  "test": {
+   "missed by the detector": 64,
+   "not_target": 871,
+   "two people in the crop": 31,
+   "target": 281,
+   "cant_tell": 3
+  }
+ },
+ "labels by role": {
+  "blue_long": {
+   "not_target": 506,
+   "two people in the crop": 14,
+   "missed by the detector": 36,
+   "cant_tell": 2
+  },
+  "blue_long_exact": {
+   "not_target": 841,
+   "missed by the detector": 71,
+   "two people in the crop": 31,
+   "cant_tell": 1
+  },
+  "blue_short": {
+   "not_target": 289,
+   "two people in the crop": 12,
+   "missed by the detector": 34,
+   "cant_tell": 1
+  },
+  "color": {
+   "not_target": 1460,
+   "two people in the crop": 53,
+   "missed by the detector": 165,
+   "cant_tell": 4
+  },
+  "navy_long": {
+   "not_target": 302,
+   "two people in the crop": 6,
+   "missed by the detector": 35,
+   "cant_tell": 1
+  },
+  "target": {
+   "target": 1072,
+   "two people in the crop": 25,
+   "missed by the detector": 96,
+   "cant_tell": 3
+  }
+ },
+ "rule": {
+  "min_area_128": 300,
+  "min_print_128": 20,
+  "max_overlap": 0.2,
+  "meaning": "counts are visible pixels inside the detector box, scaled to the 128 px classifier crop. Print-bearing area = front torso panel and both sleeves of the person's top. Under min_area_128: cant_tell. Target with print at least min_print_128: target; target otherwise: cant_tell. Anyone else: not_target. Other people filling more than max_overlap of the box: crop dropped.",
+  "set_from": "batch calib, 2026-12-04: 275 matched people (66 targets). Every target crop showed print (5th percentile 40 px at 128, back views median 116 px: the sleeve lettering wraps both faces of each sleeve, so it shows from behind); look-alikes showed 0 print pixels; target and other print-bearing areas both had 5th percentile near 800 px; 3.3% of crops had other people over 20% of the box."
+ },
+ "measured 2026-12-04": {
+  "train+val frames": {
+   "without the target": 0.181,
+   "target alone": 0.129,
+   "people per frame": 3.47,
+   "people under 90% visible": 0.204,
+   "missed by the stock detector": 0.098,
+   "dropped as two people in the crop": 0.029
+  },
+  "training target crops against the 253 real target crops": {
+   "KID": 0.1204,
+   "linear test separates": 0.973,
+   "real crops within render neighbour spacing": 0.277,
+   "real-to-render over render spacing": 1.48
+  },
+  "not target crops by role (train+val)": {
+   "same cloth without print": 0.25,
+   "plain blue long": 0.15,
+   "navy": 0.09,
+   "blue short": 0.08,
+   "other colours": 0.43
+  },
+  "target crops (train+val)": {
+   "by scene": {
+    "pine_ridge": 263,
+    "city_day": 301,
+    "grass_trees": 146,
+    "grassland": 81
+   },
+   "by view (heading to camera)": {
+    "front": 0.27,
+    "side": 0.23,
+    "back": 0.49
+   },
+   "by light": {
+    "sun": 0.36,
+    "low_sun": 0.35,
+    "overcast": 0.29
+   },
+   "by distance m": {
+    "4-8": 0.18,
+    "8-12": 0.4,
+    "12-16": 0.25,
+    "16+": 0.17
+   }
+  }
+ },
+ "known gaps": [
+  "can't tell is 0.4% of crops (12): the renders lack blur, haze, compression, small far crops and things in front of the sleeves",
+  "frames without the target 18%, the standard asks 25%",
+  "about 7 target crops per heading x distance x light cell, the standard asks 30",
+  "Grassland has 81 target crops"
+ ],
+ "withdrawn": {
+  "date": "2026-12-04",
+  "reason": "rendered with the same identification-pass material fault (found 2026-12-04): target backs show the front heart print, trousers wrong, back-view labels wrong; do not train or test on it",
+  "fix": "env_common.id_pass replaces material slots in place instead of materials.clear() (verified: face slots unchanged, render identical before and after the pass)"
+ }
+}

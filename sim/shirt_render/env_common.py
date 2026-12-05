@@ -200,3 +200,130 @@ def auto_expose(path, target=0.40, rounds=2):
             break
     scene.render.resolution_percentage, scene.cycles.samples, scene.cycles.use_denoising = keep
     return round(scene.view_settings.exposure, 2)
+
+
+# ---------- identification pass: who is where, which pixels are print-bearing cloth, which are print ----------
+ID_STEP = 20                                  # person k is drawn with red level (k + 1) * ID_STEP (8-bit, display)
+
+
+def _srgb_to_linear(d):
+    return d / 12.92 if d <= 0.04045 else ((d + 0.055) / 1.055) ** 2.4
+
+
+def _code_material(name, red, area, print_image=None, print_on=0.0):
+    """Flat emission: R = person code, G = print-bearing area flag, B = print (white print on the shirt texture)."""
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    for n in list(nodes):
+        nodes.remove(n)
+    out, emit, comb = nodes.new("ShaderNodeOutputMaterial"), nodes.new("ShaderNodeEmission"), nodes.new("ShaderNodeCombineColor")
+    comb.inputs[0].default_value, comb.inputs[1].default_value, comb.inputs[2].default_value = red, area, 0.0
+    if print_image is not None and print_on > 0:
+        uv, tex, bw, rng = (nodes.new(t) for t in ("ShaderNodeTexCoord", "ShaderNodeTexImage", "ShaderNodeRGBToBW", "ShaderNodeMapRange"))
+        tex.image = print_image
+        links.new(uv.outputs["UV"], tex.inputs["Vector"])
+        links.new(tex.outputs["Color"], bw.inputs["Color"])
+        links.new(bw.outputs["Val"], rng.inputs["Value"])
+        rng.inputs["From Min"].default_value, rng.inputs["From Max"].default_value = 0.25, 0.35   # white print vs blue cloth (linear)
+        rng.clamp = True
+        links.new(rng.outputs["Result"], comb.inputs[2])
+    emit.inputs["Strength"].default_value = 1.0
+    links.new(comb.outputs["Color"], emit.inputs["Color"])
+    links.new(emit.outputs["Emission"], out.inputs["Surface"])
+    return mat
+
+
+def id_pass(shown, path, textures):
+    """Render the identification pass for the people shown and decode it.
+
+    shown: list of (code, person) with code 0..11; the person's role decides whether its print counts.
+    Returns (ids, area, printed): ids is an int map (-1 = no person), area and printed boolean maps."""
+    scene = bpy.context.scene
+    keep = {"samples": scene.cycles.samples, "denoise": scene.cycles.use_denoising, "filter": scene.cycles.filter_width,
+            "adaptive": scene.cycles.use_adaptive_sampling, "view": scene.view_settings.view_transform,
+            "look": scene.view_settings.look, "exposure": scene.view_settings.exposure, "gamma": scene.view_settings.gamma,
+            "dither": scene.render.dither_intensity}
+    held, hidden, swapped, made = [], [], [], []
+    persons = {p.name for _, p in shown}
+    for obj in bpy.data.objects:
+        if obj.type in ("CAMERA", "LIGHT") or obj.get("person") in persons:
+            continue
+        if obj.get("person") is not None:                     # people not in this still are hidden already
+            continue
+        if volume_only(obj) and not obj.hide_render:
+            obj.hide_render = True
+            hidden.append(obj)
+        elif not obj.is_holdout:
+            obj.is_holdout = True
+            held.append(obj)
+    images = {}
+    for code, person in shown:
+        red = _srgb_to_linear((code + 1) * ID_STEP / 255)
+        body = _code_material(f"_id_{person.name}_body", red, 0.0)
+        made.append(body)
+        is_target = 1.0 if person.is_target else 0.0
+        for obj in person.objects:
+            if obj.type != "MESH":
+                continue
+            old = list(obj.data.materials)
+            swapped.append((obj, old))
+            if obj == person.top:
+                new = []
+                for slot, area in (("torso_front", 1.0), ("torso_back", 0.0), ("sleeve_L", 1.0), ("sleeve_R", 1.0)):
+                    if slot not in images:
+                        images[slot] = bpy.data.images.load(str(textures / f"{slot}.png"), check_existing=True)
+                    m = _code_material(f"_id_{person.name}_{slot}", red, area, images[slot], is_target if area else 0.0)
+                    made.append(m)
+                    new.append(m)
+            else:
+                new = [body] * max(1, len(old))
+            # Replace slot by slot. materials.clear() would reset every face to slot 0, which put the front panel (and
+            # its heart print) on the whole shirt and broke trousers, in this pass and in every render after it
+            # (found 2026-12-04; version 3 batches calib and a were rendered with that fault).
+            for k, m in enumerate(new):
+                if k < len(obj.data.materials):
+                    obj.data.materials[k] = m
+                else:
+                    obj.data.materials.append(m)
+    scene.cycles.samples, scene.cycles.use_denoising, scene.cycles.filter_width = 1, False, 0.01
+    scene.cycles.use_adaptive_sampling = False
+    scene.view_settings.view_transform, scene.view_settings.look = "Standard", "None"
+    scene.view_settings.exposure, scene.view_settings.gamma = 0.0, 1.0
+    scene.render.dither_intensity = 0.0
+    scene.render.film_transparent = True
+    scene.render.image_settings.color_mode = "RGBA"
+    try:
+        render_to(path)
+    finally:
+        for obj, old in swapped:
+            for k, m in enumerate(old):
+                obj.data.materials[k] = m
+            while len(obj.data.materials) > len(old):          # a slot added for an object that had none
+                obj.data.materials.pop(index=len(obj.data.materials) - 1)
+        for m in made:
+            bpy.data.materials.remove(m)
+        for obj in held:
+            obj.is_holdout = False
+        for obj in hidden:
+            obj.hide_render = False
+        scene.cycles.samples, scene.cycles.use_denoising, scene.cycles.filter_width = keep["samples"], keep["denoise"], keep["filter"]
+        scene.cycles.use_adaptive_sampling = keep["adaptive"]
+        scene.view_settings.view_transform, scene.view_settings.look = keep["view"], keep["look"]
+        scene.view_settings.exposure, scene.view_settings.gamma = keep["exposure"], keep["gamma"]
+        scene.render.dither_intensity = keep["dither"]
+        scene.render.film_transparent = False
+        scene.render.image_settings.color_mode = "RGB"
+    return decode_id(path)
+
+
+def decode_id(path):
+    image = bpy.data.images.load(str(path))
+    w, h = image.size
+    px = np.empty(w * h * 4, dtype=np.float32)
+    image.pixels.foreach_get(px)
+    bpy.data.images.remove(image)
+    px = (px.reshape(h, w, 4)[::-1] * 255 + 0.5).astype(np.int32)
+    k = np.rint(px[..., 0] / ID_STEP).astype(np.int32) - 1
+    ids = np.where((px[..., 3] > 127) & (np.abs(px[..., 0] - (k + 1) * ID_STEP) <= 4) & (k >= 0), k, -1)
+    return ids, (px[..., 1] > 127) & (ids >= 0), (px[..., 2] > 127) & (ids >= 0)

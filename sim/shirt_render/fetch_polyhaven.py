@@ -18,7 +18,10 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "environments" / "polyhaven"
 AGENT = {"User-Agent": "polyhaven-fetch/1.0"}
 HDRIS = {"overcast": ["overcast_soil_puresky", "kloofendal_overcast_puresky", "mud_road_puresky", "lythwood_field", "tiergarten", "cannon"],
-         "sun": ["meadow_2", "autumn_field", "autumn_park", "kloofendal_48d_partly_cloudy_puresky", "rural_asphalt_road"]}
+         "sun": ["meadow_2", "autumn_field", "autumn_park", "kloofendal_48d_partly_cloudy_puresky", "rural_asphalt_road"],
+         # added 2026-12-04 for weather (owner's OK): misty and fog skies, sunrise and sunset, cloudy
+         "weather": ["misty_dawn", "kloofendal_28d_misty_puresky", "kloofendal_misty_morning", "misty_farm_road", "misty_pines",
+                     "evening_field", "golf_course_sunrise", "quarry_cloudy"]}
 TEXTURES = ["leafy_grass", "grass_ground", "sparse_grass", "forrest_ground_01", "brown_mud_leaves_01"]
 MAPS = ("Diffuse", "nor_gl", "Rough", "Displacement", "AO")
 

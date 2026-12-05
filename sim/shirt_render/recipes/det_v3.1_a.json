@@ -1,0 +1,33 @@
+{
+ "name": "det_v3.1_a",
+ "task": "detect",
+ "scheme": "evidence3",
+ "about": "Step 2 detector, three box classes, version 3.1 batch a.",
+ "train": [
+  {
+   "pool": "v3.1",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.1",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.1",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ]
+}

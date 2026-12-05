@@ -15,17 +15,31 @@ SKIES = {"meadow_2": (5.22, 26.9, 215.9), "autumn_field": (5.06, 29.0, 216.2), "
          "kloofendal_48d_partly_cloudy_puresky": (4.79, 48.0, 214.1), "rural_asphalt_road": (5.58, 45.5, 215.9),
          "overcast_soil_puresky": (4.67, 34.6, 168.0), "kloofendal_overcast_puresky": (4.03, 23.0, 209.2),
          "mud_road_puresky": (1.80, 61.3, 91.8), "lythwood_field": (7.95, 14.9, 313.2), "tiergarten": (5.90, 44.8, 307.3),
-         "cannon": (2.94, 52.9, 148.0)}
+         "cannon": (2.94, 52.9, 148.0),
+         # weather skies, downloaded and measured 2026-12-04 the same way (checked: meadow_2 5.21 / 27.0 / 216.2)
+         "misty_dawn": (3.04, 1.0, 329.8), "kloofendal_28d_misty_puresky": (4.21, 28.5, 169.1),
+         "kloofendal_misty_morning": (3.81, 44.3, 222.5), "misty_farm_road": (3.83, 45.1, 214.1), "misty_pines": (8.04, 83.5, 343.9),
+         "evening_field": (4.11, 9.5, 217.7), "golf_course_sunrise": (3.35, 6.3, 211.7), "quarry_cloudy": (3.93, 61.1, 267.7)}
 LIGHT = {"sun": ["kloofendal_48d_partly_cloudy_puresky", "rural_asphalt_road"],            # sun 45-48 degrees up
          "low_sun": ["meadow_2", "autumn_field", "autumn_park"],                           # sun 27-34 degrees up
          "overcast": ["overcast_soil_puresky", "kloofendal_overcast_puresky", "mud_road_puresky", "lythwood_field",
                       "tiergarten", "cannon"]}
 HELD_OUT = {"rural_asphalt_road", "autumn_park", "tiergarten"}       # one of each kind, for test sets only
+# Used only by weather.py (env_render.py --weather), so version 3's sky choices are unchanged. One of each held out for tests.
+WEATHER_SKIES = {"misty": ["kloofendal_28d_misty_puresky", "kloofendal_misty_morning", "misty_pines", "misty_farm_road"],
+                 "dawn_dusk": ["misty_dawn", "evening_field", "golf_course_sunrise"],
+                 "cloudy": ["quarry_cloudy"]}
+WEATHER_HELD_OUT = {"misty_farm_road", "golf_course_sunrise"}
 GROUND_LIGHT = 3.8
 
 
 def kind_of(name):
-    return next(k for k, names in LIGHT.items() if name in names)
+    return next((k for k, names in LIGHT.items() if name in names), None) or next(k for k, n in WEATHER_SKIES.items() if name in n)
+
+
+def weather_pool(group, use):
+    """Weather skies of one group for 'training' or 'testing'."""
+    return [n for n in WEATHER_SKIES[group] if (n in WEATHER_HELD_OUT) == (use == "testing")]
 
 
 def pool(kind, use):

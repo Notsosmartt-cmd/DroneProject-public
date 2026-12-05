@@ -1,0 +1,57 @@
+{
+ "name": "v3_2026-12-04_evidence_labels",
+ "scheme": "evidence3",
+ "classes": [
+  "cant_tell",
+  "not_target",
+  "target"
+ ],
+ "generator": "env_render.py (render) + prepare_v3.py (crops, labels); people.py fitted cut and photo textures",
+ "scenes": {
+  "train_and_val": [
+   "pine_ridge",
+   "grassland",
+   "city_day",
+   "grass_trees"
+  ],
+  "test_only": [
+   "summer_garden",
+   "winter_forest",
+   "desert_highway"
+  ]
+ },
+ "skies": {
+  "training": [
+   "kloofendal_48d_partly_cloudy_puresky",
+   "meadow_2",
+   "autumn_field",
+   "overcast_soil_puresky",
+   "kloofendal_overcast_puresky",
+   "mud_road_puresky",
+   "lythwood_field",
+   "cannon"
+  ],
+  "held_out_test_only": [
+   "rural_asphalt_road",
+   "autumn_park",
+   "tiergarten"
+  ]
+ },
+ "splits": "test = test-only scenes with held-out skies; in training scenes every tenth still is val, the rest train",
+ "label_rule": {
+  "min_area_128": 300,
+  "min_print_128": 20,
+  "max_overlap": 0.2,
+  "meaning": "counts are visible pixels inside the detector box, scaled to the 128 px classifier crop. Print-bearing area = front torso panel and both sleeves of the person's top. Under min_area_128: cant_tell. Target with print at least min_print_128: target; target otherwise: cant_tell. Anyone else: not_target. Other people filling more than max_overlap of the box: crop dropped.",
+  "set_from": "batch calib, 2026-12-04: 275 matched people (66 targets). Every target crop showed print (5th percentile 40 px at 128, back views median 116 px: the sleeve lettering wraps both faces of each sleeve, so it shows from behind); look-alikes showed 0 print pixels; target and other print-bearing areas both had 5th percentile near 800 px; 3.3% of crops had other people over 20% of the box."
+ },
+ "batches": [
+  "calib (threshold setting, not for training)",
+  "a"
+ ],
+ "deprecated": {
+  "date": "2026-12-04",
+  "reason": "all batches (calib, a) rendered with the identification-pass material fault: the front heart print covered target backs and sleeves, trousers rendered wrong, back views were labelled as showing print, and the label rule was calibrated on that",
+  "superseded_by": "v3.1_2026-12-04_fixed_weather"
+ }
+}

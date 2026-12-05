@@ -1,0 +1,160 @@
+{
+ "about": "Registry of every data pool for the shirt models. Training reads pools through recipes (recipes/*.json, built by pools.py); pools are never merged or copied into each other. Paths are relative to this file. Rules: docs/DATA_POOLS.md.",
+ "label_schemes": {
+  "identity2": {
+   "classes": [
+    "other",
+    "target"
+   ],
+   "meaning": "by who the person is (versions 1 and 2)"
+  },
+  "identity_target_only": {
+   "classes": [
+    "target"
+   ],
+   "meaning": "real target crops labelled by identity; no negatives"
+  },
+  "evidence3": {
+   "classes": [
+    "cant_tell",
+    "not_target",
+    "target"
+   ],
+   "meaning": "by what the crop shows (docs/DATA_QUALITY_SPEC.md point 8)"
+  }
+ },
+ "pools": {
+  "v1": {
+   "path": "synthetic_data/v1_2026-12-02_first_synthetic_set",
+   "kind": "synthetic",
+   "scheme": "identity2",
+   "status": "trained; known flaws",
+   "crops": "crops/{split}/{class}",
+   "frames": "scenes_7400/{part}",
+   "splits": [
+    "train",
+    "val",
+    "test"
+   ],
+   "allowed": [
+    "train",
+    "val",
+    "test"
+   ],
+   "note": "Baseline comparison only: training negatives are blue tops only, fabric shortcut, no same-cloth negatives."
+  },
+  "v1_print_removed": {
+   "path": "synthetic_data/v1_2026-12-02_first_synthetic_set/scenes_7400/_ablation",
+   "kind": "synthetic",
+   "scheme": "identity2",
+   "status": "test",
+   "crops": "crops/{split}/{class}",
+   "splits": [
+    "test"
+   ],
+   "allowed": [
+    "test"
+   ],
+   "note": "Version 1 test scenes re-rendered with the print removed (targets without print)."
+  },
+  "v2": {
+   "path": "synthetic_data/v2_2026-12-02_shared_fabric",
+   "kind": "synthetic",
+   "scheme": "identity2",
+   "status": "frames only, never processed",
+   "frames": "scenes/{part}",
+   "splits": [],
+   "allowed": [],
+   "note": "Do not train. Re-label by what shows before any use."
+  },
+  "v3": {
+   "path": "synthetic_data/v3_2026-12-04_evidence_labels",
+   "kind": "synthetic",
+   "scheme": "evidence3",
+   "status": "deprecated 2026-12-04: every batch rendered with the identification-pass material fault (wiki references/drone-render-idpass-material-bug); superseded by v3.1",
+   "crops": "batches/{batch}/crops/{split}/{class}",
+   "frames": "batches/{batch}/frames/{scene}",
+   "splits": [
+    "train",
+    "val",
+    "test"
+   ],
+   "allowed": [],
+   "note": "Test split = test-only scenes and held-out skies; never used for training. Batch calib set the label rule and is not for training.",
+   "det": "batches/{batch}/det/{split}/images",
+   "test_only_batches": [
+    "calib"
+   ],
+   "withdrawn_batches": {
+    "calib": "rendered with the identification-pass material fault (found 2026-12-04): after a person's first identification pass every face of the shirt used the front panel, so the heart print showed on backs and sleeves, trousers rendered wrong, and the pass itself counted print on backs; the label rule set from it is suspect",
+    "a": "rendered with the same identification-pass material fault (found 2026-12-04): target backs show the front heart print, trousers wrong, back-view labels wrong; do not train or test on it"
+   },
+   "deprecated": true
+  },
+  "real_2026-12-03": {
+   "path": "../../sources/downloads/target_shirt_2026-12-03",
+   "kind": "real",
+   "scheme": "identity_target_only",
+   "status": "reviewed by eye (identity)",
+   "crops": "labels/crops/target",
+   "splits": [
+    "test"
+   ],
+   "allowed": [
+    "test"
+   ],
+   "note": "Test only until more recording days exist; needs a three-way label pass for evidence3."
+  },
+  "grid_2026-12-04": {
+   "path": "../environments",
+   "kind": "synthetic",
+   "scheme": "solo_grid",
+   "status": "rendered",
+   "frames": "{scene}/grid",
+   "splits": [
+    "test"
+   ],
+   "allowed": [
+    "test"
+   ],
+   "note": "Solo target, fixed headings, distances and held-out skies; unchanged between model versions."
+  },
+  "twin": {
+   "path": "twin",
+   "kind": "synthetic",
+   "scheme": "solo_twin",
+   "status": "rendered",
+   "frames": "{set}/raw",
+   "splits": [
+    "test"
+   ],
+   "allowed": [
+    "test"
+   ],
+   "note": "Copies of the real window footage; evaluation only."
+  },
+  "v3.1": {
+   "path": "synthetic_data/v3.1_2026-12-04_fixed_weather",
+   "kind": "synthetic",
+   "scheme": "evidence3",
+   "status": "in progress",
+   "crops": "batches/{batch}/crops/{split}/{class}",
+   "frames": "batches/{batch}/frames/{scene}",
+   "det": "batches/{batch}/det/{split}/images",
+   "splits": [
+    "train",
+    "val",
+    "test"
+   ],
+   "allowed": [
+    "train",
+    "val",
+    "test"
+   ],
+   "test_only_batches": [
+    "calib"
+   ],
+   "note": "Version 3 design with the identification-pass fix, weather, camera effects and 25% target-free stills. Test split = test-only scenes and held-out skies; batch calib sets the label rule and is not for training."
+  }
+ }
+}

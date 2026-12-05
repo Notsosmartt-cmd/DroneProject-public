@@ -1,0 +1,9 @@
+{
+ "name": "cls_v1_baseline",
+ "task": "classify",
+ "scheme": "identity2",
+ "about": "Reproduces the first classifier's data from the version 1 pool alone (for comparison with later versions).",
+ "train": [{"pool": "v1", "split": "train"}],
+ "val": [{"pool": "v1", "split": "val"}],
+ "test": [{"pool": "v1", "split": "test"}]
+}

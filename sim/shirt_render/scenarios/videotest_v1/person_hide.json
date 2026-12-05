@@ -1,0 +1,82 @@
+{
+ "name": "person_hide",
+ "version": "videotest_v1",
+ "scene": "desert_highway",
+ "fps": 15,
+ "seconds": 24,
+ "seed": 1206,
+ "weather": "clear",
+ "camera": {
+  "mode": "follow",
+  "distance_m": 9,
+  "height_m": 6,
+  "bearing_deg": 0,
+  "lag_s": 0.8,
+  "max_speed": 3.0,
+  "max_acc": 2.0,
+  "wobble_m": 0.05
+ },
+ "people": [
+  {
+   "id": "target",
+   "role": "target",
+   "body": "b01",
+   "start": [
+    0,
+    0
+   ],
+   "face": "camera",
+   "plan": [
+    {
+     "stand": 2,
+     "face": "camera"
+    },
+    {
+     "walk_to": [
+      0,
+      6
+     ]
+    },
+    {
+     "stand": 6,
+     "face": "camera"
+    },
+    {
+     "walk_to": [
+      0,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "passer",
+   "role": "color",
+   "body": "b07",
+   "start": [
+    -6,
+    4.5
+   ],
+   "face": -90,
+   "plan": [
+    {
+     "stand": 5
+    },
+    {
+     "walk_to": [
+      6,
+      4.5
+     ]
+    },
+    {
+     "walk_to": [
+      -6,
+      4.0
+     ]
+    }
+   ]
+  }
+ ],
+ "props": [],
+ "tests": "another person passes between target and drone twice: recovery, no switch"
+}

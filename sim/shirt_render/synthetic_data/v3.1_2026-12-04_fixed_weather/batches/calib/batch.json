@@ -1,0 +1,29 @@
+{
+ "batch": "calib",
+ "version": "v3.1_2026-12-04_fixed_weather",
+ "purpose": "set the label rule; not for training",
+ "rendered": "2026-12-04",
+ "generator": "env_render.py --camera --no-target 0.25, --weather mix (stills 0-39) and --weather fog (stills 40-49) per scene; prepare_v3.py --calibrate",
+ "scenes": {
+  "pine_ridge": {
+   "stills": 50,
+   "seed": 901
+  },
+  "city_day": {
+   "stills": 50,
+   "seed": 902
+  }
+ },
+ "checked": "target crops by facing direction looked at by eye before measuring: fronts show the heart, sides the sleeve lettering, backs a plain back",
+ "matched people": 309,
+ "targets": 60,
+ "targets by weather": {
+  "clear": 16,
+  "fog": 14,
+  "haze": 11,
+  "high_sun": 3,
+  "snow": 4,
+  "rain": 8,
+  "dawn_dusk": 4
+ }
+}

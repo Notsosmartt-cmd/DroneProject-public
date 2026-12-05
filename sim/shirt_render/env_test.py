@@ -26,7 +26,7 @@ from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from env_common import (DOWN, aim, cast, daylight, match_render, new_camera, person_mask,  # noqa: E402
+from env_common import (DOWN, aim, auto_expose, cast, daylight, match_render, new_camera, person_mask,  # noqa: E402
                         render_to, setup_cycles, surfaces_below)
 from env_compose import COMPOSE  # noqa: E402
 from env_scenes import SCENES  # noqa: E402
@@ -279,6 +279,10 @@ for i in range(args.stills):
         sky.use(sky_name, looks.uniform(0, 360))
     elif CFG["daylight"]:
         daylight(random.uniform(-180, 180), random.uniform(35, 65))
+    exposure = None
+    if sky:                                            # a Poly Haven sky is scaled to open ground; meter like a camera
+        scene.view_settings.exposure = 0.0
+        exposure = auto_expose(OUT / "_meter.png")
     labels = label(list(spots))
     search = round(time.time() - t, 1)
     t = time.time()
@@ -291,7 +295,7 @@ for i in range(args.stills):
         item["mask_share"] = round(float(mask[y0:y1, x0:x1].mean()), 3) if x1 > x0 and y1 > y0 else 0.0
     mask_seconds = round(time.time() - t, 2)
     meta.append({"file": f"still_{i:04d}", "kind": "still", "ground": NAME,
-                 "light": kind_of(sky_name) if sky_name else "scene", "sky": sky_name,
+                 "light": kind_of(sky_name) if sky_name else "scene", "sky": sky_name, "exposure_stops": exposure,
                  "camera_height_m": round(eye.z - focus.z, 2), "camera": [round(v, 2) for v in eye],
                  "focus": [round(v, 2) for v in focus], "people": labels, "placed": len(spots),
                  "search_attempts": attempts, "search_seconds": search, "seconds": seconds, "mask_seconds": mask_seconds,
