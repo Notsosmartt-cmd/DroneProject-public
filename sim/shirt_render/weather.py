@@ -12,7 +12,7 @@ Kinds, picked per still:
 Haze, fog, rain and snow use the standard daytime fog model (Koschmieder; as Foggy Cityscapes): each pixel becomes
 J * t + A * (1 - t) with t = exp(-beta * distance), A the sky's horizon colour, distance from the render's depth pass
 (capped at 800 m for the sky). It is applied in the compositor, in linear light before the view transform, so it costs
-almost nothing and adds no noise. Rain streaks and snow flakes are one mesh object of thin camera-facing quads inside the
+almost nothing and adds no noise; the compositor stays on for every render (fog 0 when clear). Rain streaks and snow flakes are one mesh object of thin camera-facing quads inside the
 camera's view (one object, so the renderer's hand-over stays cheap); they cast no shadows. During the identification
 pass the compositor is switched off and the streaks and flakes are hidden; the person's transmittance t at their
 distance is recorded instead, for the label rule.
@@ -65,12 +65,14 @@ class Weather:
         link(mix.outputs[2], out.inputs[0])
         self.tree, self.beta_node, self.air_node = tree, mul, air
         self.scene.compositing_node_group = tree
-        self.scene.render.use_compositing = False
+        # The compositor stays on for every render; no fog is beta 0 (output unchanged: identification pass identical bit
+        # for bit, image within 1 of 255). Switching it on and off between renders crashed Cycles in heavy scenes
+        # (ccl::Scene::need_motion, 2026-12-04).
+        self.scene.render.use_compositing = True
 
     def _fog(self, beta, colour):
         self.beta_node.inputs[1].default_value = -beta
         self.air_node.outputs["Color"].default_value = (*colour, 1.0)
-        self.scene.render.use_compositing = beta > 0
 
     def horizon_colour(self, sky_name):
         """Mean linear colour of the sky image within 6 degrees of the horizon, times the sky's strength."""
@@ -345,20 +347,20 @@ class Weather:
 
     @contextmanager
     def suspended(self):
-        """No fog and no streaks or flakes during the identification pass."""
-        comp = self.scene.render.use_compositing
-        self.scene.render.use_compositing = False
+        """No fog and no streaks or flakes during the identification pass (fog set to 0; the compositor stays on)."""
+        beta = self.beta_node.inputs[1].default_value
+        self.beta_node.inputs[1].default_value = 0.0
         if self.particles:
             self.particles.hide_render = True
         try:
             yield
         finally:
-            self.scene.render.use_compositing = comp
+            self.beta_node.inputs[1].default_value = beta
             if self.particles:
                 self.particles.hide_render = False
 
     def clear(self):
-        self.scene.render.use_compositing = False
+        self.beta_node.inputs[1].default_value = 0.0
         if self.particles:
             mesh = self.particles.data
             bpy.data.objects.remove(self.particles)

@@ -10,6 +10,7 @@ import argparse
 import csv
 import json
 import os
+import resource
 import statistics
 import subprocess
 import threading
@@ -62,35 +63,58 @@ def main():
     ap.add_argument("--conf", type=float, default=0.25)
     ap.add_argument("--out", default="results")
     ap.add_argument("--cooling", default="not recorded")
+    ap.add_argument("--classes", default="0", help="comma list of class ids, or 'all' (default 0 = person)")
+    ap.add_argument("--tag", default="", help="name for the output files (default: model folder name)")
     a = ap.parse_args()
+    classes = None if a.classes == "all" else [int(c) for c in a.classes.split(",")]
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    tag = f"{Path(a.model).name.replace('_ncnn_model', '')}"
+    tag = a.tag or f"{Path(a.model).name.replace('_ncnn_model', '')}"
     model = YOLO(a.model, task="detect")
-    cap = cv2.VideoCapture(a.video)
-    if not cap.isOpened():
-        raise SystemExit(f"cannot open {a.video}")
+    src = Path(a.video)
+    if src.is_dir():  # a folder of images, read in name order and looped
+        images = sorted(p for p in src.iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
+        if not images:
+            raise SystemExit(f"no images in {src}")
+        state = {"i": 0}
+
+        def read():
+            img = cv2.imread(str(images[state["i"] % len(images)]))
+            state["i"] += 1
+            return img is not None, img
+    else:
+        cap = cv2.VideoCapture(a.video)
+        if not cap.isOpened():
+            raise SystemExit(f"cannot open {a.video}")
+
+        def read():
+            ok, img = cap.read()
+            if not ok:  # loop the clip if it is shorter than warm-up + frames
+                cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+                ok, img = cap.read()
+            return ok, img
 
     sensors = Sensors()
     rows = []
     n = 0
     sensors.start()
     t_start = None
+    cpu_start = None
     while len(rows) < a.frames:
         t0 = time.perf_counter()
-        ok, frame = cap.read()
-        if not ok:  # loop the clip if it is shorter than warm-up + frames
-            cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
-            continue
+        ok, frame = read()
+        if not ok:
+            raise SystemExit("could not read a frame")
         t1 = time.perf_counter()
-        res = model.predict(frame, imgsz=a.imgsz, classes=[0], conf=a.conf, verbose=False)[0]
+        res = model.predict(frame, imgsz=a.imgsz, classes=classes, conf=a.conf, verbose=False)[0]
         t2 = time.perf_counter()
         n += 1
         if n <= a.warmup:
             continue
         if t_start is None:
             t_start = t1
+            cpu_start = os.times()
         sp = res.speed  # ms: preprocess, inference, postprocess
         rows.append({
             "frame": n, "read_ms": round((t1 - t0) * 1000, 2), "detect_ms": round((t2 - t1) * 1000, 2),
@@ -99,6 +123,9 @@ def main():
             "best_conf": round(float(res.boxes.conf.max()), 3) if len(res.boxes) else 0.0,
         })
     wall = time.perf_counter() - t_start
+    cpu_end = os.times()
+    cpu_s = (cpu_end.user - cpu_start.user) + (cpu_end.system - cpu_start.system)
+    max_rss_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
     sensors.stop.set()
     sensors.join()
 
@@ -126,6 +153,12 @@ def main():
         "post_ms_median": round(statistics.median(r["post_ms"] for r in rows), 1),
         "read_ms_median": round(statistics.median(r["read_ms"] for r in rows), 1),
         "frames_with_person": sum(1 for r in rows if r["persons"] > 0),
+        "boxes_total": sum(r["persons"] for r in rows),
+        "cpu_cores_busy": round(cpu_s / wall, 2),
+        "cpu_pct_of_4_cores": round(100 * cpu_s / wall / (os.cpu_count() or 4), 1),
+        "cpu_ms_per_frame": round(1000 * cpu_s / len(rows), 1),
+        "max_rss_mb": round(max_rss_mb, 1),
+        "model_files_mb": round(sum(f.stat().st_size for f in Path(a.model).glob("*") if f.is_file()) / 1e6, 2),
         "temp_c_start": temps[0] if temps else None, "temp_c_max": max(temps) if temps else None,
         "arm_mhz_min": min(clocks) if clocks else None,
         "throttled_flags_seen": sorted({r[3] for r in sensors.rows}),

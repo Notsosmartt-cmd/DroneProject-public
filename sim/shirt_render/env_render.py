@@ -56,6 +56,7 @@ args.add_argument("--lights", default="sun,low_sun,overcast")
 args.add_argument("--styles", default="normal,feminine,masculine,masculinity")
 args.add_argument("--weather", default="none", help="none (version 3), mix (weather.KINDS weights) or one kind, e.g. fog; anything but none changes the generator, so it belongs to a new version")
 args.add_argument("--no-target", type=float, default=0.18, help="share of stills without the target (version 3: 0.18; 3.1: 0.25); the target alone is the next 0.12")
+args.add_argument("--cpu", action="store_true", help="render on the processor instead of the graphics card (for crash tests)")
 args.add_argument("--no-persistent", action="store_true", help="render without Cycles persistent data (same images; avoids crashes when weather adds and deletes objects and nodes between renders)")
 args.add_argument("--camera", action="store_true", help="bake camera effects (motion blur, sensor noise, JPEG) into stills; changes the generator like --weather")
 args = args.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
@@ -126,6 +127,10 @@ sky = Sky(scene)
 setup_cycles(args.samples, W, H)
 if args.no_persistent:
     scene.render.use_persistent_data = False
+if args.cpu:
+    scene.cycles.device = "CPU"
+    scene.render.threads_mode = "FIXED"
+    scene.render.threads = 10
 scene.view_settings.view_transform, scene.view_settings.look = "AgX", "None"
 cam = new_camera("v3_cam")
 scene.camera = cam

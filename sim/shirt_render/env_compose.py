@@ -70,10 +70,15 @@ def grass_trees(seed=3):
             scene.collection.objects.link(empty)
 
     def plant(source, x, y, turn):
+        pivot = trunks[source.name]
+        if any(math.isnan(c) for c in pivot):
+            # oaktree3 has no trunk vertices between 0.2 and 1.2 m, so its pivot is NaN: its copies used to be linked at
+            # NaN positions (not drawn, but invalid bounds in the renderer; found 2026-12-04 while tracing Cycles
+            # crashes). Skipped; the random numbers were drawn by the caller, so every other tree keeps its place.
+            return
         copy = source.copy()
         copy.hide_render = copy.hide_viewport = False
         scene.collection.objects.link(copy)
-        pivot = trunks[source.name]
         copy.matrix_world = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(turn, 4, "Z") @ Matrix.Translation(-pivot) @ source.matrix_world
 
     for k in range(22):                                          # a ring of trees hides the edge of the lawn

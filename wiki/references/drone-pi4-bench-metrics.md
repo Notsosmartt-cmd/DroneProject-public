@@ -8,9 +8,9 @@ sources:
   - "local: tools/pi_bench/ (bench_detector.py, run_bench.sh, score_bench.py, heat_soak.sh, pi_power_watch.sh)"
   - "local: docs/SIM_SETUP.md (Phase 7)"
 created: 2026-12-04T00:00:00Z
-updated: 2026-12-04T00:00:00Z
+updated: 2026-12-05T00:00:00Z
 summary: >-
-  Every number measured on the owner's Raspberry Pi 4 on 2026-12-04: the power-supply test that found the first supply sagging, the YOLO11n and YOLOv8n NCNN benchmark at 320 and 416 px on the window video (gate passed), a rough detection check against hand labels, and a 20-minute heat soak with no throttling.
+  Every number measured on the owner's Raspberry Pi 4 on 2026-12-04: the power-supply test that found the first supply sagging, the YOLO11n and YOLOv8n NCNN benchmark at 320 and 416 px on the window video (gate passed), a rough detection check against hand labels, a 20-minute heat soak with no throttling, the CPU's instruction features, the oyster YOLO11n full precision vs ternary comparison (same speed), and INT8 versions of both detectors (1.15-1.21x faster; with KL calibration the oyster model needs a float head and the person model loses detections; with ACIQ calibration the person model's INT8 matches float).
 provenance:
   extracted: 0.9
   inferred: 0.05
@@ -115,6 +115,97 @@ Benchmark frames matched to the hand-reviewed labels of the same video (one labe
 
 - The temperature levelled off at 56-59 °C from minute 2. The Pi starts limiting at about 80 °C.
 - Under load the clock held 1,500 MHz in every sample after load started (the one lower reading was the first sample, before the load ramped). Throttle flags stayed `0x0` for the whole soak.
+
+## CPU facts read from the board (2026-12-04)
+- `lscpu` and `/proc/cpuinfo`: Cortex-A72 (part 0xd08, r0p3), 4 cores, 600-1,500 MHz. Feature flags `fp asimd evtstrm crc32 cpuid` only: 128-bit NEON, but **no `asimddp`** (no SDOT/UDOT 8-bit dot product), no FP16 arithmetic (`asimdhp`), no `i8mm`.
+- Caches: 32 KB L1 data and 48 KB L1 instruction per core, 1 MB shared L2.
+- This board (Rev 1.2) runs at 1.5 GHz; Raspberry Pi says newer Pi 4 boards default to 1.8 GHz.
+
+## Oyster YOLO11n: full precision vs ternary (2026-12-04)
+- **Models** (from the oyster repo, `ModelResearch/YoloTesting/oysterTrainedModels/`): `yolo11nMergedData960/weights/best.pt` (full precision) and `yolo11nTernaryAAbsmean/weights/best_baked.pt` (ternary QAT, baked). Checked on the PC after BN fusing: the ternary one has 62 of 88 conv layers with at most 3 values per output channel, 83.4% of the 2.57M conv weights, 38.3% of those zero; the full-precision one has none.
+- **Method:** both exported to NCNN on the Pi at 320, 640 and 960 px (trained at 960), all three classes, confidence 0.25, 300 oyster test images (416 x 416, from `MergedData/test`) after 20 warm-up, one at a time, 4 threads. Same script as the person benchmark (`tools/pi_bench/run_oyster_ternary.sh`). Flags `0x0` throughout, 1,500 MHz, peak 56.4 °C.
+
+| Model | Input | FPS | Median | p95 | Inference | CPU busy | CPU time per image | Peak memory | NCNN weights file | Images with a box | Boxes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Full precision | 320 | 10.04 | 97.2 ms | 108.5 ms | 90.1 ms | 3.54 of 4 cores | 365 ms | 413 MB | 10.36 MB | 279/300 | 2,034 |
+| Ternary | 320 | 10.01 | 97.5 ms | 109.6 ms | 90.5 ms | 3.54 of 4 cores | 366 ms | 413 MB | 10.36 MB | 215/300 | 764 |
+| Full precision | 640 | 2.69 | 368.9 ms | 385.2 ms | 356.6 ms | 3.54 of 4 cores | 1,327 ms | 491 MB | 10.43 MB | 293/300 | 2,765 |
+| Ternary | 640 | 2.69 | 370.5 ms | 385.5 ms | 357.6 ms | 3.54 of 4 cores | 1,330 ms | 493 MB | 10.43 MB | 263/300 | 1,749 |
+| Full precision | 960 | 1.19 | 835.8 ms | 860.0 ms | 806.8 ms | 3.51 of 4 cores | 2,959 ms | 630 MB | 10.56 MB | 293/300 | 2,840 |
+| Ternary | 960 | 1.18 | 845.9 ms | 866.0 ms | 816.8 ms | 3.51 of 4 cores | 2,994 ms | 630 MB | 10.56 MB | 274/300 | 1,853 |
+
+- **Speed, CPU, memory and file size are the same** for both models at every size: NCNN stores and multiplies the ternary weights as ordinary 32-bit floats. The ternary model only finds fewer oysters, as its lower test recall (0.35 against 0.49 at 960 px, from the oyster repo's evaluation) predicts.
+- **The detector alone keeps about 3.5 of the 4 cores busy** at any input size. Anything else on the Pi (tracker, classifier, MAVLink, logging) competes with it.
+- Peak memory includes Python, PyTorch and Ultralytics; NCNN alone would use less.
+
+## INT8 on the Pi 4 (2026-12-04)
+- **How the models were made:** ncnn's `ncnn2table` (KL calibration) and `ncnn2int8`, built from ncnn's current source (commit b764ebb) in WSL; scripts `tools/pi_bench/build_ncnn_tools.sh`, `prep_calib.py` and `quantize_ncnn_int8.sh`. Calibration on 200 letterboxed images that are not in any test set: oyster training images for the oyster models, frames of the other window video (v2415) for the person model.
+- **Two INT8 versions of each model:** "INT8" quantizes every conv layer; "INT8, float head" leaves the detection head (the last 25 conv layers: 3 scales x 8 convs plus the DFL decoder) in float.
+- **Method:** same as above (person clip 1,000 frames, oyster 300 test images, 4 threads); oyster accuracy by Ultralytics validation on the same 300 labelled test images, through the NCNN models on the Pi. Flags `0x0`, 1,500 MHz throughout.
+
+### Speed and size
+| Model | Input | Float FPS (median) | INT8 FPS (median) | INT8, float head FPS (median) | Weights file: float / INT8 / INT8 float head |
+|---|---|---|---|---|---|
+| Person YOLO11n | 320 | 9.11 (106.9 ms) | 10.72 (90.6 ms) | 10.56 (92.6 ms) | 10.5 / 2.7 / 3.2 MB |
+| Person YOLO11n | 416 | 5.65 (173.6 ms) | 6.50 (151.1 ms) | 6.50 (150.5 ms) | 10.5 / 2.7 / 3.2 MB |
+| Oyster YOLO11n, full precision | 320 | 10.07 (97.1 ms) | 12.12 (81.0 ms) | 11.77 (82.8 ms) | 10.4 / 2.7 / 3.1 MB |
+| Oyster YOLO11n, full precision | 640 | 2.70 (367.5 ms) | 3.15 (314.8 ms) | 3.16 (313.6 ms) | 10.4 / 2.7 / 3.2 MB |
+| Oyster YOLO11n, ternary | 320 | 10.05 (97.5 ms) | 12.14 (80.5 ms) | 11.74 (83.0 ms) | 10.4 / 2.7 / 3.1 MB |
+| Oyster YOLO11n, ternary | 640 | 2.67 (372.1 ms) | 3.15 (313.8 ms) | 3.16 (314.9 ms) | 10.4 / 2.7 / 3.2 MB |
+
+- INT8 is **1.15-1.21x faster** than float here, inside the 1.1-1.8x range of ncnn's own Pi 4 benchmark. CPU use stays at about 3.5 of 4 cores; CPU time per frame drops by the same 15-17%.
+- The ternary model gains exactly what the full-precision one gains: INT8 treats its weights as ordinary 8-bit numbers.
+
+### Accuracy
+Oyster, 300 labelled test images (the oyster repo's own test split at 960 px gave other figures; these are for the Pi models at the sizes shown):
+
+| Model | Input | Float mAP50 / mAP50-95 | INT8 | INT8, float head |
+|---|---|---|---|---|
+| Full precision | 320 | 0.479 / 0.300 | 0.384 / 0.152 | **0.473 / 0.290** |
+| Full precision | 640 | 0.751 / 0.576 | 0.650 / 0.254 | **0.747 / 0.564** |
+| Ternary | 320 | 0.284 / 0.147 | 0.179 / 0.063 | 0.255 / 0.121 |
+| Ternary | 640 | 0.517 / 0.303 | 0.328 / 0.127 | 0.471 / 0.260 |
+
+Person, wearer found in the 31 hand-labelled frames of the benchmark clip:
+
+| Input | Float | INT8 | INT8, float head |
+|---|---|---|---|
+| 320 | 26 (84%) | 14 (45%) | 16 (52%) |
+| 416 | 23 (74%) | 17 (55%) | 17 (55%) |
+
+- **Quantizing the head is what breaks the oyster boxes:** with every layer INT8, mAP50-95 halves (0.576 to 0.254 at 640 px), mostly box placement; keeping the head in float brings it back to within 0.012 at the same speed.
+- **The person model still loses detections with a float head** (16 of 31 against 26). Fixed on 2026-12-05 by ACIQ calibration instead of KL: see the next section. The oyster models above used KL; ACIQ is untested on them.
+- No run boxed anything in the 32 labelled empty frames.
+
+## Person INT8: calibration fixed (2026-12-05)
+- **Test set:** every labelled frame of the benchmark video v2416 (`tools/pi_bench/make_person_testset.py`), scaled to 720 x 1280: 173 frames with the wearer's reviewed box, 7 with the wearer in view but no box, 79 with nobody in view. Scored on the Pi by `score_person_testset.py`: "found" = a person box overlapping the labelled box by IoU 0.5 or more.
+- **Calibration variants** (all 200-600 images, none from v2416): v2415 frames (the first INT8 models); "mixed" = those plus 400 rendered training scenes (v1 pool, parts 0-2, read only); "renders" = the 400 renders alone. Methods: ncnn2table KL (default) or ACIQ. "Float head" and "float first layer" as above.
+
+| Model at 320 px | Found (of 173), conf 0.25 | Found, conf 0.15 | Boxes on empty frames (of 79) |
+|---|---|---|---|
+| Float | 90 (52.0%) | 110 (63.6%) | 0 |
+| INT8, v2415 KL (first try) | 51 (29.5%) | 75 | 0 |
+| INT8 float head, v2415 KL | 70 (40.5%) | 85 | 0 |
+| INT8, mixed KL | 54 (31.2%) | 74 | 0 |
+| INT8 float head, mixed KL | 71 (41.0%) | 85 | 0 |
+| INT8, renders KL | 79 (45.7%) | 92 | 0 |
+| **INT8, mixed ACIQ** | **88 (50.9%)** | **106 (61.3%)** | 0 |
+| INT8 float head, mixed ACIQ | 84 (48.6%) | 107 | 0 |
+
+| Model at 416 px | Found (of 173), conf 0.25 | Found, conf 0.15 | Boxes on empty frames (of 79) |
+|---|---|---|---|
+| Float | 102 (59.0%) | 110 (63.6%) | 0 |
+| INT8, v2415 KL (first try) | 70 (40.5%) | 89 | 0 |
+| INT8 float head, mixed KL | 82 (47.4%) | 102 | 0 |
+| INT8 float head and first layer, mixed KL | 90 (52.0%) | 110 | 0 |
+| INT8 float head, renders KL | 85 (49.1%) | 108 | 0 |
+| **INT8, mixed ACIQ** | **105 (60.7%)** | **113 (65.3%)** | 0 |
+| INT8 float head, mixed ACIQ | 106 (61.3%) | 115 (66.5%) | 0 |
+
+- **The calibration method was the problem, not the images.** KL picks clipping limits that cut off the strong activations a small, distant person produces; ACIQ keeps them. With ACIQ the plain INT8 model matches float (88 vs 90 at 320 px, 105 vs 102 at 416 px), with no need for a float head. More varied images helped KL somewhat (renders alone: 79) but not enough.
+- **Speed of the ACIQ INT8 models** (1,000 frames of the clip, measured): 320 px 10.69 FPS, median 90.8 ms, p95 108.5 ms; 416 px 6.47 FPS, median 151.0 ms, p95 168.1 ms. Same as the KL INT8 models; flags `0x0`.
+- **Confidence 0.15 instead of 0.25** finds the wearer in 11-23 more frames with no boxes on the 79 empty frames. Nobody else is in this footage, so boxes on other people at the lower threshold are not measured.
+- The wearer is small in this footage (shot from a window): even float YOLO11n at 416 px finds only 59% at IoU 0.5. A drone camera a few metres from the person will see a larger figure.
 
 ## What these numbers do not cover
 - The full loop: camera capture, tracker, shirt classifier and MAVLink on top of the detector.
