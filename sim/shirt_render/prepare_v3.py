@@ -18,7 +18,9 @@ neither, so nothing changes there.
 Writes BATCH_DIR/crops/<split>/<label>/<scene>__<still>__<body>.jpg and crops/index.csv (every person, matched or not, with
 all measures and the reason when dropped), BATCH_DIR/det/<split>/images (hard links to the frames) and det/<split>/labels
 (YOLO, classes in the evidence3 order cant_tell, not_target, target, boxes over the visible extent), and
-BATCH_DIR/prepare_summary.json. --calibrate writes only calibration.json (the measures for every matched person) for
+BATCH_DIR/prepare_summary.json. Stills listed in BATCH_DIR/excluded_stills.json ({"reason": ..., "stills": {scene: [still_NNNN,
+...]}}, a rendering fault found after the batch was made) are left out of crops, detector labels and the index, and counted in
+the summary. --calibrate writes only calibration.json (the measures for every matched person) for
 setting the rule.
 """
 import csv
@@ -90,6 +92,8 @@ def main():
     from ultralytics import YOLO
     det = YOLO(detector_path)
     rows, calib = [], []
+    ex_file = batch / "excluded_stills.json"
+    excluded = json.loads(ex_file.read_text()) if ex_file.exists() else {"stills": {}}
     if not calibrate:
         for d in ("crops", "det"):
             if (batch / d).exists():
@@ -97,7 +101,8 @@ def main():
     for meta_file in sorted((batch / "frames").glob("*/meta.json")):
         meta = json.loads(meta_file.read_text())
         folder = meta_file.parent
-        images = meta["images"]
+        skip = set(excluded["stills"].get(folder.name, []))
+        images = [m for m in meta["images"] if m["file"] not in skip]
         for start in range(0, len(images), 16):
             chunk = images[start:start + 16]
             frames = list(POOL.map(lambda m: cv2.imread(str(folder / f"{m['file']}.png")), chunk))
@@ -169,6 +174,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
     summary = {"rule": rule, "people": len(rows),
+               "excluded stills": {"reason": excluded.get("reason"), "count": sum(len(v) for v in excluded["stills"].values())},
                "by split and label": {s: dict(Counter(r["label"] or r["reason"] for r in rows if r["split"] == s)) for s in ("train", "val", "test")},
                "labels by role": {role: dict(Counter(r["label"] or r["reason"] for r in rows if r["role"] == role)) for role in sorted({r["role"] for r in rows})}}
     (batch / "prepare_summary.json").write_text(json.dumps(summary, indent=1))

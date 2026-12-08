@@ -1,0 +1,10 @@
+check:    render_integrity
+command:  python -I tools/audit/render_integrity.py
+started:  2026-12-08T16:37:37-05:00
+finished: 2026-12-08T16:38:24-05:00  (47 s)
+commit:   7399481 2026-12-05T00:08:18-05:00 (working tree as it stood at the start time)
+exit:     0
+----------------------------------------------------------------------------------------------------
+v3.1 batch a: stills in meta 1460
+video test set 1: frames in truth 4590
+files checked 12100 | problems 0

@@ -1,0 +1,33 @@
+check:    lock_detail
+command:  python -I tools/audit/lock_detail.py v31a_det1280 v31a_det416_5fps
+started:  2026-12-08T16:38:55-05:00
+finished: 2026-12-08T16:38:55-05:00  (1 s)
+commit:   7399481 2026-12-05T00:08:18-05:00 (working tree as it stood at the start time)
+exit:     0
+----------------------------------------------------------------------------------------------------
+== v31a_det1280 imgsz 1280 stride 1
+  back_hold          A share/back/ttl/wrong/drops (0.998, 1.0, 0.07, 0, 0)   B (0.998, 1.0, 0.07, 0, 0)   target cant_tell frames by top label {'target': 3, 'cant_tell': 191}
+  cross_blue         A share/back/ttl/wrong/drops (0.997, 1.0, 0.07, 0, 0)   B (0.997, 1.0, 0.07, 0, 0)   target cant_tell frames by top label {'cant_tell': 97}
+  cross_same_cloth   A share/back/ttl/wrong/drops (0.961, 1.0, 0.93, 0, 0)   B (0.978, 1.0, 0.53, 0, 0)   target cant_tell frames by top label {'cant_tell': 155, 'target': 10, 'not_target': 5}
+  group              A share/back/ttl/wrong/drops (0.997, 1.0, 0.07, 0, 0)   B (0.997, 1.0, 0.07, 0, 0)   target cant_tell frames by top label {'cant_tell': 58, 'target': 1}
+  group_rain         A share/back/ttl/wrong/drops (0.997, 1.0, 0.07, 0, 0)   B (0.997, 1.0, 0.07, 0, 0)   target cant_tell frames by top label {'cant_tell': 73, 'target': 1}
+  leave_return       A share/back/ttl/wrong/drops (0.976, 1.0, 0.07, 0, 0)   B (0.918, 0.72, 0.07, 0, 0)   target cant_tell frames by top label {'target': 21, 'cant_tell': 16, 'not_target': 4}
+  no_target          A share/back/ttl/wrong/drops (None, None, None, 0, 0)   B (None, None, None, 0, 0)   target cant_tell frames by top label {}
+  orbit              A share/back/ttl/wrong/drops (0.998, 1.0, 0.07, 0, 0)   B (0.693, 0.186, 0.07, 0, 2)   target cant_tell frames by top label {'target': 22, 'cant_tell': 98, 'not_target': 24}
+  person_hide        A share/back/ttl/wrong/drops (0.997, 1.0, 0.07, 0, 0)   B (0.997, 1.0, 0.07, 0, 0)   target cant_tell frames by top label {'target': 27, 'cant_tell': 29}
+  tree_hide          A share/back/ttl/wrong/drops (0.997, 1.0, 0.07, 0, 0)   B (0.785, 0.231, 0.07, 0, 1)   target cant_tell frames by top label {'cant_tell': 41, 'target': 2, 'not_target': 33}
+  walk_away          A share/back/ttl/wrong/drops (0.997, 1.0, 0.07, 0, 0)   B (0.704, 0.368, 0.07, 0, 1)   target cant_tell frames by top label {'cant_tell': 126, 'not_target': 6, 'target': 1}
+  walk_away_fog      A share/back/ttl/wrong/drops (0.997, 1.0, 0.07, 0, 0)   B (0.96, 0.908, 0.07, 0, 1)   target cant_tell frames by top label {'cant_tell': 148, 'target': 2, 'not_target': 1}
+== v31a_det416_5fps imgsz 416 stride 3
+  back_hold          A share/back/ttl/wrong/drops (0.993, 1.0, 0.2, 0, 0)   B (0.993, 1.0, 0.2, 0, 0)   target cant_tell frames by top label {'target': 2, 'cant_tell': 57}
+  cross_blue         A share/back/ttl/wrong/drops (0.983, 1.0, 0.2, 1, 0)   B (0.983, 1.0, 0.2, 1, 0)   target cant_tell frames by top label {'target': 2, 'cant_tell': 31}
+  cross_same_cloth   A share/back/ttl/wrong/drops (0.992, 1.0, 0.2, 0, 0)   B (0.708, 0.439, 0.2, 0, 1)   target cant_tell frames by top label {'cant_tell': 51, 'not_target': 4, 'target': 1}
+  group              A share/back/ttl/wrong/drops (0.992, 1.0, 0.2, 0, 0)   B (0.992, 1.0, 0.2, 0, 0)   target cant_tell frames by top label {'cant_tell': 20}
+  group_rain         A share/back/ttl/wrong/drops (0.992, 1.0, 0.2, 0, 0)   B (0.992, 1.0, 0.2, 0, 0)   target cant_tell frames by top label {'cant_tell': 25}
+  leave_return       A share/back/ttl/wrong/drops (0.89, 1.0, 0.4, 0, 0)   B (0.817, 0.882, 0.4, 0, 0)   target cant_tell frames by top label {'cant_tell': 8, 'target': 1, 'not_target': 3}
+  no_target          A share/back/ttl/wrong/drops (None, None, None, 0, 0)   B (None, None, None, 0, 0)   target cant_tell frames by top label {}
+  orbit              A share/back/ttl/wrong/drops (0.993, 1.0, 0.2, 0, 0)   B (0.88, 0.659, 0.2, 0, 1)   target cant_tell frames by top label {'cant_tell': 32, 'not_target': 9, 'target': 4}
+  person_hide        A share/back/ttl/wrong/drops (0.983, 1.0, 0.4, 0, 0)   B (0.983, 1.0, 0.4, 0, 0)   target cant_tell frames by top label {'cant_tell': 8, 'target': 10}
+  tree_hide          A share/back/ttl/wrong/drops (0.992, 1.0, 0.2, 0, 0)   B (0.767, 0.25, 0.2, 0, 1)   target cant_tell frames by top label {'cant_tell': 13, 'not_target': 13, 'target': 1}
+  walk_away          A share/back/ttl/wrong/drops (0.992, 1.0, 0.2, 0, 0)   B (0.656, 0.341, 0.2, 0, 1)   target cant_tell frames by top label {'cant_tell': 32, 'not_target': 8, 'target': 1}
+  walk_away_fog      A share/back/ttl/wrong/drops (0.472, 0.26, 2.2, 0, 0)   B (0.528, 0.26, 2.2, 0, 0)   target cant_tell frames by top label {'cant_tell': 17}

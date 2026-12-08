@@ -1,0 +1,177 @@
+check:    classifier_rescore
+command:  python -I tools/audit/classifier_rescore.py score
+started:  2026-12-08T16:38:24-05:00
+finished: 2026-12-08T16:38:39-05:00  (15 s)
+commit:   7399481 2026-12-05T00:08:18-05:00 (working tree as it stood at the start time)
+exit:     0
+----------------------------------------------------------------------------------------------------
+{
+ "v31a": {
+  "weights": "G:\\DroneProject\\sim\\shirt_render\\runs\\cls_v3.1_a\\cls\\weights\\best.pt",
+  "threshold": 0.3,
+  "val: targets found / not target accepted": [
+   0.977,
+   0.0
+  ],
+  "real all": [
+   253,
+   0.802
+  ],
+  "real by view": {
+   "back": [
+    69,
+    0.493
+   ],
+   "bent": [
+    25,
+    1.0
+   ],
+   "front": [
+    94,
+    0.947
+   ],
+   "side": [
+    65,
+    0.846
+   ]
+  },
+  "real top label by view": {
+   "back": {
+    "target": 32,
+    "not_target": 26,
+    "cant_tell": 11
+   },
+   "bent": {
+    "target": 23,
+    "not_target": 2
+   },
+   "front": {
+    "target": 89,
+    "cant_tell": 3,
+    "not_target": 2
+   },
+   "side": {
+    "cant_tell": 9,
+    "target": 51,
+    "not_target": 5
+   }
+  },
+  "v3.1 test: targets found": [
+   107,
+   0.897
+  ],
+  "v3.1 test: not target accepted": [
+   561,
+   0.02
+  ],
+  "v3.1 test: can't tell called target": [
+   159,
+   0.069
+  ]
+ },
+ "v31a at 0.30": {
+  "weights": "G:\\DroneProject\\sim\\shirt_render\\runs\\cls_v3.1_a\\cls\\weights\\best.pt",
+  "threshold": 0.3,
+  "val: targets found / not target accepted": [
+   0.977,
+   0.0
+  ],
+  "real all": [
+   253,
+   0.802
+  ],
+  "real by view": {
+   "back": [
+    69,
+    0.493
+   ],
+   "bent": [
+    25,
+    1.0
+   ],
+   "front": [
+    94,
+    0.947
+   ],
+   "side": [
+    65,
+    0.846
+   ]
+  },
+  "real top label by view": {
+   "back": {
+    "target": 32,
+    "not_target": 26,
+    "cant_tell": 11
+   },
+   "bent": {
+    "target": 23,
+    "not_target": 2
+   },
+   "front": {
+    "target": 89,
+    "cant_tell": 3,
+    "not_target": 2
+   },
+   "side": {
+    "cant_tell": 9,
+    "target": 51,
+    "not_target": 5
+   }
+  },
+  "v3.1 test: targets found": [
+   107,
+   0.897
+  ],
+  "v3.1 test: not target accepted": [
+   561,
+   0.02
+  ],
+  "v3.1 test: can't tell called target": [
+   159,
+   0.069
+  ]
+ },
+ "v1 at 0.87": {
+  "weights": "G:\\DroneProject\\sim\\shirt_render\\synthetic_data\\v1_2026-12-02_first_synthetic_set\\model\\shirt_cls\\weights\\best.pt",
+  "threshold": 0.87,
+  "val: targets found / not target accepted": [
+   0.932,
+   0.04
+  ],
+  "real all": [
+   253,
+   0.684
+  ],
+  "real by view": {
+   "back": [
+    69,
+    0.203
+   ],
+   "bent": [
+    25,
+    0.64
+   ],
+   "front": [
+    94,
+    0.989
+   ],
+   "side": [
+    65,
+    0.769
+   ]
+  },
+  "v3.1 test: targets found": [
+   107,
+   0.813
+  ],
+  "v3.1 test: not target accepted": [
+   561,
+   0.039
+  ],
+  "v3.1 test: can't tell called target": [
+   159,
+   0.176
+  ]
+ }
+}

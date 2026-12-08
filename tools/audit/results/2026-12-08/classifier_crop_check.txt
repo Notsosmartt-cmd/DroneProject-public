@@ -1,0 +1,21 @@
+check:    classifier_crop_check
+command:  python -I tools/audit/classifier_crop_check.py
+started:  2026-12-08T16:38:44-05:00
+finished: 2026-12-08T16:38:53-05:00  (8 s)
+commit:   7399481 2026-12-05T00:08:18-05:00 (working tree as it stood at the start time)
+exit:     0
+----------------------------------------------------------------------------------------------------
+box height / width, real crops: median 2.16 (10th-90th pct 1.06-3.24)
+REAL target crops accepted at 0.30   padded square (as trained) | node's centre crop
+  all   253   0.802 | 0.846
+  front  94   0.947 | 0.915   node-crop top labels {'target': 86, 'not_target': 8}
+  side   65   0.846 | 0.723   node-crop top labels {'not_target': 22, 'target': 43}
+  back   69   0.493 | 0.812   node-crop top labels {'target': 53, 'not_target': 14, 'cant_tell': 2}
+  bent   25   1.000 | 1.000   node-crop top labels {'target': 25}
+box height / width, v3.1 test crops: median 2.24
+V3.1 TEST split                      padded square | node's centre crop
+  targets found              107   0.897 | 0.841
+  not target accepted        561   0.020 | 0.025
+  can't tell called target   159   0.069 | 0.182
+  top-label accuracy               0.878 | 0.779
+  answers that change between the two crops: 20.6%

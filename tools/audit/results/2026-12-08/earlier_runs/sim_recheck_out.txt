@@ -1,0 +1,318 @@
+
+===== P6 colour set b (claimed 10/10)
+run_20261205_132558: tool=pass worst(tool)=0.243 | Offboard 125 s, tracking 87.5% lost 5.1% holding 7.4% | strict worst |ex| 0.573 (16 rows > 0.4), scorer left out 121 tracking rows (max 0.57)
+    true target offset: inside 0.4 in 99.3% of Offboard rows, worst 0.57, outside for 0.9 s in all, longest stretch 0.8 s
+    latency arrival->command 36/185 ms; arrival->result 12/40 ms; 26.54 frames/s processed; frame period 33/40/max 434 ms; detector 10.3 ms
+    hides 4 (unseen s: 2.24, 1.77, 2.34, 2.40); crossings 10 (3 in a back view, 0 open at end); crosser frames 11, longest on crosser 0.29 s (bridged 0.29 s)
+    backs: 11.1 s ids=1 target 98% crosser 0% unlocked 0%; 12.0 s ids=1 target 95% crosser 0% unlocked 0%; 11.1 s ids=1 target 100% crosser 0% unlocked 0%; 12.1 s ids=1 target 97% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 50-130 deg, median 96; crosser within 60 deg of facing the camera in 24% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.2 px, mean dy +5.5 px, height ratio 0.94, time offset +4 ms (image speed sd 38 px/s), sim time at start 1211 s, frames without truth 0
+run_20261205_132825: tool=pass worst(tool)=0.249 | Offboard 125 s, tracking 90.7% lost 5.4% holding 3.9% | strict worst |ex| 0.363 (0 rows > 0.4), scorer left out 97 tracking rows (max 0.36)
+    true target offset: inside 0.4 in 100.0% of Offboard rows, worst 0.35, outside for 0.0 s in all, longest stretch 0.0 s
+    latency arrival->command 31/183 ms; arrival->result 10/31 ms; 26.88 frames/s processed; frame period 33/38/max 408 ms; detector 8.9 ms
+    hides 4 (unseen s: 1.47, 1.93, 1.92, 1.67); crossings 12 (5 in a back view, 0 open at end); crosser frames 11, longest on crosser 0.34 s (bridged 0.34 s)
+    backs: 11.1 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 92% crosser 0% unlocked 0%; 11.1 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 100% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 49-131 deg, median 98; crosser within 60 deg of facing the camera in 30% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.3 px, mean dy +6.2 px, height ratio 0.94, time offset +9 ms (image speed sd 28 px/s), sim time at start 1341 s, frames without truth 0
+run_20261205_133043: tool=pass worst(tool)=0.247 | Offboard 125 s, tracking 88.9% lost 4.8% holding 6.4% | strict worst |ex| 0.378 (0 rows > 0.4), scorer left out 97 tracking rows (max 0.38)
+    true target offset: inside 0.4 in 100.0% of Offboard rows, worst 0.38, outside for 0.0 s in all, longest stretch 0.0 s
+    latency arrival->command 32/197 ms; arrival->result 11/41 ms; 26.31 frames/s processed; frame period 33/40/max 435 ms; detector 9.1 ms
+    hides 4 (unseen s: 2.10, 2.32, 1.94, 1.77); crossings 10 (4 in a back view, 0 open at end); crosser frames 0, longest on crosser 0.00 s (bridged 0.00 s)
+    backs: 12.1 s ids=1 target 97% crosser 0% unlocked 0%; 11.1 s ids=1 target 96% crosser 0% unlocked 0%; 11.9 s ids=1 target 96% crosser 0% unlocked 0%; 10.1 s ids=1 target 100% crosser 0% unlocked 0% (cut)
+    crosser facing while overlapping the target: 50-132 deg, median 76; crosser within 60 deg of facing the camera in 27% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.3 px, mean dy +5.4 px, height ratio 0.94, time offset +12 ms (image speed sd 29 px/s), sim time at start 1472 s, frames without truth 0
+run_20261205_133301: tool=pass worst(tool)=0.248 | Offboard 125 s, tracking 91.0% lost 5.2% holding 3.9% | strict worst |ex| 0.434 (12 rows > 0.4), scorer left out 132 tracking rows (max 0.43)
+    true target offset: inside 0.4 in 99.6% of Offboard rows, worst 0.42, outside for 0.5 s in all, longest stretch 0.5 s
+    latency arrival->command 34/194 ms; arrival->result 10/43 ms; 26.23 frames/s processed; frame period 33/40/max 409 ms; detector 9.0 ms
+    hides 4 (unseen s: 1.54, 1.97, 1.53, 2.03); crossings 11 (5 in a back view, 0 open at end); crosser frames 15, longest on crosser 0.46 s (bridged 0.46 s)
+    backs: 12.1 s ids=1 target 95% crosser 0% unlocked 0%; 11.1 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 92% crosser 0% unlocked 0%; 11.1 s ids=1 target 97% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 50-131 deg, median 91; crosser within 60 deg of facing the camera in 26% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.3 px, mean dy +5.8 px, height ratio 0.94, time offset +8 ms (image speed sd 31 px/s), sim time at start 1603 s, frames without truth 0
+run_20261205_133518: tool=pass worst(tool)=0.250 | Offboard 125 s, tracking 89.4% lost 5.6% holding 5.0% | strict worst |ex| 0.831 (26 rows > 0.4), scorer left out 132 tracking rows (max 0.83)
+    true target offset: inside 0.4 in 99.0% of Offboard rows, worst 0.82, outside for 1.3 s in all, longest stretch 1.2 s
+    latency arrival->command 32/188 ms; arrival->result 10/51 ms; 26.10 frames/s processed; frame period 33/42/max 237 ms; detector 8.9 ms
+    hides 4 (unseen s: 1.68, 2.24, 2.27, 2.14); crossings 11 (4 in a back view, 0 open at end); crosser frames 10, longest on crosser 0.30 s (bridged 0.30 s)
+    backs: 12.1 s ids=1 target 97% crosser 0% unlocked 0%; 11.1 s ids=2 target 96% crosser 0% unlocked 4%; 12.1 s ids=1 target 98% crosser 0% unlocked 0%; 11.1 s ids=1 target 92% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 48-132 deg, median 82; crosser within 60 deg of facing the camera in 28% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.2 px, mean dy +5.9 px, height ratio 0.94, time offset +7 ms (image speed sd 51 px/s), sim time at start 1733 s, frames without truth 0
+run_20261205_133735: tool=pass worst(tool)=0.246 | Offboard 125 s, tracking 89.8% lost 4.8% holding 5.3% | strict worst |ex| 0.444 (16 rows > 0.4), scorer left out 111 tracking rows (max 0.44)
+    true target offset: inside 0.4 in 99.4% of Offboard rows, worst 0.43, outside for 0.8 s in all, longest stretch 0.7 s
+    latency arrival->command 35/185 ms; arrival->result 11/59 ms; 26.17 frames/s processed; frame period 33/44/max 660 ms; detector 9.1 ms
+    hides 4 (unseen s: 2.26, 1.87, 1.52, 2.47); crossings 11 (4 in a back view, 1 open at end); crosser frames 0, longest on crosser 0.00 s (bridged 0.00 s)
+    backs: 11.9 s ids=1 target 96% crosser 0% unlocked 0%; 11.1 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 100% crosser 0% unlocked 0%; 11.1 s ids=1 target 98% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 47-135 deg, median 107; crosser within 60 deg of facing the camera in 24% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.0 px, mean dy +5.8 px, height ratio 0.94, time offset +1 ms (image speed sd 32 px/s), sim time at start 1863 s, frames without truth 0
+run_20261205_133952: tool=pass worst(tool)=0.250 | Offboard 125 s, tracking 90.6% lost 4.7% holding 4.6% | strict worst |ex| 0.458 (16 rows > 0.4), scorer left out 103 tracking rows (max 0.46)
+    true target offset: inside 0.4 in 99.3% of Offboard rows, worst 0.45, outside for 0.9 s in all, longest stretch 0.8 s
+    latency arrival->command 31/181 ms; arrival->result 10/35 ms; 26.65 frames/s processed; frame period 33/39/max 470 ms; detector 8.9 ms
+    hides 4 (unseen s: 1.87, 1.96, 1.79, 2.50); crossings 11 (4 in a back view, 0 open at end); crosser frames 18, longest on crosser 0.68 s (bridged 0.68 s)
+    backs: 11.1 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 96% crosser 0% unlocked 0%; 11.1 s ids=1 target 100% crosser 0% unlocked 0%; 8.9 s ids=1 target 97% crosser 0% unlocked 0% (cut)
+    crosser facing while overlapping the target: 46-133 deg, median 76; crosser within 60 deg of facing the camera in 31% of its visible frames
+    box vs truth (target, uncovered): mean dx +0.0 px, mean dy +5.6 px, height ratio 0.94, time offset +7 ms (image speed sd 35 px/s), sim time at start 1993 s, frames without truth 0
+run_20261205_134209: tool=pass worst(tool)=0.248 | Offboard 125 s, tracking 89.7% lost 4.5% holding 5.8% | strict worst |ex| 0.385 (0 rows > 0.4), scorer left out 113 tracking rows (max 0.38)
+    true target offset: inside 0.4 in 100.0% of Offboard rows, worst 0.39, outside for 0.0 s in all, longest stretch 0.0 s
+    latency arrival->command 31/189 ms; arrival->result 11/49 ms; 26.13 frames/s processed; frame period 33/41/max 413 ms; detector 9.2 ms
+    hides 5 (unseen s: 2.43, 1.88, 2.14, 2.01, 1.48); crossings 9 (3 in a back view, 0 open at end); crosser frames 0, longest on crosser 0.00 s (bridged 0.00 s)
+    backs: 11.1 s ids=1 target 95% crosser 0% unlocked 0%; 11.9 s ids=1 target 96% crosser 0% unlocked 0%; 11.1 s ids=1 target 97% crosser 0% unlocked 0%; 12.1 s ids=1 target 100% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 46-135 deg, median 88; crosser within 60 deg of facing the camera in 30% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.1 px, mean dy +5.8 px, height ratio 0.94, time offset +5 ms (image speed sd 34 px/s), sim time at start 2123 s, frames without truth 0
+run_20261205_134426: tool=pass worst(tool)=0.248 | Offboard 125 s, tracking 90.0% lost 5.1% holding 4.9% | strict worst |ex| 0.742 (42 rows > 0.4), scorer left out 129 tracking rows (max 0.74)
+    true target offset: inside 0.4 in 98.6% of Offboard rows, worst 0.74, outside for 1.8 s in all, longest stretch 0.8 s
+    latency arrival->command 34/192 ms; arrival->result 10/44 ms; 26.08 frames/s processed; frame period 33/40/max 599 ms; detector 9.0 ms
+    hides 4 (unseen s: 2.36, 2.11, 2.41, 1.55); crossings 10 (3 in a back view, 0 open at end); crosser frames 14, longest on crosser 0.60 s (bridged 0.60 s)
+    backs: 12.1 s ids=1 target 92% crosser 0% unlocked 0%; 11.0 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 97% crosser 0% unlocked 0%; 11.1 s ids=1 target 100% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 43-134 deg, median 66; crosser within 60 deg of facing the camera in 29% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.2 px, mean dy +6.0 px, height ratio 0.94, time offset +14 ms (image speed sd 55 px/s), sim time at start 2280 s, frames without truth 0
+run_20261205_134712: tool=pass worst(tool)=0.247 | Offboard 125 s, tracking 87.1% lost 4.7% holding 8.2% | strict worst |ex| 0.799 (30 rows > 0.4), scorer left out 131 tracking rows (max 0.80)
+    true target offset: inside 0.4 in 98.9% of Offboard rows, worst 0.79, outside for 1.4 s in all, longest stretch 1.0 s
+    latency arrival->command 30/193 ms; arrival->result 11/41 ms; 26.24 frames/s processed; frame period 33/40/max 438 ms; detector 9.1 ms
+    hides 4 (unseen s: 1.83, 1.79, 2.47, 1.72); crossings 11 (5 in a back view, 0 open at end); crosser frames 0, longest on crosser 0.00 s (bridged 0.00 s)
+    backs: 12.1 s ids=1 target 99% crosser 0% unlocked 0%; 11.1 s ids=2 target 82% crosser 0% unlocked 0%; 12.1 s ids=1 target 96% crosser 0% unlocked 0%; 11.1 s ids=1 target 96% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 47-136 deg, median 123; crosser within 60 deg of facing the camera in 30% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.0 px, mean dy +6.1 px, height ratio 0.94, time offset +12 ms (image speed sd 50 px/s), sim time at start 2410 s, frames without truth 0
+SET: runs 10 (never in Offboard 0), tool passes 10; tool gaps <3 s 240/241; tool crossings kept 99/106; tool backs held 38/40
+     box hides 41: re-found < 3 s 41, never re-found before the log ended 0; unseen median 1.96 s, longest 2.50 s; truth-hidden time median 1.20 s, max 1.37 s
+     crossings 106, of which in a back view 40
+
+===== P6 truth (claimed 12/12 backs)
+run_20261205_134945: tool=pass worst(tool)=0.246 | Offboard 125 s, tracking 90.0% lost 5.1% holding 4.8% | strict worst |ex| 0.415 (10 rows > 0.4), scorer left out 98 tracking rows (max 0.41)
+    true target offset: inside 0.4 in 99.7% of Offboard rows, worst 0.41, outside for 0.4 s in all, longest stretch 0.4 s
+    latency arrival->command 31/246 ms; arrival->result 10/24 ms; 26.23 frames/s processed; frame period 33/38/max 451 ms; detector 8.8 ms
+    hides 4 (unseen s: 2.33, 2.26, 2.26, 1.68); crossings 11 (5 in a back view, 0 open at end); crosser frames 0, longest on crosser 0.00 s (bridged 0.00 s)
+    backs: 11.1 s ids=1 target 95% crosser 0% unlocked 0%; 12.1 s ids=1 target 96% crosser 0% unlocked 0%; 11.1 s ids=1 target 93% crosser 0% unlocked 0%; 12.1 s ids=1 target 96% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 48-131 deg, median 90; crosser within 60 deg of facing the camera in 27% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.1 px, mean dy +5.9 px, height ratio 0.94, time offset +14 ms (image speed sd 37 px/s), sim time at start 2556 s, frames without truth 0
+run_20261205_135200: tool=pass worst(tool)=0.249 | Offboard 125 s, tracking 90.3% lost 5.0% holding 4.7% | strict worst |ex| 0.914 (34 rows > 0.4), scorer left out 134 tracking rows (max 0.91)
+    true target offset: inside 0.4 in 98.7% of Offboard rows, worst 0.90, outside for 1.7 s in all, longest stretch 1.2 s
+    latency arrival->command 30/201 ms; arrival->result 10/37 ms; 26.29 frames/s processed; frame period 33/39/max 411 ms; detector 8.8 ms
+    hides 4 (unseen s: 1.51, 1.93, 2.30, 2.43); crossings 11 (4 in a back view, 0 open at end); crosser frames 20, longest on crosser 0.54 s (bridged 0.54 s)
+    backs: 11.4 s ids=1 target 100% crosser 0% unlocked 0%; 12.1 s ids=1 target 96% crosser 0% unlocked 0%; 11.1 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 91% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 47-133 deg, median 80; crosser within 60 deg of facing the camera in 28% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.2 px, mean dy +6.2 px, height ratio 0.94, time offset +3 ms (image speed sd 56 px/s), sim time at start 2686 s, frames without truth 0
+run_20261205_135715: tool=pass worst(tool)=0.248 | Offboard 125 s, tracking 89.1% lost 4.9% holding 6.0% | strict worst |ex| 0.465 (17 rows > 0.4), scorer left out 131 tracking rows (max 0.47)
+    true target offset: inside 0.4 in 99.1% of Offboard rows, worst 0.45, outside for 1.1 s in all, longest stretch 1.1 s
+    latency arrival->command 31/199 ms; arrival->result 11/48 ms; 26.24 frames/s processed; frame period 33/40/max 458 ms; detector 9.4 ms
+    hides 5 (unseen s: open, 2.54, 2.33, 1.83, 2.31); crossings 10 (4 in a back view, 0 open at end); crosser frames 0, longest on crosser 0.00 s (bridged 0.00 s)
+    backs: 12.1 s ids=1 target 92% crosser 0% unlocked 0%; 11.1 s ids=1 target 97% crosser 0% unlocked 0%; 12.1 s ids=1 target 95% crosser 0% unlocked 0%; 11.1 s ids=1 target 100% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 51-129 deg, median 70; crosser within 60 deg of facing the camera in 24% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.2 px, mean dy +5.8 px, height ratio 0.94, time offset +3 ms (image speed sd 33 px/s), sim time at start 71 s, frames without truth 0
+SET: runs 3 (never in Offboard 0), tool passes 3; tool gaps <3 s 75/75; tool crossings kept 31/32; tool backs held 12/12
+     box hides 13: re-found < 3 s 12, never re-found before the log ended 1; unseen median 2.28 s, longest 2.54 s; truth-hidden time median 1.20 s, max 1.34 s
+     crossings 32, of which in a back view 13
+
+===== P7 float at Pi speed (claimed 5/5)
+run_20261206_143310: tool=pass worst(tool)=0.246 | Offboard 125 s, tracking 91.5% lost 4.7% holding 3.8% | strict worst |ex| 0.494 (20 rows > 0.4), scorer left out 142 tracking rows (max 0.49)
+    true target offset: inside 0.4 in 99.2% of Offboard rows, worst 0.49, outside for 1.0 s in all, longest stretch 1.0 s
+    latency arrival->command 143/192 ms; arrival->result 100/100 ms; 12.62 frames/s processed; frame period 68/100/max 100 ms; detector 8.3 ms
+    hides 4 (unseen s: 1.50, 2.34, 2.00, 1.93); crossings 10 (4 in a back view, 0 open at end); crosser frames 8, longest on crosser 0.47 s (bridged 0.47 s)
+    backs: 11.1 s ids=1 target 95% crosser 1% unlocked 0%; 12.0 s ids=1 target 91% crosser 0% unlocked 0%; 11.0 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 100% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 52-128 deg, median 87; crosser within 60 deg of facing the camera in 26% of its visible frames
+    box vs truth (target, uncovered): mean dx +0.1 px, mean dy +5.8 px, height ratio 0.94, time offset -0 ms (image speed sd 32 px/s), sim time at start 1327 s, frames without truth 0
+run_20261206_143526: tool=pass worst(tool)=0.243 | Offboard 125 s, tracking 89.1% lost 5.2% holding 5.6% | strict worst |ex| 0.596 (25 rows > 0.4), scorer left out 127 tracking rows (max 0.60)
+    true target offset: inside 0.4 in 99.0% of Offboard rows, worst 0.59, outside for 1.2 s in all, longest stretch 0.9 s
+    latency arrival->command 133/182 ms; arrival->result 100/101 ms; 12.88 frames/s processed; frame period 68/100/max 138 ms; detector 8.2 ms
+    hides 4 (unseen s: 2.56, 2.97, 2.13, 1.83); crossings 12 (5 in a back view, 1 open at end); crosser frames 6, longest on crosser 0.40 s (bridged 0.40 s)
+    backs: 11.0 s ids=1 target 95% crosser 0% unlocked 0%; 12.0 s ids=1 target 97% crosser 0% unlocked 0%; 11.0 s ids=1 target 92% crosser 0% unlocked 0%; 12.1 s ids=1 target 96% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 51-129 deg, median 88; crosser within 60 deg of facing the camera in 27% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.1 px, mean dy +5.8 px, height ratio 0.94, time offset +3 ms (image speed sd 35 px/s), sim time at start 1457 s, frames without truth 0
+run_20261206_143739: tool=pass worst(tool)=0.248 | Offboard 125 s, tracking 90.4% lost 4.8% holding 4.8% | strict worst |ex| 0.394 (0 rows > 0.4), scorer left out 114 tracking rows (max 0.39)
+    true target offset: inside 0.4 in 100.0% of Offboard rows, worst 0.38, outside for 0.0 s in all, longest stretch 0.0 s
+    latency arrival->command 135/185 ms; arrival->result 100/101 ms; 12.75 frames/s processed; frame period 68/100/max 233 ms; detector 8.2 ms
+    hides 4 (unseen s: 1.70, 1.97, 1.54, 2.73); crossings 10 (4 in a back view, 0 open at end); crosser frames 8, longest on crosser 0.50 s (bridged 0.50 s)
+    backs: 11.1 s ids=1 target 100% crosser 0% unlocked 0% (cut); 12.0 s ids=3 target 85% crosser 5% unlocked 6%; 11.0 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 95% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 50-130 deg, median 100; crosser within 60 deg of facing the camera in 25% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.2 px, mean dy +5.8 px, height ratio 0.94, time offset -3 ms (image speed sd 28 px/s), sim time at start 1587 s, frames without truth 0
+run_20261206_143953: tool=pass worst(tool)=0.247 | Offboard 125 s, tracking 89.7% lost 4.8% holding 5.5% | strict worst |ex| 0.425 (9 rows > 0.4), scorer left out 108 tracking rows (max 0.43)
+    true target offset: inside 0.4 in 99.7% of Offboard rows, worst 0.41, outside for 0.4 s in all, longest stretch 0.4 s
+    latency arrival->command 139/189 ms; arrival->result 100/101 ms; 12.77 frames/s processed; frame period 68/100/max 121 ms; detector 8.3 ms
+    hides 4 (unseen s: 1.63, 1.77, 2.43, 2.36); crossings 12 (5 in a back view, 0 open at end); crosser frames 9, longest on crosser 0.60 s (bridged 0.60 s)
+    backs: 12.1 s ids=1 target 99% crosser 0% unlocked 0%; 11.1 s ids=3 target 89% crosser 1% unlocked 11%; 12.1 s ids=1 target 98% crosser 0% unlocked 0%; 10.0 s ids=1 target 92% crosser 0% unlocked 0% (cut)
+    crosser facing while overlapping the target: 50-130 deg, median 90; crosser within 60 deg of facing the camera in 25% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.3 px, mean dy +5.8 px, height ratio 0.94, time offset +4 ms (image speed sd 31 px/s), sim time at start 1717 s, frames without truth 0
+run_20261206_144207: tool=pass worst(tool)=0.248 | Offboard 125 s, tracking 91.6% lost 4.5% holding 3.9% | strict worst |ex| 0.402 (1 rows > 0.4), scorer left out 138 tracking rows (max 0.40)
+    true target offset: inside 0.4 in 100.0% of Offboard rows, worst 0.39, outside for 0.0 s in all, longest stretch 0.0 s
+    latency arrival->command 137/186 ms; arrival->result 100/100 ms; 12.65 frames/s processed; frame period 68/100/max 100 ms; detector 8.1 ms
+    hides 4 (unseen s: 1.63, 1.73, 2.00, 1.93); crossings 10 (3 in a back view, 0 open at end); crosser frames 6, longest on crosser 0.37 s (bridged 0.37 s)
+    backs: 12.0 s ids=1 target 97% crosser 0% unlocked 0%; 11.0 s ids=1 target 96% crosser 0% unlocked 0%; 12.0 s ids=1 target 100% crosser 0% unlocked 0%; 11.1 s ids=1 target 97% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 49-131 deg, median 82; crosser within 60 deg of facing the camera in 26% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.3 px, mean dy +5.4 px, height ratio 0.94, time offset +1 ms (image speed sd 29 px/s), sim time at start 1848 s, frames without truth 0
+SET: runs 5 (never in Offboard 0), tool passes 5; tool gaps <3 s 99/99; tool crossings kept 51/54; tool backs held 18/20
+     box hides 20: re-found < 3 s 20, never re-found before the log ended 0; unseen median 1.95 s, longest 2.97 s; truth-hidden time median 1.16 s, max 1.20 s
+     crossings 54, of which in a back view 21
+
+===== P8 Pi in loop set c (claimed 10/10)
+run_20261206_160056: tool=pass worst(tool)=0.241 | Offboard 125 s, tracking 89.1% lost 5.3% holding 5.6% | strict worst |ex| 0.467 (5 rows > 0.4), scorer left out 98 tracking rows (max 0.47)
+    true target offset: inside 0.4 in 99.5% of Offboard rows, worst 0.46, outside for 0.7 s in all, longest stretch 0.6 s
+    latency arrival->command 234/314 ms; arrival->result 167/207 ms; 7.47 frames/s processed; frame period 138/204/max 211 ms; detector 124.5 ms
+    hides 4 (unseen s: 1.78, 2.29, 2.82, 2.21); crossings 11 (5 in a back view, 0 open at end); crosser frames 1, longest on crosser 0.00 s (bridged 0.00 s)
+    backs: 11.4 s ids=1 target 97% crosser 0% unlocked 0%; 12.5 s ids=1 target 95% crosser 0% unlocked 0%; 11.5 s ids=1 target 93% crosser 0% unlocked 0%; 12.1 s ids=1 target 96% crosser 0% unlocked 0% (cut)
+    crosser facing while overlapping the target: 51-129 deg, median 91; crosser within 60 deg of facing the camera in 22% of its visible frames
+    box vs truth (target, uncovered): mean dx +0.1 px, mean dy +6.5 px, height ratio 0.93, time offset +6 ms (image speed sd 32 px/s), sim time at start 3352 s, frames without truth 0
+run_20261206_160328: tool=pass worst(tool)=0.271 | Offboard 125 s, tracking 89.0% lost 5.2% holding 5.8% | strict worst |ex| 0.593 (26 rows > 0.4), scorer left out 121 tracking rows (max 0.59)
+    true target offset: inside 0.4 in 99.0% of Offboard rows, worst 0.58, outside for 1.3 s in all, longest stretch 1.3 s
+    latency arrival->command 242/329 ms; arrival->result 170/216 ms; 7.17 frames/s processed; frame period 138/208/max 211 ms; detector 127.3 ms
+    hides 4 (unseen s: 2.42, 2.47, 2.41, 2.35); crossings 11 (4 in a back view, 0 open at end); crosser frames 4, longest on crosser 0.38 s (bridged 0.38 s)
+    backs: 11.5 s ids=1 target 100% crosser 0% unlocked 0%; 12.3 s ids=1 target 97% crosser 0% unlocked 0%; 11.4 s ids=1 target 96% crosser 0% unlocked 0%; 12.4 s ids=1 target 96% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 49-131 deg, median 97; crosser within 60 deg of facing the camera in 21% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.1 px, mean dy +6.0 px, height ratio 0.94, time offset -4 ms (image speed sd 35 px/s), sim time at start 3479 s, frames without truth 0
+run_20261206_160540: tool=pass worst(tool)=0.250 | Offboard 125 s, tracking 89.8% lost 4.9% holding 5.2% | strict worst |ex| 0.468 (20 rows > 0.4), scorer left out 135 tracking rows (max 0.47)
+    true target offset: inside 0.4 in 99.1% of Offboard rows, worst 0.48, outside for 1.2 s in all, longest stretch 0.6 s
+    latency arrival->command 241/332 ms; arrival->result 171/215 ms; 7.11 frames/s processed; frame period 138/208/max 214 ms; detector 128.6 ms
+    hides 4 (unseen s: 2.01, 1.91, 2.73, 2.57); crossings 11 (4 in a back view, 0 open at end); crosser frames 0, longest on crosser 0.00 s (bridged 0.00 s)
+    backs: 12.4 s ids=1 target 100% crosser 0% unlocked 0%; 11.4 s ids=1 target 96% crosser 0% unlocked 0%; 12.4 s ids=1 target 97% crosser 0% unlocked 0%; 11.3 s ids=1 target 94% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 48-131 deg, median 94; crosser within 60 deg of facing the camera in 24% of its visible frames
+    box vs truth (target, uncovered): mean dx +0.3 px, mean dy +5.9 px, height ratio 0.94, time offset +7 ms (image speed sd 37 px/s), sim time at start 3633 s, frames without truth 0
+run_20261206_160820: tool=pass worst(tool)=0.249 | Offboard 125 s, tracking 90.9% lost 5.3% holding 3.8% | strict worst |ex| 0.491 (14 rows > 0.4), scorer left out 107 tracking rows (max 0.49)
+    true target offset: inside 0.4 in 99.5% of Offboard rows, worst 0.49, outside for 0.6 s in all, longest stretch 0.6 s
+    latency arrival->command 244/330 ms; arrival->result 173/215 ms; 7.12 frames/s processed; frame period 139/208/max 267 ms; detector 130.4 ms
+    hides 4 (unseen s: 1.91, 2.54, 2.14, open); crossings 10 (4 in a back view, 0 open at end); crosser frames 3, longest on crosser 0.30 s (bridged 0.30 s)
+    backs: 11.5 s ids=1 target 100% crosser 0% unlocked 0%; 12.5 s ids=1 target 96% crosser 0% unlocked 0%; 11.6 s ids=1 target 97% crosser 0% unlocked 0%; 12.5 s ids=1 target 94% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 49-131 deg, median 80; crosser within 60 deg of facing the camera in 25% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.1 px, mean dy +5.7 px, height ratio 0.93, time offset +5 ms (image speed sd 41 px/s), sim time at start 3786 s, frames without truth 0
+run_20261206_161059: tool=pass worst(tool)=0.272 | Offboard 125 s, tracking 88.4% lost 5.0% holding 6.6% | strict worst |ex| 0.437 (6 rows > 0.4), scorer left out 112 tracking rows (max 0.44)
+    true target offset: inside 0.4 in 99.8% of Offboard rows, worst 0.45, outside for 0.3 s in all, longest stretch 0.3 s
+    latency arrival->command 235/315 ms; arrival->result 167/208 ms; 7.39 frames/s processed; frame period 139/200/max 238 ms; detector 125.1 ms
+    hides 4 (unseen s: 2.16, 2.05, 2.40, 2.51); crossings 10 (4 in a back view, 0 open at end); crosser frames 9, longest on crosser 0.55 s (bridged 0.55 s)
+    backs: 12.7 s ids=1 target 98% crosser 0% unlocked 0%; 11.6 s ids=2 target 95% crosser 0% unlocked 5%; 12.5 s ids=1 target 97% crosser 0% unlocked 0%; 11.5 s ids=3 target 82% crosser 6% unlocked 9%
+    crosser facing while overlapping the target: 48-132 deg, median 103; crosser within 60 deg of facing the camera in 25% of its visible frames
+    box vs truth (target, uncovered): mean dx +0.1 px, mean dy +5.9 px, height ratio 0.93, time offset +4 ms (image speed sd 37 px/s), sim time at start 3941 s, frames without truth 0
+run_20261206_161340: tool=pass worst(tool)=0.247 | Offboard 125 s, tracking 90.9% lost 4.5% holding 4.6% | strict worst |ex| 0.481 (11 rows > 0.4), scorer left out 97 tracking rows (max 0.48)
+    true target offset: inside 0.4 in 99.6% of Offboard rows, worst 0.49, outside for 0.6 s in all, longest stretch 0.6 s
+    latency arrival->command 251/341 ms; arrival->result 176/219 ms; 6.81 frames/s processed; frame period 140/211/max 273 ms; detector 149.8 ms
+    hides 4 (unseen s: 2.05, 1.96, 2.38, open); crossings 9 (4 in a back view, 0 open at end); crosser frames 7, longest on crosser 0.39 s (bridged 0.39 s)
+    backs: 11.7 s ids=1 target 96% crosser 0% unlocked 0%; 12.5 s ids=1 target 100% crosser 0% unlocked 0%; 11.4 s ids=1 target 96% crosser 0% unlocked 0%; 12.3 s ids=3 target 85% crosser 3% unlocked 8%
+    crosser facing while overlapping the target: 48-131 deg, median 113; crosser within 60 deg of facing the camera in 24% of its visible frames
+    box vs truth (target, uncovered): mean dx +0.0 px, mean dy +6.4 px, height ratio 0.93, time offset +10 ms (image speed sd 38 px/s), sim time at start 4093 s, frames without truth 0
+run_20261206_161618: tool=pass worst(tool)=0.236 | Offboard 125 s, tracking 88.8% lost 4.9% holding 6.3% | strict worst |ex| 0.487 (24 rows > 0.4), scorer left out 141 tracking rows (max 0.49)
+    true target offset: inside 0.4 in 99.0% of Offboard rows, worst 0.50, outside for 1.2 s in all, longest stretch 0.7 s
+    latency arrival->command 238/322 ms; arrival->result 169/213 ms; 7.26 frames/s processed; frame period 138/207/max 213 ms; detector 126.3 ms
+    hides 4 (unseen s: 2.70, 2.20, 2.72, 2.69); crossings 10 (3 in a back view, 0 open at end); crosser frames 10, longest on crosser 0.68 s (bridged 0.68 s)
+    backs: 12.5 s ids=1 target 96% crosser 0% unlocked 0%; 11.4 s ids=1 target 100% crosser 0% unlocked 0%; 12.6 s ids=1 target 96% crosser 0% unlocked 0%; 11.4 s ids=1 target 94% crosser 2% unlocked 0%
+    crosser facing while overlapping the target: 49-132 deg, median 107; crosser within 60 deg of facing the camera in 25% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.0 px, mean dy +5.5 px, height ratio 0.94, time offset +5 ms (image speed sd 40 px/s), sim time at start 4248 s, frames without truth 0
+run_20261206_161900: tool=pass worst(tool)=0.247 | Offboard 125 s, tracking 91.3% lost 4.9% holding 3.8% | strict worst |ex| 0.530 (16 rows > 0.4), scorer left out 115 tracking rows (max 0.53)
+    true target offset: inside 0.4 in 99.4% of Offboard rows, worst 0.54, outside for 0.8 s in all, longest stretch 0.8 s
+    latency arrival->command 245/337 ms; arrival->result 172/217 ms; 7.00 frames/s processed; frame period 139/208/max 210 ms; detector 132.4 ms
+    hides 4 (unseen s: 1.79, 2.08, 2.44, open); crossings 10 (3 in a back view, 0 open at end); crosser frames 4, longest on crosser 0.47 s (bridged 0.47 s)
+    backs: 11.3 s ids=1 target 97% crosser 0% unlocked 0%; 12.5 s ids=1 target 100% crosser 0% unlocked 0%; 11.4 s ids=1 target 98% crosser 0% unlocked 0%; 12.3 s ids=3 target 85% crosser 1% unlocked 8%
+    crosser facing while overlapping the target: 48-132 deg, median 108; crosser within 60 deg of facing the camera in 25% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.0 px, mean dy +6.3 px, height ratio 0.93, time offset +11 ms (image speed sd 41 px/s), sim time at start 4400 s, frames without truth 0
+run_20261206_162138: tool=pass worst(tool)=0.248 | Offboard 125 s, tracking 89.5% lost 5.2% holding 5.3% | strict worst |ex| 0.435 (9 rows > 0.4), scorer left out 144 tracking rows (max 0.44)
+    true target offset: inside 0.4 in 99.6% of Offboard rows, worst 0.44, outside for 0.5 s in all, longest stretch 0.4 s
+    latency arrival->command 238/322 ms; arrival->result 169/211 ms; 7.32 frames/s processed; frame period 138/207/max 211 ms; detector 126.1 ms
+    hides 4 (unseen s: 2.18, 2.01, 2.34, 2.59); crossings 10 (3 in a back view, 0 open at end); crosser frames 0, longest on crosser 0.00 s (bridged 0.00 s)
+    backs: 12.5 s ids=1 target 95% crosser 0% unlocked 0%; 11.4 s ids=1 target 100% crosser 0% unlocked 0%; 12.5 s ids=1 target 96% crosser 0% unlocked 0%; 11.4 s ids=1 target 97% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 47-132 deg, median 96; crosser within 60 deg of facing the camera in 25% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.1 px, mean dy +5.8 px, height ratio 0.94, time offset +9 ms (image speed sd 39 px/s), sim time at start 4555 s, frames without truth 0
+run_20261206_162419: tool=pass worst(tool)=0.247 | Offboard 125 s, tracking 89.7% lost 5.6% holding 4.7% | strict worst |ex| 0.451 (17 rows > 0.4), scorer left out 105 tracking rows (max 0.45)
+    true target offset: inside 0.4 in 99.5% of Offboard rows, worst 0.45, outside for 0.7 s in all, longest stretch 0.5 s
+    latency arrival->command 242/332 ms; arrival->result 171/216 ms; 7.09 frames/s processed; frame period 138/208/max 211 ms; detector 130.3 ms
+    hides 4 (unseen s: 1.92, 2.08, 2.56, open); crossings 10 (2 in a back view, 0 open at end); crosser frames 5, longest on crosser 0.50 s (bridged 0.50 s)
+    backs: 11.4 s ids=1 target 96% crosser 0% unlocked 0%; 12.5 s ids=1 target 100% crosser 0% unlocked 0%; 11.5 s ids=3 target 84% crosser 5% unlocked 11%; 12.4 s ids=1 target 93% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 48-133 deg, median 96; crosser within 60 deg of facing the camera in 28% of its visible frames
+    box vs truth (target, uncovered): mean dx +0.2 px, mean dy +6.0 px, height ratio 0.94, time offset +13 ms (image speed sd 37 px/s), sim time at start 4708 s, frames without truth 0
+SET: runs 10 (never in Offboard 0), tool passes 10; tool gaps <3 s 169/169; tool crossings kept 96/102; tool backs held 34/40
+     box hides 40: re-found < 3 s 36, never re-found before the log ended 4; unseen median 2.31 s, longest 2.82 s; truth-hidden time median 1.15 s, max 1.31 s
+     crossings 102, of which in a back view 36
+
+===== P6 regress colour b + extra (claimed 10/10)
+run_20261206_165909: tool=pass worst(tool)=0.250 | Offboard 125 s, tracking 89.8% lost 4.8% holding 5.4% | strict worst |ex| 0.410 (5 rows > 0.4), scorer left out 101 tracking rows (max 0.41)
+    true target offset: inside 0.4 in 99.9% of Offboard rows, worst 0.40, outside for 0.2 s in all, longest stretch 0.1 s
+    latency arrival->command 27/41 ms; arrival->result 9/11 ms; 30.00 frames/s processed; frame period 32/36/max 38 ms; detector 7.7 ms
+    hides 4 (unseen s: 2.43, 2.53, 1.97, 1.80); crossings 11 (4 in a back view, 0 open at end); crosser frames 9, longest on crosser 0.27 s (bridged 0.27 s)
+    backs: 12.1 s ids=1 target 98% crosser 0% unlocked 0%; 11.1 s ids=1 target 94% crosser 0% unlocked 0%; 12.1 s ids=1 target 96% crosser 0% unlocked 0%; 11.1 s ids=1 target 100% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 49-130 deg, median 92; crosser within 60 deg of facing the camera in 23% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.3 px, mean dy +5.9 px, height ratio 0.94, time offset +16 ms (image speed sd 36 px/s), sim time at start 6703 s, frames without truth 0
+run_20261206_170137: tool=pass worst(tool)=0.248 | Offboard 125 s, tracking 91.0% lost 4.6% holding 4.4% | strict worst |ex| 0.361 (0 rows > 0.4), scorer left out 103 tracking rows (max 0.36)
+    true target offset: inside 0.4 in 100.0% of Offboard rows, worst 0.36, outside for 0.0 s in all, longest stretch 0.0 s
+    latency arrival->command 30/39 ms; arrival->result 10/12 ms; 30.00 frames/s processed; frame period 32/36/max 42 ms; detector 8.1 ms
+    hides 4 (unseen s: 1.50, 2.50, 1.90, 1.80); crossings 10 (5 in a back view, 0 open at end); crosser frames 16, longest on crosser 0.50 s (bridged 0.50 s)
+    backs: 11.1 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 92% crosser 0% unlocked 0%; 11.1 s ids=1 target 97% crosser 0% unlocked 0%; 12.1 s ids=1 target 99% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 50-131 deg, median 87; crosser within 60 deg of facing the camera in 27% of its visible frames
+    box vs truth (target, uncovered): mean dx +0.1 px, mean dy +5.8 px, height ratio 0.94, time offset +17 ms (image speed sd 33 px/s), sim time at start 6862 s, frames without truth 0
+run_20261206_170422: tool=pass worst(tool)=0.246 | Offboard 125 s, tracking 89.3% lost 5.1% holding 5.6% | strict worst |ex| 0.413 (6 rows > 0.4), scorer left out 102 tracking rows (max 0.41)
+    true target offset: inside 0.4 in 99.8% of Offboard rows, worst 0.40, outside for 0.3 s in all, longest stretch 0.3 s
+    latency arrival->command 25/27 ms; arrival->result 10/12 ms; 30.00 frames/s processed; frame period 32/36/max 40 ms; detector 7.9 ms
+    hides 4 (unseen s: 2.47, 2.16, 2.27, 2.34); crossings 11 (5 in a back view, 0 open at end); crosser frames 0, longest on crosser 0.00 s (bridged 0.00 s)
+    backs: 12.1 s ids=1 target 96% crosser 0% unlocked 0%; 11.1 s ids=1 target 92% crosser 0% unlocked 0%; 12.1 s ids=1 target 96% crosser 0% unlocked 0%; 11.1 s ids=1 target 98% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 51-129 deg, median 82; crosser within 60 deg of facing the camera in 21% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.3 px, mean dy +5.7 px, height ratio 0.95, time offset +13 ms (image speed sd 38 px/s), sim time at start 7010 s, frames without truth 0
+run_20261206_170657: tool=pass worst(tool)=0.249 | Offboard 125 s, tracking 88.2% lost 6.0% holding 5.8% | strict worst |ex| 0.412 (9 rows > 0.4), scorer left out 96 tracking rows (max 0.41)
+    true target offset: inside 0.4 in 100.0% of Offboard rows, worst 0.40, outside for 0.0 s in all, longest stretch 0.0 s
+    latency arrival->command 31/35 ms; arrival->result 10/12 ms; 30.00 frames/s processed; frame period 32/36/max 38 ms; detector 8.1 ms
+    hides 4 (unseen s: 2.37, 2.47, 2.34, 2.00); crossings 11 (5 in a back view, 1 open at end); crosser frames 20, longest on crosser 0.30 s (bridged 0.30 s)
+    backs: 11.1 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 91% crosser 0% unlocked 0%; 11.1 s ids=3 target 93% crosser 3% unlocked 0%; 12.1 s ids=1 target 96% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 51-130 deg, median 88; crosser within 60 deg of facing the camera in 24% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.1 px, mean dy +5.9 px, height ratio 0.94, time offset +13 ms (image speed sd 37 px/s), sim time at start 7170 s, frames without truth 0
+run_20261206_170944: tool=pass worst(tool)=0.250 | Offboard 125 s, tracking 89.4% lost 5.5% holding 5.2% | strict worst |ex| 0.397 (0 rows > 0.4), scorer left out 121 tracking rows (max 0.40)
+    true target offset: inside 0.4 in 100.0% of Offboard rows, worst 0.40, outside for 0.0 s in all, longest stretch 0.0 s
+    latency arrival->command 15/33 ms; arrival->result 9/12 ms; 30.00 frames/s processed; frame period 32/36/max 37 ms; detector 8.0 ms
+    hides 4 (unseen s: 2.40, 2.56, 1.54, 1.90); crossings 10 (4 in a back view, 0 open at end); crosser frames 12, longest on crosser 0.37 s (bridged 0.37 s)
+    backs: 11.1 s ids=1 target 100% crosser 0% unlocked 0%; 12.1 s ids=1 target 97% crosser 0% unlocked 0%; 11.0 s ids=1 target 92% crosser 0% unlocked 0%; 12.1 s ids=1 target 96% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 49-131 deg, median 64; crosser within 60 deg of facing the camera in 28% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.2 px, mean dy +6.4 px, height ratio 0.94, time offset +0 ms (image speed sd 33 px/s), sim time at start 7300 s, frames without truth 0
+run_20261206_171200: tool=pass worst(tool)=0.248 | Offboard 125 s, tracking 90.0% lost 4.7% holding 5.2% | strict worst |ex| 0.411 (6 rows > 0.4), scorer left out 97 tracking rows (max 0.41)
+    true target offset: inside 0.4 in 100.0% of Offboard rows, worst 0.40, outside for 0.0 s in all, longest stretch 0.0 s
+    latency arrival->command 29/33 ms; arrival->result 9/11 ms; 30.00 frames/s processed; frame period 32/36/max 50 ms; detector 7.7 ms
+    hides 4 (unseen s: 2.37, 1.70, 2.00, 2.57); crossings 10 (5 in a back view, 0 open at end); crosser frames 14, longest on crosser 0.40 s (bridged 0.40 s)
+    backs: 9.1 s ids=1 target 95% crosser 0% unlocked 0% (cut); 12.1 s ids=1 target 100% crosser 0% unlocked 0%; 11.1 s ids=2 target 93% crosser 0% unlocked 0%; 12.1 s ids=2 target 88% crosser 4% unlocked 4%
+    crosser facing while overlapping the target: 50-131 deg, median 116; crosser within 60 deg of facing the camera in 21% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.0 px, mean dy +6.1 px, height ratio 0.94, time offset +9 ms (image speed sd 32 px/s), sim time at start 7430 s, frames without truth 0
+run_20261206_171415: tool=pass worst(tool)=0.248 | Offboard 125 s, tracking 89.9% lost 5.0% holding 5.1% | strict worst |ex| 0.394 (0 rows > 0.4), scorer left out 98 tracking rows (max 0.39)
+    true target offset: inside 0.4 in 100.0% of Offboard rows, worst 0.40, outside for 0.0 s in all, longest stretch 0.0 s
+    latency arrival->command 38/39 ms; arrival->result 9/11 ms; 30.00 frames/s processed; frame period 32/36/max 38 ms; detector 7.8 ms
+    hides 4 (unseen s: 2.40, 1.87, 2.00, 2.17); crossings 11 (3 in a back view, 0 open at end); crosser frames 27, longest on crosser 0.47 s (bridged 0.47 s)
+    backs: 12.1 s ids=1 target 96% crosser 0% unlocked 0%; 11.1 s ids=1 target 100% crosser 0% unlocked 0%; 12.1 s ids=1 target 97% crosser 0% unlocked 0%; 11.1 s ids=1 target 97% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 48-131 deg, median 62; crosser within 60 deg of facing the camera in 26% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.3 px, mean dy +5.9 px, height ratio 0.94, time offset +10 ms (image speed sd 30 px/s), sim time at start 7561 s, frames without truth 0
+run_20261206_171632: never in Offboard
+run_20261206_171708: tool=pass worst(tool)=0.249 | Offboard 125 s, tracking 89.6% lost 5.0% holding 5.4% | strict worst |ex| 0.421 (12 rows > 0.4), scorer left out 101 tracking rows (max 0.42)
+    true target offset: inside 0.4 in 99.6% of Offboard rows, worst 0.42, outside for 0.5 s in all, longest stretch 0.4 s
+    latency arrival->command 38/43 ms; arrival->result 9/11 ms; 30.00 frames/s processed; frame period 32/36/max 40 ms; detector 7.8 ms
+    hides 4 (unseen s: 1.86, 1.70, 2.44, 2.44); crossings 11 (3 in a back view, 0 open at end); crosser frames 17, longest on crosser 0.37 s (bridged 0.37 s)
+    backs: 11.1 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 100% crosser 0% unlocked 0%; 11.1 s ids=3 target 90% crosser 4% unlocked 6%; 12.1 s ids=1 target 96% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 48-131 deg, median 99; crosser within 60 deg of facing the camera in 26% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.1 px, mean dy +6.0 px, height ratio 0.94, time offset +12 ms (image speed sd 35 px/s), sim time at start 7725 s, frames without truth 0
+run_20261206_171923: tool=pass worst(tool)=0.248 | Offboard 125 s, tracking 90.5% lost 5.2% holding 4.3% | strict worst |ex| 0.375 (0 rows > 0.4), scorer left out 97 tracking rows (max 0.37)
+    true target offset: inside 0.4 in 100.0% of Offboard rows, worst 0.36, outside for 0.0 s in all, longest stretch 0.0 s
+    latency arrival->command 15/33 ms; arrival->result 9/11 ms; 30.00 frames/s processed; frame period 32/36/max 37 ms; detector 7.8 ms
+    hides 4 (unseen s: 1.90, 1.67, 1.93, 2.00); crossings 11 (4 in a back view, 0 open at end); crosser frames 11, longest on crosser 0.33 s (bridged 0.33 s)
+    backs: 11.1 s ids=1 target 92% crosser 0% unlocked 0%; 12.1 s ids=1 target 96% crosser 0% unlocked 0%; 11.1 s ids=1 target 100% crosser 0% unlocked 0%; 12.1 s ids=1 target 96% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 47-133 deg, median 99; crosser within 60 deg of facing the camera in 25% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.1 px, mean dy +6.2 px, height ratio 0.94, time offset +5 ms (image speed sd 29 px/s), sim time at start 7855 s, frames without truth 0
+run_20261206_172152: tool=pass worst(tool)=0.275 | Offboard 125 s, tracking 89.5% lost 4.7% holding 5.8% | strict worst |ex| 0.458 (16 rows > 0.4), scorer left out 101 tracking rows (max 0.46)
+    true target offset: inside 0.4 in 99.3% of Offboard rows, worst 0.45, outside for 0.9 s in all, longest stretch 0.9 s
+    latency arrival->command 21/39 ms; arrival->result 9/11 ms; 30.00 frames/s processed; frame period 32/36/max 37 ms; detector 7.8 ms
+    hides 5 (unseen s: 2.13, 2.56, 1.57, 1.83, 2.87); crossings 10 (4 in a back view, 0 open at end); crosser frames 27, longest on crosser 0.47 s (bridged 0.47 s)
+    backs: 12.1 s ids=1 target 91% crosser 0% unlocked 0%; 11.1 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 97% crosser 0% unlocked 0%; 11.1 s ids=2 target 98% crosser 0% unlocked 2%
+    crosser facing while overlapping the target: 49-130 deg, median 88; crosser within 60 deg of facing the camera in 25% of its visible frames
+    box vs truth (target, uncovered): mean dx -0.3 px, mean dy +5.8 px, height ratio 0.94, time offset +7 ms (image speed sd 33 px/s), sim time at start 8000 s, frames without truth 0
+SET: runs 11 (never in Offboard 1), tool passes 10; tool gaps <3 s 254/254; tool crossings kept 96/106; tool backs held 35/40
+     box hides 41: re-found < 3 s 41, never re-found before the log ended 0; unseen median 2.13 s, longest 2.87 s; truth-hidden time median 1.17 s, max 1.23 s
+     crossings 106, of which in a back view 42
+
+===== P6 regress truth (claimed 12/12)
+run_20261206_164954: tool=pass worst(tool)=0.258 | Offboard 125 s, tracking 90.2% lost 4.9% holding 4.9% | strict worst |ex| 0.453 (12 rows > 0.4), scorer left out 84 tracking rows (max 0.45)
+    true target offset: inside 0.4 in 99.3% of Offboard rows, worst 0.45, outside for 0.9 s in all, longest stretch 0.8 s
+    latency arrival->command 27/45 ms; arrival->result 9/11 ms; 30.00 frames/s processed; frame period 32/36/max 37 ms; detector 7.9 ms
+    hides 4 (unseen s: 2.94, 2.23, 1.60, 1.67); crossings 9 (4 in a back view, 0 open at end); crosser frames 11, longest on crosser 0.34 s (bridged 0.34 s)
+    backs: 11.1 s ids=1 target 100% crosser 0% unlocked 0%; 12.1 s ids=1 target 97% crosser 0% unlocked 0%; 11.1 s ids=1 target 92% crosser 0% unlocked 0%; 12.1 s ids=1 target 98% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 47-135 deg, median 94; crosser within 60 deg of facing the camera in 26% of its visible frames
+    box vs truth (target, uncovered): mean dx +0.3 px, mean dy +5.6 px, height ratio 0.93, time offset +22 ms (image speed sd 39 px/s), sim time at start 6183 s, frames without truth 0
+run_20261206_165235: tool=pass worst(tool)=0.260 | Offboard 125 s, tracking 90.8% lost 4.9% holding 4.4% | strict worst |ex| 0.495 (8 rows > 0.4), scorer left out 82 tracking rows (max 0.49)
+    true target offset: inside 0.4 in 99.6% of Offboard rows, worst 0.51, outside for 0.6 s in all, longest stretch 0.6 s
+    latency arrival->command 25/39 ms; arrival->result 9/11 ms; 30.00 frames/s processed; frame period 32/36/max 37 ms; detector 7.7 ms
+    hides 4 (unseen s: 1.96, 1.54, 2.06, 2.10); crossings 10 (4 in a back view, 0 open at end); crosser frames 2, longest on crosser 0.03 s (bridged 0.03 s)
+    backs: 12.1 s ids=1 target 100% crosser 0% unlocked 0%; 11.1 s ids=1 target 96% crosser 0% unlocked 0%; 12.1 s ids=1 target 92% crosser 1% unlocked 0%; 11.1 s ids=1 target 97% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 44-135 deg, median 82; crosser within 60 deg of facing the camera in 23% of its visible frames
+    box vs truth (target, uncovered): mean dx +0.2 px, mean dy +5.8 px, height ratio 0.94, time offset +15 ms (image speed sd 38 px/s), sim time at start 6335 s, frames without truth 0
+run_20261206_165514: tool=pass worst(tool)=0.247 | Offboard 125 s, tracking 90.9% lost 4.7% holding 4.4% | strict worst |ex| 0.373 (0 rows > 0.4), scorer left out 112 tracking rows (max 0.37)
+    true target offset: inside 0.4 in 100.0% of Offboard rows, worst 0.38, outside for 0.0 s in all, longest stretch 0.0 s
+    latency arrival->command 27/41 ms; arrival->result 9/11 ms; 30.00 frames/s processed; frame period 32/36/max 39 ms; detector 8.0 ms
+    hides 4 (unseen s: 1.90, 2.14, 1.66, 1.97); crossings 11 (4 in a back view, 0 open at end); crosser frames 7, longest on crosser 0.20 s (bridged 0.20 s)
+    backs: 11.1 s ids=1 target 100% crosser 0% unlocked 0%; 12.1 s ids=1 target 97% crosser 0% unlocked 0%; 11.1 s ids=1 target 97% crosser 0% unlocked 0%; 12.1 s ids=1 target 95% crosser 0% unlocked 0%
+    crosser facing while overlapping the target: 46-135 deg, median 101; crosser within 60 deg of facing the camera in 24% of its visible frames
+    box vs truth (target, uncovered): mean dx +0.3 px, mean dy +5.8 px, height ratio 0.94, time offset +20 ms (image speed sd 38 px/s), sim time at start 6491 s, frames without truth 0
+SET: runs 3 (never in Offboard 0), tool passes 3; tool gaps <3 s 93/93; tool crossings kept 29/30; tool backs held 12/12
+     box hides 12: re-found < 3 s 12, never re-found before the log ended 0; unseen median 1.97 s, longest 2.94 s; truth-hidden time median 1.24 s, max 1.30 s
+     crossings 30, of which in a back view 12

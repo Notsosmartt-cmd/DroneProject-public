@@ -19,6 +19,11 @@
 #include "safety/state_machine.hpp"
 #include "target/sweep_source.hpp"
 #include "target/udp_source.hpp"
+#include "vision/frame_wire.hpp"
+#include "vision/identity_rules.hpp"
+#include "vision/lock.hpp"
+#include "vision/tracker.hpp"
+#include "vision/truth_source.hpp"
 
 namespace {
 int g_failures = 0;
@@ -374,6 +379,379 @@ TEST(udp_source_receives_and_goes_stale)
     CHECK(src.latest(10.1).seen);
     CHECK(src.latest(10.1).error_x > 0.8);                  // the newest line wins
     CHECK(!src.latest(10.31).seen);                         // older than 0.3 s: not seen
+}
+
+// ---- Phase 6: truth stream, tracker, identity rules, lock and remember ----
+
+TEST(truth_line_parsing)
+{
+    auto f = parse_truth_line("F 12.500 target_blue 1 100.0 200.0 140.0 320.0 35 8.20 1 0.10");
+    CHECK(f.has_value());
+    CHECK(f && f->name == "target_blue" && f->visible && f->is_target);
+    CHECK(f && std::fabs(f->box.h() - 120.0) < 1e-9 && std::fabs(f->facing_deg - 35.0) < 1e-9);
+    CHECK(!parse_truth_line("F 12.5 target_blue 1 100 200").has_value());
+    CHECK(!parse_truth_line("12.5 1 640 480 100").has_value());  // the phase 5 line is not a figure line
+}
+
+TEST(truth_source_picks_nearest_time)
+{
+    TruthSource ts(0);
+    for (double t : {1.000, 1.033, 1.066}) {
+        TruthFigure f;
+        f.t = t;
+        f.name = "a";
+        ts.add({f});
+    }
+    const auto near = ts.at(1.040);
+    CHECK(near.size() == 1 && std::fabs(near[0].t - 1.033) < 1e-9);
+    CHECK(ts.at(5.0).empty());  // nothing within 0.1 s
+}
+
+namespace {
+Detection det(double cx, double cy, double h, double score = 0.9)
+{
+    Detection d;
+    d.box = Box::from_centre(cx, cy, 0.4 * h, h);
+    d.score = score;
+    return d;
+}
+} // namespace
+
+TEST(tracker_follows_a_moving_person)
+{
+    Tracker tk;
+    for (int i = 0; i < 60; ++i) {
+        tk.update({det(200 + 6.0 * i, 400, 150)}, i / 30.0);
+    }
+    CHECK(tk.tracks().size() == 1);
+    CHECK(tk.tracks()[0].id == 1 && tk.tracks()[0].matched);
+    CHECK(std::fabs(tk.tracks()[0].kx.v - 180.0) < 20.0);  // learnt about 180 px/s
+}
+
+TEST(tracker_regains_a_hidden_person_then_forgets_after_keep_lost)
+{
+    TrackerParams p;
+    p.keep_lost_s = 3.0;
+    Tracker tk(p);
+    int f = 0;
+    for (; f < 45; ++f) {
+        tk.update({det(300 + 3.0 * f, 400, 150)}, f / 30.0);
+    }
+    for (; f < 45 + 60; ++f) {  // hidden 2 s
+        tk.update({}, f / 30.0);
+    }
+    CHECK(tk.tracks().size() == 1 && tk.tracks()[0].lost);
+    tk.update({det(300 + 3.0 * f, 400, 150)}, f / 30.0);  // reappears where it was heading
+    CHECK(tk.tracks().size() == 1 && tk.tracks()[0].id == 1 && !tk.tracks()[0].lost);
+    ++f;
+    for (int k = 0; k < 100; ++k, ++f) {  // hidden 3.3 s: longer than keep_lost_s
+        tk.update({}, f / 30.0);
+    }
+    CHECK(tk.tracks().empty());
+    tk.update({det(300 + 3.0 * f, 400, 150)}, f / 30.0);
+    CHECK(tk.tracks().size() == 1 && tk.tracks()[0].id == 2);  // a fresh track: it must earn its evidence again
+}
+
+TEST(tracker_keeps_identities_through_a_crossing)
+{
+    // Far person walks right; a nearer, taller person walks left in front and hides them for 0.4 s.
+    Tracker tk;
+    int far_id = -1, near_id = -1;
+    for (int f = 0; f < 90; ++f) {
+        const double t = f / 30.0;
+        const double far_x = 300 + 4.0 * f, near_x = 900 - 5.0 * f;
+        std::vector<Detection> d{det(near_x, 450, 260)};
+        const bool hidden = std::fabs(far_x - near_x) < 60;
+        if (!hidden) {
+            d.push_back(det(far_x, 400, 140));
+        }
+        tk.update(d, t);
+        if (f == 5) {
+            for (const auto& tr : tk.tracks()) {
+                (tr.last_box.h() > 200 ? near_id : far_id) = tr.id;
+            }
+        }
+    }
+    CHECK(far_id > 0 && near_id > 0 && far_id != near_id);
+    for (const auto& tr : tk.tracks()) {
+        if (tr.id == far_id) {
+            CHECK(tr.last_box.h() < 200 && tr.matched);
+        }
+        if (tr.id == near_id) {
+            CHECK(tr.last_box.h() > 200 && tr.matched);
+        }
+    }
+    CHECK(tk.tracks().size() == 2);
+}
+
+TEST(tracker_second_pass_uses_weak_boxes_but_never_starts_from_them)
+{
+    Tracker tk;
+    tk.update({det(400, 400, 150)}, 0.0);
+    tk.update({det(402, 400, 150, 0.3)}, 1 / 30.0);  // weak box on the live track
+    CHECK(tk.tracks().size() == 1 && tk.tracks()[0].matched);
+    tk.update({det(402, 400, 150, 0.3), det(900, 400, 150, 0.3)}, 2 / 30.0);
+    CHECK(tk.tracks().size() == 1);  // the weak box elsewhere starts nothing
+}
+
+TEST(tracker_weak_box_takes_back_a_recently_lost_track)
+{
+    Tracker tk;
+    int f = 0;
+    for (; f < 30; ++f) {
+        tk.update({det(500, 400, 150)}, f / 30.0);  // standing still
+    }
+    for (int k = 0; k < 15; ++k, ++f) {
+        tk.update({}, f / 30.0);  // half a second unseen
+    }
+    Detection narrow;  // half of them visible beside a box: a narrow, weak box
+    narrow.box = Box{485, 325, 515, 475};
+    narrow.score = 0.3;
+    tk.update({narrow}, f / 30.0);
+    CHECK(tk.tracks().size() == 1 && tk.tracks()[0].id == 1 && tk.tracks()[0].matched);
+}
+
+TEST(frame_header_roundtrip_and_validation)
+{
+    const auto h = pack_frame_header(1280, 960, 7, 123.456);
+    auto p = parse_frame_header(h.data());
+    CHECK(p.has_value());
+    CHECK(p && p->width == 1280 && p->height == 960 && p->seq == 7);
+    CHECK(p && std::fabs(p->stamp_s - 123.456) < 1e-12);
+    CHECK(p && p->payload == 1280u * 960u * 3u / 2u);
+    auto bad = h;
+    bad[0] = 'X';
+    CHECK(!parse_frame_header(bad.data()).has_value());               // wrong magic
+    CHECK(!parse_frame_header(pack_frame_header(1281, 960, 0, 0).data()).has_value());   // odd width
+    CHECK(!parse_frame_header(pack_frame_header(1280, 0, 0, 0).data()).has_value());     // no height
+    CHECK(!parse_frame_header(pack_frame_header(100000, 960, 0, 0).data()).has_value()); // absurdly large
+    auto wrong_len = h;
+    wrong_len[24] ^= 1;  // payload no longer width * height * 3 / 2
+    CHECK(!parse_frame_header(wrong_len.data()).has_value());
+}
+
+TEST(truth_identity_follows_the_label_rule)
+{
+    TruthIdParams p;
+    TruthFigure f;
+    f.is_target = true;
+    f.facing_deg = 20;
+    IdScores s = truth_identity(f, p);
+    CHECK(s.valid && s.p_target > 0.8);
+    f.facing_deg = 90;  // side on: a sleeve shows
+    s = truth_identity(f, p);
+    CHECK(s.p_target > s.p_not && s.p_target < 0.8);
+    f.facing_deg = 170;  // back: can't tell
+    s = truth_identity(f, p);
+    CHECK(s.p_cant > 0.8);
+    f.is_target = false;
+    f.facing_deg = 10;
+    s = truth_identity(f, p);
+    CHECK(s.p_not > 0.8);
+}
+
+TEST(colour_identity_is_weak_for_a_match_and_strong_against)
+{
+    ColourIdParams p;
+    ColourStats st;
+    st.pixels = 400;
+    st.saturated = 0.8;
+    st.matching = 0.7;
+    const double for_match = LockManager::frame_evidence(colour_identity(st, p), 3.0);
+    st.matching = 0.02;
+    const double for_other = LockManager::frame_evidence(colour_identity(st, p), 3.0);
+    CHECK(for_match > 0.3 && for_match < 1.0);
+    CHECK(for_other < -1.0);
+    st.pixels = 10;
+    CHECK(colour_identity(st, p).p_cant >= 0.8);
+}
+
+TEST(lock_evidence_per_frame)
+{
+    IdScores s;
+    s.valid = true;
+    s.p_target = 0.90, s.p_not = 0.05, s.p_cant = 0.05;
+    CHECK(std::fabs(LockManager::frame_evidence(s, 3.0) - 0.95 * std::log(18.0)) < 1e-9);
+    s.p_target = 0.999, s.p_not = 0.0005, s.p_cant = 0.0005;
+    CHECK(std::fabs(LockManager::frame_evidence(s, 3.0) - 0.9995 * 3.0) < 1e-9);  // clipped
+    s.p_target = 0.05, s.p_not = 0.05, s.p_cant = 0.90;
+    CHECK(std::fabs(LockManager::frame_evidence(s, 3.0)) < 1e-9);  // can't tell adds nothing
+}
+
+namespace {
+IdScores ids(double t, double n, double c)
+{
+    IdScores s;
+    s.p_target = t;
+    s.p_not = n;
+    s.p_cant = c;
+    s.valid = true;
+    return s;
+}
+} // namespace
+
+TEST(lock_on_needs_a_clear_leader)
+{
+    LockManager lm;
+    for (int i = 0; i < 3; ++i) {
+        lm.add_evidence(1, ids(0.9, 0.05, 0.05), i / 30.0);
+        lm.add_evidence(2, ids(0.9, 0.05, 0.05), i / 30.0);
+        lm.decide({1, 2}, i / 30.0);
+    }
+    CHECK(!lm.locked());  // two candidates above +2: keep looking
+    for (int i = 3; i < 6; ++i) {
+        lm.add_evidence(1, ids(0.9, 0.05, 0.05), i / 30.0);
+        lm.add_evidence(2, ids(0.05, 0.9, 0.05), i / 30.0);
+        lm.decide({1, 2}, i / 30.0);
+    }
+    CHECK(lm.locked() && lm.locked_id() == 1);
+    CHECK(lm.take_event() == "lock 1");
+}
+
+TEST(lock_holds_through_a_long_back_view_and_drops_on_clear_not_target)
+{
+    LockManager lm;
+    double t = 0;
+    for (int i = 0; i < 3; ++i, t += 1 / 30.0) {
+        lm.add_evidence(1, ids(0.9, 0.05, 0.05), t);
+        lm.decide({1}, t);
+    }
+    CHECK(lm.locked());
+    for (int i = 0; i < 30 * 30; ++i, t += 1 / 30.0) {  // 30 s of plain back
+        lm.add_evidence(1, ids(0.05, 0.05, 0.90), t);
+        lm.decide({1}, t);
+    }
+    CHECK(lm.locked() && lm.evidence(1) > 0.0);  // faded toward neutral, still locked
+    int frames = 0;
+    while (lm.locked() && frames < 100) {
+        lm.add_evidence(1, ids(0.05, 0.9, 0.05), t);
+        lm.decide({1}, t);
+        t += 1 / 30.0;
+        ++frames;
+    }
+    CHECK(!lm.locked() && frames <= 4);  // a few clear "not target" frames drop it
+}
+
+TEST(evidence_is_capped_so_a_wrong_lock_drops_fast)
+{
+    LockManager lm;
+    double t = 0;
+    for (int i = 0; i < 300; ++i, t += 1 / 30.0) {  // 10 s of clear "target" at 30 fps
+        lm.add_evidence(1, ids(0.9, 0.05, 0.05), t);
+        lm.decide({1}, t);
+    }
+    CHECK(lm.evidence(1) <= 8.0 + 1e-9);
+    int frames = 0;
+    while (lm.locked() && frames < 100) {  // the track has picked up someone else
+        lm.add_evidence(1, ids(0.10, 0.75, 0.15), t);  // colour's "not target"
+        lm.decide({1}, t);
+        t += 1 / 30.0;
+        ++frames;
+    }
+    CHECK(!lm.locked() && frames <= 7);  // about a quarter of a second at 30 fps
+}
+
+TEST(tracker_size_is_not_extrapolated_after_a_partial_box)
+{
+    Tracker tk;
+    int f = 0;
+    for (; f < 30; ++f) {
+        tk.update({det(600, 500, 120)}, f / 30.0);
+    }
+    Detection half = det(600, 530, 60);  // only the lower half detected once
+    tk.update({half}, f / 30.0);
+    ++f;
+    for (int k = 0; k < 15; ++k, ++f) {  // then nothing for half a second
+        tk.update({}, f / 30.0);
+    }
+    // The half-height box is too unlike the track to match (it starts a short-lived track of its own); the person's
+    // track keeps its size instead of shrinking toward nothing.
+    const Track* one = tk.find(1);
+    CHECK(one && one->predicted().h() > 100.0);
+    tk.update({det(600, 500, 120)}, f / 30.0);  // the whole person again
+    one = tk.find(1);
+    CHECK(one && one->matched);
+}
+
+TEST(evidence_drop_time_is_similar_at_the_pi_frame_rate)
+{
+    // A wrong lock (colour's "not target" answers): about a quarter of a second at 30 fps, and not four times that at 7.7 fps.
+    auto drop_time = [](double fps) {
+        LockManager lm;
+        double t = 0;
+        for (int i = 0; i < 100; ++i, t += 1 / fps) {
+            lm.add_evidence(1, ids(0.9, 0.05, 0.05), t);
+            lm.decide({1}, t);
+        }
+        const double t0 = t;
+        for (int i = 0; i < 200 && lm.locked(); ++i, t += 1 / fps) {
+            lm.add_evidence(1, ids(0.10, 0.75, 0.15), t);
+            lm.decide({1}, t);
+        }
+        return t - t0;
+    };
+    const double at30 = drop_time(30.0), at8 = drop_time(7.7);
+    CHECK(at30 < 0.35);
+    CHECK(at8 < 0.6);  // about 0.42 s: three or four frames, the weight 2 per frame
+}
+
+TEST(lock_passes_to_a_new_track_when_the_locked_track_is_empty)
+{
+    LockManager lm;
+    double t = 0;
+    for (int i = 0; i < 4; ++i, t += 1 / 30.0) {
+        lm.add_evidence(1, ids(0.9, 0.05, 0.05), t);
+        lm.decide({1}, t, nullptr);
+    }
+    CHECK(lm.locked() && lm.locked_id() == 1);
+    lm.take_event();
+    // Track 1 loses its box; the same person returns as track 2, with the target's colour.
+    lm.add_evidence(2, ids(0.9, 0.05, 0.05), t);
+    std::vector<int> matched{2};
+    lm.decide({1, 2}, t, &matched);
+    CHECK(lm.locked_id() == 1);  // one clear frame is not enough (+2.7, the score needed is +4)
+    t += 1 / 30.0;
+    lm.add_evidence(2, ids(0.9, 0.05, 0.05), t);
+    lm.decide({1, 2}, t, &matched);
+    CHECK(lm.locked_id() == 2);  // two are, as for a first lock-on
+    CHECK(lm.take_event() == "lock 2 (replaces empty 1)");
+}
+
+TEST(lock_is_not_taken_while_the_locked_track_has_a_box_or_by_a_stranger)
+{
+    LockManager lm;
+    double t = 0;
+    for (int i = 0; i < 4; ++i, t += 1 / 30.0) {
+        lm.add_evidence(1, ids(0.9, 0.05, 0.05), t);
+        lm.decide({1}, t, nullptr);
+    }
+    for (int i = 0; i < 20; ++i, t += 1 / 30.0) {  // track 2 looks like the target, but track 1 still has its box
+        lm.add_evidence(1, ids(0.05, 0.05, 0.90), t);
+        lm.add_evidence(2, ids(0.9, 0.05, 0.05), t);
+        std::vector<int> matched{1, 2};
+        lm.decide({1, 2}, t, &matched);
+    }
+    CHECK(lm.locked_id() == 1);
+    for (int i = 0; i < 20; ++i, t += 1 / 30.0) {  // track 1 empty; track 3 is another person (colour says not target)
+        lm.add_evidence(3, ids(0.10, 0.75, 0.15), t);
+        std::vector<int> matched{3};
+        lm.decide({1, 3}, t, &matched);
+    }
+    CHECK(lm.locked_id() == 1);
+}
+
+TEST(lock_drops_when_the_tracker_removes_the_track)
+{
+    LockManager lm;
+    for (int i = 0; i < 3; ++i) {
+        lm.add_evidence(7, ids(0.9, 0.05, 0.05), i / 30.0);
+        lm.decide({7}, i / 30.0);
+    }
+    lm.take_event();
+    lm.tracks_removed({7}, 1.0);
+    CHECK(!lm.locked());
+    CHECK(lm.take_event() == "drop 7 track lost");
+    CHECK(lm.evidence(7) == 0.0);
 }
 
 int main()

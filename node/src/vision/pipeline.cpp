@@ -1,0 +1,396 @@
+#include "vision/pipeline.hpp"
+
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <sstream>
+
+#include <opencv2/videoio.hpp>
+
+#include "vision/detector.hpp"  // torso_colour() needs only OpenCV; the NCNN classes are built with HAVE_NCNN
+
+namespace {
+std::vector<std::pair<double, double>> parse_windows(const std::string& spec)
+{
+    std::vector<std::pair<double, double>> out;
+    std::stringstream ss(spec);
+    std::string item;
+    while (std::getline(ss, item, ',')) {
+        const auto c = item.find(':');
+        if (c == std::string::npos) {
+            continue;
+        }
+        out.emplace_back(std::stod(item.substr(0, c)), std::stod(item.substr(c + 1)));
+    }
+    return out;
+}
+
+std::vector<std::string> split(const std::string& s, char sep)
+{
+    std::vector<std::string> out;
+    std::stringstream ss(s);
+    std::string item;
+    while (std::getline(ss, item, sep)) {
+        if (!item.empty()) {
+            out.push_back(item);
+        }
+    }
+    return out;
+}
+} // namespace
+
+VisionPipeline::VisionPipeline() = default;
+
+VisionPipeline::~VisionPipeline()
+{
+    stop();
+}
+
+std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::string& node_log_path, double lost_stop_s)
+{
+    now_ = now;
+    img_w_ = cfg.num("image_width", img_w_);
+    img_h_ = cfg.num("image_height", img_h_);
+    box_frac_ = cfg.num("box_height_target", box_frac_);
+
+    // Frames
+    const std::string fs = cfg.str("frame_source", "gazebo");
+    if (fs == "gazebo") {
+        const std::string world = cfg.str("world", "shirt_lawn");
+        const std::string topic = cfg.str("camera_topic", "/world/" + world +
+                                                              "/model/x500_mono_cam_0/link/camera_link/sensor/camera/image");
+        source_ = make_gazebo_source(topic, now);
+        if (!source_) {
+            return "this build has no Gazebo transport library (frame_source = gazebo)";
+        }
+    } else if (fs == "network") {
+        source_ = std::make_unique<NetworkFrameSource>(static_cast<int>(cfg.num("frame_port", 15560)), now);
+    } else if (fs == "video") {
+        auto v = std::make_unique<VideoFrameSource>(cfg.str("video_path", ""), now, cfg.flag("video_realtime", true));
+        video_ = cfg.flag("video_realtime", true) ? nullptr : v.get();
+        source_ = std::move(v);
+    } else {
+        return "unknown frame_source " + fs + " (gazebo | network | video)";
+    }
+
+    // Truth (simulation)
+    const int truth_port = static_cast<int>(cfg.num("truth_port", 15551));
+    if (truth_port > 0) {
+        truth_ = std::make_unique<TruthSource>(truth_port, 5.0, cfg.str("truth_bind", "127.0.0.1"));
+        if (!truth_->open()) {
+            return "cannot open the truth port " + std::to_string(truth_port);
+        }
+    }
+
+    // Detector
+    detector_kind_ = cfg.str("detector", "yolo");
+    min_score_ = cfg.num("detector_min_score", min_score_);
+    if (detector_kind_ == "yolo") {
+#ifdef HAVE_NCNN
+        detector_ = std::make_unique<YoloDetector>();
+        const std::string model = cfg.str("detector_model", "");
+        if (!detector_->load(model, static_cast<int>(cfg.num("detector_size", 320)),
+                             static_cast<int>(cfg.num("detector_threads", 4)))) {
+            return "cannot load the detector from " + model;
+        }
+#else
+        return "this build has no NCNN (detector = yolo); use detector = truth";
+#endif
+    } else if (detector_kind_ == "truth") {
+        if (!truth_) {
+            return "detector = truth needs truth_port";
+        }
+        det_noise_px_ = cfg.num("truth_det_noise_px", 0.0);
+        det_miss_ = cfg.num("truth_det_miss", 0.0);
+    } else {
+        return "unknown detector " + detector_kind_ + " (yolo | truth)";
+    }
+
+    // Identity check
+    identity_ = cfg.str("identity", "colour");
+    if (identity_ == "truth") {
+        if (!truth_) {
+            return "identity = truth needs truth_port";
+        }
+        truth_id_.front_deg = cfg.num("id_front_deg", truth_id_.front_deg);
+        truth_id_.back_deg = cfg.num("id_back_deg", truth_id_.back_deg);
+        truth_id_.flip_prob = cfg.num("id_flip_prob", 0.0);
+        truth_id_.miss_prob = cfg.num("id_miss_prob", 0.0);
+    } else if (identity_ == "colour") {
+        hue_deg_ = cfg.num("colour_hue_deg", hue_deg_);
+        hue_tol_deg_ = cfg.num("colour_hue_tol_deg", hue_tol_deg_);
+    } else if (identity_ == "classifier") {
+#ifdef HAVE_NCNN
+        classifier_ = std::make_unique<ShirtClassifier>();
+        const std::string model = cfg.str("classifier_model", "");
+        if (!classifier_->load(model, static_cast<int>(cfg.num("classifier_size", 128)),
+                               static_cast<int>(cfg.num("classifier_threads", 2)),
+                               split(cfg.str("classifier_classes", "cant_tell,not_target,target"), ','))) {
+            return "cannot load the classifier from " + model;
+        }
+#else
+        return "this build has no NCNN (identity = classifier)";
+#endif
+    } else {
+        return "unknown identity " + identity_ + " (truth | colour | classifier)";
+    }
+
+    TrackerParams tp;
+    tp.keep_lost_s = lost_stop_s;
+    tp.high_score = cfg.num("tracker_high_score", tp.high_score);
+    tp.low_score = cfg.num("tracker_low_score", tp.low_score);
+    tp.new_track_score = cfg.num("tracker_new_score", tp.new_track_score);
+    tp.frame_rate_hz = cfg.num("camera_hz", 30.0);
+    tracker_ = Tracker(tp);
+    LockParams lp;
+    lp.lock_on = cfg.num("lock_on", lp.lock_on);
+    lp.rival_max = cfg.num("lock_rival_max", lp.rival_max);
+    lp.drop_at = cfg.num("lock_drop_at", lp.drop_at);
+    lp.half_life_s = cfg.num("evidence_half_life_s", lp.half_life_s);
+    lp.cap = cfg.num("evidence_cap", lp.cap);
+    lp.ref_rate_hz = cfg.num("evidence_ref_hz", lp.ref_rate_hz);
+    lp.max_weight = cfg.num("evidence_max_weight", lp.max_weight);
+    lock_ = LockManager(lp);
+
+    min_period_s_ = cfg.num("vision_min_period_s", 0.0);
+    extra_delay_s_ = cfg.num("vision_extra_delay_s", 0.0);
+    max_age_s_ = cfg.num("vision_max_age_s", max_age_s_);
+    blind_ = parse_windows(cfg.str("blind", ""));
+    record_path_ = cfg.str("record_video", "");
+
+    std::string log_path = node_log_path;
+    const auto dot = log_path.rfind(".csv");
+    log_path = (dot == std::string::npos ? log_path : log_path.substr(0, dot)) + "_vision.csv";
+    log_.open(log_path);
+    if (!log_) {
+        return "cannot open " + log_path;
+    }
+    log_.setf(std::ios::fixed);
+    log_.precision(3);
+    log_ << "t_s,seq,stamp_s,rx_s,done_s,detect_ms,identity_ms,n_det,locked_id,locked_seen,evidence,event,rec_index,"
+            "tracks,truth\n";
+
+    if (!source_->start()) {
+        return "cannot start " + source_->describe();
+    }
+    std::ostringstream d;
+    d << source_->describe() << "; detector " << detector_kind_
+      << (detector_kind_ == "yolo" ? " " + cfg.str("detector_model", "") + " at " + cfg.str("detector_size", "320") : "")
+      << "; identity " << identity_ << "; log " << log_path;
+    if (min_period_s_ > 0 || extra_delay_s_ > 0) {
+        d << "; Pi speed: at most one frame per " << min_period_s_ << " s, " << extra_delay_s_ << " s extra delay";
+    }
+    describe_ = d.str();
+    return "";
+}
+
+void VisionPipeline::start()
+{
+    th_ = std::thread([this] { run(); });
+}
+
+void VisionPipeline::stop()
+{
+    stop_ = true;
+    if (th_.joinable()) {
+        th_.join();
+    }
+    if (writer_) {
+        writer_->release();
+    }
+}
+
+VisionOut VisionPipeline::latest(double now) const
+{
+    std::lock_guard<std::mutex> lk(m_);
+    VisionOut o = out_;
+    if (o.capture_s < 0 || now - o.capture_s > max_age_s_ + extra_delay_s_) {
+        o.s.seen = false;
+    }
+    return o;
+}
+
+std::vector<Detection> VisionPipeline::truth_detections(const std::vector<TruthFigure>& figs)
+{
+    std::vector<Detection> out;
+    std::normal_distribution<double> noise(0.0, det_noise_px_ > 0 ? det_noise_px_ : 1.0);
+    std::uniform_real_distribution<double> u(0.0, 1.0);
+    for (const auto& f : figs) {
+        if (!f.visible || f.covered > 0.6 || f.box.h() < 8) {
+            continue;
+        }
+        if (det_miss_ > 0 && u(rng_) < det_miss_) {
+            continue;
+        }
+        Detection d;
+        d.box = f.box;
+        if (det_noise_px_ > 0) {
+            const double dx = noise(rng_), dy = noise(rng_);
+            d.box.x1 += dx;
+            d.box.x2 += dx;
+            d.box.y1 += dy;
+            d.box.y2 += dy;
+        }
+        d.score = 0.9;
+        out.push_back(d);
+    }
+    return out;
+}
+
+IdScores VisionPipeline::identify(const cv::Mat& bgr, const Track& tr, const std::vector<TruthFigure>& figs)
+{
+    if (identity_ == "truth") {
+        const TruthFigure* f = match_figure(figs, tr.last_box, 0.3);
+        return f ? truth_identity(*f, truth_id_, &rng_) : IdScores{};
+    }
+    if (identity_ == "colour") {
+        return colour_identity(torso_colour(bgr, tr.last_box, hue_deg_, hue_tol_deg_), colour_id_);
+    }
+#ifdef HAVE_NCNN
+    if (classifier_) {
+        return classifier_->classify(bgr, tr.last_box);
+    }
+#endif
+    return IdScores{};
+}
+
+void VisionPipeline::run()
+{
+    long last_seq = -1;
+    double last_processed_rx = -1e9;
+    char num[64];
+    while (!stop_) {
+        Frame f;
+        if (!source_->latest(f, last_seq)) {
+            if (source_->finished()) {
+                break;
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(2));
+            continue;
+        }
+        last_seq = f.seq;
+        if (video_) {
+            video_->taken(f.seq);
+        }
+        if (min_period_s_ > 0 && f.rx_s - last_processed_rx < min_period_s_) {
+            continue;  // emulate a slower computer: this frame is never processed
+        }
+        last_processed_rx = f.rx_s;
+
+        std::vector<TruthFigure> figs;
+        if (truth_) {
+            truth_->poll();
+            figs = truth_->at(f.stamp_s);
+        }
+        const double t_track0 = track_t0_;
+        bool blind = false;
+        for (const auto& [a, len] : blind_) {
+            if (t_track0 >= 0 && f.rx_s - t_track0 >= a && f.rx_s - t_track0 < a + len) {
+                blind = true;
+            }
+        }
+
+        const auto t0 = std::chrono::steady_clock::now();
+        std::vector<Detection> dets;
+        if (!blind) {
+            if (detector_kind_ == "truth") {
+                dets = truth_detections(figs);
+            }
+#ifdef HAVE_NCNN
+            else if (detector_) {
+                dets = detector_->detect(f.bgr, min_score_);
+            }
+#endif
+        }
+        const auto t1 = std::chrono::steady_clock::now();
+        const auto& tracks = tracker_.update(dets, f.stamp_s);
+        lock_.tracks_removed(tracker_.removed(), f.stamp_s);
+        std::vector<int> alive, matched_ids;
+        std::ostringstream tr_log;
+        for (const auto& tr : tracks) {
+            alive.push_back(tr.id);
+            if (tr.matched) {
+                matched_ids.push_back(tr.id);
+            }
+            IdScores s;
+            if (tr.matched) {
+                s = identify(f.bgr, tr, figs);
+                lock_.add_evidence(tr.id, s, f.stamp_s);
+            }
+            const Box b = tr.matched ? tr.last_box : tr.predicted();
+            std::snprintf(num, sizeof(num), "%d:%.0f:%.0f:%.0f:%.0f:%d:%.2f:", tr.id, b.cx(), b.cy(), b.w(), b.h(),
+                          tr.matched ? 1 : 0, lock_.evidence(tr.id));
+            tr_log << (tr_log.tellp() > 0 ? "|" : "") << num;
+            if (s.valid) {
+                std::snprintf(num, sizeof(num), "%.2f:%.2f:%.2f", s.p_target, s.p_not, s.p_cant);
+                tr_log << num;
+            } else {
+                tr_log << "::";
+            }
+        }
+        lock_.decide(alive, f.stamp_s, &matched_ids);
+        const auto t2 = std::chrono::steady_clock::now();
+
+        VisionOut o;
+        o.seq = f.seq;
+        o.capture_s = f.rx_s;
+        o.locked = lock_.locked();
+        if (o.locked) {
+            const Track* tr = tracker_.find(lock_.locked_id());
+            if (tr) {
+                o.track_id = tr->id;
+                o.evidence = lock_.evidence(tr->id);
+                if (tr->matched) {
+                    o.box = tr->last_box;
+                    o.confidence = tr->score;
+                    o.s.seen = true;
+                    o.s.error_x = (o.box.cx() - img_w_ / 2.0) / (img_w_ / 2.0);
+                    const double want = box_frac_ * img_h_;
+                    o.s.error_h = (want - o.box.h()) / want;
+                }
+            }
+        }
+        if (const TruthFigure* tf = find_target(figs)) {
+            o.true_u = tf->box.cx();
+            o.true_v = tf->box.cy();
+        }
+
+        // Record the raw frame (boxes are drawn afterwards from this log).
+        long rec_index = -1;
+        if (!record_path_.empty()) {
+            if (!writer_) {
+                writer_ = std::make_unique<cv::VideoWriter>(record_path_, cv::VideoWriter::fourcc('M', 'J', 'P', 'G'),
+                                                            min_period_s_ > 0 ? 1.0 / min_period_s_ : 30.0, f.bgr.size());
+            }
+            if (writer_->isOpened()) {
+                writer_->write(f.bgr);
+                rec_index = recorded_++;
+            }
+        }
+
+        if (extra_delay_s_ > 0) {
+            const double wait = f.rx_s + extra_delay_s_ - now_();
+            if (wait > 0) {
+                std::this_thread::sleep_for(std::chrono::duration<double>(wait));
+            }
+        }
+        o.done_s = now_();
+        {
+            std::lock_guard<std::mutex> lk(m_);
+            out_ = o;
+        }
+
+        std::ostringstream truth_log;
+        for (const auto& tf : figs) {
+            std::snprintf(num, sizeof(num), "%s:%d:%.0f:%.0f:%.0f:%.0f:%.0f:%.2f", tf.name.c_str(), tf.visible ? 1 : 0,
+                          tf.box.x1, tf.box.y1, tf.box.x2, tf.box.y2, tf.facing_deg, tf.covered);
+            truth_log << (truth_log.tellp() > 0 ? "|" : "") << num;
+        }
+        const double det_ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
+        const double id_ms = std::chrono::duration<double, std::milli>(t2 - t1).count();
+        log_ << o.done_s << ',' << f.seq << ',' << f.stamp_s << ',' << f.rx_s << ',' << o.done_s << ',' << det_ms << ','
+             << id_ms << ',' << dets.size() << ',' << o.track_id << ',' << (o.s.seen ? 1 : 0) << ',' << o.evidence
+             << ',' << lock_.take_event() << ',' << rec_index << ',' << tr_log.str() << ',' << truth_log.str() << '\n';
+    }
+    log_.flush();
+}

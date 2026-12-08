@@ -41,6 +41,8 @@ class Weather:
         self.particles = None
         self.kind = "clear"
         self.undo = []
+        self.volumes = self._scene_volumes()
+        self.volumes_hidden = False
         self._build_compositor()
         self._build_physical_sky()
 
@@ -73,6 +75,24 @@ class Weather:
     def _fog(self, beta, colour):
         self.beta_node.inputs[1].default_value = -beta
         self.air_node.outputs["Color"].default_value = (*colour, 1.0)
+        self._hide_volumes(beta > 0)
+
+    def _scene_volumes(self):
+        """The scene's own haze boxes (mesh objects with a volume material, e.g. Summer garden, Winter forest)."""
+        def has_volume(m):
+            return m and m.use_nodes and m.node_tree and any("Volume" in n.bl_idname for n in m.node_tree.nodes)
+        return [o for o in self.scene.objects if o.type == "MESH" and not o.hide_render
+                and any(has_volume(sl.material) for sl in o.material_slots)]
+
+    def _hide_volumes(self, hide):
+        """Hide the scene's haze boxes while the fog model is on. Cycles' depth pass takes one sample per pixel; inside a
+        volume about a third of camera samples scatter before reaching a surface and leave no depth, so the fog model
+        read those pixels as sky and painted them air-coloured (speckle over everything, batch a of 3.1: Summer garden
+        and Winter forest, 36% of surface pixels). The fog model stands in for the scene's own haze when it is on."""
+        if hide != self.volumes_hidden:
+            for o in self.volumes:
+                o.hide_render = hide
+            self.volumes_hidden = hide
 
     def horizon_colour(self, sky_name):
         """Mean linear colour of the sky image within 6 degrees of the horizon, times the sky's strength."""
@@ -150,6 +170,16 @@ class Weather:
         self.particles = obj
         return count
 
+    def refresh_particles(self, rng):
+        """Draw the streaks or flakes anew around the camera where it is now (video: one draw per frame)."""
+        if not self.particles:
+            return
+        mesh = self.particles.data
+        bpy.data.objects.remove(self.particles)
+        bpy.data.meshes.remove(mesh)
+        self.particles = None
+        self._particles(rng, *self.particle_args)
+
     def _material(self, kind):
         name = f"weather_{kind}_mat"
         if name in bpy.data.materials:
@@ -210,10 +240,13 @@ class Weather:
         self._fog(beta, colour)
         meta.update({"beta_per_m": round(beta, 4), "visibility_m": round(2.996 / beta) if beta else None,
                      "air_light": [round(c, 3) for c in colour]})
+        if self.volumes_hidden:
+            meta["scene_volumes_hidden"] = [o.name for o in self.volumes]
         if kind in ("rain", "snow"):
             wind = (rng.uniform(-0.25, 0.25), rng.uniform(-0.25, 0.25))
             density = rng.uniform(2.0, 8.0) if kind == "rain" else rng.uniform(6.0, 20.0)
             count = self._particles(rng, kind, density, wind)
+            self.particle_args = (kind, density, wind)
             if kind == "rain":
                 self.rain_emission.inputs["Color"].default_value = (*[min(1.0, c * 1.4) for c in colour], 1)
                 dark, rough = rng.uniform(0.55, 0.75), rng.uniform(0.25, 0.5)
@@ -361,6 +394,7 @@ class Weather:
 
     def clear(self):
         self.beta_node.inputs[1].default_value = 0.0
+        self._hide_volumes(False)
         if self.particles:
             mesh = self.particles.data
             bpy.data.objects.remove(self.particles)

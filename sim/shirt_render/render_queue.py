@@ -1,7 +1,7 @@
 """Render a version 3 batch with several Blender processes at once, in short chunks (no change to what is rendered).
 
     python render_queue.py BATCH_DIR SCENE:STILLS:SEED [SCENE:STILLS:SEED ...] [--chunk 20] [--workers 3] [--pin]
-                           [--gen "--weather mix --camera --no-target 0.25"]
+                           [--gen "--weather mix --camera --no-target 0.25"] [--stall 15]
 
 --gen passes generator options to every env_render.py run (they must stay the same for a whole batch; the batch's
 batch.json records them). --pin puts each Blender process on its own performance core (i9-13900K logical processors
@@ -14,6 +14,11 @@ twice. Runs go heaviest scene first. A new process starts only while there is ro
 of commit headroom and 4 GB of free video memory, and not within 45 s of the last start (a new process takes that long
 to reach full size). A run that exits with an error is queued again (it skips the stills it finished), at most 3 times.
 Logs: BATCH_DIR/logs/<scene>_<start>.txt.
+
+A run whose log has not grown for --stall minutes (default 15) is stopped and treated like a crash. Blender writes a log
+line after every render (several per still, at most about 2 minutes apart in the heaviest scene), so a quiet log means a
+frozen process: on 2026-12-05 one City run hung inside its first exposure preview for 10 hours, using one core, until it
+was stopped by hand.
 
 Why not one long process per scene, one scene after another: most of each still's time is single-core work (finding a
 camera spot by ray casts in Python, Cycles copying the scene to the card), so one process keeps one core and the
@@ -81,7 +86,7 @@ def jobs(batch, plan, chunk):
 
 def main():
     argv = sys.argv[1:]
-    opts = {"--chunk": 20, "--workers": 3}
+    opts = {"--chunk": 20, "--workers": 3, "--stall": 15}
     for k in list(opts):
         if k in argv:
             i = argv.index(k)
@@ -104,6 +109,12 @@ def main():
     running, last_start = [], 0.0
     while queue or running:
         for p, job in running[:]:
+            log_path = batch / "logs" / f"{job[0]}_{job[1]:04d}.txt"
+            if p.poll() is None and time.time() - log_path.stat().st_mtime > opts["--stall"] * 60:
+                print(f"{time.strftime('%H:%M')} {job[0]} {job[1]}+{job[2]} log quiet {opts['--stall']} min, stopping it",
+                      flush=True)
+                p.kill()
+                p.wait()
             if p.poll() is not None:
                 running.remove((p, job))
                 if p.pid in busy:

@@ -63,7 +63,13 @@ bool Px4Link::wait_ready(double timeout_s)
 bool Px4Link::arm_and_takeoff(double alt_m, double timeout_s)
 {
     action_->set_takeoff_altitude(static_cast<float>(alt_m));
-    const auto arm = action_->arm();
+    // PX4 counts a ground station as connected only after a few of its heartbeats, so a node acting as the ground
+    // station is refused at first ("No connection to the GCS"); retry for up to 10 s (simulation only).
+    auto arm = action_->arm();
+    for (int i = 0; i < 10 && arm == Action::Result::CommandDenied; ++i) {
+        sleep_s(1.0);
+        arm = action_->arm();
+    }
     if (arm != Action::Result::Success) {
         std::cerr << "arm failed: " << arm << "\n";
         return false;

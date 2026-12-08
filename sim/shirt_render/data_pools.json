@@ -155,6 +155,20 @@
     "calib"
    ],
    "note": "Version 3 design with the identification-pass fix, weather, camera effects and 25% target-free stills. Test split = test-only scenes and held-out skies; batch calib sets the label rule and is not for training."
+  },
+  "videotest_v1": {
+   "path": "synthetic_data/videotest_v1_2026-12-05_first_set",
+   "kind": "video",
+   "scheme": "evidence3_per_frame",
+   "status": "rendered and scored 2026-12-05 (12 clips, 4,590 frames)",
+   "frames": "clips/{clip}/frames",
+   "splits": [
+    "test"
+   ],
+   "allowed": [
+    "test"
+   ],
+   "note": "Simulated video test set 1 (docs/VIDEO_TEST_PLAN.md): 12 scenario clips from scenarios/videotest_v1, rendered by env_video.py, per-frame truth in clips/{clip}/truth.json, labels by the v3.1 label rule. Test only; never train on it. A changed clip generator makes a new set version."
   }
  }
 }

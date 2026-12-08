@@ -57,5 +57,60 @@ Steps 1-3 can be built while stills render; step 4 needs the PC's renderer (afte
 ## Progress
 - **Steps 1-3 built and checked (2026-12-04).** `motion_clips.py` exports 76 walking clips (in place, seamless loops: median pose mismatch at the seam 1.7 cm; natural speeds 1.1-1.5 m/s) and a fixed sample of 150 standing and gesture clips to `out/motion_clips.json` (15.6 MB). `video_motion.py` (no Blender) plays them along scripted paths, scaling strides by the person's leg length over the actor's (0.81 against 0.75 m for the test body), blending between clips over 0.4 s, turning at up to 150 degrees a second, with people yielding to each other (no step that brings someone within 0.75 m of another and closer); it also plans the drone camera (follow, hover with tracking or fixed aim, orbit). `scenarios/videotest_v1/` holds the 12 first-set scenarios and their format; `scenario_check.py` passes all 12 (people at least 0.71 m apart, target in frame 100% except leave_return at 58%, camera at most 1.7 m/s and 0.9 m/s^2). `video_check.py` measured planted-toe movement on the posed MPFB skeleton: median 4.4 cm (walk_away), 5.6 cm (cross_same_cloth), 5.9 cm (group) per step, against 3.5-5.2 cm in the source clip data (heel-to-toe roll), so within about 1 cm of the source; a 12 s test video at 640 x 360 showed standing, turning, walking away with the plain back and gestures as intended, with the camera keeping the target centred.
 - **Known limits:** a person who yields keeps their walking clip playing while waiting, so feet slide for those frames (to fix in step 4 with a short blend to standing); standing clips include hand-raising and waving gestures; the scenario frame is not yet placed in the real scenes (step 4 finds a spot where every path and the camera fit).
-- **Next:** step 4 (clip renderer with per-frame labels) once version 3.1 batch `a` has finished rendering.
+- **Step 4 built and the first clip rendered (2026-12-05).** `env_video.py` renders a scenario in two stages.
+  - **`--plan`:** searches the scene for a place and turn where every path point, prop and camera position fits (ground under the paths, no walls, the camera clear of obstacles with the watched person in sight). It draws a held-out sky and the people's looks, sets the weather, and meters exposure every 2 s, writing `plan.json`.
+  - **`--frames START COUNT`:** renders frames, the identification pass and per-frame truth into `truth_part_*.json`.
+
+  The stills' cast, cloth, roles, weather and identification pass are reused. Differences from the stills:
+  - Exposure follows the meter readings with a 1 s lag.
+  - Motion blur comes from Cycles, keyed from the camera's movement over a shutter of 0.15 of a frame (1/100 s).
+  - There is no baked-in noise or JPEG.
+  - Rain streaks are drawn anew each frame.
+
+  `video_queue.py` runs plans and frame ranges with several processes, with the same retry and frozen-run watchdog as `render_queue.py`. `video_finish.py` joins the parts into `truth.json`, checks that no frame is missing and that no identity changes, encodes `clip.mp4` (H.264, CRF 18) and draws `check_sheet.jpg`. The set is registered as pool `videotest_v1` (kind video, test only) at `synthetic_data/videotest_v1_2026-12-05_first_set`. `check_id_pass.py` passes.
+- **First clip, walk_away (Desert Highway, clear, held-out sky rural_asphalt_road):** 375 frames rendered in 15 minutes with three processes.
+  - Per frame and process: 5.8 s median. Plan step: 82 placement attempts, about 1 minute.
+  - Labels: 242 frames target, 133 can't tell.
+  - Checked by eye on the 10-frame sheet: fronts show the heart and are labelled target; walking away with the plain back is can't tell; standing with the back turned and arms out shows the sleeve lettering and is labelled target.
+  - The target is 8.6-12.5 m from the camera, near the centre throughout. Shutter blur at most 0.8 px. Exposure 0.28-0.74 stops, changing smoothly.
+  - Labels flick between target and can't tell for a few frames near the print threshold (frames 138-141). That is real at the frame level; the runner's measures must allow for it.
+- **Found while testing:** one Blender crash (no crash report) after frame 24 of a 60-frame test run. Rerunning from frame 25 finished. It did not recur in the full clip's 7 runs.
+- **Still open from steps 1-3:** a yielding person still slides while waiting (the blend to standing is not built). It matters in the crossing and group clips.
+- **Estimate for the whole set:** about 4,300 frames, 3-5 hours with three processes. The Summer Garden and Winter Forest frames will be slower than Desert Highway (estimate).
+- **Waiting pedestrians fixed (2026-12-05):** a blocked walker first steps around (35 or 70 degrees to either side, if that way is clear and still gets nearer the goal). If that is blocked too, they switch to a standing clip after 3 frames and walk on when the way clears.
+  - Before the fix, the group scenario deadlocked: the target and g1 met head-on and walked on the spot for 190 and 199 frames.
+  - Now every person in the group finishes their route.
+  - Scenarios without yielding plan exactly as before (checked by hash), so the rendered walk_away stays valid. All 12 pass `scenario_check.py`.
+- **Step 6 built (2026-12-05), `video_eval.py`.**
+  - **Pipeline per frame:** stock detector (yolo11n, people) and Ultralytics ByteTrack (lost tracks kept 3 s), then classifier on each track's square crop, then the Phase 6 evidence score and lock rule.
+  - **Modes:** `oracle` gives the truth label as confident scores; `--boxes truth` replaces detector and tracker with the true boxes and identities; `--stride 3` runs at the Pi's 5 fps.
+  - **Outputs:** per clip `metrics.json`, `log.csv`, `frames.json` and an optional `overlay.mp4`; a set `summary.json` with the starting pass marks.
+  - **Setup notes:** ByteTrack's assignment step runs on SciPy, because the `lap` package is not installed (same result as Ultralytics' own SciPy path). Truth matching uses IoU >= 0.3: at 0.5 the target went unmatched on a wet road, where the detector's box takes in the reflection.
+- **Runner check on walk_away:** with oracle labels and true boxes it locks on in the second frame (0.07 s; two confident frames are needed to reach +4) and holds through every back-view frame with no wrong lock.
+- **walk_away with the real detector at 640 px:** the target is locked 76% of visible frames, the same for oracle labels, the v1 model and the v3.1 model (one person, so the classifier hardly matters). Two causes:
+  - **Tracker ID switch:** at 13.6 s ByteTrack gave the target a new track number, and the lock waited the full 3 s on the lost track before taking the new one.
+  - **Detector misses at 640 px:** from 22.2 s the stock detector at 640 px found nothing on a standing, front-facing target about 180 px tall, even at 5% confidence. At 1280 px it found them at 52-80%.
+
+  The Pi runs 320-416 px, so detector size is now scored as well. A person-shaped dry patch on the wet road is detected as a person at up to 76% confidence (a fair background test for the classifier).
+- **The whole first set rendered (2026-12-05):** 12 clips, 4,590 frames at 1536 x 864.
+  - **Cost:** 10.9 hours of render-process time, 9.6 GB.
+  - **Frame times (median, per frame per process):** Desert Highway 4.7-7.3 s, Summer Garden 6.6-12.0 s, Winter Forest 15.9 s.
+  - **Checks:** every clip passed `video_finish.py` (no frame missing, no identity change) and its 10-frame check sheet was looked at.
+  - **Crashes:** the PC crashed four times during the work, and Blender often. Two crash-damaged records and their frames were rendered again.
+  - **Placement crashes:** placement searches crashed at the same point in `scene.ray_cast`. Searches now resume from saved progress and plans retry up to 4 times. group_rain started its search where group's identical search had ended.
+- **Weak spots of set 1 (keep for comparison, fix in set 2):**
+  - **person_hide:** the passer never covers more than 70% of the target. From 6 m up, a passer does not hide a person.
+  - **tree_hide:** the 0.7 m post hides the target almost fully for only 0.3 s, against 2-4 s planned.
+
+  So re-lock after hiding is really tested only by leave_return: 9.7 s out of frame.
+  - **Dark fog:** walk_away_fog and group_rain use the held-out sky tiergarten, whose horizon is trees. The fog colour comes out near black-brown (the version 3.1 weather fault).
+- **Measures corrected while scoring:**
+  - A lock on the target's own track whose box coasts or briefly matches nobody (the target half out of frame, a box taking in a reflection) counts as held, not as a wrong lock.
+  - Back-view frames count only while the lock is owed (not after the target was gone longer than 3 s).
+  - `video_eval.py --remeasure` recomputes saved runs.
+- **First results (2026-12-05, `runs/video_eval_2026-12-05/compare.md`):** see the wiki page `references/drone-video-test-standard.md`.
+- **Next:** set 2 with real occluders (a wall or hedge the target stops behind), fixed fog colour, and a 1-2 s blend for the label flicker. Label the real window videos per frame (step 9).
+
+
+
 

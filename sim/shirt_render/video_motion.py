@@ -25,6 +25,8 @@ BLEND_S = 0.4
 TURN_DEG_S = 150.0
 YIELD_M = 0.75
 CHEST_M = 1.2
+DETOUR_DEG = (35, -35, 70, -70)
+WAIT_FRAMES = 3                 # frames blocked before a walker switches to a standing clip
 
 
 def heading_of(v):
@@ -73,6 +75,7 @@ class Walker:
         self.blend_from, self.blend_left = None, 0
         self.segment, self.segment_time = None, 0.0
         self.blocked = None                                        # set by plan_clip: may this step be taken?
+        self.waiting = 0                                           # frames spent waiting for the way to clear
 
     # ----- clip choice and playback -----
     def _pick(self, kind):
@@ -141,14 +144,37 @@ class Walker:
             want = heading_of(to_goal) if dist > 1e-6 else self.heading
             self.heading = turn_toward(self.heading, want, max_turn)
             h = math.radians(self.heading)
-            new = goal.copy() if moved >= dist else self.xy + moved * np.array([math.sin(h), -math.cos(h)])
-            if self.blocked and self.blocked(self, new):
-                pass                                               # yield: wait for the way to clear
-            elif moved >= dist:
-                self.xy = new
-                self.segment = None
+            stride = moved if self.kind == "walk" else 0.0            # standing while waiting: test the way with a probe step
+            probe = max(stride, 0.06)
+            new = goal.copy() if stride >= dist else self.xy + probe * np.array([math.sin(h), -math.cos(h)])
+            free = not (self.blocked and self.blocked(self, new))
+            side = None
+            if not free:
+                # step around: the same stride at 35 or 70 degrees to either side, if that way is clear and still gets
+                # nearer the goal (two people meeting head-on both turn the same way and pass)
+                for off in DETOUR_DEG:
+                    d = math.radians(self.heading + off)
+                    cand = self.xy + probe * np.array([math.sin(d), -math.cos(d)])
+                    if not self.blocked(self, cand) and np.linalg.norm(goal - cand) < dist:
+                        side = (cand, off)
+                        break
+            if free or side:
+                self.waiting = 0
+                if self.kind == "walk":                            # move only on a walking clip
+                    if free and stride >= dist:
+                        self.xy = goal.copy()
+                        self.segment = None
+                    elif free:
+                        self.xy = self.xy + stride * np.array([math.sin(h), -math.cos(h)])
+                    else:
+                        self.xy = self.xy + stride * (side[0] - self.xy) / probe
+                        self.heading = turn_toward(self.heading, self.heading + side[1], max_turn)
+                else:
+                    self._start("walk")                            # the way is clear again: walk on
             else:
-                self.xy = new
+                self.waiting += 1                                  # yield: wait for the way to clear
+                if self.waiting >= WAIT_FRAMES and self.kind == "walk":
+                    self._start("stand")                           # a walking clip played on the spot slides the feet
         else:
             goal = face_heading(seg.get("face"), self.heading)
             self.heading = turn_toward(self.heading, goal, max_turn)

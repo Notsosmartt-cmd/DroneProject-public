@@ -64,8 +64,14 @@ def main():
                 rows.append(row)
         if crops:
             cls = classifier_scores(classifier, crops)
-            for i, c, s in zip(which, crops, cls):
+            top = [None] * len(crops)
+            if len(classifier.names) > 2:            # three labels: also record which label the model picks
+                top = [out.names[int(out.probs.top1)] for k in range(0, len(crops), 256)
+                       for out in classifier.predict(crops[k:k + 256], imgsz=128, device=0, verbose=False)]
+            for i, c, s, t in zip(which, crops, cls, top):
                 rows[i]["classifier"] = round(float(s), 3)
+                if t:
+                    rows[i]["top_label"] = t
                 rows[i]["accepted"] = bool(s >= thresholds["classifier"])
                 rows[i]["colour_ok"] = bool(colour_score(c) >= thresholds["colour check"])
         print("SCORED", meta["scene"], len(meta["images"]), flush=True)

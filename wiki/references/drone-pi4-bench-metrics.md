@@ -207,8 +207,29 @@ Person, wearer found in the 31 hand-labelled frames of the benchmark clip:
 - **Confidence 0.15 instead of 0.25** finds the wearer in 11-23 more frames with no boxes on the 79 empty frames. Nobody else is in this footage, so boxes on other people at the lower threshold are not measured.
 - The wearer is small in this footage (shot from a window): even float YOLO11n at 416 px finds only 59% at IoU 0.5. A drone camera a few metres from the person will see a larger figure.
 
+## Recording video in flight: what encoding costs (2026-12-05)
+Measured with `tools/pi_bench/encode_cost.sh` and `detect_while_encoding.sh`: raw frames decoded beforehand from the recorded Gazebo hover video into memory (`/dev/shm`), fed at 30 frames a second, output thrown away (card writes not included). No camera was fitted, so frames reach the encoder through the CPU; with the camera they go from its processor to the encoder without that copy, so these are upper bounds for the hardware path.
+
+| Recording 30 fps | Encoder process (share of one core) | Whole Pi (4 cores) | Kept 30 fps |
+|---|---|---|---|
+| Hardware H.264 (`h264_v4l2m2m`), 1280 x 960 | 11% | 3.1% | yes |
+| Hardware H.264, 1920 x 1080 | 17% | 4.6% | yes |
+| Software x264, fastest preset, 1280 x 960 | 90% | 22% | yes |
+| Software x264, fastest preset, 1920 x 1080 | 150% | 37% | yes |
+
+The node's vision pipeline (`vision_replay`, INT8 ACIQ YOLO11n at 320 px, colour identity) on a 600-frame clip, with 1080p30 recording beside it:
+
+| Detector threads | Alone | With hardware H.264 | With software x264 |
+|---|---|---|---|
+| 4 (two runs) | 9.70 / 9.83 FPS | 6.30 / 6.69 FPS | 4.37 / 4.40 FPS |
+| 3 | 9.35 FPS | 7.09 FPS | 4.56 FPS |
+
+- Software encoding beside the detector is out: it falls under the 5 FPS gate.
+- Hardware encoding costs little CPU on its own, yet still cost the detector 24-35% in this test, and leaving it a core (3 detector threads) only partly helped. The likely cause is memory traffic: here the CPU streams about 93 MB of raw 1080p a second into the encoder, crowding the detector's data out of the 1 MB shared cache. The camera's own path avoids that copy, so the real cost should be smaller; to be measured with the camera, and at the recording size actually needed (1280 x 960 or smaller moves less data).
+- Throttle flags 0x0 throughout, 53 °C at the end.
+
 ## What these numbers do not cover
-- The full loop: camera capture, tracker, shirt classifier and MAVLink on top of the detector.
+- The full loop: camera capture, tracker, shirt classifier and MAVLink on top of the detector. (The tracker, colour check and lock were measured since: 0.16 ms a frame in C++; see `docs/SIM_SETUP.md`, phase 6.)
 - Temperatures inside the airframe, in sun, or with the Pi in an enclosure.
 - The real camera's frame size and image path (no camera fitted yet).
 - Power from the drone's PM02 V3 module instead of a wall adapter.

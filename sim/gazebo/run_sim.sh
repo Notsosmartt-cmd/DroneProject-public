@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Start the project simulation: Gazebo with sim/gazebo/worlds/shirt_lawn.sdf, then PX4 SITL with the camera quad.
 #
-#   bash sim/gazebo/run_sim.sh [--headless] [--server-gpu|--server-software] [--gpu AMD|NVIDIA] [--world NAME] [--model gz_x500_mono_cam]
+#   bash sim/gazebo/run_sim.sh [--headless] [--server-gpu|--server-software] [--gpu AMD|NVIDIA] [--world NAME] [--model gz_x500_mono_cam] [--pi-host ADDRESS]
 #
 # What it sets up (findings from SIM_PLAN phases 1-5, see docs/SIM_SETUP.md):
 #   - the Gazebo server (physics and the drone's camera) and the window both draw on the AMD RX 6700 XT
@@ -26,6 +26,7 @@ MODEL=gz_x500_mono_cam
 HEADLESS_RUN=0
 SERVER_GPU=auto
 GPU_NAME=AMD
+PI_HOST=
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -34,6 +35,7 @@ while [ $# -gt 0 ]; do
     --server-software) SERVER_GPU=0 ;;
     --gpu) GPU_NAME=$2; shift ;;
     --world) WORLD=$2; shift ;;
+    --pi-host) PI_HOST=$2; shift ;;
     --model) MODEL=$2; shift ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
@@ -107,6 +109,21 @@ fi
     fi
   done
 ) &
+
+# Phase 8: a second MAVLink link, aimed at the Pi, so the node running on the Pi (udpin://0.0.0.0:14540 there) talks
+# to PX4 here. WSL reaches the Pi through Windows; the Pi's replies come back through the same mapping.
+if [ -n "$PI_HOST" ]; then
+  (
+    for _ in $(seq 1 120); do
+      sleep 2
+      if "$BUILD/bin/px4-mavlink" status > /dev/null 2>&1; then
+        sleep 3
+        "$BUILD/bin/px4-mavlink" start -u 14558 -r 4000000 -m onboard -t "$PI_HOST" -o 14540 > /dev/null 2>&1           && echo "INFO  [run_sim] MAVLink link to the Pi at $PI_HOST:14540"
+        break
+      fi
+    done
+  ) &
+fi
 
 cd "$PX4_DIR"
 if [ ! -t 0 ]; then

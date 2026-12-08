@@ -17,7 +17,7 @@
    "per-person fog transmittance recorded; label rule may use min_transmittance"
   ],
   "unchanged_from_v3": "cast of ten MPFB bodies, roles and shared cloth, motion-capture poses (45% facing away), scenes and test-only scenes, camera 3-8 m up and 4-18 m away at 66 degrees, 1536 x 864, 32 samples, auto-exposure, AgX",
-  "rendering": "render_queue.py, runs of 15 stills, up to three processes, pinned to performance cores (--pin)"
+  "rendering": "render_queue.py, runs of 15 stills, up to three processes. Batch a: pinned to performance cores (--pin) 18:37-19:48 on 2026-12-04, unpinned after that (the PC stopped with a blue screen under the pinned run; not shown to be the cause). Core placement does not change the images."
  },
  "scenes": {
   "train_and_val": [
@@ -42,5 +42,20 @@
   "meaning": "Counts are visible pixels inside the detector box, scaled to the 128 px classifier crop. Print-bearing area under min_area_128: cant_tell. Target: readable print = print_128 x fog transmittance / (1 + motion blur px / blur_scale_px); at least min_print_128: target, else cant_tell. Anyone else: not_target. Other people filling more than max_overlap of the box: dropped.",
   "set_from": "batch calib of v3.1, 2026-12-04: 100 stills (Pine Ridge and City, weather mix plus 10 fog stills each), 309 matched people (60 targets). Back-view targets showed print_128 median 26.6 (10th percentile 13.6), sides 74, fronts 144; non-targets 0. Every back-view target and every fogged or blurred target was looked at by eye at 128 px: sleeve lettering is readable from about 30 readable-print pixels; fog at transmittance 0.42-0.71 and blur of 7 px or more wash out small print. Under this rule: fronts 16 target, sides 14 target and 2 can't tell, backs 7 target and 18 can't tell. Print area threshold kept at 300 (targets' 5th percentile 251, others' 187); 4.5% of crops had others over 20% of the box."
  },
- "label_rule_note": "set from batch calib of this version"
+ "label_rule_note": "set from batch calib of this version",
+ "known_faults": [
+  {
+   "found": "2026-12-05",
+   "fault": "Fog model and the scene's own volume boxes: Summer garden (Cube.560) and Winter forest (Mist.001, Fog.001) hold haze volumes. Cycles' depth pass takes one sample per pixel and about a third of camera samples scatter inside the volume before reaching a surface, so the fog model read those pixels as sky and painted them air-coloured: bright speckle over the whole still, people included.",
+   "affected": "batch a: every Summer garden and Winter forest still with fog strength above 0 (haze, fog, rain, snow), 94 stills, all in the test split. Training and validation scenes have no volume boxes (depth pass far on 0% of surface pixels in City; 36% in Summer garden).",
+   "handling": "listed in batches/a/excluded_stills.json; prepare_v3.py leaves them out of crops, detector labels and the index.",
+   "fix": "weather.py hides the scene's volume boxes while the fog model is on (checked: Summer garden fog stills 0.0-0.1% speckle). The generator changed, so batches rendered with the fix belong to the next version, not to 3.1."
+  },
+  {
+   "found": "2026-12-05",
+   "fault": "Fog colour (air light) is the mean of each sky image within 6 degrees of the horizon times the sky strength. Where trees or ground fill that band, the fog came out near black and brown instead of bright grey: mean air light 0.022 (tiergarten), 0.046 (lythwood_field), 0.065 (meadow_2), 0.093 (rural_asphalt_road), 0.135 (autumn_park), against 0.25-1.0 for open skies.",
+   "affected": "batch a: stills with fog strength above 0 under those skies: 56 train and val (lythwood_field, meadow_2), 107 test (tiergarten, rural_asphalt_road, autumn_park). People in them are darkened and browned in proportion to their fog transmittance. Labels are unaffected.",
+   "handling": "kept; to be compared by weather and sky in model results. Fix the colour model (sky brightness above the tree line, or an overcast grey scaled to the scene light) in the next version."
+  }
+ ]
 }

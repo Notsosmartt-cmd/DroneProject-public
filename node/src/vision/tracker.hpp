@@ -1,0 +1,80 @@
+// ByteTrack-style person tracker (SIM_PLAN phase 6 step 4): keeps *who* from frame to frame.
+//
+// Each track has a constant-velocity Kalman filter on its box (centre x, centre y, width, height). Per frame:
+//   1. predict every track to the frame's time;
+//   2. match confident detections (score >= high) to all tracks, live and lost, by box overlap; a lost track may
+//      also take back a box that appears near where its filter predicts it (within a gate that widens with the time
+//      it has been lost, and with a similar height), so a person who walked behind something keeps their number;
+//   3. match the weak detections (low..high) to the tracks left over, live or lost under weak_regain_s, by overlap
+//      only (ByteTrack's second pass, extended to recently lost tracks);
+//   4. live tracks left without a box become lost; lost tracks older than keep_lost_s are removed;
+//   5. confident detections left over start new tracks.
+// Pure C++ (no OpenCV), unit-tested in tests/test_main.cpp.
+#pragma once
+
+#include <vector>
+
+#include "vision/types.hpp"
+
+struct TrackerParams {
+    double high_score = 0.5;      // first-pass detections
+    double low_score = 0.1;       // second-pass detections (low..high)
+    double new_track_score = 0.6; // a new track needs at least this
+    double match_iou = 0.2;       // first pass
+    double low_match_iou = 0.4;   // second pass
+    double weak_regain_s = 3.0;   // a lost track may take back a weak box this long (second pass)
+    double keep_lost_s = 3.0;     // the node's lost_stop_s: a hidden person keeps their track this long
+    double regain_gate_h = 0.6;   // lost-track gate, in predicted box heights ...
+    double regain_gate_h_per_s = 0.6;  // ... plus this per second lost
+    double max_height_ratio = 1.6;     // regain only a box of similar height (ratio and its inverse)
+    double frame_rate_hz = 30.0;  // scales the filter's process noise
+};
+
+struct Kalman1D {
+    double x = 0, v = 0;
+    double p00 = 1, p01 = 0, p11 = 1;
+    void init(double z, double pos_var, double vel_var)
+    {
+        x = z;
+        v = 0;
+        p00 = pos_var;
+        p01 = 0;
+        p11 = vel_var;
+    }
+    void predict(double dt, double q_pos, double q_vel);
+    void update(double z, double r);
+};
+
+struct Track {
+    int id = 0;
+    bool lost = false;            // no box in the latest frame
+    bool matched = false;         // got a box in the latest frame
+    int hits = 0;
+    double first_t = 0, last_seen_t = 0;
+    double score = 0;             // detector confidence of the last box
+    Box last_box;                 // the last detection matched to it
+    Kalman1D kx, ky, kw, kh;
+    Box predicted() const { return Box::from_centre(kx.x, ky.x, kw.x, kh.x); }
+};
+
+class Tracker {
+public:
+    explicit Tracker(const TrackerParams& p = TrackerParams{}) : p_(p) {}
+    // One frame's detections at time t (seconds, any monotonic clock). Returns the tracks after the update.
+    const std::vector<Track>& update(const std::vector<Detection>& dets, double t);
+    const std::vector<Track>& tracks() const { return tracks_; }
+    // Track ids removed by the latest update (lost too long).
+    const std::vector<int>& removed() const { return removed_; }
+    const Track* find(int id) const;
+    void reset();
+
+private:
+    void start_track(const Detection& d, double t);
+    void correct(Track& tr, const Detection& d, double t);
+
+    TrackerParams p_;
+    std::vector<Track> tracks_;
+    std::vector<int> removed_;
+    int next_id_ = 1;
+    double last_t_ = -1;
+};

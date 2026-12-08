@@ -102,6 +102,58 @@ def path_waypoints(points, speed, turn_s=1.0):
     return out, t
 
 
+def timeline_waypoints(steps, turn_s=1.0):
+    """steps: ("walk", [(x, y), ...], speed) or ("stand", yaw, seconds) or ("face", yaw). Walks face their direction
+    of travel; a heading change of more than 0.5 rad turns on the spot for turn_s first. Used by the phase 6 world,
+    where the target stops, faces the drone, then turns its back (SIM_PLAN phase 6)."""
+    out, t, x, y, yaw = [], 0.0, None, None, None
+
+    def turn_to(new_yaw):
+        nonlocal t, yaw
+        if yaw is not None and abs(math.remainder(new_yaw - yaw, 2 * math.pi)) > 0.5:
+            t += turn_s
+            out.append(waypoint(t, x, y, new_yaw))
+        yaw = new_yaw
+
+    for step in steps:
+        if step[0] == "walk":
+            pts = densify(step[1])
+            if x is None:
+                x, y = pts[0]
+                yaw = math.atan2(pts[1][1] - y, pts[1][0] - x)
+                out.append(waypoint(t, x, y, yaw))
+            for nx, ny in pts[1:]:
+                heading = math.atan2(ny - y, nx - x)
+                turn_to(heading)
+                t += math.hypot(nx - x, ny - y) / step[2]
+                x, y = nx, ny
+                out.append(waypoint(t, x, y, yaw))
+        elif step[0] == "stand":
+            turn_to(step[1])
+            t += step[2]
+            out.append(waypoint(t, x, y, yaw))
+        elif step[0] == "face":
+            turn_to(step[1])
+    return out, t
+
+
+def actor_xml(name, model, wps, period, delay=0.0):
+    uri = f"model://{model}/meshes/walk.dae"
+    return f"""    <!-- {name}: loop of {period:.1f} s -->
+    <actor name="{name}">
+      <skin><filename>{uri}</filename><scale>1.0</scale></skin>
+      <animation name="walking"><filename>{uri}</filename><interpolate_x>true</interpolate_x></animation>
+      <script>
+        <loop>true</loop>
+        <delay_start>{delay:.1f}</delay_start>
+        <auto_start>true</auto_start>
+        <trajectory id="0" type="walking">
+{chr(10).join(wps)}
+        </trajectory>
+      </script>
+    </actor>"""
+
+
 def actor(name, model, points, speed, delay=0.0):
     wps, period = path_waypoints(points, speed)
     uri = f"model://{model}/meshes/walk.dae"
@@ -137,7 +189,7 @@ WORLD_TEMPLATE = """<?xml version="1.0" encoding="UTF-8"?>
      Based on PX4 v1.18.0 Tools/simulation/gz/worlds/lawn.sdf (physics, lights, ground, Zurich coordinates).
      Walking figures: Gazebo Fuel model "actor" by Mingfei, CC BY 4.0. -->
 <sdf version="1.9">
-  <world name="shirt_lawn">
+  <world name="{world_name}">
     <physics type="ode">
       <max_step_size>0.004</max_step_size>
       <real_time_factor>1.0</real_time_factor>
@@ -214,8 +266,35 @@ def main():
     objects = "\n".join([box("hide_box", 6.5, 2.5, 0.8, 1.2, 2.0, "0.45 0.42 0.38"),
                          box("far_box", 14.0, -3.0, 1.0, 1.0, 1.0, "0.35 0.35 0.40")])
     WORLD.parent.mkdir(parents=True, exist_ok=True)
-    WORLD.write_text(WORLD_TEMPLATE.format(objects=objects, actors=actors), encoding="utf-8", newline="\n")
-    print(f"royal blue (linear) {ROYAL_BLUE}; wrote {WORLD.relative_to(REPO)} and models in {MODELS.relative_to(REPO)}")
+    WORLD.write_text(WORLD_TEMPLATE.format(world_name="shirt_lawn", objects=objects, actors=actors),
+                     encoding="utf-8", newline="\n")
+
+    # Phase 6 world: the same arc and crosser, but at each end of the arc the target walks 2.5 m toward the
+    # drone, stands facing it 3 s, turns its back, walks back out and stands facing away 8 s (about 11 s with its back
+    # to the camera per turnaround, two per lap) for the lock-and-remember tests.
+    def radial(angle_deg, r0, r1):
+        a = math.radians(angle_deg)
+        return [(r0 * math.cos(a), r0 * math.sin(a)), (r1 * math.cos(a), r1 * math.sin(a))]
+
+    def turnaround(angle_deg):
+        out_yaw = math.radians(angle_deg)  # facing away from the drone at the origin
+        return [("walk", radial(angle_deg, r, r - 2.5), 0.8), ("stand", out_yaw + math.pi, 3.0),
+                ("walk", radial(angle_deg, r - 2.5, r), 0.8), ("stand", out_yaw, 8.0)]
+
+    steps = ([("walk", arc, 1.0)] + turnaround(35) + [("walk", arc[::-1], 1.0)] + turnaround(-35))
+    wps, period = timeline_waypoints(steps)
+    turns_actors = "\n".join([actor_xml("target_blue", "actor_blue", wps, period),
+                              actor("crosser_green", "actor_green", crossing, 1.3, delay=3.0)])
+    # Hiding box narrowed from 1.2 m to 0.7 m across for this world: the detector loses a partly hidden figure well
+    # before its torso point is covered, so the 1.2 m box hid the target from the detector for about 3 s (up to
+    # 3.4 s, longer than the node's 3 s timeout), against the planned 2 s (phase 6 runs, 2026-12-05).
+    turns_objects = "\n".join([box("hide_box", 6.5, 2.5, 0.8, 0.7, 2.0, "0.45 0.42 0.38"),
+                                box("far_box", 14.0, -3.0, 1.0, 1.0, 1.0, "0.35 0.35 0.40")])
+    turns = WORLD.parent / "shirt_turns.sdf"
+    turns.write_text(WORLD_TEMPLATE.format(world_name="shirt_turns", objects=turns_objects, actors=turns_actors),
+                     encoding="utf-8", newline="\n")
+    print(f"royal blue (linear) {ROYAL_BLUE}; wrote {WORLD.relative_to(REPO)}, {turns.relative_to(REPO)} "
+          f"(target lap {period:.1f} s) and models in {MODELS.relative_to(REPO)}")
 
 
 if __name__ == "__main__":

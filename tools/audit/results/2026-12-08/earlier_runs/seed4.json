@@ -1,0 +1,63 @@
+{
+ "weights": "seed 4 training of recipe cls_v3.1_a (weights in a scratch folder, not kept)",
+ "threshold": 0.08,
+ "val: targets found / not target accepted": [
+  1.0,
+  0.004
+ ],
+ "real all": [
+  253,
+  0.834
+ ],
+ "real by view": {
+  "back": [
+   69,
+   0.565
+  ],
+  "bent": [
+   25,
+   1.0
+  ],
+  "front": [
+   94,
+   0.968
+  ],
+  "side": [
+   65,
+   0.862
+  ]
+ },
+ "real top label by view": {
+  "back": {
+   "target": 23,
+   "not_target": 37,
+   "cant_tell": 9
+  },
+  "bent": {
+   "target": 21,
+   "not_target": 4
+  },
+  "front": {
+   "target": 88,
+   "not_target": 2,
+   "cant_tell": 4
+  },
+  "side": {
+   "target": 43,
+   "not_target": 10,
+   "cant_tell": 12
+  }
+ },
+ "v3.1 test: targets found": [
+  107,
+  0.916
+ ],
+ "v3.1 test: not target accepted": [
+  561,
+  0.023
+ ],
+ "v3.1 test: can't tell called target": [
+  159,
+  0.157
+ ]
+}

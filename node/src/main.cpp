@@ -1,5 +1,8 @@
-// shirt_node: the owner's C++ node. Phase 4 skeleton: MAVSDK link, controller, safety state machine and CSV log,
-// driven by a scripted sweep target instead of a detector.
+// shirt_node: the owner's C++ node: MAVSDK link, controller, safety state machine and CSV log, driven by
+//   source = sweep   a scripted target (phase 4)
+//   source = udp     sightings over UDP, such as the target's true position (phase 5, tools/truth_bridge.py)
+//   source = vision  camera frames, detector, tracker, identity check and lock-and-remember (phase 6,
+//                    src/vision/pipeline.hpp); needs a build with OpenCV
 //
 //   shirt_node <config file> [key=value ...]
 //
@@ -11,6 +14,7 @@
 // target loss also returns it to waiting (after asking PX4 for Hold, with on_lost_stop = hold).
 #include <atomic>
 #include <chrono>
+#include <cmath>
 #include <csignal>
 #include <cstdio>
 #include <iostream>
@@ -25,6 +29,9 @@
 #include "safety/state_machine.hpp"
 #include "target/sweep_source.hpp"
 #include "target/udp_source.hpp"
+#ifdef HAVE_VISION
+#include "vision/pipeline.hpp"
+#endif
 
 namespace {
 std::atomic<bool> g_stop_requested{false};
@@ -93,10 +100,16 @@ int main(int argc, char** argv)
         std::cerr << "cannot open UDP port " << cfg.num("udp_port", 15550) << "\n";
         return 1;
     }
-    if (source_kind != "udp" && source_kind != "sweep") {
-        std::cerr << "unknown source " << source_kind << " (sweep | udp)\n";
+    if (source_kind != "udp" && source_kind != "sweep" && source_kind != "vision") {
+        std::cerr << "unknown source " << source_kind << " (sweep | udp | vision)\n";
         return 2;
     }
+#ifndef HAVE_VISION
+    if (source_kind == "vision") {
+        std::cerr << "this build has no vision pipeline (OpenCV not found)\n";
+        return 2;
+    }
+#endif
     const bool hold_alt = cfg.flag("hold_altitude", true);
     AltitudeParams ap;
     ap.target_m = cfg.num("hold_alt_m", cfg.num("takeoff_alt_m", ap.target_m));
@@ -113,6 +126,18 @@ int main(int argc, char** argv)
         return 1;
     }
     say(0, "log " + log.path());
+#ifdef HAVE_VISION
+    VisionPipeline vision;
+    if (source_kind == "vision") {
+        const std::string err = vision.setup(cfg, [t0] { return seconds_since(t0); }, log.path(), sp.lost_stop_s);
+        if (!err.empty()) {
+            std::cerr << "vision: " << err << "\n";
+            return 1;
+        }
+        vision.start();
+        say(seconds_since(t0), "vision: " + vision.describe());
+    }
+#endif
 
     Px4Link px4;
     const std::string url = cfg.str("connection", "udpin://0.0.0.0:14540");
@@ -138,6 +163,32 @@ int main(int argc, char** argv)
             std::cerr << "not in the air; refusing to start Offboard\n";
             return 1;
         }
+#ifdef HAVE_VISION
+        // Simulation: request Offboard only once the vision pipeline has locked on and sees the target, as a pilot
+        // would switch only with the target in view. Otherwise a fresh node goes from Offboard straight into the
+        // lost-target timers while it is still gathering evidence.
+        if (source_kind == "vision" && cfg.flag("offboard_needs_lock", true)) {
+            const double wait_s = cfg.num("lock_wait_s", 30.0);
+            // Not with the target at the edge of the picture: it would walk out of view before Offboard is active
+            // (found 2026-12-06: runs that began with the drone still turned away from the last run's target).
+            const double band = cfg.num("offboard_lock_band", 0.4);
+            say(seconds_since(t0), "waiting for the vision lock before requesting Offboard");
+            const double w0 = seconds_since(t0);
+            while (!g_stop_requested && seconds_since(t0) - w0 < wait_s) {
+                const VisionOut vo = vision.latest(seconds_since(t0));
+                if (vo.locked && vo.s.seen && std::fabs(vo.s.error_x) <= band) {
+                    break;
+                }
+                std::this_thread::sleep_for(std::chrono::milliseconds(50));
+            }
+            const VisionOut vo = vision.latest(seconds_since(t0));
+            if (!(vo.locked && vo.s.seen && std::fabs(vo.s.error_x) <= band)) {
+                std::cerr << "no vision lock within " << wait_s << " s; not starting Offboard\n";
+                return 1;
+            }
+            say(seconds_since(t0), "locked on track " + std::to_string(vo.track_id));
+        }
+#endif
         say(seconds_since(t0), "requesting Offboard");
         if (!px4.start_offboard()) {
             return 1;
@@ -181,12 +232,22 @@ int main(int argc, char** argv)
         if (offboard && track_t0 < 0) {
             track_t0 = t;
             say(t, "Offboard active");
+#ifdef HAVE_VISION
+            vision.set_track_start(t);
+#endif
         }
         Sighting s;
+#ifdef HAVE_VISION
+        VisionOut vo;
+        if (source_kind == "vision") {
+            vo = vision.latest(t);
+            s = vo.s;
+        }
+#endif
         if (source_kind == "udp") {
             udp.poll(t);
             s = udp.latest(t);
-        } else if (track_t0 >= 0) {
+        } else if (source_kind == "sweep" && track_t0 >= 0) {
             s = sweep.at(t - track_t0);
         }
         const State st = safety.update(t, s.seen, offboard, px4.link_ok());
@@ -258,6 +319,24 @@ int main(int argc, char** argv)
             row.sent = px4.send_velocity(0.0, 0.0, down);
         }
         row.identity_mode = source_kind == "udp" ? "truth" : "sweep";
+#ifdef HAVE_VISION
+        if (source_kind == "vision") {
+            row.identity_mode = vision.mode();
+            row.frame_id = vo.seq;
+            row.capture_s = vo.capture_s;
+            row.detect_done_s = vo.done_s;
+            row.track_id = vo.track_id;
+            row.identity_score = vo.locked ? vo.evidence : -1.0;
+            if (vo.s.seen) {
+                row.box_cx = vo.box.cx();
+                row.box_cy = vo.box.cy();
+                row.box_h = vo.box.h();
+                row.confidence = vo.confidence;
+            }
+            row.true_px = vo.true_u;
+            row.true_py = vo.true_v;
+        }
+#endif
         log.write(row);
 
         if (st == State::Stopped) {

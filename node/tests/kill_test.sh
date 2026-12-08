@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # SIM_PLAN phase 4 kill tests: start the node in Offboard, then kill it and check PX4 takes over.
 #
-#   bash node/tests/kill_test.sh [runs] [build dir]     (simulation already running: sim/gazebo/run_sim.sh)
+#   bash node/tests/kill_test.sh [runs] [build dir] [extra node key=value ...]   (simulation already running)
+#   phase 6, with the camera pipeline: bash node/tests/kill_test.sh 6 "" source=vision component=groundstation
 #
 # Signals rotate: INT (Ctrl-C; the node asks PX4 for Hold), KILL (node dies, no warning), STOP (node frozen
 # mid-loop, as a stalled program would be). Pass: 4 s after the signal PX4 is in Hold (nav_state 4), still armed
@@ -9,6 +10,9 @@
 set -u
 RUNS=${1:-10}
 BUILD=${2:-$HOME/build/shirt_node}
+[ -n "$BUILD" ] || BUILD=$HOME/build/shirt_node
+shift 2 2>/dev/null || shift $#
+export GZ_PARTITION=${GZ_PARTITION:-px4sim}
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 PX4_BIN=${PX4_DIR:-$HOME/PX4-Autopilot}/build/px4_sitl_default/bin
 SIGNALS=(INT KILL STOP)
@@ -21,7 +25,7 @@ field() { "$PX4_BIN/px4-listener" "$1" -n 1 | awk -v k="$2" '$1 == k":" {print $
 for i in $(seq 1 "$RUNS"); do
   sig=${SIGNALS[$(( (i - 1) % 3 ))]}
   log=/tmp/kill_node_$i.txt
-  "$BUILD/shirt_node" "$REPO/node/config/sim.conf" dropouts= run_s=0 > "$log" 2>&1 &
+  "$BUILD/shirt_node" "$REPO/node/config/sim.conf" dropouts= run_s=0 "$@" > "$log" 2>&1 &
   pid=$!
   for _ in $(seq 1 120); do grep -q "Offboard active" "$log" && break; sleep 0.5; done
   if ! grep -q "Offboard active" "$log"; then

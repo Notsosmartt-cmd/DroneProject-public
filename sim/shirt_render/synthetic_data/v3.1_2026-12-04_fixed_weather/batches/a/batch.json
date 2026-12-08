@@ -1,0 +1,90 @@
+{
+ "batch": "a",
+ "version": "v3.1_2026-12-04_fixed_weather",
+ "purpose": "first training batch of 3.1 (train, val and test splits)",
+ "rendered": "2026-12-04 18:37 to 2026-12-05 11:22",
+ "generator": "render_queue.py ... --chunk 15 --workers 3 --gen \"--weather mix --camera --no-target 0.25\" (env_render.py); prepare_v3.py with the pool's label rule",
+ "scenes": {
+  "pine_ridge": {
+   "stills": 400,
+   "seed": 301
+  },
+  "city_day": {
+   "stills": 400,
+   "seed": 302
+  },
+  "desert_highway": {
+   "stills": 120,
+   "seed": 303
+  },
+  "summer_garden": {
+   "stills": 120,
+   "seed": 304
+  },
+  "winter_forest": {
+   "stills": 120,
+   "seed": 305
+  },
+  "grass_trees": {
+   "stills": 200,
+   "seed": 306
+  },
+  "grassland": {
+   "stills": 100,
+   "seed": 307
+  }
+ },
+ "stills": 1460,
+ "stills by split": {
+  "train": 990,
+  "val": 110,
+  "test": 360
+ },
+ "stills by weather": {
+  "haze": 218,
+  "clear": 653,
+  "snow": 100,
+  "fog": 122,
+  "rain": 144,
+  "dawn_dusk": 110,
+  "high_sun": 113
+ },
+ "history": [
+  "18:37-19:48 2026-12-04: three processes pinned to performance cores at above-normal priority; the PC stopped with a blue screen (0x7F) at 19:48. Pinning switched off afterwards (not shown to be the cause).",
+  "21:16-22:27: restarted with --no-persistent to test a crash cause; it did not stop the crashes and made City about 5 times slower; reverted. Images are the same either way (persistent data only keeps the scene on the card between renders).",
+  "22:27: compositor kept on for every render (fog strength 0 when clear) after toggling it was shown to crash Cycles; output unchanged (identification pass identical, image within 1 of 255).",
+  "23:48: NaN tree placement fixed in Grass and trees (env_compose.plant skips a tree with no trunk pivot; random draws unchanged; the one differing re-render differed only by JPEG block noise). Resumed with three processes.",
+  "Blender crashes along the way (several heavy processes at once; suspected unstable memory, not proven): each crashed run was queued again and skipped the stills it had finished.",
+  "01:10-11:21 2026-12-05: one City run (stills 181-184) froze in its first exposure preview for 10 hours; stopped by hand and re-rendered. render_queue.py now stops a run whose log is quiet for 15 minutes."
+ ],
+ "excluded stills": {
+  "count": 94,
+  "file": "excluded_stills.json",
+  "why": "fog model and the scene's own volume boxes (pool.json known_faults); all test split"
+ },
+ "checked": "target crops looked at by eye by facing direction and label (fronts, sides, backs; target and can't tell) and plain blue long-sleeve look-alikes labelled not target: labels match what the crop shows, with borderline cases at the print threshold (a few sides with light blur called can't tell). The speckle fault was found in this check.",
+ "people": 4615,
+ "crops by split and label": {
+  "train": {
+   "target": 431,
+   "not_target": 1986,
+   "cant_tell": 452,
+   "two people in the crop": 72,
+   "missed by the detector": 393
+  },
+  "val": {
+   "target": 44,
+   "not_target": 226,
+   "two people in the crop": 9,
+   "missed by the detector": 33,
+   "cant_tell": 51
+  },
+  "test": {
+   "not_target": 561,
+   "target": 107,
+   "cant_tell": 159,
+   "missed by the detector": 63,
+   "two people in the crop": 28
+  }
+ }
+}

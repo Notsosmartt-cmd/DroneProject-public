@@ -1,0 +1,37 @@
+check:    classifier_spec_limits
+command:  python -I tools/audit/classifier_spec_limits.py
+started:  2026-12-08T16:40:58-05:00
+finished: 2026-12-08T16:41:03-05:00  (5 s)
+commit:   7399481 2026-12-05T00:08:18-05:00 (working tree as it stood at the start time)
+exit:     0
+----------------------------------------------------------------------------------------------------
+== test: 827 crops
+   rule label target     n= 107  model top label: {np.str_('target'): 92, np.str_('not_target'): 8, np.str_('cant_tell'): 7}
+   rule label not_target n= 561  model top label: {np.str_('not_target'): 527, np.str_('target'): 3, np.str_('cant_tell'): 31}
+   rule label cant_tell  n= 159  model top label: {np.str_('cant_tell'): 107, np.str_('not_target'): 44, np.str_('target'): 8}
+   limit 'model answers can't tell on at most 15% of target/not-target crops': 0.057
+   safety limit 'not-target or can't-tell crops called target at most 2%': top label 0.015 | at threshold 0.30 0.031 (n=720)
+   overall top-label accuracy 0.878
+   not target, blue_long        n=114 called target at 0.30:  1 (0.009)
+   not target, blue_long_exact  n=137 called target at 0.30:  3 (0.022)
+   not target, blue_short       n= 31 called target at 0.30:  0 (0.000)
+   not target, color            n=235 called target at 0.30:  3 (0.013)
+   not target, navy_long        n= 44 called target at 0.30:  4 (0.091)
+   the target person, front <60    n= 38 model top: {np.str_('target'): 38}
+   the target person, side 60-120  n= 47 model top: {np.str_('target'): 42, np.str_('cant_tell'): 2, np.str_('not_target'): 3}
+   the target person, back >120    n= 90 model top: {np.str_('cant_tell'): 54, np.str_('target'): 20, np.str_('not_target'): 16}
+== val: 321 crops
+   rule label target     n=  44  model top label: {np.str_('target'): 42, np.str_('cant_tell'): 2}
+   rule label not_target n= 226  model top label: {np.str_('cant_tell'): 8, np.str_('not_target'): 218}
+   rule label cant_tell  n=  51  model top label: {np.str_('target'): 3, np.str_('cant_tell'): 35, np.str_('not_target'): 13}
+   limit 'model answers can't tell on at most 15% of target/not-target crops': 0.037
+   safety limit 'not-target or can't-tell crops called target at most 2%': top label 0.011 | at threshold 0.30 0.011 (n=277)
+   overall top-label accuracy 0.919
+   not target, blue_long        n= 34 called target at 0.30:  0 (0.000)
+   not target, blue_long_exact  n= 66 called target at 0.30:  0 (0.000)
+   not target, blue_short       n=  8 called target at 0.30:  0 (0.000)
+   not target, color            n= 97 called target at 0.30:  0 (0.000)
+   not target, navy_long        n= 21 called target at 0.30:  0 (0.000)
+   the target person, front <60    n= 21 model top: {np.str_('target'): 21}
+   the target person, side 60-120  n= 15 model top: {np.str_('target'): 15}
+   the target person, back >120    n= 35 model top: {np.str_('target'): 9, np.str_('cant_tell'): 21, np.str_('not_target'): 5}

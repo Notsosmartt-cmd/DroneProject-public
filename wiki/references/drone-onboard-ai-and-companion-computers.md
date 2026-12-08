@@ -25,7 +25,7 @@ lifecycle_changed: 2026-11-11
 
 > Source: vendor docs, benchmark pages, forums and repositories read on 2026-11-11, mostly through summarizing fetches, so exact figures are "per page". Items marked unverified could not be confirmed.
 
-The owner has a Raspberry Pi 4 and a trained YOLO oyster detector (12,000 labeled images) that runs in a browser. The aim is a detector on the drone plus C++ code that sends flight commands. The existing plans are `docs/archive/7in_build_plan.md` and `docs/dog_patrol_project_plan.md`.
+The owner has a Raspberry Pi 4 and a trained YOLO oyster detector (12,000 labeled images) that runs in a browser. The aim is a detector on the drone plus C++ code that sends flight commands. The plans at the time, both since archived, were `docs/archive/7in_build_plan.md` and `docs/archive/dog_patrol_project_plan.md`.
 
 ## Measured detector speed
 Inference only unless stated.
@@ -41,7 +41,7 @@ Inference only unless stated.
 - **YOLOv8n or YOLO11n at 320 on a Pi 4:** measured on the owner's Pi on 2026-12-04: YOLO11n 9.2 FPS, YOLOv8n 8.6 FPS through NCNN ([[references/drone-pi4-bench-metrics]]). Before that, no measured number found. By pixel count 320 should be about 3 times faster than 640, an unverified estimate. One forum post reports YOLO11 with NCNN at 320 on a Pi 5 averaging about 30 FPS and found INT8 slower.
 - **Camera to result:** no published Pi 4 or Pi 5 end-to-end measurement. Arm's INT8 YOLO11n on a Pi 5 at 640 shows p50 134.1 ms and p99 135.1 ms, apparently from stored images.
 
-The owner's acceptance gate for a Pi 4 is in `docs/dog_patrol_project_plan.md`: at least 5 processed frames per second, median latency 250 ms or less and p95 400 ms or less.
+The owner's acceptance gate for a Pi 4 (first set in the archived dog plan, now gate 2 in `STATUS.md`): at least 5 processed frames per second, median latency 250 ms or less and p95 400 ms or less.
 
 ## Accelerators and weight
 - **Pi 4 and Pi 5:** Pi 5 draws about 9.8 W under stress, about 3.3 W idle, and wants a 5 V / 5 A supply. Pi 4 is about 6-8 W loaded (third-party, unverified). Weight: Pi 5 about 62 g, Pi 4 about 46 g (unverified).
