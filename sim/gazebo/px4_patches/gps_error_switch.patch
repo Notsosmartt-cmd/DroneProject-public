@@ -1,0 +1,655 @@
+diff --git a/src/modules/simulation/gz_bridge/GZBridge.cpp b/src/modules/simulation/gz_bridge/GZBridge.cpp
+index 21279f04a8..55cd3d0dbe 100644
+--- a/src/modules/simulation/gz_bridge/GZBridge.cpp
++++ b/src/modules/simulation/gz_bridge/GZBridge.cpp
+@@ -40,7 +40,11 @@
+ 
+ #include <px4_platform_common/getopt.h>
+ 
++#include <cmath>
++#include <cstdlib>
++#include <fstream>
+ #include <iostream>
++#include <sstream>
+ #include <string>
+ 
+ ModuleBase::Descriptor GZBridge::desc{task_spawn, custom_command, print_usage};
+@@ -464,6 +468,11 @@ void GZBridge::poseInfoCallback(const gz::msgs::Pose_V &msg)
+ 			gz::msgs::Vector3d pose_position = msg.pose(p).position();
+ 			gz::msgs::Quaternion pose_orientation = msg.pose(p).orientation();
+ 
++			// world position (ENU) for the GPS zone map
++			_world_x.store(pose_position.x());
++			_world_y.store(pose_position.y());
++			_world_pos_valid.store(true);
++
+ 			// ground truth
+ 			gz::math::Quaterniond q_gr = gz::math::Quaterniond(
+ 							     pose_orientation.w(),
+@@ -665,6 +674,337 @@ void GZBridge::addGpsNoise(double &latitude, double &longitude, double &altitude
+ 	vel_down += _gps_vel_noise_d;
+ }
+ 
++// GPS error switch: zone presets. First values, set 2026-12-08 (see sim/gazebo/px4_patches/README.md in the drone
++// project): horizontal RMSE 1.9 m open and 4.5 m under leafless trees are the low ends of the uncorrected receivers in
++// the journal Forestry vol. 90 smartphone study; the forest edge is placed midway (estimate). Everything else is an
++// estimate to be replaced by the carried-walk log: vertical 1-sigma = 1.5 x the horizontal RMSE, reported accuracy
++// equal to the true error, correlation times, jumps, satellites, DOP and speed accuracy.
++const GZBridge::GpsErrorProfile GZBridge::GPS_ZONES[3] = {
++	// sigma_h sigma_v  tau  jump/min jump_m vel_x  eph   epv   hdop  vdop  sacc  nsat
++	{  1.34f,  2.85f,  60.f,  0.0f,  0.0f,  1.f,  1.9f, 2.85f, 0.8f, 1.2f, 0.4f, 16 }, // open
++	{  2.26f,  4.80f,  30.f,  0.5f,  1.5f,  2.f,  3.2f, 4.80f, 1.3f, 2.0f, 0.6f, 12 }, // forest edge
++	{  3.18f,  6.75f,  15.f,  1.0f,  3.0f,  4.f,  4.5f, 6.75f, 2.0f, 3.0f, 1.0f,  9 }, // under trees
++};
++
++const char *GZBridge::gpsModeName(int32_t mode)
++{
++	switch (mode) {
++	case GPS_MODE_STOCK: return "stock";
++
++	case GPS_MODE_OPEN: return "open";
++
++	case GPS_MODE_EDGE: return "forest edge";
++
++	case GPS_MODE_TREES: return "under trees";
++
++	case GPS_MODE_CUSTOM: return "custom";
++
++	case GPS_MODE_MAP: return "zone map";
++
++	case GPS_MODE_TRACE: return "trace";
++
++	default: return "unknown";
++	}
++}
++
++static int gpsZoneFromName(const std::string &name)
++{
++	if (name == "open" || name == "1") { return 1; }
++
++	if (name == "edge" || name == "forest_edge" || name == "2") { return 2; }
++
++	if (name == "trees" || name == "under_trees" || name == "3") { return 3; }
++
++	return -1;
++}
++
++bool GZBridge::loadGpsZoneMap()
++{
++	const char *path = getenv("PX4_GPS_ZONE_MAP");
++
++	if (path == nullptr || path[0] == '\0') {
++		PX4_ERR("SIM_GPS_ZONE 5 needs the zone map file in the environment variable PX4_GPS_ZONE_MAP");
++		return false;
++	}
++
++	std::ifstream file(path);
++
++	if (!file) {
++		PX4_ERR("cannot read GPS zone map %s", path);
++		return false;
++	}
++
++	_gps_zone_polygons.clear();
++	std::string line;
++
++	while (std::getline(file, line)) {
++		const size_t hash = line.find('#');
++
++		if (hash != std::string::npos) { line.erase(hash); }
++
++		for (char &c : line) { if (c == ',' || c == ';') { c = ' '; } }
++
++		std::istringstream ss(line);
++		std::string name;
++
++		if (!(ss >> name)) { continue; }
++
++		GpsZonePolygon polygon{};
++		polygon.zone = gpsZoneFromName(name);
++
++		if (polygon.zone < 0) {
++			PX4_WARN("GPS zone map: unknown zone '%s' skipped (open, edge or trees)", name.c_str());
++			continue;
++		}
++
++		double x = 0.0;
++		double y = 0.0;
++
++		while (ss >> x >> y) {
++			polygon.x.push_back(x);
++			polygon.y.push_back(y);
++		}
++
++		if (polygon.x.size() < 3) {
++			PX4_WARN("GPS zone map: a '%s' polygon with fewer than 3 points skipped", name.c_str());
++			continue;
++		}
++
++		_gps_zone_polygons.push_back(polygon);
++	}
++
++	PX4_INFO("GPS zone map %s: %d polygons", path, (int)_gps_zone_polygons.size());
++	return !_gps_zone_polygons.empty();
++}
++
++int GZBridge::gpsZoneAt(double x, double y) const
++{
++	int zone = GPS_MODE_OPEN; // outside every polygon: open sky
++
++	// the last polygon that contains the point wins
++	for (const GpsZonePolygon &polygon : _gps_zone_polygons) {
++		bool inside = false;
++		const size_t n = polygon.x.size();
++
++		for (size_t i = 0, j = n - 1; i < n; j = i++) {
++			if (((polygon.y[i] > y) != (polygon.y[j] > y))
++			    && (x < (polygon.x[j] - polygon.x[i]) * (y - polygon.y[i]) / (polygon.y[j] - polygon.y[i]) + polygon.x[i])) {
++				inside = !inside;
++			}
++		}
++
++		if (inside) { zone = polygon.zone; }
++	}
++
++	return zone;
++}
++
++bool GZBridge::loadGpsTrace()
++{
++	const char *path = getenv("PX4_GPS_TRACE");
++
++	if (path == nullptr || path[0] == '\0') {
++		PX4_ERR("SIM_GPS_ZONE 6 needs the trace file in the environment variable PX4_GPS_TRACE");
++		return false;
++	}
++
++	std::ifstream file(path);
++
++	if (!file) {
++		PX4_ERR("cannot read GPS trace %s", path);
++		return false;
++	}
++
++	_gps_trace.clear();
++	std::string line;
++
++	while (std::getline(file, line)) {
++		const size_t hash = line.find('#');
++
++		if (hash != std::string::npos) { line.erase(hash); }
++
++		for (char &c : line) { if (c == ',' || c == ';') { c = ' '; } }
++
++		std::istringstream ss(line);
++		GpsTraceRow row{};
++
++		// columns: t_s dn_m de_m dd_m eph_m epv_m nsat (a header line or any other non-numeric line is skipped)
++		if (!(ss >> row.t >> row.dn >> row.de >> row.dd >> row.eph >> row.epv >> row.nsat)) { continue; }
++
++		if (!_gps_trace.empty() && row.t <= _gps_trace.back().t) {
++			PX4_WARN("GPS trace: row at t=%.3f is not after the previous row, skipped", row.t);
++			continue;
++		}
++
++		_gps_trace.push_back(row);
++	}
++
++	if (_gps_trace.empty()) {
++		PX4_ERR("GPS trace %s has no rows (t_s,dn_m,de_m,dd_m,eph_m,epv_m,nsat)", path);
++		return false;
++	}
++
++	PX4_INFO("GPS trace %s: %d rows, %.1f s, replayed in a loop", path, (int)_gps_trace.size(),
++		 _gps_trace.back().t - _gps_trace.front().t);
++	return true;
++}
++
++bool GZBridge::gpsErrorSwitch(int32_t mode, uint64_t timestamp, double &latitude, double &longitude,
++			      double &altitude, float &vel_north, float &vel_east, float &vel_down, GpsReport &report)
++{
++	if (mode != _gps_mode_prev) {
++		if (_gps_mode_prev == GPS_MODE_STOCK) {
++			// coming from the stock model: start the error from zero, so it grows over the correlation time
++			_gps_sw_n = _gps_sw_e = _gps_sw_d = 0.f;
++			_gps_jump_n = _gps_jump_e = _gps_jump_d = 0.f;
++			_gps_sw_vn = _gps_sw_ve = _gps_sw_vd = 0.f;
++			_gps_sw_last_us = 0;
++		}
++
++		_gps_mode_failed = false;
++
++		if (mode == GPS_MODE_MAP) {
++			_gps_mode_failed = !loadGpsZoneMap();
++
++		} else if (mode == GPS_MODE_TRACE) {
++			_gps_mode_failed = !loadGpsTrace();
++			_gps_trace_start_us = timestamp;
++			_gps_trace_index = 0;
++
++		} else if (mode < GPS_MODE_OPEN || mode > GPS_MODE_TRACE) {
++			_gps_mode_failed = true;
++		}
++
++		PX4_INFO("GPS error switch: SIM_GPS_ZONE %d (%s)%s", (int)mode, gpsModeName(mode),
++			 _gps_mode_failed ? " failed, stock model in use" : "");
++		_gps_mode_prev = mode;
++	}
++
++	if (_gps_mode_failed) {
++		_gps_zone_now = GPS_MODE_STOCK;
++		return false;
++	}
++
++	const float dt = (_gps_sw_last_us == 0 || timestamp <= _gps_sw_last_us) ? 0.f
++			 : fminf((timestamp - _gps_sw_last_us) * 1e-6f, 1.f);
++	_gps_sw_last_us = timestamp;
++
++	float dn = 0.f;
++	float de = 0.f;
++	float dd = 0.f;
++	float vel_scale = 1.f;
++
++	if (mode == GPS_MODE_TRACE) {
++		const GpsTraceRow &first = _gps_trace.front();
++		const double length = _gps_trace.back().t - first.t;
++		double t = (timestamp - _gps_trace_start_us) * 1e-6;
++
++		if (length > 0.0) { t = fmod(t, length); }
++
++		t += first.t;
++
++		if (t < _gps_trace[_gps_trace_index].t) { _gps_trace_index = 0; }
++
++		while (_gps_trace_index + 1 < _gps_trace.size() && _gps_trace[_gps_trace_index + 1].t <= t) { _gps_trace_index++; }
++
++		const GpsTraceRow &r0 = _gps_trace[_gps_trace_index];
++		const GpsTraceRow &r1 = _gps_trace[math::min(_gps_trace_index + 1, _gps_trace.size() - 1)];
++		const float f = (r1.t > r0.t) ? math::constrain((float)((t - r0.t) / (r1.t - r0.t)), 0.f, 1.f) : 0.f;
++
++		dn = r0.dn + f * (r1.dn - r0.dn);
++		de = r0.de + f * (r1.de - r0.de);
++		dd = r0.dd + f * (r1.dd - r0.dd);
++		report.eph = r0.eph + f * (r1.eph - r0.eph);
++		report.epv = r0.epv + f * (r1.epv - r0.epv);
++		report.hdop = 0.7f * report.eph / 0.9f;   // stock DOP-to-accuracy ratio
++		report.vdop = 1.1f * report.epv / 1.78f;
++		report.s_variance = 0.4f;
++		report.nsat = r0.nsat;
++		_gps_zone_now = GPS_MODE_TRACE;
++
++	} else {
++		GpsErrorProfile p{};
++
++		if (mode == GPS_MODE_CUSTOM) {
++			p.sigma_h = fmaxf(_sim_gps_err_h.get(), 0.f);
++			p.sigma_v = fmaxf(_sim_gps_err_v.get(), 0.f);
++			p.tau = _sim_gps_err_tau.get();
++			p.jump_rate = fmaxf(_sim_gps_jmp_rt.get(), 0.f);
++			p.jump_size = fmaxf(_sim_gps_jmp_sz.get(), 0.f);
++			p.vel_scale = fmaxf(_sim_gps_vel_sc.get(), 0.f);
++			p.eph = _sim_gps_eph.get();
++			p.epv = _sim_gps_epv.get();
++			p.hdop = 0.7f * p.eph / 0.9f;   // stock DOP-to-accuracy ratio
++			p.vdop = 1.1f * p.epv / 1.78f;
++			p.s_variance = 0.4f * fmaxf(p.vel_scale, 1.f);
++			p.nsat = _sim_gps_used.get();
++			_gps_zone_now = GPS_MODE_CUSTOM;
++
++		} else {
++			int zone = mode;
++
++			if (mode == GPS_MODE_MAP) {
++				zone = _world_pos_valid.load() ? gpsZoneAt(_world_x.load(), _world_y.load()) : (int)GPS_MODE_OPEN;
++			}
++
++			p = GPS_ZONES[zone - GPS_MODE_OPEN];
++			_gps_zone_now = zone;
++		}
++
++		if (dt > 0.f) {
++			// first-order Gauss-Markov wander with standard deviation sigma and correlation time tau
++			const float a = expf(-dt / fmaxf(p.tau, 0.1f));
++			const float b = sqrtf(1.f - a * a);
++			_gps_sw_n = a * _gps_sw_n + b * p.sigma_h * generate_wgn();
++			_gps_sw_e = a * _gps_sw_e + b * p.sigma_h * generate_wgn();
++			_gps_sw_d = a * _gps_sw_d + b * p.sigma_v * generate_wgn();
++
++			// occasional jumps (multipath), decaying over the same correlation time
++			_gps_jump_n *= a;
++			_gps_jump_e *= a;
++			_gps_jump_d *= a;
++
++			if (p.jump_rate > 0.f && p.jump_size > 0.f
++			    && (float)rand() / (float)RAND_MAX < p.jump_rate / 60.f * dt) {
++				_gps_jump_n += p.jump_size * generate_wgn();
++				_gps_jump_e += p.jump_size * generate_wgn();
++				_gps_jump_d += 1.5f * p.jump_size * generate_wgn();
++			}
++		}
++
++		dn = _gps_sw_n + _gps_jump_n;
++		de = _gps_sw_e + _gps_jump_e;
++		dd = _gps_sw_d + _gps_jump_d;
++		vel_scale = p.vel_scale;
++		report.eph = p.eph;
++		report.epv = p.epv;
++		report.hdop = p.hdop;
++		report.vdop = p.vdop;
++		report.s_variance = p.s_variance;
++		report.nsat = p.nsat;
++	}
++
++	// metres to degrees; unlike the stock model, the east offset is divided by cos(latitude) so it is in true metres
++	const double cos_lat = fmax(cos(math::radians(latitude)), 0.01);
++	latitude += math::degrees((double)dn / CONSTANTS_RADIUS_OF_EARTH);
++	longitude += math::degrees((double)de / (CONSTANTS_RADIUS_OF_EARTH * cos_lat));
++	altitude += (double)dd;
++
++	// velocity noise: the stock process, scaled
++	_gps_sw_vn = _vel_markov_time * _gps_sw_vn + _vel_noise_density * generate_wgn() * _vel_noise_amplitude * vel_scale;
++	_gps_sw_ve = _vel_markov_time * _gps_sw_ve + _vel_noise_density * generate_wgn() * _vel_noise_amplitude * vel_scale;
++	_gps_sw_vd = _vel_markov_time * _gps_sw_vd + _vel_noise_density * generate_wgn() * _vel_noise_amplitude * 1.2f * vel_scale;
++	vel_north += _gps_sw_vn;
++	vel_east += _gps_sw_ve;
++	vel_down += _gps_sw_vd;
++
++	_gps_sw_out_n = dn;
++	_gps_sw_out_e = de;
++	_gps_sw_out_d = dd;
++	_gps_report_now = report;
++	return true;
++}
++
+ void GZBridge::navSatCallback(const gz::msgs::NavSat &msg)
+ {
+ 	const uint64_t timestamp = hrt_absolute_time();
+@@ -693,8 +1033,22 @@ void GZBridge::navSatCallback(const gz::msgs::NavSat &msg)
+ 	gps_truth.alt = altitude;
+ 	_gpos_ground_truth_pub.publish(gps_truth);
+ 
+-	// Apply noise model (based on ublox F9P)
+-	addGpsNoise(latitude, longitude, altitude, vel_north, vel_east, vel_down);
++	// GPS error switch: SIM_GPS_ZONE 0 (default) or a failed mode keeps the stock path below unchanged
++	GpsReport sw_report{};
++	const int32_t gps_mode = _sim_gps_zone.get();
++
++	if (gps_mode == GPS_MODE_STOCK) {
++		_gps_mode_prev = GPS_MODE_STOCK;
++		_gps_zone_now = GPS_MODE_STOCK;
++	}
++
++	const bool switched = (gps_mode != GPS_MODE_STOCK)
++			      && gpsErrorSwitch(gps_mode, timestamp, latitude, longitude, altitude, vel_north, vel_east, vel_down, sw_report);
++
++	if (!switched) {
++		// Apply noise model (based on ublox F9P)
++		addGpsNoise(latitude, longitude, altitude, vel_north, vel_east, vel_down);
++	}
+ 
+ 	// Device ID
+ 	device::Device::DeviceId id{};
+@@ -705,7 +1059,24 @@ void GZBridge::navSatCallback(const gz::msgs::NavSat &msg)
+ 
+ 	sensor_gps_s sensor_gps{};
+ 
+-	if (_sim_gps_used.get() >= 4) {
++	// SIM_GPS_USED below 4 still means no fix in every mode (the satellite-drop test)
++	int satellites_used = _sim_gps_used.get();
++
++	if (switched && satellites_used >= 4) {
++		satellites_used = sw_report.nsat;
++	}
++
++	if (switched && satellites_used >= 4) {
++		// fix, values from the GPS error switch
++		sensor_gps.fix_type = 3; // 3D fix
++		sensor_gps.s_variance_m_s = sw_report.s_variance;
++		sensor_gps.c_variance_rad = 0.1f;
++		sensor_gps.eph = sw_report.eph;
++		sensor_gps.epv = sw_report.epv;
++		sensor_gps.hdop = sw_report.hdop;
++		sensor_gps.vdop = sw_report.vdop;
++
++	} else if (satellites_used >= 4) {
+ 		// fix
+ 		sensor_gps.fix_type = 3; // 3D fix
+ 		sensor_gps.s_variance_m_s = 0.4f;
+@@ -749,7 +1120,7 @@ void GZBridge::navSatCallback(const gz::msgs::NavSat &msg)
+ 	sensor_gps.jamming_state = 0;
+ 	sensor_gps.spoofing_state = 0;
+ 	sensor_gps.vel_ned_valid = true;
+-	sensor_gps.satellites_used = _sim_gps_used.get();
++	sensor_gps.satellites_used = satellites_used;
+ 
+ 	_sensor_gps_pub.publish(sensor_gps);
+ }
+@@ -956,6 +1327,16 @@ int GZBridge::print_status()
+ 	PX4_INFO_RAW("Wheel outputs:\n");
+ 	_mixing_interface_wheel.mixingOutput().printStatus();
+ 
++	const int32_t gps_mode = _sim_gps_zone.get();
++	PX4_INFO_RAW("GPS error switch: SIM_GPS_ZONE %d (%s)%s\n", (int)gps_mode, gpsModeName(gps_mode),
++		     (gps_mode != GPS_MODE_STOCK && _gps_mode_failed) ? ", failed: stock model in use" : "");
++
++	if (gps_mode != GPS_MODE_STOCK && !_gps_mode_failed) {
++		PX4_INFO_RAW("  zone now: %s, offset N %.2f E %.2f D %.2f m, eph %.2f epv %.2f m, satellites %d\n",
++			     gpsModeName(_gps_zone_now), (double)_gps_sw_out_n, (double)_gps_sw_out_e, (double)_gps_sw_out_d,
++			     (double)_gps_report_now.eph, (double)_gps_report_now.epv, _gps_report_now.nsat);
++	}
++
+ 	return 0;
+ }
+ 
+diff --git a/src/modules/simulation/gz_bridge/GZBridge.hpp b/src/modules/simulation/gz_bridge/GZBridge.hpp
+index 93183ef1f7..f633405b03 100644
+--- a/src/modules/simulation/gz_bridge/GZBridge.hpp
++++ b/src/modules/simulation/gz_bridge/GZBridge.hpp
+@@ -67,6 +67,9 @@
+ #include <uORB/topics/vehicle_local_position.h>
+ #include <uORB/topics/vehicle_odometry.h>
+ 
++#include <atomic>
++#include <vector>
++
+ #include <gz/math.hh>
+ #include <gz/msgs.hh>
+ #include <gz/transport.hh>
+@@ -141,6 +144,79 @@ private:
+ 	void addGpsNoise(double &latitude, double &longitude, double &altitude,
+ 			 float &vel_north, float &vel_east, float &vel_down);
+ 
++	// GPS error switch (local change). SIM_GPS_ZONE 0 (the default) keeps the stock model untouched.
++	enum GpsErrorMode : int32_t {
++		GPS_MODE_STOCK = 0,  // stock noise model and reported values
++		GPS_MODE_OPEN = 1,   // zone preset: open sky
++		GPS_MODE_EDGE = 2,   // zone preset: forest edge
++		GPS_MODE_TREES = 3,  // zone preset: under trees
++		GPS_MODE_CUSTOM = 4, // SIM_GPS_ERR_H/_V/_TAU, SIM_GPS_JMP_RT/_SZ, SIM_GPS_VEL_SC, SIM_GPS_EPH/_EPV, SIM_GPS_USED
++		GPS_MODE_MAP = 5,    // zone preset chosen by the drone's world position, polygons from the file in PX4_GPS_ZONE_MAP
++		GPS_MODE_TRACE = 6,  // offsets, reported accuracy and satellites replayed from the file in PX4_GPS_TRACE
++	};
++
++	struct GpsErrorProfile {
++		float sigma_h;    // 1-sigma error per horizontal axis [m]
++		float sigma_v;    // 1-sigma vertical error [m]
++		float tau;        // correlation time of the wander [s]
++		float jump_rate;  // jumps per minute
++		float jump_size;  // 1-sigma jump size per axis [m]
++		float vel_scale;  // multiplier on the stock velocity noise
++		float eph;        // reported horizontal accuracy [m]
++		float epv;        // reported vertical accuracy [m]
++		float hdop;
++		float vdop;
++		float s_variance; // reported speed accuracy [m/s]
++		int nsat;         // reported satellites used
++	};
++
++	struct GpsReport {
++		float eph{0.f};
++		float epv{0.f};
++		float hdop{0.f};
++		float vdop{0.f};
++		float s_variance{0.f};
++		int nsat{0};
++	};
++
++	struct GpsZonePolygon {
++		int zone{GPS_MODE_OPEN};  // GPS_MODE_OPEN, GPS_MODE_EDGE or GPS_MODE_TREES
++		std::vector<double> x;    // Gazebo world metres, x east
++		std::vector<double> y;    // Gazebo world metres, y north
++	};
++
++	struct GpsTraceRow {
++		double t;
++		float dn, de, dd, eph, epv;
++		int nsat;
++	};
++
++	static const GpsErrorProfile GPS_ZONES[3];
++	static const char *gpsModeName(int32_t mode);
++
++	bool gpsErrorSwitch(int32_t mode, uint64_t timestamp, double &latitude, double &longitude, double &altitude,
++			    float &vel_north, float &vel_east, float &vel_down, GpsReport &report);
++	bool loadGpsZoneMap();
++	bool loadGpsTrace();
++	int gpsZoneAt(double x, double y) const;
++
++	float _gps_sw_n{0.f}, _gps_sw_e{0.f}, _gps_sw_d{0.f};              // wander [m]
++	float _gps_jump_n{0.f}, _gps_jump_e{0.f}, _gps_jump_d{0.f};        // decaying jumps [m]
++	float _gps_sw_vn{0.f}, _gps_sw_ve{0.f}, _gps_sw_vd{0.f};           // velocity noise [m/s]
++	float _gps_sw_out_n{0.f}, _gps_sw_out_e{0.f}, _gps_sw_out_d{0.f};  // last applied offset, for status
++	uint64_t _gps_sw_last_us{0};
++	uint64_t _gps_trace_start_us{0};
++	size_t _gps_trace_index{0};
++	int32_t _gps_mode_prev{GPS_MODE_STOCK};
++	bool _gps_mode_failed{false};
++	int _gps_zone_now{GPS_MODE_STOCK};
++	GpsReport _gps_report_now{};
++	std::vector<GpsZonePolygon> _gps_zone_polygons;
++	std::vector<GpsTraceRow> _gps_trace;
++	std::atomic<double> _world_x{0.0};
++	std::atomic<double> _world_y{0.0};
++	std::atomic<bool> _world_pos_valid{false};
++
+ 	uORB::SubscriptionInterval                    _parameter_update_sub{ORB_ID(parameter_update), 1_s};
+ 
+ 	// simulated sensors using the general-purpose driver wrappers
+@@ -206,6 +282,15 @@ private:
+ 		(ParamInt<px4::params::SIM_GZ_EN_ODOM>) _sim_gz_en_odom,
+ 		(ParamInt<px4::params::SIM_GZ_EN_GPS>) _sim_gz_en_gps,
+ 		(ParamInt<px4::params::SIM_GZ_EN_IMU>) _sim_gz_en_imu,
+-		(ParamInt<px4::params::SIM_GZ_EN_MAG>) _sim_gz_en_mag
++		(ParamInt<px4::params::SIM_GZ_EN_MAG>) _sim_gz_en_mag,
++		(ParamInt<px4::params::SIM_GPS_ZONE>) _sim_gps_zone,
++		(ParamFloat<px4::params::SIM_GPS_ERR_H>) _sim_gps_err_h,
++		(ParamFloat<px4::params::SIM_GPS_ERR_V>) _sim_gps_err_v,
++		(ParamFloat<px4::params::SIM_GPS_ERR_TAU>) _sim_gps_err_tau,
++		(ParamFloat<px4::params::SIM_GPS_JMP_RT>) _sim_gps_jmp_rt,
++		(ParamFloat<px4::params::SIM_GPS_JMP_SZ>) _sim_gps_jmp_sz,
++		(ParamFloat<px4::params::SIM_GPS_VEL_SC>) _sim_gps_vel_sc,
++		(ParamFloat<px4::params::SIM_GPS_EPH>) _sim_gps_eph,
++		(ParamFloat<px4::params::SIM_GPS_EPV>) _sim_gps_epv
+ 	)
+ };
+diff --git a/src/modules/simulation/gz_bridge/parameters.yaml b/src/modules/simulation/gz_bridge/parameters.yaml
+index cc8ccb6048..fc1d9d449b 100644
+--- a/src/modules/simulation/gz_bridge/parameters.yaml
++++ b/src/modules/simulation/gz_bridge/parameters.yaml
+@@ -74,6 +74,96 @@ parameters:
+         1: Enabled
+       default: 1
+       reboot_required: true
++    SIM_GPS_ZONE:
++      description:
++        short: Simulated GPS error mode (local change)
++        long: |
++          0 keeps the stock noise model and reported accuracy. 1-3 are zone presets. 4 uses the SIM_GPS_ERR_*,
++          SIM_GPS_JMP_*, SIM_GPS_VEL_SC, SIM_GPS_EPH/EPV values and SIM_GPS_USED. 5 picks the zone preset from the
++          drone's world position with the polygon file named in PX4_GPS_ZONE_MAP. 6 replays the trace file named in
++          PX4_GPS_TRACE. Takes effect while flying. SIM_GPS_USED below 4 still means no fix in every mode.
++      type: enum
++      values:
++        0: Stock
++        1: Open sky
++        2: Forest edge
++        3: Under trees
++        4: Custom
++        5: Zone map
++        6: Trace
++      default: 0
++      min: 0
++      max: 6
++    SIM_GPS_ERR_H:
++      description:
++        short: Simulated GPS error, 1-sigma per horizontal axis (SIM_GPS_ZONE 4)
++      type: float
++      default: 1.0
++      min: 0.0
++      max: 50.0
++      unit: m
++      decimal: 2
++    SIM_GPS_ERR_V:
++      description:
++        short: Simulated GPS error, 1-sigma vertical (SIM_GPS_ZONE 4)
++      type: float
++      default: 1.5
++      min: 0.0
++      max: 50.0
++      unit: m
++      decimal: 2
++    SIM_GPS_ERR_TAU:
++      description:
++        short: Simulated GPS error correlation time (SIM_GPS_ZONE 4)
++      type: float
++      default: 30.0
++      min: 0.1
++      max: 3600.0
++      unit: s
++      decimal: 1
++    SIM_GPS_JMP_RT:
++      description:
++        short: Simulated GPS jumps per minute (SIM_GPS_ZONE 4)
++      type: float
++      default: 0.0
++      min: 0.0
++      max: 60.0
++      decimal: 2
++    SIM_GPS_JMP_SZ:
++      description:
++        short: Simulated GPS jump size, 1-sigma per axis (SIM_GPS_ZONE 4)
++      type: float
++      default: 0.0
++      min: 0.0
++      max: 50.0
++      unit: m
++      decimal: 2
++    SIM_GPS_VEL_SC:
++      description:
++        short: Simulated GPS velocity noise multiplier (SIM_GPS_ZONE 4)
++      type: float
++      default: 1.0
++      min: 0.0
++      max: 50.0
++      decimal: 2
++    SIM_GPS_EPH:
++      description:
++        short: Simulated GPS reported horizontal accuracy (SIM_GPS_ZONE 4)
++      type: float
++      default: 0.9
++      min: 0.0
++      max: 100.0
++      unit: m
++      decimal: 2
++    SIM_GPS_EPV:
++      description:
++        short: Simulated GPS reported vertical accuracy (SIM_GPS_ZONE 4)
++      type: float
++      default: 1.78
++      min: 0.0
++      max: 100.0
++      unit: m
++      decimal: 2
+ - group: UAVCAN
+   definitions:
+     SIM_GZ_EN:

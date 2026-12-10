@@ -2,7 +2,7 @@
 by frame on every clip and are measured against the per-frame truth (docs/VIDEO_TEST_PLAN.md, steps 6 and 7).
 
     python video_eval.py MODEL SET_DIR OUT_DIR [--imgsz 640] [--stride 1] [--boxes detector|truth] [--clips a,b]
-                         [--detector PATH] [--overlay]
+                         [--detector PATH] [--overlay] [--cls-imgsz 128]
 
 MODEL: classifier weights (two classes target / other, or three: target / not_target / cant_tell), or "oracle" (the
 truth label of the person under each box: target, not target or can't tell, given as confident scores). --boxes truth
@@ -99,7 +99,8 @@ def match(boxes, people):
 
 
 class Classifier:
-    def __init__(self, spec):
+    def __init__(self, spec, imgsz=128):
+        self.imgsz = imgsz
         self.oracle = spec == "oracle"
         if not self.oracle:
             from ultralytics import YOLO
@@ -115,7 +116,7 @@ class Classifier:
         if not crops:
             return []
         out = []
-        for r in self.model.predict(crops, imgsz=128, device=0, verbose=False):
+        for r in self.model.predict(crops, imgsz=self.imgsz, device=0, verbose=False):
             p = r.probs.data.cpu().numpy()
             pt = float(p[self.idx["target"]])
             if self.three:
@@ -353,10 +354,11 @@ def main():
     ap.add_argument("--clips")
     ap.add_argument("--detector", default=str(HERE.parent.parent / "sources" / "downloads" / "yolo" / "yolo11n.pt"))
     ap.add_argument("--overlay", action="store_true")
+    ap.add_argument("--cls-imgsz", type=int, default=128, help="the classifier's input size (the padded square is resized to it)")
     opts = ap.parse_args()
     vset, out = Path(opts.set).resolve(), Path(opts.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    clf = Classifier(opts.model)
+    clf = Classifier(opts.model, opts.cls_imgsz)
     wanted = set(opts.clips.split(",")) if opts.clips else None
     results = []
     for clip_dir in sorted((vset / "clips").iterdir()):
@@ -369,7 +371,7 @@ def main():
         results.append(m)
         print("CLIP", json.dumps({k: m.get(k) for k in ("clip", "any_lock", "time_to_lock_s", "locked_on_target_share", "locked_share_back_view",
                                                           "wrong_lock_events", "target_track_switches", "detector_recall_target", "after_hidden")}), flush=True)
-    summary = {"model": opts.model, "set": str(vset), "boxes": opts.boxes, "imgsz": opts.imgsz, "stride": opts.stride,
+    summary = {"model": opts.model, "set": str(vset), "boxes": opts.boxes, "imgsz": opts.imgsz, "cls_imgsz": opts.cls_imgsz, "detector": opts.detector, "stride": opts.stride,
                "rule": {"half_life_s": HALF_LIFE_S, "clip": CLIP_LLR, "lock_on": LOCK_ON, "rival_max": RIVAL_MAX, "drop_at": DROP_AT,
                         "lost_stop_s": LOST_STOP_S, "min_visible_px": MIN_PX, "match_iou": MATCH_IOU},
                "pass_marks": PASS_MARKS, "verdicts": verdicts(results), "clips": results}

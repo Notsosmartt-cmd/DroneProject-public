@@ -1,0 +1,33 @@
+{
+ "name": "cls_v3.3_pilot1",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Pilot of version 3.3 (about 600 stills, batch pilot1): does the version help, by a lot? Compared with cls_v3.2_a_share, version 3.2 cut to the same number of training stills.",
+ "train": [
+  {
+   "pool": "v3.3",
+   "split": "train",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.3",
+   "split": "val",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.3",
+   "split": "test",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ]
+}

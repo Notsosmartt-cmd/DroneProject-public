@@ -42,9 +42,17 @@ sys.path.insert(0, str(HERE))
 from env_common import (DOWN, aim, auto_expose, cast, id_pass, match_render, new_camera, render_to,  # noqa: E402
                         setup_cycles, surfaces_below)
 from env_compose import COMPOSE  # noqa: E402
+from env_compose_v32 import COMPOSE_V32  # noqa: E402
+from env_compose_v33 import COMPOSE_V33  # noqa: E402
+import accessories  # noqa: E402
+import poses as body_states  # noqa: E402
+COMPOSE = {**COMPOSE, **COMPOSE_V32, **COMPOSE_V33}
 from env_scenes import SCENES  # noqa: E402
 from people import TEXTURES, Person  # noqa: E402
 from sky_common import Sky, kind_of, pool  # noqa: E402
+from render_speed import cull, expose_and_save, thin_grass  # noqa: E402
+import camera_model  # noqa: E402
+from viewpoints import Grid  # noqa: E402
 
 args = argparse.ArgumentParser()
 args.add_argument("--batch", required=True, help="batch folder of a version pool, e.g. synthetic_data/v3_.../batches/a")
@@ -59,9 +67,59 @@ args.add_argument("--no-target", type=float, default=0.18, help="share of stills
 args.add_argument("--cpu", action="store_true", help="render on the processor instead of the graphics card (for crash tests)")
 args.add_argument("--no-persistent", action="store_true", help="render without Cycles persistent data (same images; avoids crashes when weather adds and deletes objects and nodes between renders)")
 args.add_argument("--camera", action="store_true", help="bake camera effects (motion blur, sensor noise, JPEG) into stills; changes the generator like --weather")
+# render speed options (render_speed.py; version 3.2 on): each changes the images a little, so it belongs to a new version
+args.add_argument("--grass", default="1.0", help="share of grass blades and tufts kept (render_speed.thin_grass); 1 = all; lo,hi = drawn per run")
+args.add_argument("--cull", type=float, default=0.0, help="Cycles camera culling margin for scattered grass (render_speed.cull); 0 = off")
+args.add_argument("--cull-keep", type=float, default=4.0, help="with --cull: grass within this many metres of the camera is never culled")
+args.add_argument("--expose-once", action="store_true", help="exposure from the image's own render instead of two previews (render_speed.expose_and_save)")
+args.add_argument("--expose-target", type=float, default=0.40, help="centre-weighted mean display brightness the exposure aims at")
+# version 3.2 content options (vision track steps 4 and 7-11); --v32 turns all of them on with the speed options
+args.add_argument("--v32", action="store_true", help="every version 3.2 option: --grid --camera-model --wouldbe --roles v32 --backlight 0.2 "
+                  "--expose-range 0.32,0.48 --fog-colour above_trees --res 1344x1008 --grass 0.3 --cull 0.1 --expose-once")
+args.add_argument("--grid", action="store_true", help="camera distance, height and the target's facing from the viewpoint grid (viewpoints.py)")
+args.add_argument("--camera-model", action="store_true", help="the AI Camera's lens range and camera effects (camera_model.py) instead of --camera")
+args.add_argument("--wouldbe", action="store_true", help="identification pass draws where the print would be on blue and navy look-alikes")
+args.add_argument("--roles", default="v3", help="v3 or v32 (adds print_long, more navy)")
+args.add_argument("--backlight", type=float, default=0.0, help="share of stills with the sun behind the group as seen from the camera")
+args.add_argument("--expose-range", default="", help="lo,hi: exposure target drawn per still from this range instead of --expose-target")
+args.add_argument("--fog-colour", default="horizon", help="horizon (3.1) or above_trees (3.2)")
+args.add_argument("--res", default="1536x864", help="render size, WIDTHxHEIGHT (3.2: 1344x1008, the AI Camera's 4:3)")
+args.add_argument("--scene", default="", help="a composed place (env_scenes.py entry with a 'file') in place of the file's own scene")
+args.add_argument("--v33", action="store_true", help="every version 3.2 option plus --states 0.25 --wear 0.35 --bodies and the "
+                  "people.py sleeve fixes (texture rows seam to cuff, fitted widening)")
+args.add_argument("--v34", action="store_true", help="every version 3.3 option plus the level head (people.HEAD_LEVEL)")
+args.add_argument("--states", type=float, default=0.0, help="share of people posed crouched, bending, sitting or kneeling (poses.py)")
+args.add_argument("--wear", type=float, default=0.0, help="share of people wearing a cap or beanie and/or carrying a bag (accessories.py)")
+args.add_argument("--bodies", action="store_true", help="draw the cast's height, weight, age, muscle, proportions and mix per process")
+args.add_argument("--val-every", type=int, default=10, help="in training scenes every Nth still is val (0: none)")
+args.add_argument("--split-all", default="", help="val: every still of a training scene is val (a validation batch of its own)")
+args.add_argument("--static-casts", action="store_true", help="the camera-spot search casts against one BVH built per process (raycast_bvh.py)")
 args = args.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+grass_range = [float(v) for v in str(args.grass).split(",")]
+args.grass = random.Random(args.seed + args.start + 15485863).uniform(*grass_range) if len(grass_range) == 2 else grass_range[0]
+if args.v34:
+    args.v33 = True
+if args.v33:
+    args.v32, args.bodies = True, True
+    args.states = args.states or 0.25
+    args.wear = args.wear or 0.35
+if args.v32:
+    args.grid = args.camera_model = args.wouldbe = args.expose_once = args.static_casts = True
+    args.roles, args.backlight, args.expose_range, args.fog_colour, args.res = "v32", 0.2, "0.32,0.48", "above_trees", "1344x1008"
+    if args.grass == 1.0:
+        args.grass = random.Random(args.seed + args.start + 15485863).uniform(0.3, 0.6)
+    args.cull = 0.1 if args.cull == 0.0 else args.cull
 
-NAME = Path(bpy.data.filepath).parent.name
+import people as _people_module  # noqa: E402
+import raycast_bvh as _raycast_module  # noqa: E402
+_raycast_module.REPEAT_SHAPE = "stack" if args.v33 else "box"
+_people_module.HEAD_LEVEL = bool(args.v34)
+import env_compose_v32 as _compose32_module  # noqa: E402
+_compose32_module.WOODLAND_FIT = bool(args.v33)
+if not args.v33:
+    _people_module.SLEEVE_UV = "arm"
+    _people_module.SLEEVE_GROW_FROM, _people_module.SLEEVE_GROW_TO, _people_module.SLEEVE_CUFF_IN = 0.08, 0.28, 0.016
+NAME = args.scene or Path(bpy.data.filepath).parent.name
 CFG = SCENES[NAME]
 BATCH = (HERE / args.batch).resolve() if not Path(args.batch).is_absolute() else Path(args.batch)
 OUT = BATCH / "frames" / NAME
@@ -70,7 +128,7 @@ META = OUT / "meta.json"
 # Several processes may render one scene at once (render_queue.py, each a range of still numbers): each keeps its own
 # records in meta_part_<start>.json and rewrites meta.json as the union of every part and the old meta.json.
 PART = OUT / f"meta_part_{args.start:04d}.json"
-W, H = 1536, 864
+W, H = (int(v) for v in args.res.lower().split("x"))
 rng = random.Random(args.seed + args.start)
 random.seed(args.seed + args.start)
 start = time.time()
@@ -79,10 +137,13 @@ scene = bpy.context.scene
 if bpy.context.object and bpy.context.object.mode != "OBJECT":
     bpy.ops.object.mode_set(mode="OBJECT")
 scene.frame_set(scene.frame_current)
+compose_meta = None
 if CFG.get("compose"):
-    COMPOSE[CFG["compose"]]()
+    compose_meta = (COMPOSE[CFG["compose"]](args.seed + args.start) if CFG["compose"] in {**COMPOSE_V32, **COMPOSE_V33}
+                    else COMPOSE[CFG["compose"]]())
 if CFG["match"]:
     match_render()
+speed_notes = thin_grass(NAME, args.grass) + cull(NAME, args.cull, args.cull_keep)
 
 SKIN = [(222, 182, 160), (196, 150, 124), (150, 108, 84), (104, 70, 52), (176, 128, 98)]
 HAIR = [(22, 17, 14), (46, 30, 22), (112, 76, 44), (150, 120, 80)]
@@ -104,21 +165,32 @@ SHORT_HAIR = [None, "culturalibre_hair_14", "elvs_short_side_do", "cortu_short_m
               "littleright_bobcut_hair", "toigo_blunt_bob"]
 dress = random.Random(args.seed + 3)
 people, outfit = {}, {}
+body_rng = random.Random(args.seed + args.start + 7907)
 for name, (height, gender, weight, sleeves) in CAST.items():
     pants, hair = dress.choice(TROUSERS), dress.choice(SHORT_HAIR)
-    spec = {"height": height, "gender": gender, "weight": weight, "top": (128, 130, 134), "sleeves": sleeves,
+    shape = {}
+    if args.bodies:
+        height = round(height + body_rng.uniform(-0.05, 0.05), 3)
+        weight = round(min(0.85, max(0.2, weight + body_rng.uniform(-0.15, 0.15))), 3)
+        mix = [body_rng.random() ** 2 for _ in range(3)]
+        shape = {"age": round(body_rng.uniform(0.25, 0.75), 3), "muscle": round(body_rng.uniform(0.3, 0.7), 3),
+                 "proportions": round(body_rng.uniform(0.35, 0.65), 3),
+                 "race": {k: round(v / sum(mix), 3) for k, v in zip(("asian", "caucasian", "african"), mix)}}
+    spec = {**shape, "height": height, "gender": gender, "weight": weight, "top": (128, 130, 134), "sleeves": sleeves,
             "skin": SKIN[1], "hair": HAIR[0], "legs": LEGS[0], "shoes": (35, 36, 40),
             "pants_asset": MPFB_DATA / "clothes" / pants / f"{pants}.mhclo"}
     if hair:
         spec["hair_asset"] = MPFB_DATA / "hair" / hair / f"{hair}.mhclo"
-    outfit[name] = {"height": height, "gender": gender, "weight": weight, "sleeves": sleeves, "trousers": pants, "hair": hair}
+    outfit[name] = {"height": height, "gender": gender, "weight": weight, "sleeves": sleeves, "trousers": pants, "hair": hair, **shape}
     people[name] = Person(name, spec)
     people[name].show(False)
 LONG = [n for n, c in CAST.items() if c[3] == "long"]
+WOULDBE_ROLES = ("blue_long_exact", "blue_long", "navy_long", "blue_short", "print_long")
 CODE = {n: k for k, n in enumerate(CAST)}
 library = json.loads((HERE / "out" / "mocap_poses.json").read_text())
 STYLES = set(args.styles.split(","))
 by_kind = {k: [p for p in library["poses"] if p["kind"] == k and p["clip"].split("_")[2] in STYLES] for k in ("walk", "turn", "stand")}
+STAND_POSES = by_kind["stand"] or [p for p in library["poses"] if p["kind"] == "stand"]
 build_seconds = round(time.time() - start, 1)
 bpy.context.view_layer.update()
 
@@ -136,13 +208,26 @@ cam = new_camera("v3_cam")
 scene.camera = cam
 weather = None
 wrng = random.Random(args.seed + args.start + 7919)   # weather has its own random stream: the same seed gives the same scene in any weather
-if args.weather != "none" or args.camera:
+if args.weather != "none" or args.camera or args.camera_model:
     from weather import OVERCAST_ONLY, Weather
+    Weather.fog_colour_mode = args.fog_colour
     weather = Weather(scene, cam, sky, W, H)
+crng = random.Random(args.seed + args.start + 104729)    # the camera model's own stream (lens, exposure, effects)
+grid = Grid(args.seed) if args.grid else None
+expose_range = [float(v) for v in args.expose_range.split(",")] if args.expose_range else None
+
+
+if args.static_casts:                # the search's rays from one tree built now; the labels' rays (project) stay as they were
+    from raycast_bvh import StaticCaster
+    _static = StaticCaster()
+    search_cast, search_below = (_static.cast, _static.surfaces_below) if _static.built_ok else (cast, surfaces_below)
+    print("STATIC CASTS", _static.stats, flush=True)
+else:
+    search_cast, search_below = cast, surfaces_below
 
 
 def ground_at(x, y, near=None):
-    for point, normal, obj in surfaces_below(x, y, TOP):
+    for point, normal, obj in search_below(x, y, TOP):
         if obj.name in CFG["ground"] and CFG["z"][0] <= point.z <= CFG["z"][1] and normal.z > 0.85:
             if near is None or abs(point.z - near) < 0.8:
                 return point.z
@@ -151,20 +236,20 @@ def ground_at(x, y, near=None):
 
 def standable(x, y, near=None):
     z = ground_at(x, y, near)
-    if z is None or cast((x, y, z + CFG["gap"]), (0, 0, 1), 2.15 - CFG["gap"]):
+    if z is None or search_cast((x, y, z + CFG["gap"]), (0, 0, 1), 2.15 - CFG["gap"]):
         return None
-    if CFG["open_sky"] and cast((x, y, z + 2.2), (0, 0, 1), 60):
+    if CFG["open_sky"] and search_cast((x, y, z + 2.2), (0, 0, 1), 60):
         return None
     for k in range(8):
         a = k * math.pi / 4
-        if any(cast((x, y, z + h), (math.cos(a), math.sin(a), 0), 0.4) for h in (0.8, 1.5)):
+        if any(search_cast((x, y, z + h), (math.cos(a), math.sin(a), 0), 0.4) for h in (0.8, 1.5)):
             return None
     return z
 
 
 def clear_line(origin, target, slack=0.3):
     d = Vector(target) - Vector(origin)
-    return cast(origin, d, d.length - slack) is None
+    return search_cast(origin, d, d.length - slack) is None
 
 
 def good_frame(eye, target):
@@ -175,15 +260,15 @@ def good_frame(eye, target):
         for v in (0.02, 0.26, 0.5, 0.74, 0.98):
             point = bottom_left.lerp(bottom_right, u) + (top_right - bottom_right) * v
             direction = (cam.matrix_world @ point - eye).normalized()
-            hit = cast(eye, direction, 600)
+            hit = search_cast(eye, direction, 600)
             if hit is None and direction.z < -0.02:
                 return False
             close += hit is not None and (hit[0] - eye).length < 1.5
     return close <= 1
 
 
-def find_view():
-    for attempt in range(4000):
+def find_view(dist_range=(4, 18), height_range=(3, 8), tries=4000):
+    for attempt in range(tries):
         x, y = random.uniform(*CFG["x"]), random.uniform(*CFG["y"])
         z = standable(x, y)
         if z is None:
@@ -192,12 +277,12 @@ def find_view():
         if sum(g is not None and abs(g - z) < 0.6 for g in around) < 4:
             continue
         for _ in range(25):
-            azimuth, distance, height = random.uniform(-math.pi, math.pi), random.uniform(4, 18), random.uniform(3, 8)
+            azimuth, distance, height = random.uniform(-math.pi, math.pi), random.uniform(*dist_range), random.uniform(*height_range)
             eye = Vector((x + distance * math.cos(azimuth), y + distance * math.sin(azimuth), z + height))
-            below = cast(eye, DOWN, 30)
+            below = search_cast(eye, DOWN, 30)
             if below is None or (eye - below[0]).length < 1.5:
                 continue
-            if any(cast(eye, d, 0.6) for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1))):
+            if any(search_cast(eye, d, 0.6) for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1))):
                 continue
             side = Vector((-math.sin(azimuth), math.cos(azimuth), 0))
             marks = [Vector((x, y, z + 1.1)), Vector((x, y, z + 1.6))] + [Vector((x, y, z + 1.2)) + side * s for s in (-1.5, 1.5)]
@@ -247,10 +332,27 @@ def project(name):
     box = [max(0.0, xs.min()), max(0.0, ys.min()), min(float(W), xs.max()), min(float(H), ys.max())]
     if box[2] - box[0] < 3 or box[3] - box[1] < 6:
         return None
-    seen = sum(bool((h := cast(cam.location, Vector(p) - cam.location, (Vector(p) - cam.location).length + 0.3)) and h[2].get("person") == name)
-               for p in probes)
+    seen = sum(probe_visible(name, p) for p in probes)
     return {"box_full": [round(float(b), 1) for b in box], "visible_raycast": round(seen / len(probes), 2),
             "distance_m": round(float((Vector(person.rig.location) - cam.location).length), 2)}
+
+
+_people_tree = None          # per still, with --static-casts (raycast_bvh.PeopleCaster)
+
+
+def probe_visible(name, p):
+    """Does a ray from the camera to point p on person `name` reach that person first? With the static tree: no scene
+    surface before the person, and the first person the ray meets is `name`; otherwise scene.ray_cast as before."""
+    d = Vector(p) - cam.location
+    reach = d.length + 0.3
+    if _people_tree is None:
+        h = cast(cam.location, d, reach)
+        return bool(h and h[2].get("person") == name)
+    who, dist = _people_tree.first_person(cam.location, d, reach)
+    if who != name:
+        return False
+    hit = search_cast(cam.location, d, reach)
+    return hit is None or (hit[0] - cam.location).length > dist
 
 
 def read_json(path):
@@ -293,9 +395,30 @@ for i in range(args.start, args.start + args.stills):
     stem = f"still_{i:04d}"
     if stem in done:
         continue
-    split = "test" if CFG["use"] == "testing" else ("val" if i % 10 == 9 else "train")
+    if CFG["use"] == "testing":
+        split = "test"
+    elif args.split_all == "val":
+        split = "val"
+    else:
+        split = "val" if args.val_every and i % args.val_every == args.val_every - 1 else "train"
     t = time.time()
-    view = find_view()
+    cell = None
+    if args.camera_model:
+        hfov = crng.uniform(*camera_model.HFOV)
+        cam.data.angle = math.radians(hfov)
+    if grid:
+        view = None
+        for k in range(6):          # a cell whose camera place cannot be found here gives way to the next cell
+            cell = grid.cell(i + k * 7919)
+            view = find_view(cell["distance_m"], cell["height_m"], tries=200)
+            if view is not None:
+                break
+            print("CELL FAILED", i, cell["index"], flush=True)
+        if view is None:            # no cell fits this scene here: fall back to version 3.1's draw (recorded as no cell)
+            cell = None
+            view = find_view()
+    else:
+        view = find_view()
     if view is None:
         failed += 1
         print("NO VIEW", i, flush=True)
@@ -322,11 +445,16 @@ for i in range(args.start, args.start + args.stills):
         if name == target_body:
             role = "target"
             person.restyle("target", shirt=(rng.uniform(0.9, 1.2), rng.uniform(0.85, 1.0), 0.5), **colours)
+        elif CAST[name][3] == "long" and args.roles == "v32":
+            role = rng.choices(["blue_long_exact", "blue_long", "navy_long", "print_long", "color"], [0.24, 0.16, 0.18, 0.12, 0.30])[0]
         elif CAST[name][3] == "long":
             role = rng.choices(["blue_long_exact", "blue_long", "navy_long", "color"], [0.30, 0.18, 0.12, 0.40])[0]
         else:
             role = rng.choices(["blue_short", "color"], [0.40, 0.60])[0]
-        if role == "blue_long_exact":
+        person.wouldbe = args.wouldbe and role in WOULDBE_ROLES
+        if role == "print_long":
+            person.restyle("print_long", shirt=(rng.uniform(0.9, 1.2), rng.uniform(0.85, 1.0), 0.5), **colours)
+        elif role == "blue_long_exact":
             person.restyle("blue_long_exact", shirt=(rng.uniform(0.9, 1.2), rng.uniform(0.85, 1.0), 0.5), **colours)
         elif role in ("blue_long", "blue_short"):
             person.restyle("color", top=rng.choice(BLUES), grain=rng.uniform(0.5, 1.0), **colours)
@@ -337,11 +465,31 @@ for i in range(args.start, args.start + args.stills):
         roles[name] = role
         looks_of[name] = colours
         toward_cam = math.degrees(math.atan2(eye.y - y, eye.x - x)) + 90             # heading 0 faces -Y
-        turn = rng.choices([180, 90, -90, 0], [0.45, 0.15, 0.15, 0.25])[0] + rng.uniform(-35, 35)
+        if cell and name == group[0]:      # the lead person (the target when there is one) faces as the grid cell says
+            turn = rng.uniform(*cell["heading_deg"])          # heading_to_camera_deg = turn (0 faces the camera)
+        else:
+            turn = rng.choices([180, 90, -90, 0], [0.45, 0.15, 0.15, 0.25])[0] + rng.uniform(-35, 35)
         kind = rng.choice(["walk", "turn", "walk", "stand"])
         chosen = rng.choice(by_kind[kind])
-        person.mocap(chosen["p"], library["joints"])
-        poses[name] = {"clip": f'{chosen["clip"]}@{chosen["frame"]}', "kind": kind,
+        srng = random.Random(args.seed + args.start + 7919 * i + 104729 * CODE[name] + 17)
+        worn = []
+        if args.states and srng.random() < args.states:
+            kind = srng.choice(body_states.STATES)
+            base = srng.choice(STAND_POSES)
+            person.mocap(body_states.make(kind, srng, base["p"], library["joints"]), library["joints"])
+            clip = f'procedural from {base["clip"]}@{base["frame"]}'
+        else:
+            person.mocap(chosen["p"], library["joints"])
+            clip = f'{chosen["clip"]}@{chosen["frame"]}'
+        if args.wear and srng.random() < args.wear:
+            if srng.random() < 0.5:
+                worn.append(srng.choice(["cap", "cap", "beanie"]))
+            if not worn or srng.random() < 0.6:
+                worn.append(srng.choice(["backpack", "strap", "handbag"]))
+            for w_kind in worn:
+                accessories.wear(person, w_kind, srng)
+        accessories.show(person, set(worn))
+        poses[name] = {"clip": clip, "kind": kind, "worn": worn,
                        "heading_to_camera_deg": round(((turn + 180) % 360) - 180, 1)}     # 0 faces the camera, 180 back to it
         person.stand_on_ground((x, y), toward_cam + turn)
         person.rig.location.z += z
@@ -354,12 +502,19 @@ for i in range(args.start, args.start + args.stills):
         sky_kind = "overcast"
         sky_name = wrng.choice(pool(sky_kind, "testing" if split == "test" else "training"))
     sun_az = rng.uniform(0, 360)
+    backlit = args.backlight > 0 and crng.random() < args.backlight
+    if backlit:                      # the sun behind the group as the camera sees it (world azimuth: 0 = sun toward -Y, 90 = +X)
+        sun_az = (math.degrees(azimuth) - 90 + crng.uniform(-30, 30)) % 360
     sun_el = sky.use(sky_name, sun_az)
     wmeta = weather.apply(wkind, wrng, sky_name, sun_az, split) if weather else None
     if wmeta and "sun_elevation" in wmeta:
         sun_el = wmeta["sun_elevation"]
     scene.view_settings.exposure = 0.0
-    exposure = auto_expose(OUT / "_meter.png")
+    target_brightness = crng.uniform(*expose_range) if expose_range else args.expose_target
+    exposure = None if args.expose_once else auto_expose(OUT / f"_meter_{args.start:04d}.png", target=target_brightness)
+    if args.static_casts and _static.built_ok:
+        from raycast_bvh import PeopleCaster
+        _people_tree = PeopleCaster([o for n in spots for o in people[n].objects])
     people_meta = []
     for name in spots:
         p = project(name)
@@ -369,8 +524,14 @@ for i in range(args.start, args.start + args.stills):
                             **p, **poses[name], "colours": looks_of[name]})
     search = round(time.time() - t, 1)
     t = time.time()
-    render_to(OUT / f"{stem}.png")
-    if weather and args.camera:
+    if args.expose_once:
+        exposure = expose_and_save(OUT / f"{stem}.png", OUT / f"_meter_{args.start:04d}.png", target=target_brightness)
+    else:
+        render_to(OUT / f"{stem}.png")
+    cmeta = None
+    if args.camera_model:
+        cmeta = camera_model.apply(OUT / f"{stem}.png", camera_model.draw(crng, kind_of(sky_name), wkind, W, hfov))
+    elif weather and args.camera:
         wmeta["camera_effects"] = weather.camera_effects(OUT / f"{stem}.png", wrng)
     seconds = round(time.time() - t, 2)
     t = time.time()
@@ -396,16 +557,29 @@ for i in range(args.start, args.start + args.stills):
                  "sky": sky_name, "light": kind_of(sky_name), "sun_azimuth": round(sun_az, 1), "sun_elevation": sun_el,
                  "exposure_stops": exposure, "camera": [round(v, 2) for v in eye], "focus": [round(v, 2) for v in focus],
                  "camera_height_m": round(eye.z - focus.z, 2), "people": people_meta, "search_attempts": attempts,
-                 "search_seconds": search, "seconds": seconds, "id_seconds": id_seconds, **({"weather": wmeta} if wmeta else {})})
+                 "search_seconds": search, "seconds": seconds, "id_seconds": id_seconds, **({"weather": wmeta} if wmeta else {}),
+                 **({"camera_model": cmeta} if cmeta else {}), **({"cell": cell} if cell else {}),
+                 "backlit": backlit, "expose_target": round(target_brightness, 3), "fov_deg": round(math.degrees(cam.data.angle), 2)})
     print("V3", NAME, stem, split, len(spots), "people", "target" if target_body else "no target", sky_name, seconds, id_seconds, flush=True)
-    run = {"start": args.start, "stills": args.stills, "seed": args.seed, "rng_seed": args.seed + args.start, "pid": os.getpid()}
+    run = {"start": args.start, "stills": args.stills, "seed": args.seed, "rng_seed": args.seed + args.start, "pid": os.getpid(),
+           "device": bpy.context.scene.get("render_device", "")}
     write_json(PART, {"runs": [run], "images": meta})
     images, runs = all_records()
     write_json(META, {"scene": NAME, "scene_use": CFG["use"], "batch": BATCH.name, "seed": args.seed,
                       "samples": args.samples, "lights": args.lights, "width": W, "height": H, "fov_deg": 66,
                       "view_transform": "AgX", "textures": str(TEXTURES), "cast": outfit, "styles": args.styles,
                       "build_seconds": build_seconds, "failed_views": failed,
+                      "composed": compose_meta,
+                      "v33": {"on": args.v33, "states": args.states, "wear": args.wear, "bodies": args.bodies,
+                              "sleeve_uv": _people_module.SLEEVE_UV, "sleeve_grow": [_people_module.SLEEVE_GROW_FROM, _people_module.SLEEVE_GROW_TO],
+                              "sleeve_cuff_in": _people_module.SLEEVE_CUFF_IN, "val_every": args.val_every, "split_all": args.split_all,
+                              "repeat_shape": _raycast_module.REPEAT_SHAPE, "woodland_fit": _compose32_module.WOODLAND_FIT,
+                              "v34": args.v34, "head_level": _people_module.HEAD_LEVEL},
+                      "v32": {"grid": args.grid, "camera_model": args.camera_model, "wouldbe": args.wouldbe, "roles": args.roles,
+                              "backlight": args.backlight, "expose_range": args.expose_range, "fog_colour": args.fog_colour, "res": args.res},
+                      "speed": {"grass": args.grass, "cull": args.cull, "cull_keep_m": args.cull_keep, "expose_once": args.expose_once,
+                                "expose_target": args.expose_target, "changed": speed_notes},
                       "runs": sorted({r["start"]: r for r in runs}.values(), key=lambda r: r["start"]),
                       "images": [images[k] for k in sorted(images)]})
-(OUT / "_meter.png").unlink(missing_ok=True)
+(OUT / f"_meter_{args.start:04d}.png").unlink(missing_ok=True)
 print("DONE", NAME, len(meta), "stills", failed, "failed", round(time.time() - start, 1), "s", flush=True)

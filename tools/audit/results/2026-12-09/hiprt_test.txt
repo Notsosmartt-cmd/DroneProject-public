@@ -1,0 +1,16 @@
+== woodland
+   hip  render  27.9 s, identification pass  0.8 s a still (after the first), 5 stills
+   hip2 render  33.6 s, identification pass  2.2 s a still (after the first), 5 stills
+   rt   render  21.3 s, identification pass  1.3 s a still (after the first), 5 stills
+   hip2 against hip: PSNR 53.3-74.8 dB (median 58.0); exposure differs by up to 0.00 stop; same view True; label counts identical in 2 of 5 stills (largest difference 2 px)
+   rt   against hip: PSNR 32.6-43.0 dB (median 34.8); exposure differs by up to 0.01 stop; same view True; label counts identical in 1 of 5 stills (largest difference 2 px)
+== pine_ridge
+   hip  render  21.0 s, identification pass  2.3 s a still (after the first), 5 stills
+   hip2 render  15.9 s, identification pass  0.9 s a still (after the first), 5 stills
+   rt   render  12.0 s, identification pass  1.2 s a still (after the first), 5 stills
+   hip2 against hip: PSNR 49.4-75.0 dB (median 62.9); exposure differs by up to 0.00 stop; same view True; label counts identical in 1 of 5 stills (largest difference 31 px)
+   rt   against hip: PSNR 41.4-58.2 dB (median 50.9); exposure differs by up to 0.00 stop; same view True; label counts identical in 2 of 5 stills (largest difference 2 px)
+== woodland_test
+   hip  render  24.1 s, identification pass  1.4 s a still (after the first), 5 stills
+   rt   render  22.0 s, identification pass  1.8 s a still (after the first), 5 stills
+   rt   against hip: PSNR 39.6-55.8 dB (median 44.7); exposure differs by up to 0.00 stop; same view True; label counts identical in 1 of 5 stills (largest difference 3 px)

@@ -1,0 +1,61 @@
+{
+ "version": "v3.3_2026-12-09_people_states",
+ "created": "2026-12-09",
+ "replaces": "nothing: version 3.2 stays, frozen once its batches are done",
+ "scheme": "evidence3",
+ "generator": {
+  "command": "env_render.py --v33 (all of --v32 plus the options below)",
+  "changed_from_v3.2": [
+   "body states (poses.py): a quarter of people crouched, bending, sitting on the ground or kneeling, posed from a standing library pose with angles drawn from ranges",
+   "worn things (accessories.py): about a third of people wear a cap or beanie and/or carry a backpack, a bag on a strap across the chest or a bag in one hand; they hide print in the identification pass as in the picture",
+   "the cast's body shapes drawn per process: height +-5 cm, weight +-0.15, age, muscle, proportions and the race mix of the MPFB body",
+   "the shirt: sleeve lettering spread seam to cuff as the outline fit lines them up (people.SLEEVE_UV aligned: length 0.80 -> 1.0 of the flat-lay photos), the sleeve widening from the shoulder joint and no extra narrowing at the cuff (sleeve outline overlap 0.879 -> 0.885)",
+   "composed places (env_compose_v33.py): street (training) and street_test (test only: test-yard buildings, Summer Garden trees, the Desert Highway car) on a flat verge; woodland_test (test only: Summer Garden trees on leafy_grass or sparse_grass)",
+   "woodland trees scaled to their spacing (canopy about 1.3 x the spacing; version 3.2 batch a rendered no woodland at 3 or 5 m spacing)",
+   "camera-place search: meshes repeated up to 5,000 times stand in as a stack of boxes, one per slice of height (raycast_bvh.REPEAT_SHAPE stack), so the search sees between trunks",
+   "split options: --val-every N and --split-all val (a validation batch from runs of its own)"
+  ],
+  "unchanged_from_v3.2": "camera model, viewpoint grid, would-be print, print_long look-alike, light and weather, render speed options, 25% of stills without the target, training and test-only scenes, held-out skies"
+ },
+ "scenes": {
+  "train_and_val": [
+   "pine_ridge",
+   "grassland",
+   "city_day",
+   "grass_trees",
+   "yard",
+   "woodland",
+   "street"
+  ],
+  "test_only": [
+   "summer_garden",
+   "winter_forest",
+   "desert_highway",
+   "yard_test",
+   "street_test",
+   "woodland_test"
+  ]
+ },
+ "skies": "training and held-out skies of sky_common.LIGHT, plus sky_common.WEATHER_SKIES for weather, as version 3.1",
+ "label_rule": {
+  "min_area_128": 300,
+  "min_print_128": 30,
+  "margin_128": [
+   24,
+   36
+  ],
+  "effective_print": true,
+  "blur_scale_px": 8,
+  "max_overlap": 0.2,
+  "wouldbe_roles": [
+   "blue_long_exact",
+   "blue_long",
+   "navy_long",
+   "blue_short",
+   "print_long"
+  ],
+  "min_area_colour_128": 120,
+  "meaning": "Counts are visible pixels inside the detector box, scaled to the 128 px classifier crop. Readable print = print_128 x fog transmittance x (1 - the camera model's contrast loss) / (1 + motion blur px / blur_scale_px). The target, and the blue and navy look-alikes in wouldbe_roles (whose identification pass draws where the shirt's print would be): print-bearing area under min_area_128 -> cant_tell; readable print at least margin_128[1] -> target (the target) or not_target (a look-alike: a print would be readable and it is absent or another); under margin_128[0] -> cant_tell; between -> kept out of training and validation, labelled at min_print_128 in the test split. People in other colours: not_target from min_area_colour_128 of print-bearing area, else cant_tell. Others filling more than max_overlap of the box: dropped."
+ },
+ "label_rule_note": "set from batch calib of this version (2026-12-09 08:45, prepare_v3.py --calibrate, calib_report.py): 369 detected people with at least 300 px of print-bearing area. Readable print by facing, median (10th-90th percentile): the target front 124.8 (80-195), side 70.2 (32-123), back 36.3 (18-54); the would-be look-alikes front 116.5 (79-176), side 48.5 (10-111), back 30.4 (17-67). Backs read higher than in version 3.2 (target 24.0, look-alikes 23.0) because the sleeve lettering now runs the length of the sleeve; the target and the look-alikes moved together. The 40 crops nearest the threshold were looked at by eye: back lettering plain from about 36, hazy crops near 30 washed out, as in version 3.2. Version 3.2's rule is kept unchanged; native_pixels (finding 58) is not used."
+}

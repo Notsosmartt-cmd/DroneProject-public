@@ -1,0 +1,36 @@
+check:    real_backs_breakdown
+command:  python -I tools/audit/real_backs_breakdown.py
+started:  2026-12-08T17:16:18-05:00
+finished: 2026-12-08T17:16:41-05:00  (22 s)
+commit:   2354f94 2026-12-08T16:43:58-05:00 (working tree as it stood at the start time)
+exit:     0
+----------------------------------------------------------------------------------------------------
+11 models: saved v3.1, baseline 1, relabelled 1, baseline 2, relabelled 2, baseline 3, relabelled 3, baseline 4, relabelled 4, baseline 5, relabelled 5; 253 real target crops
+
+== top label by video and view, all models pooled (target / can't tell / not target, % of answers)
+   IMG_2415, clear glass  front crops= 33   100% /    0% /    0%   person height in frame, median 20.9%
+   IMG_2415, clear glass  side  crops= 22    81% /    5% /   14%   person height in frame, median 20.7%
+   IMG_2415, clear glass  back  crops= 26    64% /   16% /   19%   person height in frame, median 21.0%
+   IMG_2416, hazy glass   front crops= 61    90% /    7% /    3%   person height in frame, median 19.0%
+   IMG_2416, hazy glass   side  crops= 43    70% /   18% /   12%   person height in frame, median 19.6%
+   IMG_2416, hazy glass   back  crops= 43    22% /   25% /   52%   person height in frame, median 19.2%
+   IMG_2416, hazy glass   bent  crops= 25    83% /    2% /   15%   person height in frame, median 11.4%
+
+== the 69 real back crops: how often each is called 'not target' across the 11 models
+   called 'not target': {'by 20% or fewer': 25, 'in between': 32, 'by 80% of models or more': 12}
+   called 'target':     {'by 80% of models or more': 17, 'in between': 17, 'by 20% or fewer': 35}
+   v2415: 26 back crops, mean share of models answering 'not target' 19%
+   v2416: 43 back crops, mean share of models answering 'not target' 52%
+   smallest third person height 12.1%-19.2% of the frame: 'not target' 49%, 'target' 13% of answers
+   middle third   person height 19.2%-20.1% of the frame: 'not target' 51%, 'target' 34% of answers
+   largest third  person height 20.1%-32.4% of the frame: 'not target' 19%, 'target' 68% of answers
+   back crops called 'not target' by 80% of models or more (12): v2415_00143.jpg, v2416_00175.jpg, v2416_00176.jpg, v2416_00177.jpg, v2416_00178.jpg, v2416_00179.jpg, v2416_00180.jpg, v2416_00181.jpg, v2416_00182.jpg, v2416_00194.jpg, v2416_00302.jpg, v2416_00326.jpg
+
+== saved version 3.1 model at 0.30: padded square (as trained) against the node's centre crop, by video and view
+                                                      accepted       top label not target
+   IMG_2415, clear glass  front crops= 33      100% ->   100%              0% ->     0%
+   IMG_2415, clear glass  side  crops= 22       91% ->    91%             14% ->    14%
+   IMG_2415, clear glass  back  crops= 26       73% ->    85%             23% ->    15%
+   IMG_2416, hazy glass   front crops= 61       92% ->    87%              3% ->    13%
+   IMG_2416, hazy glass   side  crops= 43       81% ->    63%              5% ->    44%
+   IMG_2416, hazy glass   back  crops= 43       35% ->    79%             47% ->    23%

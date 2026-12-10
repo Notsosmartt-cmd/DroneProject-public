@@ -1,0 +1,5 @@
+set | run | s | arrives s | dist held 50 / min | in band | under floor | 95% of |offset| | feet cut / head cut | range from | end: target at (offset min..max), m, in view
+lad_r25_near_drift | 000203 | 100 | 26 | 2.3 / 0.2 | 60% | 12% | 0.46 | 16% / 51% | {'ground_only': 39, 'ground': 38, 'height': 16, 'jump': 4, 'head': 2, 'disagree': 1, 'width': 1, 'none': 0} | (0.08, 0.17), 1.8, True
+lad_r25_near_drift | 000408 | 45 | 11 | 2.3 / 0.7 | 63% | 17% | 0.13 | 21% / 15% | {'ground': 63, 'ground_only': 17, 'height': 10, 'head': 9} | (-4.44, 0.17), 0.9, False
+lad_r25_near_drift_vh | 000713 | 9 | nan | nan / nan | 0% | 0% | 0.22 | 0% / 39% | {'ground': 33, 'jump': 30, 'ground_only': 21, 'none': 16} | (-0.2, -0.09), 35.8, False
+lad_r25_near_drift_vh | 000743 | 46 | 11 | 2.7 / 1.1 | 80% | 4% | 0.12 | 12% / 6% | {'ground': 82, 'head': 10, 'ground_only': 6, 'height': 1} | (-2.04, -0.03), 2.1, False

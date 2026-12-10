@@ -1,0 +1,3 @@
+# GPS zone map for the switch test (Gazebo world metres: x east, y north). Last polygon containing the drone wins.
+edge   6,-30  60,-30  60,30  6,30
+trees 14,-30  60,-30  60,30  14,30

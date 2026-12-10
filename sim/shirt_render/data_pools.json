@@ -169,6 +169,71 @@
     "test"
    ],
    "note": "Simulated video test set 1 (docs/VIDEO_TEST_PLAN.md): 12 scenario clips from scenarios/videotest_v1, rendered by env_video.py, per-frame truth in clips/{clip}/truth.json, labels by the v3.1 label rule. Test only; never train on it. A changed clip generator makes a new set version."
+  },
+  "v3.2": {
+   "path": "synthetic_data/v3.2_2026-12-08_camera_grid",
+   "kind": "synthetic",
+   "scheme": "evidence3",
+   "status": "in progress",
+   "crops": "batches/{batch}/crops/{split}/{class}",
+   "frames": "batches/{batch}/frames/{scene}",
+   "det": "batches/{batch}/det/{split}/images",
+   "splits": [
+    "train",
+    "val",
+    "test"
+   ],
+   "allowed": [
+    "train",
+    "val",
+    "test"
+   ],
+   "test_only_batches": [
+    "calib"
+   ],
+   "note": "Version 3.1's cast and labels with the AI Camera's lens and camera effects, viewpoints from a grid, the would-be print label rule, the print_long look-alike, composed yards and woodland, and the render speed options (env_render.py --v32). Test split = test-only scenes (summer_garden, winter_forest, desert_highway, yard_test) and held-out skies; batch calib sets the label rule and is not for training."
+  },
+  "v3.3": {
+   "path": "synthetic_data/v3.3_2026-12-09_people_states",
+   "kind": "synthetic",
+   "scheme": "evidence3",
+   "status": "in progress",
+   "crops": "batches/{batch}/crops/{split}/{class}",
+   "frames": "batches/{batch}/frames/{scene}",
+   "det": "batches/{batch}/det/{split}/images",
+   "splits": [
+    "train",
+    "val",
+    "test"
+   ],
+   "allowed": [
+    "train",
+    "val",
+    "test"
+   ],
+   "test_only_batches": [
+    "calib"
+   ],
+   "note": "Version 3.2 plus body states (crouch, bend, sit, kneel), worn things (cap, beanie, backpack, chest strap, bag), body shapes drawn per process, the sleeve lettering fix, street and test-only street and woodland places, woodland trees scaled to their spacing, and a stacked-box camera search (env_render.py --v33). Test split = test-only scenes (summer_garden, winter_forest, desert_highway, yard_test, street_test, woodland_test) and held-out skies; batch calib is not for training."
+  },
+  "v3.4": {
+   "path": "synthetic_data/v3.4_2026-12-09_level_head_back_rule",
+   "kind": "synthetic",
+   "scheme": "evidence3",
+   "status": "on hold (owner, 2026-12-09: no new version for small updates); 179 pilot stills rendered, nothing trained from it",
+   "crops": "batches/{batch}/crops/{split}/{class}",
+   "frames": "batches/{batch}/frames/{scene}",
+   "det": "batches/{batch}/det/{split}/images",
+   "splits": [
+    "train",
+    "val",
+    "test"
+   ],
+   "allowed": [],
+   "test_only_batches": [
+    "calib"
+   ],
+   "note": "Version 3.3 plus the level head under motion-capture poses and a higher print threshold for back views (env_render.py --v34). Test split = test-only scenes and held-out skies, as version 3.3."
   }
  }
 }

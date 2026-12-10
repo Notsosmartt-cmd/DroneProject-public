@@ -1,6 +1,7 @@
 #include "link/px4_link.hpp"
 
 #include <chrono>
+#include <cmath>
 #include <iostream>
 #include <sstream>
 #include <thread>
@@ -30,6 +31,28 @@ bool Px4Link::connect(const std::string& url, const std::string& component, doub
     offboard_ = std::make_unique<Offboard>(system_);
     telemetry_ = std::make_unique<Telemetry>(system_);
     telemetry_->set_rate_position(10.0);
+    // Heading and position for the turn correction and slow follow, sampled by the node's 20 Hz loop.
+    telemetry_->set_rate_attitude_euler(50.0);
+    telemetry_->set_rate_position_velocity_ned(30.0);
+    return true;
+}
+
+bool Px4Link::pose(double& north_m, double& east_m, double& down_m, double& yaw_deg, double& pitch_deg) const
+{
+    if (!telemetry_) {
+        return false;
+    }
+    const auto att = telemetry_->attitude_euler();
+    const auto pv = telemetry_->position_velocity_ned();
+    if (std::isnan(att.yaw_deg) || std::isnan(att.pitch_deg) || std::isnan(pv.position.north_m) ||
+        std::isnan(pv.position.east_m)) {
+        return false;
+    }
+    north_m = pv.position.north_m;
+    east_m = pv.position.east_m;
+    down_m = pv.position.down_m;
+    yaw_deg = att.yaw_deg;
+    pitch_deg = att.pitch_deg;
     return true;
 }
 
@@ -89,6 +112,32 @@ bool Px4Link::arm_and_takeoff(double alt_m, double timeout_s)
     return false;
 }
 
+bool Px4Link::goto_home(double alt_m, double yaw_deg, double timeout_s)
+{
+    const auto home = telemetry_->home();
+    if (std::isnan(home.latitude_deg) || std::isnan(home.absolute_altitude_m)) {
+        std::cerr << "no home position\n";
+        return false;
+    }
+    const auto r = action_->goto_location(home.latitude_deg, home.longitude_deg,
+                                          static_cast<float>(home.absolute_altitude_m + alt_m),
+                                          static_cast<float>(yaw_deg));
+    if (r != Action::Result::Success) {
+        std::cerr << "goto home failed: " << r << "\n";
+        return false;
+    }
+    for (double t = 0; t < timeout_s; t += 0.25) {
+        double n, e, d, y, p;
+        if (pose(n, e, d, y, p) && std::hypot(n, e) < 0.5 && std::fabs(std::remainder(y - yaw_deg, 360.0)) < 5.0 &&
+            std::fabs(-d - alt_m) < 0.5) {
+            return true;
+        }
+        sleep_s(0.25);
+    }
+    std::cerr << "did not reach home within " << timeout_s << " s\n";
+    return false;
+}
+
 bool Px4Link::start_offboard()
 {
     // PX4 only accepts Offboard once setpoints are already arriving.
@@ -115,6 +164,24 @@ bool Px4Link::send_velocity(double forward_m_s, double yaw_rate_deg_s, double do
     v.down_m_s = static_cast<float>(down_m_s);
     v.yawspeed_deg_s = static_cast<float>(yaw_rate_deg_s);
     return offboard_->set_velocity_body(v) == Offboard::Result::Success;
+}
+
+bool Px4Link::send_position(double north_m, double east_m, double down_m, double yaw_deg, double vn_m_s, double ve_m_s)
+{
+    if (!offboard_) {
+        return false;  // released: never send again in this run
+    }
+    Offboard::PositionNedYaw p{};
+    p.north_m = static_cast<float>(north_m);
+    p.east_m = static_cast<float>(east_m);
+    p.down_m = static_cast<float>(down_m);
+    p.yaw_deg = static_cast<float>(yaw_deg);
+    Offboard::VelocityNedYaw v{};
+    v.north_m_s = static_cast<float>(vn_m_s);
+    v.east_m_s = static_cast<float>(ve_m_s);
+    v.down_m_s = 0.0f;
+    v.yaw_deg = static_cast<float>(yaw_deg);
+    return offboard_->set_position_velocity_ned(p, v) == Offboard::Result::Success;
 }
 
 void Px4Link::stop_offboard()

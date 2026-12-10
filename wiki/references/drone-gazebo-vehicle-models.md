@@ -14,7 +14,7 @@ sources:
   - https://discuss.px4.io/t/thrust-and-torque-constants-in-toml-geometry-description-and-sitl-gazebo-models/5986/3
   - https://www.fpv24.com/en/lumenier/lumenier-fx2206-13-2000kv-motor
 created: 2026-12-03T00:00:00Z
-updated: 2026-12-03T00:00:00Z
+updated: 2026-12-09T19:00:00Z
 summary: >-
   Which drone the PX4 Gazebo simulation flies (the stock x500, a 2 kg 500 mm quad), how Gazebo's motor model and PX4's airframe file fit together, how others build their own vehicle models, and what a QAV250 model would need.
 provenance:
@@ -28,7 +28,7 @@ lifecycle_changed: 2026-12-03
 
 # Gazebo vehicle models: the stock x500 and building a QAV250 model
 
-> Researched 2026-12-03. Local facts were read from PX4 v1.18.0 in WSL (`~/PX4-Autopilot`). Nothing on this page has been built or flown yet except the stock x500. Hub: [[projects/drone/drone-project-overview]]. Simulation setup: [[references/drone-simulation-and-pi-setup]].
+> Researched 2026-12-03. Local facts were read from PX4 v1.18.0 in WSL (`~/PX4-Autopilot`). A QAV250 model was built from estimates and flown in the simulator on 2026-12-09 (section "Built 2026-12-09" below). Hub: [[projects/drone/drone-project-overview]]. Simulation setup: [[references/drone-simulation-and-pi-setup]].
 
 ## What the simulation flies now
 - **A preset model.** `make px4_sitl gz_x500_mono_cam` (and the project's `run_sim.sh`) spawns PX4's stock `x500_mono_cam`: the `x500` quad plus a forward camera (`mono_cam`, 1280 x 960, 99.7° field of view, mounted 0.12 m forward and 0.24 m up).
@@ -85,9 +85,18 @@ From Gazebo Harmonic's `MulticopterMotorModel.cc` (gz-sim8 branch, read 2026-12-
 | Camera pose | Measure on the Pi mount once built | Mount not built |
 | PX4 airframe values | `CA_ROTOR*` from the measured spacing, `SIM_GZ_EC_MAX` = `maxRotVelocity`, `MPC_THR_HOVER` from flight | — |
 
-**A way to add it without editing PX4 (proposed, untested):** keep the model in `sim/gazebo/models/qav250/` (already on `GZ_SIM_RESOURCE_PATH` in `run_sim.sh`), start PX4 with the x500 airframe number and `PX4_SIM_MODEL=qav250`, and pass the QAV250's `CA_ROTOR*`, `SIM_GZ_EC_MAX` and `MPC_THR_HOVER` as `PX4_PARAM_<name>` variables, the same way `sitl.params` is loaded. The alternative is PX4's documented route of a new airframe file and CMake target inside the PX4 tree.
+**A way to add it without editing PX4 (proposed 2026-12-03; used for the 2026-12-09 build, below):** keep the model in `sim/gazebo/models/qav250/` (already on `GZ_SIM_RESOURCE_PATH` in `run_sim.sh`), start PX4 with the x500 airframe number and `PX4_SIM_MODEL=qav250`, and pass the QAV250's `CA_ROTOR*`, `SIM_GZ_EC_MAX` and `MPC_THR_HOVER` as `PX4_PARAM_<name>` variables, the same way `sitl.params` is loaded. The alternative is PX4's documented route of a new airframe file and CMake target inside the PX4 tree.
 
-## Recommendation (not yet decided)
+## Built 2026-12-09 from estimates (SIM_PLAN phase 10 step 4)
+The owner asked for the model with an inferred weight before the drone is weighed. Files: `sim/gazebo/models/qav250/`, `sim/gazebo/params/qav250.params`; started with `run_sim.sh --model qav250` (x500 still the default). Full table, commands and figures: `docs/SIM_SETUP.md`, "Phase 10 step 4".
+- **Estimates used:** 0.73 kg all-up (archived parts estimate with the 1800 mAh pack and the AI Camera); motors 0.0884 m from the centre on both axes (250 mm diagonal); inertia Ixx 0.0015, Iyy 0.0023, Izz 0.0035 kg·m² (motors as point masses plus a box); `maxRotVelocity` = `SIM_GZ_EC_MAX` = 1860 rad/s (2000 KV x 11.1 V x 0.8); `motorConstant` 1.3007e-06 (4.5 N per rotor at full speed); `momentConstant` 0.016 kept from the x500; the x500's sensors and the same `mono_cam`, mounted 0.08 m forward and 0.01 m up.
+- **How it was added:** the route proposed above, with one detail found on the way: PX4's `make px4_sitl gz_<model>` targets force `PX4_SIM_MODEL`, and `px4-rc.gzsim` spawns from `PX4_GZ_MODELS`, so `run_sim.sh` starts the PX4 binary itself from `build/px4_sitl_default/rootfs` with `PX4_SYS_AUTOSTART=4010`, `PX4_SIM_MODEL=gz_qav250` and `PX4_GZ_MODELS` set to the repo's models folder. PX4 keeps parameters in its file between runs, so every x500 start now also sets the x500's own values (`params/x500.params`).
+- **Hover throttle check:** PX4 maps its 0-1 motor command onto `SIM_GZ_EC_MIN`-`SIM_GZ_EC_MAX` (150-1860 rad/s), so the expected hover is (1173 - 150) / 1710 = 0.598. Measured with PX4's hover thrust estimate: **0.598** for the QAV250 and 0.740 for the x500 (which the same sum predicts; the x500 airframe's `MPC_THR_HOVER` 0.6 is only a starting value that the estimator corrects).
+- **Rate gains matter for a small frame:** with the x500's default rate gains the model rolled back and forth at 89 deg/s rms and showed a false hover throttle of 0.489 (motors swinging widely give more average thrust than their average speed suggests). With the rate gains from PX4's HolyBro QAV250 airframe (`4052_holybro_qav250`) it held position within 0.04 m and attitude within 0.12° (sd), like the x500. Estimate behind it: the 250 mm frame turns about 3.8 times faster per unit of command than the x500.
+- **Phase 6 tracking** with the QAV250 in the Grass and trees copy passed 1 of 1 (the x500 passed 10 of 10 there).
+- **Still estimates:** mass, thrust, inertia, rotor spacing and camera pose. Refit order once the drone is weighed and flown: mass from the scale, then `motorConstant` so the model hovers at the real logged hover throttle, then `CA_ROTOR*` and the camera mount from tape measurements.
+
+## Recommendation (2026-12-03, before the build)
 - **Keep the stock x500 for simulation phases 5-6.** The node only sends yaw-rate and forward-speed setpoints and PX4 flies the airframe, so control logic, lock rules and failsafes carry over. What doesn't carry over (flight feel, tuning, how fast it turns) is proved on the real quad anyway.
 - **Build a QAV250 model once there is something real to fit it to:** the weighed aircraft, the measured frame, and the hover throttle from the first real flights. A model built from guessed constants would look like the QAV250 without behaving like it.
 - An early, look-alike version (QAV250 size and camera height, x500-like constants scaled to the estimated weight) would mainly change what the camera sees: a lower, smaller aircraft. That is worth having only if camera height or field of view turns out to matter in phase 6.

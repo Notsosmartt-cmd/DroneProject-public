@@ -69,17 +69,64 @@ def measures(box, code, ids, area, printed):
             "overlap": round(float(((sub >= 0) & ~mine).sum() / max(1, sub.size)), 3), "own_share": round(float(mine.mean()), 3)}
 
 
-def label_of(m, is_target, rule):
-    if m["area_128"] < rule["min_area_128"]:
+def native(m, rule):
+    """With native_pixels in the rule (proposed 2026-12-09, audit finding 58): area_128 and print_128 count no more pixels than
+    were rendered. A box smaller than 128 px a side is scaled up to the crop, which multiplied its pixel counts by
+    (128 / side)^2 without adding any detail, so far, small look-alikes were labelled as showing a readable print."""
+    if not rule.get("native_pixels") or not m.get("side_px"):
+        return m
+    f = min(1.0, (float(m["side_px"]) / 128) ** 2)
+    return {**m, "area_128": m["area_128"] * f, "print_128": m["print_128"] * f}
+
+
+def readable(m, rule):
+    """Readable print at 128 px: the print (or, for a would-be role, where the print would be) scaled by what washes it
+    out: fog transmittance and the lens's contrast loss multiply it, motion blur divides it (3.1 on: effective_print)."""
+    m = native(m, rule)
+    printed = m["print_128"]
+    if rule.get("effective_print"):
+        printed = printed * m.get("transmittance", 1.0) * (1 - m.get("contrast_loss", 0.0)) / (1 + m.get("blur_px", 0) / rule.get("blur_scale_px", 8))
+    return printed
+
+
+def label_of(m, is_target, rule, role=None):
+    """target / not_target / cant_tell, or "band" for a readable print between the rule's margin_128 bounds (kept out of
+    training; scored at min_print_128 in the test split). Without margin_128 and wouldbe_roles (versions 3 and 3.1) the
+    rule is the earlier one: the target is target with at least min_print_128 of readable print, everyone else not target.
+    wouldbe_roles (3.2 on): look-alikes whose identification pass draws where the shirt's print would be; they are not
+    target only when that print would be readable, otherwise can't tell, as the target's plain back is."""
+    wouldbe = is_target or role in rule.get("wouldbe_roles", ())
+    # min_area_colour_128 (3.2 on): another colour shows at a smaller size than a print does, so people in other colours
+    # are "not target" from a smaller visible area (the version 3.1 label audit flagged such crops labelled can't tell)
+    min_area = rule["min_area_128"] if wouldbe else rule.get("min_area_colour_128", rule["min_area_128"])
+    if native(m, rule)["area_128"] < min_area:
         return "cant_tell"
     if m.get("transmittance", 1.0) < rule.get("min_transmittance", 0.0):   # weather (version 4 on): print washed out by fog
         return "cant_tell"
-    if is_target:
-        printed = m["print_128"]
-        if rule.get("effective_print"):              # 3.1 on: what survives fog and motion blur (calibrated by eye)
-            printed = printed * m.get("transmittance", 1.0) / (1 + m.get("blur_px", 0) / rule.get("blur_scale_px", 8))
-        return "target" if printed >= rule["min_print_128"] else "cant_tell"
+    if wouldbe:
+        lo, hi = rule.get("margin_128", (rule["min_print_128"], rule["min_print_128"]))
+        p = readable(m, rule)
+        # back_min_print_128 (version 3.4 on; audit finding 70): from behind (back_from_deg or more from facing the camera)
+        # only the sleeve lettering shows, and out of fold the classifier sided with the target on half to two thirds of
+        # target backs the single threshold called readable; a back view needs this much readable print to be target or
+        # not target, and is can't tell below it (no band: the gap to the classifier's limit is the margin)
+        if rule.get("back_min_print_128") and abs(m.get("heading_deg", 0.0)) >= rule.get("back_from_deg", 120):
+            if p >= rule["back_min_print_128"]:
+                return "target" if is_target else "not_target"
+            return "cant_tell"
+        if p >= hi:
+            return "target" if is_target else "not_target"
+        if p < lo:
+            return "cant_tell"
+        return "band"
     return "not_target"
+
+
+def at_threshold(m, is_target, rule):
+    """The single-threshold label of a band crop (the test split keeps band crops, labelled this way)."""
+    if rule.get("back_min_print_128") and abs(m.get("heading_deg", 0.0)) >= rule.get("back_from_deg", 120):
+        return ("target" if is_target else "not_target") if readable(m, rule) >= rule["back_min_print_128"] else "cant_tell"
+    return ("target" if is_target else "not_target") if readable(m, rule) >= rule["min_print_128"] else "cant_tell"
 
 
 def main():
@@ -121,21 +168,26 @@ def main():
                 split = m["split"]
                 det_lines = []
                 w = m.get("weather") or {}
-                cam = w.get("camera_effects") or {}
+                cam = m.get("camera_model") or w.get("camera_effects") or {}
                 for j, p in enumerate(people):
                     vis = measures(p["box_visible"], p["code"], ids, area, printed)
                     if rule:
                         x0, y0, x1, y1 = p["box_visible"]
-                        cls = label_of({**vis, "transmittance": p.get("transmittance", 1.0), "blur_px": cam.get("motion_blur_px", 0)},
-                                       p["target"], rule)
+                        mv = {**vis, "transmittance": p.get("transmittance", 1.0), "blur_px": cam.get("motion_blur_px", 0),
+                              "contrast_loss": cam.get("contrast_loss", 0.0), "heading_deg": p["heading_to_camera_deg"]}
+                        cls = label_of(mv, p["target"], rule, p["role"])
+                        if cls == "band":
+                            cls = at_threshold(mv, p["target"], rule)
                         det_lines.append(f"{CLASSES.index(cls)} {(x0 + x1) / 2 / frame.shape[1]:.6f} {(y0 + y1) / 2 / frame.shape[0]:.6f} "
                                          f"{(x1 - x0) / frame.shape[1]:.6f} {(y1 - y0) / frame.shape[0]:.6f}")
                     base = {"scene": meta["scene"], "still": m["file"], "split": split, "sky": w.get("sky") or m["sky"], "light": m["light"],
                             "weather": w.get("kind", "clear"), "transmittance": p.get("transmittance", 1.0),
-                            "blur_px": cam.get("motion_blur_px", 0), "noise_255": cam.get("noise_sigma_255", 0), "jpeg_q": cam.get("jpeg_quality", 0),
+                            "blur_px": cam.get("motion_blur_px", 0), "noise_255": cam.get("noise_sigma_255", round(0.6 * cam.get("gain", 0), 2)),
+                            "jpeg_q": cam.get("jpeg_quality", 0), "contrast_loss": cam.get("contrast_loss", 0.0),
+                            "hfov_deg": cam.get("hfov_deg", meta.get("fov_deg", 66)), "cell": m.get("cell", {}).get("index", ""),
                             "body": p["body"], "role": p["role"], "target": p["target"], "heading_to_camera_deg": p["heading_to_camera_deg"],
                             "distance_m": p["distance_m"], "camera_height_m": m["camera_height_m"], "visible_raycast": p["visible_raycast"],
-                            "pixels": p["pixels"]}
+                            "pixels": p["pixels"], "state": p.get("kind", ""), "worn": "+".join(p.get("worn", []))}
                     if j not in match:
                         rows.append({**base, "file": "", "label": "", "reason": "missed by the detector"})
                         continue
@@ -143,18 +195,27 @@ def main():
                     box = boxes[d]
                     mm = measures(box, p["code"], ids, area, printed)
                     if calibrate:
-                        calib.append({**base, **mm})
+                        calib.append({**base, **mm, "box": [round(float(v), 1) for v in box]})
                         continue
                     if mm["overlap"] > rule["max_overlap"]:
                         rows.append({**base, **mm, "file": "", "label": "", "reason": "two people in the crop"})
                         continue
-                    cls = label_of({**mm, "transmittance": p.get("transmittance", 1.0), "blur_px": base["blur_px"]}, p["target"], rule)
+                    mc = {**mm, "transmittance": p.get("transmittance", 1.0), "blur_px": base["blur_px"], "contrast_loss": base["contrast_loss"],
+                          "heading_deg": p["heading_to_camera_deg"]}
+                    cls = label_of(mc, p["target"], rule, p["role"])
+                    in_band = cls == "band"
+                    if in_band and split != "test":
+                        rows.append({**base, **mm, "file": "", "label": "", "reason": "print band (kept out of training)"})
+                        continue
+                    if in_band:
+                        cls = at_threshold(mc, p["target"], rule)
                     name = f"{meta['scene']}__{m['file']}__{p['body']}.jpg"
                     out = batch / "crops" / split / cls / name
                     out.parent.mkdir(parents=True, exist_ok=True)
                     x0, y0, x1, y1 = box.astype(int)
                     cv2.imwrite(str(out), square(frame[max(0, y0):y1, max(0, x0):x1]), [cv2.IMWRITE_JPEG_QUALITY, 95])
-                    rows.append({**base, **mm, "file": name, "label": cls, "det_conf": round(float(confs[d]), 3), "reason": ""})
+                    rows.append({**base, **mm, "file": name, "label": cls, "det_conf": round(float(confs[d]), 3), "reason": "", "in_band": in_band,
+                                 "readable_128": round(readable(mc, rule), 1)})
                 if rule:
                     img_dir, lab_dir = batch / "det" / split / "images", batch / "det" / split / "labels"
                     img_dir.mkdir(parents=True, exist_ok=True)

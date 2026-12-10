@@ -9,7 +9,8 @@ classifier answers saved in each run's log.csv (no detector or classifier is run
 and scores each with video_eval.measure / verdicts. This is a Python copy of the node's evidence arithmetic run over
 the video test's own tracks, not the node itself. Output: sim/shirt_render/runs/audit/lock_replay.json (git-ignored).
 
-    python -I tools/audit/lock_replay.py
+    python -I tools/audit/lock_replay.py [RUNS_DIR]       default: runs/video_eval_2026-12-05; another folder of
+                                                          video_eval.py runs writes lock_replay_<folder>.json
     python -I tools/audit/lock_detail.py v31a_det1280 v31a_det416_5fps     per-clip detail for chosen runs
 """
 import csv
@@ -25,7 +26,8 @@ sys.path.insert(0, str(SR))
 import video_eval as ve  # noqa: E402
 
 VSET = SR / "synthetic_data" / "videotest_v1_2026-12-05_first_set"
-RUNS = SR / "runs" / "video_eval_2026-12-05"
+DEFAULT_RUNS = SR / "runs" / "video_eval_2026-12-05"
+RUNS = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else DEFAULT_RUNS   # another folder of video_eval.py runs
 CAP, REF_HZ, MAX_W = 8.0, 30.0, 2.0
 
 
@@ -118,7 +120,8 @@ def main():
         print(json.dumps(row), flush=True)
     out = SR / "runs" / "audit"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "lock_replay.json").write_text(json.dumps(table, indent=1))
+    name = "lock_replay.json" if RUNS == DEFAULT_RUNS else f"lock_replay_{RUNS.name}.json"
+    (out / name).write_text(json.dumps(table, indent=1))
 
 
 if __name__ == "__main__":

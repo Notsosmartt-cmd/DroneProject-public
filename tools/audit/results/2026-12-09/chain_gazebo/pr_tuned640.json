@@ -1,0 +1,81 @@
+{
+ "/home/user/node_logs/phase6_pine_ridge_20261209_1848": {
+  "runs": 5,
+  "tracking_s": 130.4,
+  "events": {
+   "drop track lost": 0,
+   "drop not target": 16,
+   "lock": 14,
+   "doubt": 22,
+   "wrong stretches >1 s": 0,
+   "runs": 5,
+   "tracking s": 130.3999,
+   "crossings": 17,
+   "crossings with no lock at the start": 2,
+   "crossings with a not-target drop": 7,
+   "crossings with a takeover": 1
+  },
+  "split": {
+   "all": {
+    "t": 112.0,
+    "seen": 0.995,
+    "on": 0.83,
+    "wrong": 0.0,
+    "none": 0.17,
+    "cls_t": 0.654,
+    "cls_n": 0.022,
+    "cls_c": 0.324
+   },
+   "0-6 m": {
+    "t": 31.0,
+    "seen": 1.0,
+    "on": 0.971,
+    "wrong": 0.0,
+    "none": 0.029,
+    "cls_t": 0.811,
+    "cls_n": 0.049,
+    "cls_c": 0.141
+   },
+   "6-8 m": {
+    "t": 81.0,
+    "seen": 0.992,
+    "on": 0.776,
+    "wrong": 0.0,
+    "none": 0.224,
+    "cls_t": 0.594,
+    "cls_n": 0.012,
+    "cls_c": 0.394
+   },
+   "front": {
+    "t": 39.6,
+    "seen": 1.0,
+    "on": 0.979,
+    "wrong": 0.0,
+    "none": 0.021,
+    "cls_t": 0.953,
+    "cls_n": 0.032,
+    "cls_c": 0.015
+   },
+   "side": {
+    "t": 34.9,
+    "seen": 0.983,
+    "on": 0.996,
+    "wrong": 0.0,
+    "none": 0.004,
+    "cls_t": 0.987,
+    "cls_n": 0.012,
+    "cls_c": 0.001
+   },
+   "back": {
+    "t": 37.5,
+    "seen": 1.0,
+    "on": 0.519,
+    "wrong": 0.0,
+    "none": 0.481,
+    "cls_t": 0.034,
+    "cls_n": 0.021,
+    "cls_c": 0.945
+   }
+  }
+ }
+}

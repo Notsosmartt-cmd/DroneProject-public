@@ -1,0 +1,46 @@
+{
+ "model": "actor_shirt",
+ "kind": "stand",
+ "frames": 121,
+ "joints": 39,
+ "joints_animated": 17,
+ "joints_not_animated": [
+  "breast.L",
+  "breast.R",
+  "clavicle.L",
+  "clavicle.R",
+  "lowerarm02.L",
+  "lowerarm02.R",
+  "lowerleg02.L",
+  "lowerleg02.R",
+  "neck02",
+  "neck03",
+  "pelvis.L",
+  "pelvis.R",
+  "shoulder01.L",
+  "shoulder01.R",
+  "spine02",
+  "spine04",
+  "upperarm02.L",
+  "upperarm02.R",
+  "upperleg02.L",
+  "upperleg02.R",
+  "wrist.L",
+  "wrist.R"
+ ],
+ "lean_dae_deg": {
+  "median": 37.5,
+  "min": 36.9,
+  "max": 38.0
+ },
+ "lean_gltf_deg": {
+  "median": 8.5,
+  "min": 7.9,
+  "max": 9.1
+ },
+ "max_joint_gap_m": 0.3367,
+ "max_joint_gap_at": {
+  "frame": 25,
+  "joint": "head"
+ }
+}

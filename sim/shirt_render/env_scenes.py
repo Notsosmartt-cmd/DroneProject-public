@@ -19,4 +19,22 @@ SCENES = {
                        "open_sky": False, "gap": 0.3, "daylight": False, "match": True},
     "desert_highway": {"use": "testing", "ground": ["Plane.423"], "x": (14, 68), "y": (-61, -5), "z": (7.6, 8.2),
                        "open_sky": True, "gap": 0.1, "daylight": False, "match": True},
+    # version 3.2 composed places (env_compose_v32.py), built in memory from the Grass and trees file ("file") with parts
+    # appended from City; the test yard uses City buildings the training yards never show
+    "yard":           {"use": "training", "file": "grass_trees", "ground": ["grass_system_lowpoly", "driveway"], "x": (-15, 15),
+                       "y": (-15, 15), "z": (-0.2, 0.2), "open_sky": False, "gap": 0.2, "daylight": True, "match": False, "compose": "yard"},
+    "yard_test":      {"use": "testing", "file": "grass_trees", "ground": ["grass_system_lowpoly", "driveway"], "x": (-15, 15),
+                       "y": (-15, 15), "z": (-0.2, 0.2), "open_sky": False, "gap": 0.2, "daylight": True, "match": False, "compose": "yard_test"},
+    "woodland":       {"use": "training", "file": "grass_trees", "ground": ["woodland_floor"], "x": (-14, 14), "y": (-14, 14),
+                       "z": (-0.2, 0.2), "open_sky": False, "gap": 0.3, "daylight": True, "match": False, "compose": "woodland"},
+    # version 3.3 composed places (env_compose_v33.py): a street edge on a flat verge (training) and its test version with
+    # test-yard buildings, Summer Garden trees and the Desert Highway car; a test-only woodland of Summer Garden trees
+    "street":         {"use": "training", "file": "grass_trees", "ground": ["street_floor", "street_pavement", "street_road"],
+                       "x": (-15, 15), "y": (-15, 15), "z": (-0.2, 0.2), "open_sky": False, "gap": 0.15, "daylight": True,
+                       "match": False, "compose": "street"},
+    "street_test":    {"use": "testing", "file": "grass_trees", "ground": ["street_floor", "street_pavement", "street_road"],
+                       "x": (-15, 15), "y": (-15, 15), "z": (-0.2, 0.2), "open_sky": False, "gap": 0.15, "daylight": True,
+                       "match": False, "compose": "street_test"},
+    "woodland_test":  {"use": "testing", "file": "grass_trees", "ground": ["woodland_floor"], "x": (-14, 14), "y": (-14, 14),
+                       "z": (-0.2, 0.2), "open_sky": False, "gap": 0.3, "daylight": True, "match": False, "compose": "woodland_test"},
 }

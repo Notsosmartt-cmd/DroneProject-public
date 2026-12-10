@@ -1,0 +1,57 @@
+---
+title: >-
+  C11: Far front views in the follow called not target
+category: projects
+tags: [drone, problem, data-candidate]
+node: problem
+id: C11
+area: data-candidate
+status: open
+lane: a data version
+relationships:
+  - target: "[[projects/drone/findings/finding-071-distance-changes-how-well-side-views]]"
+    type: derived_from
+  - target: "[[projects/drone/findings/finding-079-in-closed-loop-with-the-people]]"
+    type: derived_from
+  - target: "[[projects/drone/findings/finding-080-the-simulated-drone-camera-is-not]]"
+    type: derived_from
+track: software
+sources:
+  - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
+created: 2026-12-10T04:04:54Z
+updated: 2026-12-10T04:41:12Z
+summary: >-
+  Far views in the follow: front views over 15 m called "not target"
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-10
+---
+
+# C11: Far front views in the follow called not target
+
+**Status:** waiting (waits on the synced runs) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** none until re-measured · **Who:** software (an agent can close it)
+
+## Candidate
+
+Far views in the follow: front views over 15 m called "not target"
+
+## Evidence
+
+Found 2026-12-09 18:08. finding 79: in the camera-model follow runs, over 15 m the classifier said "target" 51% and "not target" 39% of the time (21 s with the target in view, mostly front); the renders read far fronts 89-98% (finding 71), so it may be the Gazebo figure's look. Finding 80: those runs used PX4's 99.7-degree lens, so a person 15 m away was about 62 px tall, as at 27 m through the AI Camera
+
+## Tested so far
+
+not yet: fly the follow again with the profile camera (synced 2026-12-09) before anything else
+
+## History
+
+- Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: waits on the synced runs).
+
+## Links
+
+- Index: [[projects/drone/problems/problems|all problems]] · the bundle it waits in: [[projects/drone/plan/data-version-3-5|data version 3.5]]
+- Evidence: [[projects/drone/findings/finding-071-distance-changes-how-well-side-views|finding 71]], [[projects/drone/findings/finding-079-in-closed-loop-with-the-people|finding 79]], [[projects/drone/findings/finding-080-the-simulated-drone-camera-is-not|finding 80]]

@@ -1,0 +1,36 @@
+set lad_r3_near, 22:41:03-22:45:15 (252 s wall), done; logs /home/user/node_logs/follow_mpfb_20261209_2241
+
+== /home/user/node_logs/follow_mpfb_20261209_2241: 2 runs, 124 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 118 | 98% | 94% | 0.0% | 6% | 70 / 0 / 30%
+0-6 m | 82 | 98% | 92% | 0.0% | 8% | 76 / 0 / 24%
+6-8 m | 4 | 100% | 100% | 0.0% | 0% | 29 / 0 / 71%
+8-10 m | 2 | 100% | 100% | 0.0% | 0% | 41 / 0 / 59%
+10-12 m | 2 | 100% | 100% | 0.0% | 0% | 42 / 0 / 58%
+12-15 m | 6 | 100% | 100% | 0.0% | 0% | 23 / 0 / 77%
+>15 m | 22 | 96% | 99% | 0.0% | 1% | 73 / 0 / 27%
+front | 8 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+side | 12 | 90% | 95% | 0.0% | 5% | 76 / 1 / 23%
+back | 97 | 99% | 94% | 0.0% | 6% | 66 / 0 / 34%
+events: drop track lost 0, drop not target 2, lock 0, doubt 4, wrong stretches >1 s 0, crossings 2, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261209_2241
+run_20261209_224139  on target   44.3 s  wrong   0.0 s  unmatched   5.0 s  end: stopped (target lost for 3.000000 s)
+    10.1 s lock 1
+    14.5 s doubt 1 range jump
+    15.3 s doubt 1 range jump
+    15.5 s doubt 1 range jump
+    16.1 s doubt 1 range jump
+    59.3 s drop 1 not target
+run_20261209_224253  on target   71.7 s  wrong   0.0 s  unmatched   1.8 s  end: stopped (target lost for 3.000000 s)
+    21.7 s lock 3
+    95.2 s drop 3 not target
+
+follow at 3 m: in band = 2-4 m, never nearer than 1.5 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261209_224139.csv | only 49 s, stopped, worst 0.45, flew 49 m, nearest 1.2 m, in band 63% | 49 | 49 | 26 | 3.3/1.2/30.8 | 63% | 0.21 | 100% | 0.45 | 0 | 12/12
+run_20261209_224253.csv | only 75 s, stopped, worst 0.71, nearest 1.3 m, in band 80% | 75 | 77 | 22 | 3.3/1.3/10.5 | 80% | 0.23 | 100% | 0.71 | 0 | 5/5
+passed 0 of 2
+
+follow: 2 runs, 114 s with the target in view; distance p5/p50/p95 1.75/3.78/33.92 m; camera height p5/p50/p95 1.67/2.7/2.85 m; views {'back': 0.8096, 'front': 0.0707, 'side': 0.1197}; motion {'across': 0.1572, 'away': 0.7288, 'toward': 0.114}
+wrote tools/audit/results/2026-12-09/chain_ladder/lad_r3_near_flown.json

@@ -1,0 +1,211 @@
+{
+ "method": "confident learning, confident-joint off-diagonals (implemented here; cleanlab is not installed)",
+ "class thresholds": {
+  "cant_tell": 0.597,
+  "not_target": 0.926,
+  "target": 0.867
+ },
+ "crops": 2869,
+ "flagged": 223,
+ "share": 0.0777,
+ "spec point 9 (under 1%)": "fail",
+ "out-of-fold top-label accuracy": 0.879,
+ "flagged by given label -> top out-of-fold label": {
+  "cant_tell -> not_target": 70,
+  "not_target -> cant_tell": 86,
+  "cant_tell -> target": 20,
+  "target -> not_target": 6,
+  "target -> cant_tell": 33,
+  "not_target -> target": 8
+ },
+ "flagged by role": {
+  "color": 84,
+  "blue_short": 9,
+  "target": 67,
+  "blue_long_exact": 29,
+  "blue_long": 23,
+  "navy_long": 11
+ },
+ "worst": [
+  {
+   "file": "pine_ridge__still_0371__b10.jpg",
+   "label": "cant_tell",
+   "role": "color",
+   "heading": "-163.4",
+   "p_cant_tell": "0.0",
+   "p_not_target": "1.0",
+   "p_target": "0.0"
+  },
+  {
+   "file": "pine_ridge__still_0346__b10.jpg",
+   "label": "cant_tell",
+   "role": "color",
+   "heading": "-119.0",
+   "p_cant_tell": "0.0",
+   "p_not_target": "0.9999",
+   "p_target": "0.0001"
+  },
+  {
+   "file": "city_day__still_0032__b09.jpg",
+   "label": "not_target",
+   "role": "blue_short",
+   "heading": "-158.5",
+   "p_cant_tell": "1.0",
+   "p_not_target": "0.0",
+   "p_target": "0.0"
+  },
+  {
+   "file": "grassland__still_0010__b07.jpg",
+   "label": "cant_tell",
+   "role": "target",
+   "heading": "-104.2",
+   "p_cant_tell": "0.0",
+   "p_not_target": "0.0001",
+   "p_target": "0.9999"
+  },
+  {
+   "file": "pine_ridge__still_0171__b07.jpg",
+   "label": "cant_tell",
+   "role": "target",
+   "heading": "-98.5",
+   "p_cant_tell": "0.0",
+   "p_not_target": "0.0509",
+   "p_target": "0.9491"
+  },
+  {
+   "file": "pine_ridge__still_0368__b06.jpg",
+   "label": "cant_tell",
+   "role": "color",
+   "heading": "-160.7",
+   "p_cant_tell": "0.0",
+   "p_not_target": "1.0",
+   "p_target": "0.0"
+  },
+  {
+   "file": "grass_trees__still_0063__b06.jpg",
+   "label": "not_target",
+   "role": "blue_long_exact",
+   "heading": "-165.0",
+   "p_cant_tell": "0.9999",
+   "p_not_target": "0.0",
+   "p_target": "0.0"
+  },
+  {
+   "file": "grass_trees__still_0111__b09.jpg",
+   "label": "cant_tell",
+   "role": "color",
+   "heading": "-177.2",
+   "p_cant_tell": "0.0",
+   "p_not_target": "1.0",
+   "p_target": "0.0"
+  },
+  {
+   "file": "pine_ridge__still_0364__b04.jpg",
+   "label": "cant_tell",
+   "role": "target",
+   "heading": "-149.0",
+   "p_cant_tell": "0.0",
+   "p_not_target": "0.0001",
+   "p_target": "0.9999"
+  },
+  {
+   "file": "city_day__still_0166__b06.jpg",
+   "label": "cant_tell",
+   "role": "target",
+   "heading": "8.7",
+   "p_cant_tell": "0.0",
+   "p_not_target": "0.0",
+   "p_target": "1.0"
+  },
+  {
+   "file": "grass_trees__still_0168__b06.jpg",
+   "label": "target",
+   "role": "target",
+   "heading": "-0.4",
+   "p_cant_tell": "0.0001",
+   "p_not_target": "0.9998",
+   "p_target": "0.0001"
+  },
+  {
+   "file": "grass_trees__still_0095__b08.jpg",
+   "label": "cant_tell",
+   "role": "color",
+   "heading": "-166.6",
+   "p_cant_tell": "0.0001",
+   "p_not_target": "0.9999",
+   "p_target": "0.0"
+  },
+  {
+   "file": "city_day__still_0077__b08.jpg",
+   "label": "not_target",
+   "role": "color",
+   "heading": "-168.4",
+   "p_cant_tell": "0.9999",
+   "p_not_target": "0.0001",
+   "p_target": "0.0"
+  },
+  {
+   "file": "city_day__still_0283__b09.jpg",
+   "label": "cant_tell",
+   "role": "color",
+   "heading": "-117.1",
+   "p_cant_tell": "0.0001",
+   "p_not_target": "0.9999",
+   "p_target": "0.0"
+  },
+  {
+   "file": "pine_ridge__still_0186__b10.jpg",
+   "label": "cant_tell",
+   "role": "color",
+   "heading": "120.9",
+   "p_cant_tell": "0.0001",
+   "p_not_target": "0.9996",
+   "p_target": "0.0003"
+  },
+  {
+   "file": "grassland__still_0072__b04.jpg",
+   "label": "cant_tell",
+   "role": "target",
+   "heading": "-115.6",
+   "p_cant_tell": "0.0001",
+   "p_not_target": "0.0071",
+   "p_target": "0.9928"
+  },
+  {
+   "file": "pine_ridge__still_0392__b01.jpg",
+   "label": "cant_tell",
+   "role": "blue_long",
+   "heading": "175.5",
+   "p_cant_tell": "0.0001",
+   "p_not_target": "0.9999",
+   "p_target": "0.0"
+  },
+  {
+   "file": "city_day__still_0214__b03.jpg",
+   "label": "target",
+   "role": "target",
+   "heading": "163.3",
+   "p_cant_tell": "0.9999",
+   "p_not_target": "0.0",
+   "p_target": "0.0001"
+  },
+  {
+   "file": "pine_ridge__still_0313__b06.jpg",
+   "label": "target",
+   "role": "target",
+   "heading": "10.3",
+   "p_cant_tell": "0.9998",
+   "p_not_target": "0.0001",
+   "p_target": "0.0001"
+  },
+  {
+   "file": "city_day__still_0016__b10.jpg",
+   "label": "cant_tell",
+   "role": "blue_short",
+   "heading": "120.2",
+   "p_cant_tell": "0.0001",
+   "p_not_target": "0.9999",
+   "p_target": "0.0"
+  }
+ ]
+}

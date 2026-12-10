@@ -271,3 +271,146 @@ def plan_clip(scenario, clips, seed=None):
     lead = scenario["camera"].get("watch", next((p["id"] for p in scenario["people"] if p.get("role") == "target"), scenario["people"][0]["id"]))
     cam = DroneCamera(scenario["camera"], [fr["xy"] for fr in people[lead].frames], fps, rng)
     return people, cam
+
+
+# ---------- playback of a logged Gazebo flight (docs/SIM_PLAN.md phase 10 step 8, phase 10A step 7) ----------
+# A flight log (tools/flight_log.py) holds, per frame, the simulation time, the drone's true pose and every walking
+# figure's position and heading in the Gazebo world. Here it becomes the same per-frame numbers plan_clip gives: people
+# tracks (the mocap clips played on the logged path: a walking clip while the figure moves, standing clips while it
+# stands) and a camera path (eye and aim point). Coordinates stay in the Gazebo frame; env_video.py moves them into the
+# Blender scene by the layout's frame offset (Blender = Gazebo + offset).
+FLIGHT_CAM_OFFSET = (0.12, 0.03, 0.242)        # x500_mono_cam: camera from base_link, metres (tools/actor_truth.py)
+FLIGHT_WALKING_M_S = 0.2                       # a figure moving faster than this plays a walking clip
+
+
+def quat_rotate(q, v):
+    """Rotate vector v by quaternion q = (w, x, y, z)."""
+    w, x, y, z = q
+    r = ((1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)),
+         (2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)),
+         (2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)))
+    return tuple(sum(r[i][k] * v[k] for k in range(3)) for i in range(3))
+
+
+def gazebo_yaw_to_heading(yaw_deg):
+    """Gazebo yaw (0 faces +x, counter-clockwise) to people.py heading (0 faces -Y, counter-clockwise)."""
+    return (yaw_deg + 90.0 + 180.0) % 360.0 - 180.0
+
+
+class FlightWalker:
+    """A person following a logged path: position and heading from the log every frame; the body pose from the mocap
+    clips, a walking clip advanced by the distance actually moved (scaled by leg length, so the stride matches the path)
+    or standing clips, with BLEND_S blends at changes."""
+
+    def __init__(self, spec, clips, rng, fps, path):
+        self.clips, self.rng, self.fps = clips, rng, fps
+        self.step = clips.fps / fps
+        self.leg_m = spec.get("leg_m")
+        self.style = spec.get("style")
+        self.source, self.kind, self.k = None, None, 0.0
+        self.blend_from, self.blend_left = None, 0
+        self.frames = []
+        for f, (x, y, yaw) in enumerate(path):
+            moved = math.hypot(x - path[f - 1][0], y - path[f - 1][1]) if f else 0.0
+            self.frames.append(self._frame(x, y, yaw, moved))
+
+    _pick = Walker._pick
+    _pose = Walker._pose
+
+    def _start(self, kind):
+        old = self._pose() if self.source is not None else None
+        self.source, self.kind, self.k = self._pick(kind), kind, 0.0
+        if kind == "walk":
+            self.k = float(self.rng.integers(len(self.source["frames"]) // 2))
+        if old is not None:
+            self.blend_from, self.blend_left = old, int(round(BLEND_S * self.fps))
+
+    def _advance_walk(self, metres):
+        """Advance the walking clip until its progress (scaled to this person's legs) covers `metres`."""
+        c = self.source
+        prog, last = c["progress"], len(c["frames"]) - 1
+        scale = 1.0
+        if self.leg_m:
+            if "leg_m" not in c:
+                J = {n: i for i, n in enumerate(self.clips.joints)}
+                c["leg_m"] = float(np.linalg.norm(c["frames"][:, J["UpperLeg_L"]] - c["frames"][:, J["Foot_L"]], axis=1).mean())
+            scale = self.leg_m / c["leg_m"]
+        left = metres / max(scale, 1e-6)
+        for _ in range(200):
+            i = int(self.k)
+            if i >= last:
+                self.k = float(c["loop"]) + (self.k - last)
+                continue
+            seg = float(prog[i + 1] - prog[i])
+            room = (i + 1 - self.k) * seg
+            if seg <= 1e-9 or room >= left:
+                self.k += left / seg if seg > 1e-9 else self.step
+                return
+            left -= room
+            self.k = float(i + 1)
+
+    def _frame(self, x, y, yaw, moved):
+        speed = moved * self.fps
+        kind = "walk" if speed > FLIGHT_WALKING_M_S else "stand"
+        if kind != self.kind:
+            self._start(kind)
+        if kind == "walk":
+            self._advance_walk(moved)
+        else:
+            self.k += self.step
+            if self.k > len(self.source["frames"]) - 1:
+                self._start("stand")
+        pose = self._pose()
+        if self.blend_left:
+            w = 1 - self.blend_left / (BLEND_S * self.fps + 1)
+            pose = self.blend_from * (1 - w) + pose * w
+            self.blend_left -= 1
+        return {"points": pose.round(4).tolist(), "xy": [round(x, 4), round(y, 4)], "heading": round(gazebo_yaw_to_heading(yaw), 2),
+                "kind": kind, "clip": self.source["name"]}
+
+
+class FlightCamera:
+    """The drone camera from the log: eye = drone position + the camera offset turned by the drone's attitude, aim =
+    10 m along the camera's view (body +x). Roll is not kept (env_video aims the camera with the horizon level)."""
+
+    def __init__(self, frames):
+        self.eye, self.look = [], []
+        for fr in frames:
+            x, y, z, qw, qx, qy, qz = fr["drone"]
+            q = (qw, qx, qy, qz)
+            off = quat_rotate(q, FLIGHT_CAM_OFFSET)
+            fwd = quat_rotate(q, (1.0, 0.0, 0.0))
+            eye = (x + off[0], y + off[1], z + off[2])
+            self.eye.append(eye)
+            self.look.append(tuple(eye[k] + 10.0 * fwd[k] for k in range(3)))
+        e = np.array(self.eye)
+        v = np.diff(e, axis=0) * (len(frames) / max(frames[-1]["sim_s"] - frames[0]["sim_s"], 1e-6)) if len(e) > 1 else np.zeros((1, 3))
+        self.max_speed = float(np.linalg.norm(v, axis=1).max()) if len(v) else 0.0
+        self.max_acc = 0.0
+
+
+def flight_scenario(flight, roles=None, bodies=None, seed=1):
+    """A scenario dict for env_video.py from a flight log: the target figure becomes the shirt wearer, the others plain
+    people. roles/bodies map figure names to env_video roles and cast bodies."""
+    roles = roles or {"target_blue": "target", "crosser_green": "color"}
+    bodies = bodies or {"target_blue": "b04", "crosser_green": "b09"}
+    names = sorted(flight["frames"][0]["figures"])
+    people = []
+    for k, name in enumerate(names):
+        x, y, _z, yaw = flight["frames"][0]["figures"][name]
+        people.append({"id": name, "role": roles.get(name, "color"), "body": bodies.get(name, "b0%d" % (k % 9 + 1)),
+                       "start": [x, y], "face": gazebo_yaw_to_heading(yaw)})
+    fps = flight["fps"]
+    return {"name": flight["name"], "scene": flight["scene"], "fps": fps, "seconds": len(flight["frames"]) / fps, "seed": seed,
+            "weather": "clear", "camera": {"mode": "flight", "watch": next((p["id"] for p in people if p["role"] == "target"), names[0])},
+            "people": people, "flight": True}
+
+
+def plan_flight(flight, scenario, clips, seed=None):
+    """People tracks and the camera path for a logged flight (the counterpart of plan_clip)."""
+    rng = np.random.default_rng(scenario.get("seed", 0) if seed is None else seed)
+    people = {}
+    for spec in scenario["people"]:
+        path = [(fr["figures"][spec["id"]][0], fr["figures"][spec["id"]][1], fr["figures"][spec["id"]][3]) for fr in flight["frames"]]
+        people[spec["id"]] = FlightWalker(spec, clips, rng, flight["fps"], path)
+    return people, FlightCamera(flight["frames"])

@@ -22,11 +22,18 @@ public:
     bool in_air() const;
     double relative_alt_m() const;
     std::string flight_mode() const;
+    // Latest local position (NED, m), heading and pitch (deg). False until PX4 has sent both.
+    bool pose(double& north_m, double& east_m, double& down_m, double& yaw_deg, double& pitch_deg) const;
 
     bool wait_ready(double timeout_s);     // PX4 health checks pass (position estimate and so on)
     bool arm_and_takeoff(double alt_m, double timeout_s);  // simulation only (config auto_takeoff)
+    // Simulation only (config start_at_home): fly back over the take-off point at alt_m, facing yaw_deg, so every
+    // test run starts from the same place. Waits until within 0.5 m and 5 degrees, or timeout_s.
+    bool goto_home(double alt_m, double yaw_deg, double timeout_s);
     bool start_offboard();                 // streams zero setpoints first, as PX4 requires
     bool send_velocity(double forward_m_s, double yaw_rate_deg_s, double down_m_s = 0.0);
+    // Route mode: a local NED position and heading, with a horizontal velocity feed-forward (m/s, north and east).
+    bool send_position(double north_m, double east_m, double down_m, double yaw_deg, double vn_m_s, double ve_m_s);
     void stop_offboard();                  // asks PX4 for Hold, then release()
     // Stop all setpoint traffic without asking PX4 for any mode. MAVSDK's Offboard plugin re-sends the last
     // setpoint by itself until stopped (found in phase 4), so not calling send_velocity() is not enough:

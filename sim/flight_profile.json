@@ -1,0 +1,128 @@
+{
+ "about": "The one place for the camera, the flight height and the follow distance. The Gazebo camera, the node's settings, the truth tools and the render defaults all read this file or are checked against it: python3 -I tools/flight_profile.py --check. Change a value here, then run --sync and --check. Written 2026-12-09.",
+ "camera": {
+  "name": "Raspberry Pi AI Camera (Sony IMX500), the lens the renders use since version 3.2",
+  "hfov_deg": 66.3,
+  "hfov_source": "the camera's published figure, 66.3 +-3 degrees horizontal, 4:3 (sim/shirt_render/camera_model.py); the real lens is not measured yet",
+  "image": [
+   1280,
+   960
+  ],
+  "tilt_down_deg": 25.0,
+  "tilt_source": "chosen 2026-12-09 for the follow goal below: at 2 m behind and 2 m up the person spans about 15 to 48 degrees below the horizon and the lens sees 52 degrees top to bottom, so a tilt of 19 to 34 degrees keeps head and feet in the picture; 25 leaves the horizon at the top edge. The real mount is not built: an estimate to be set on the frame, then measured."
+ },
+ "target": {
+  "height_m": 1.8,
+  "height_source": "the wearer's height: the owner's answer of 2026-12-09, 1.75 to 1.85 m; the exact figure goes here before any flight",
+  "sim_figure_height_m": 1.72,
+  "sim_figure_source": "the Gazebo shirt figure as exported (sim/gazebo/models/actor_shirt/figure.json: 1.723 m); the simulated node is told this height (--figure mpfb) until the figure is exported again at the wearer's height (problem S2)"
+ },
+ "track": {
+  "about": "hover and turn to keep the person in the picture (SIM_PLAN phase 6, roadmap Stage 4)",
+  "height_m": 2.0
+ },
+ "follow": {
+  "about": "slow follow (roadmap Stage 5). The owner's goal (2026-12-09) is one close distance, about 2 to 2.5 m behind at about 2 m up, set once and not changed from flight to flight (wiki/projects/drone/plan/follow-goal.md). goal names the distance the real drone and the next runs use; the other entries under rungs are test points for the simulator only, each with the band and the floor it is scored against.",
+  "goal": "r25",
+  "baseline": "r9",
+  "rungs": {
+   "r9": {
+    "standoff_m": 9.0,
+    "height_m": 5.0,
+    "band_m": [
+     6.0,
+     12.0
+    ],
+    "floor_m": 4.0,
+    "note": "the phase 8A follow (2026-12-08), kept as the comparison"
+   },
+   "r6": {
+    "standoff_m": 6.0,
+    "height_m": 4.0,
+    "band_m": [
+     4.0,
+     8.0
+    ],
+    "floor_m": 2.5
+   },
+   "r4": {
+    "standoff_m": 4.0,
+    "height_m": 3.0,
+    "band_m": [
+     2.7,
+     5.3
+    ],
+    "floor_m": 2.0
+   },
+   "r3": {
+    "standoff_m": 3.0,
+    "height_m": 2.5,
+    "band_m": [
+     2.0,
+     4.0
+    ],
+    "floor_m": 1.5
+   },
+   "r25": {
+    "standoff_m": 2.5,
+    "height_m": 2.0,
+    "band_m": [
+     1.8,
+     3.2
+    ],
+    "floor_m": 1.0,
+    "note": "the follow distance: 2.5 m behind at 2 m up. The owner's decision of 2026-12-10: keep 2.5 m and accept about 1 m at the closest when the person stops dead (round R006), so the floor is 1.0 m"
+   },
+   "r2": {
+    "standoff_m": 2.0,
+    "height_m": 2.0,
+    "band_m": [
+     1.3,
+     2.7
+    ],
+    "floor_m": 1.2,
+    "note": "the nearer candidate"
+   }
+  },
+  "near_limits": {
+   "about": "The goal's limits: the node's settings for the close follow. tools/flight_profile.py --sync writes them into node/config/sim.conf and bench.conf, so the node alone flies the goal as tested; --node-args follow --limits near passes them too. Rounds R004 (the fade), R005 (dead band, slow correction, short fit, feet offset, speed for catching up), R006 (the fade starting 0.3 m inside the set distance, braking room) and R007 (the height from the picture).",
+   "max_yaw_rate_deg_s": 60,
+   "max_forward_m_s": 2.5,
+   "max_backward_m_s": 1.5,
+   "max_forward_accel_m_s2": 2.0,
+   "follow_deadband_m": 0.05,
+   "follow_gain": 0.8,
+   "follow_ff_fade_m": 0.5,
+   "follow_ff_fade_start_m": 0.3,
+   "follow_brake_floor_m": 1.3,
+   "follow_integral_gain": 0.3,
+   "follow_fast_window_s": 0.5,
+   "range_feet_offset_m": 0.15,
+   "visual_height": true
+  },
+  "far_limits": {
+   "about": "The limits the config files held until 2026-12-10, set for 9 m behind (SIM_PLAN phases 4 and 8A). Passed by --node-args follow --limits far (the default of the follow test without NEAR=1), so the baseline rung and the comparison sets fly as they did.",
+   "max_yaw_rate_deg_s": 30,
+   "max_forward_m_s": 1.5,
+   "max_backward_m_s": 0.5,
+   "max_forward_accel_m_s2": 0.5,
+   "follow_deadband_m": 0.5,
+   "follow_gain": 0.4,
+   "follow_ff_fade_m": 0,
+   "follow_ff_fade_start_m": 0,
+   "follow_brake_floor_m": 0,
+   "follow_integral_gain": 0,
+   "follow_fast_window_s": 0,
+   "range_feet_offset_m": 0,
+   "visual_height": false
+  }
+ },
+ "renders": {
+  "about": "what the stills and the video test must cover so the data matches the flights. The stills keep a range of camera heights (the owner, 2026-12-09); the check only asks that the range holds every rung.",
+  "video_default": {
+   "distance_m": 9.0,
+   "height_m": 6.0
+  },
+  "video_note": "video test set 1 was rendered with this default (sim/shirt_render/video_motion.py); the generator is left as it is so the set stays reproducible. Set 2 (problem C6) states each clip's distance and height from the rungs above."
+ }
+}

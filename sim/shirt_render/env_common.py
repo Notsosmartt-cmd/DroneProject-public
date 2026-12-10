@@ -1,5 +1,6 @@
 """Shared helpers for putting people into a downloaded environment scene."""
 import math
+import os
 
 import bpy
 import numpy as np
@@ -135,10 +136,20 @@ def setup_cycles(samples, width, height):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     prefs = bpy.context.preferences.addons["cycles"].preferences
-    prefs.compute_device_type = "OPTIX"
+    # SHIRT_RENDER_DEVICE (added 2026-12-09): OPTIX (default, the RTX 5060 Ti) or HIP (the RX 6700 XT), so extra render
+    # processes can run on the second card (docs/RENDER_SPEED_PLAN.md step 4). The device used is printed and recorded.
+    device = os.environ.get("SHIRT_RENDER_DEVICE", "OPTIX").upper()
+    prefs.compute_device_type = device
+    if hasattr(prefs, "use_hiprt"):                  # AMD hardware ray tracing (experimental), with SHIRT_HIPRT=1
+        prefs.use_hiprt = device == "HIP" and os.environ.get("SHIRT_HIPRT") == "1"
     prefs.get_devices()
     for d in prefs.devices:
-        d.use = d.type == "OPTIX"
+        d.use = d.type == device
+    used = [d.name for d in prefs.devices if d.use]
+    if not used:
+        raise RuntimeError(f"no {device} device found for Cycles")
+    print("RENDER DEVICE", device, used, "hiprt", getattr(prefs, "use_hiprt", None), "denoiser", getattr(scene.cycles, "denoiser", "?"), flush=True)
+    scene["render_device"] = f"{device}{' + HIP-RT' if getattr(prefs, 'use_hiprt', False) and device == 'HIP' else ''}: {', '.join(used)}"
     scene.cycles.device = "GPU"
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
@@ -262,7 +273,9 @@ def id_pass(shown, path, textures):
         red = _srgb_to_linear((code + 1) * ID_STEP / 255)
         body = _code_material(f"_id_{person.name}_body", red, 0.0)
         made.append(body)
-        is_target = 1.0 if person.is_target else 0.0
+        # print channel: the shirt's print for the target; with person.wouldbe (version 3.2 look-alikes) where the shirt's
+        # print would be on that person's top, so the label can ask whether a print could have been read there
+        is_target = 1.0 if (person.is_target or getattr(person, "wouldbe", False)) else 0.0
         for obj in person.objects:
             if obj.type != "MESH":
                 continue

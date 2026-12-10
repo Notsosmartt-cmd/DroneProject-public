@@ -1,0 +1,102 @@
+set lad_r25_near_drift_vh, 00:10:25-00:15:34 (309 s wall), done; logs /home/user/node_logs/follow_mpfb_20261210_0010
+
+== /home/user/node_logs/follow_mpfb_20261210_0010: 2 runs, 145 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 133 | 98% | 97% | 0.1% | 3% | 45 / 0 / 55%
+0-6 m | 116 | 99% | 98% | 0.1% | 2% | 40 / 0 / 60%
+6-8 m | 1 | 100% | 100% | 0.0% | 0% | 42 / 0 / 58%
+8-10 m | 2 | 100% | 100% | 0.0% | 0% | 90 / 0 / 10%
+10-12 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+12-15 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+>15 m | 12 | 91% | 86% | 0.0% | 14% | 83 / 0 / 17%
+front | 13 | 97% | 92% | 0.0% | 8% | 91 / 1 / 8%
+side | 13 | 91% | 86% | 0.0% | 14% | 63 / 0 / 37%
+back | 107 | 99% | 99% | 0.1% | 1% | 38 / 0 / 62%
+events: drop track lost 1, drop not target 2, lock 6, doubt 60, wrong stretches >1 s 0, crossings 4, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 1
+
+== /home/user/node_logs/follow_mpfb_20261210_0010
+run_20261210_001100  on target   89.7 s  wrong   0.0 s  unmatched  11.5 s  end: tracking
+    13.1 s lock 1
+    15.6 s doubt 1 range jump
+    15.7 s doubt 1 range jump
+    17.1 s doubt 1 range jump
+    17.2 s doubt 1 range jump
+    17.3 s doubt 1 range jump
+    18.1 s lock 4 (replaces empty 1)
+    18.2 s doubt 4 range jump
+    18.3 s doubt 4 range jump
+    18.3 s doubt 4 range jump
+    18.4 s doubt 4 range jump
+    18.4 s doubt 4 range jump
+    18.5 s doubt 4 range jump
+    18.9 s doubt 4 range jump
+    21.0 s lock 1 (replaces empty 4)
+    21.4 s doubt 1 range jump
+    21.5 s lock 4 (replaces empty 1)
+    23.2 s drop 4 track lost
+    23.3 s lock 1
+    24.5 s doubt 1 range jump
+    24.6 s doubt 1 range jump
+    25.3 s doubt 1 range jump
+    25.3 s doubt 1 range jump
+    25.4 s doubt 1 range jump
+    26.0 s doubt 1 range jump
+    26.1 s doubt 1 range jump
+    26.1 s doubt 1 range jump
+    26.8 s doubt 1 range jump
+    26.9 s doubt 1 range jump
+    27.7 s lock 5 (replaces empty 1)
+    27.8 s doubt 5 range jump
+    27.8 s doubt 5 range jump
+    27.9 s doubt 5 range jump
+    27.9 s doubt 5 range jump
+    28.0 s doubt 5 range jump
+    28.0 s doubt 5 range jump
+    28.1 s doubt 5 range jump
+    28.1 s doubt 5 range jump
+    28.2 s doubt 5 range jump
+    28.2 s doubt 5 range jump
+    28.3 s doubt 5 range jump
+    28.3 s doubt 5 range jump
+    28.4 s doubt 5 range jump
+    28.4 s doubt 5 range jump
+    28.5 s doubt 5 range jump
+    30.2 s doubt 5 range jump
+    30.2 s doubt 5 range jump
+    30.3 s doubt 5 range jump
+    30.4 s doubt 5 range jump
+    30.9 s doubt 5 range jump
+    31.0 s doubt 5 range jump
+    31.0 s doubt 5 range jump
+    31.1 s doubt 5 range jump
+    31.6 s doubt 5 range jump
+    31.7 s doubt 5 range jump
+    31.7 s doubt 5 range jump
+    32.3 s doubt 5 range jump
+    32.4 s doubt 5 range jump
+    32.4 s doubt 5 range jump
+    32.5 s doubt 5 range jump
+    33.1 s doubt 5 range jump
+    33.3 s doubt 5 range jump
+    33.8 s doubt 5 range jump
+    34.0 s doubt 5 range jump
+    34.0 s doubt 5 range jump
+    34.1 s doubt 5 range jump
+    36.9 s doubt 5 range jump
+    79.0 s drop 5 not target
+    80.0 s lock 5
+run_20261210_001305  on target   73.9 s  wrong   0.1 s  unmatched   7.3 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 82.3-82.4 s on crosser_green
+    0.7 s lock 1
+    33.2 s drop 1 track lost
+    55.6 s lock 3
+    104.3 s drop 3 not target
+
+follow at 2.5 m: in band = 1.8-3.2 m, never nearer than 1.3 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261210_001100.csv | worst 0.66, nearest 1.2 m, in band 74% | 100 | 100 | 26 | 2.7/1.2/35.2 | 74% | 0.19 | 100% | 0.66 | 0 | 26/26
+run_20261210_001305.csv | only 45 s, stopped, worst 0.53, flew 46 m, nearest 1.1 m, in band 83% | 45 | 46 | 11 | 2.7/1.1/4.7 | 83% | 0.17 | 100% | 0.53 | 0 | 2/2
+passed 0 of 2
+
+follow: 2 runs, 136 s with the target in view; distance p5/p50/p95 1.67/2.78/34.88 m; camera height p5/p50/p95 1.16/2.2/2.51 m; views {'back': 0.7931, 'front': 0.1033, 'side': 0.1036}; motion {'across': 0.2648, 'away': 0.6404, 'toward': 0.0948}
+wrote tools/audit/results/2026-12-10/chain_r007b/lad_r25_near_drift_vh_flown.json

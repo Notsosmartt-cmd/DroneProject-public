@@ -1,0 +1,50 @@
+set gt5_cam640_ps, 00:55:34-01:03:57 (503 s wall), done; logs /home/user/node_logs/phase6_grass_trees_20261210_0055
+
+== /home/user/node_logs/phase6_grass_trees_20261210_0055: 5 runs, 330 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 308 | 100% | 98% | 0.3% | 2% | 64 / 0 / 36%
+0-6 m | 1 | 100% | 0% | 100.0% | 0% | 50 / 4 / 46%
+6-8 m | 83 | 100% | 100% | 0.0% | 0% | 74 / 0 / 26%
+8-10 m | 224 | 100% | 98% | 0.0% | 2% | 60 / 0 / 40%
+front | 75 | 100% | 99% | 0.7% | 0% | 98 / 0 / 2%
+side | 122 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+back | 111 | 100% | 95% | 0.3% | 5% | 1 / 0 / 98%
+events: drop track lost 1, drop not target 1, lock 3, doubt 6, wrong stretches >1 s 1, crossings 28, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 1
+
+== /home/user/node_logs/phase6_grass_trees_20261210_0055
+run_20261210_005612  on target  129.5 s  wrong   0.0 s  unmatched   0.8 s  end: tracking
+    8.7 s lock 3
+    75.1 s doubt 3 range jump
+    75.7 s lock 8 (replaces empty 3)
+run_20261210_005844  on target  131.5 s  wrong   0.0 s  unmatched   3.6 s  end: tracking
+    0.5 s lock 1
+    5.6 s drop 1 track lost
+    19.0 s lock 4
+    121.2 s doubt 4 range jump
+    121.5 s doubt 4 range jump
+    121.5 s doubt 4 range jump
+    121.9 s lock 14 (replaces empty 4)
+    148.9 s lock 16 (replaces empty 14)
+run_20261210_010130  on target    5.1 s  wrong   4.0 s  unmatched   2.3 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 5.6-9.6 s on crosser_green
+    0.5 s lock 1
+    9.6 s drop 1 not target; lock 2
+    12.0 s drop 2 track lost
+run_20261210_010148  on target   56.1 s  wrong   0.1 s  unmatched   3.0 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 23.3-23.4 s on crosser_green
+    2.8 s lock 2
+    58.5 s doubt 2 range jump
+    61.6 s drop 2 track lost
+    64.3 s lock 7
+run_20261210_010300  on target   20.0 s  wrong   0.0 s  unmatched   2.7 s  end: stopped (target lost for 3.000000 s)
+    0.6 s lock 1
+    20.1 s doubt 1 range jump
+    23.3 s drop 1 track lost
+
+run | result | s | lock s | worst | mean | wrong | switch | cross kept | backs held | gaps <3 s | longest | box err | lat ms 50/95 | det ms
+run_20261210_005612.csv | pass | 124 | 0.0 | 0.24 | 0.08 | 0 | 0 | 11/11 | 4/4 | 11/11 | 0.5 | 10 | 61/81 | 30.5
+run_20261210_005844.csv | pass | 125 | 0.0 | 0.22 | 0.08 | 0 | 0 | 9/11 | 4/4 | 14/14 | 0.4 | 10 | 52/76 | 29.2
+run_20261210_010130.csv | only 5 s, stopped, worst 0.42, 1 switches | 5 | nan | 0.42 | 0.33 | 48 | 1 | 0/0 | 0/0 | 0/0 | 0.0 | nan | 58/59 | 29.0
+run_20261210_010148.csv | only 55 s, stopped | 55 | 0.0 | 0.23 | 0.08 | 0 | 0 | 5/5 | 1/2 | 5/6 | 5.8 | 10 | 48/79 | 29.0
+run_20261210_010300.csv | only 20 s, stopped | 20 | 0.0 | 0.25 | 0.09 | 0 | 0 | 2/2 | 0/1 | 2/2 | 0.1 | 12 | 49/66 | 28.3
+passed 2 of 5; crossings kept 27/29; backs held 9/11; gaps re-seen within 3 s 32/33; switches 1

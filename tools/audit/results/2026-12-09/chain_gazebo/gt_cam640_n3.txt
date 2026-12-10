@@ -1,0 +1,62 @@
+set gt_cam640_n3, 18:25:27-18:29:22 (235 s wall), done; logs /home/user/node_logs/phase6_grass_trees_20261209_1825
+
+== /home/user/node_logs/phase6_grass_trees_20261209_1825: 5 runs, 93 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 88 | 100% | 83% | 0.0% | 17% | 74 / 26 / 0%
+6-8 m | 40 | 100% | 76% | 0.0% | 24% | 73 / 27 / 0%
+8-10 m | 48 | 100% | 89% | 0.0% | 11% | 75 / 25 / 0%
+front | 34 | 100% | 100% | 0.0% | 0% | 97 / 3 / 0%
+side | 41 | 100% | 97% | 0.0% | 3% | 80 / 20 / 0%
+back | 14 | 100% | 2% | 0.0% | 98% | 0 / 98 / 1%
+events: drop track lost 0, drop not target 13, lock 10, doubt 3, wrong stretches >1 s 0, crossings 7, crossings with no lock at the start 1, crossings with a not-target drop 2, crossings with a takeover 1
+
+== /home/user/node_logs/phase6_grass_trees_20261209_1825
+run_20261209_182605  on target   18.4 s  wrong   0.2 s  unmatched   0.1 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 7.2-7.4 s on crosser_green
+    4.9 s lock 1
+    7.7 s drop 1 not target
+    8.2 s lock 1
+    12.0 s drop 1 not target
+    12.2 s lock 1
+    20.3 s drop 1 not target
+    20.6 s lock 1
+    24.4 s drop 1 not target
+run_20261209_182640  on target   18.4 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    3.1 s lock 1
+    8.0 s drop 1 not target
+    8.1 s lock 1
+    10.2 s drop 1 not target
+    10.4 s lock 1
+    13.0 s drop 1 not target
+    13.2 s lock 1
+    22.1 s drop 1 not target
+run_20261209_182714  on target   18.9 s  wrong   0.0 s  unmatched   0.2 s  end: stopped (target lost for 3.000000 s)
+    3.8 s lock 2
+    6.3 s drop 2 not target
+    6.6 s lock 2
+    6.8 s drop 2 not target
+    6.9 s lock 2
+    12.4 s doubt 2 range jump
+    12.5 s doubt 2 range jump
+    12.6 s doubt 2 range jump
+    12.7 s lock 4 (replaces empty 2)
+    23.2 s drop 4 not target
+run_20261209_182748  on target   18.6 s  wrong   0.0 s  unmatched   0.5 s  end: stopped (target lost for 3.000000 s)
+    3.0 s lock 2
+    4.7 s lock 3 (replaces empty 2)
+    7.3 s drop 3 not target; lock 2
+    7.5 s lock 3 (replaces empty 2)
+    22.1 s drop 3 not target
+run_20261209_182821  on target   18.6 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    3.7 s lock 2
+    11.9 s drop 2 not target
+    12.6 s lock 3
+    23.1 s drop 3 not target
+
+run | result | s | lock s | worst | mean | wrong | switch | cross kept | backs held | gaps <3 s | longest | box err | lat ms 50/95 | det ms
+run_20261209_182605.csv | only 12 s, stopped | 12 | 0.0 | 0.24 | 0.08 | 0 | 0 | 1/2 | 0/0 | 1/1 | 0.6 | 8 | 69/102 | 31.3
+run_20261209_182640.csv | only 18 s, stopped | 18 | 0.0 | 0.24 | 0.10 | 0 | 0 | 1/2 | 0/0 | 4/4 | 0.3 | 7 | 61/86 | 29.5
+run_20261209_182714.csv | only 20 s, stopped | 20 | 0.0 | 0.24 | 0.11 | 0 | 0 | 0/2 | 0/0 | 4/4 | 0.3 | 8 | 56/74 | 28.7
+run_20261209_182748.csv | only 19 s, stopped | 19 | 0.0 | 0.22 | 0.10 | 0 | 0 | 1/1 | 0/0 | 2/2 | 0.3 | 8 | 61/77 | 29.1
+run_20261209_182821.csv | only 20 s, stopped | 20 | 0.0 | 0.25 | 0.11 | 0 | 0 | 1/2 | 0/0 | 2/2 | 0.8 | 8 | 51/82 | 27.9
+passed 0 of 5; crossings kept 4/9; backs held 0/0; gaps re-seen within 3 s 13/13; switches 0

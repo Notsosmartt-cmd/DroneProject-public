@@ -1,0 +1,37 @@
+set lad_r6_near, 22:53:30-22:59:45 (375 s wall), done; logs /home/user/node_logs/follow_mpfb_20261209_2253
+
+== /home/user/node_logs/follow_mpfb_20261209_2253: 2 runs, 200 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 198 | 99% | 98% | 0.1% | 1% | 49 / 0 / 51%
+0-6 m | 21 | 100% | 98% | 0.0% | 2% | 40 / 0 / 60%
+6-8 m | 148 | 100% | 99% | 0.2% | 1% | 45 / 0 / 55%
+8-10 m | 7 | 100% | 100% | 0.0% | 0% | 41 / 0 / 59%
+10-12 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+12-15 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+>15 m | 19 | 93% | 96% | 0.0% | 4% | 87 / 0 / 13%
+front | 9 | 100% | 100% | 0.0% | 0% | 99 / 0 / 1%
+side | 35 | 96% | 98% | 0.0% | 2% | 73 / 0 / 27%
+back | 154 | 100% | 98% | 0.2% | 2% | 40 / 0 / 60%
+events: drop track lost 0, drop not target 1, lock 2, doubt 1, wrong stretches >1 s 0, crossings 2, crossings with no lock at the start 0, crossings with a not-target drop 1, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261209_2253
+run_20261209_225406  on target  101.0 s  wrong   0.0 s  unmatched   3.1 s  end: tracking
+    10.4 s lock 1
+    14.7 s doubt 1 range jump
+    25.1 s lock 3 (replaces empty 1)
+run_20261209_225615  on target  136.0 s  wrong   0.3 s  unmatched   5.5 s  end: tracking
+    wrong follow: 83.0-83.3 s on crosser_green
+    0.4 s lock 1
+    36.0 s drop 1 track lost
+    54.8 s lock 3
+    83.3 s drop 3 not target
+    85.3 s lock 2
+
+follow at 6 m: in band = 4-8 m, never nearer than 2.5 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261209_225406.csv | pass | 100 | 86 | 24 | 6.6/4.5/30.4 | 98% | 0.32 | 100% | 0.26 | 0 | 12/12
+run_20261209_225615.csv | pass | 100 | 83 | 10 | 6.5/4.1/8.4 | 97% | 0.31 | 100% | 0.29 | 0 | 1/1
+passed 2 of 2
+
+follow: 2 runs, 195 s with the target in view; distance p5/p50/p95 5.3/6.6/29.24 m; camera height p5/p50/p95 3.46/4.15/4.75 m; views {'back': 0.7787, 'front': 0.0474, 'side': 0.1739}; motion {'across': 0.2802, 'away': 0.6435, 'toward': 0.0763}
+wrote tools/audit/results/2026-12-09/chain_ladder/lad_r6_near_flown.json

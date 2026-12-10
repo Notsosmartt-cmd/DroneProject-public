@@ -1,6 +1,6 @@
 """Render a version 3 batch with several Blender processes at once, in short chunks (no change to what is rendered).
 
-    python render_queue.py BATCH_DIR SCENE:STILLS:SEED [SCENE:STILLS:SEED ...] [--chunk 20] [--workers 3] [--pin]
+    python render_queue.py BATCH_DIR SCENE:STILLS:SEED [SCENE:STILLS:SEED ...] [--chunk 20] [--workers 3] [--hip-workers 0] [--hip-skip winter_forest,grassland] [--hip-prefer city_day,...] [--min-free-gb 0] [--pin]
                            [--gen "--weather mix --camera --no-target 0.25"] [--stall 15]
 
 --gen passes generator options to every env_render.py run (they must stay the same for a whole batch; the batch's
@@ -26,6 +26,7 @@ graphics card mostly idle.
 """
 import ctypes
 import json
+import os
 import shlex
 import subprocess
 import sys
@@ -36,6 +37,8 @@ HERE = Path(__file__).resolve().parent
 BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
 ENVS = HERE.parent / "environments"
 HEAVY = ["grassland", "grass_trees", "winter_forest", "summer_garden", "city_day", "pine_ridge", "desert_highway"]
+SCENE_FILE = {"yard": "grass_trees", "yard_test": "grass_trees", "woodland": "grass_trees",   # composed places (env_compose_v32.py)
+              "street": "grass_trees", "street_test": "grass_trees", "woodland_test": "grass_trees"}   # (env_compose_v33.py)
 
 
 class MemoryStatus(ctypes.Structure):
@@ -55,6 +58,17 @@ def room():
     except (OSError, ValueError, IndexError, subprocess.TimeoutExpired):
         vram = 0.0
     return m.ullAvailPhys / 2**30, m.ullAvailPageFile / 2**30, vram
+
+
+def simulator_running():
+    """True while Gazebo runs in WSL. Gazebo draws on the AMD card (sim/gazebo/run_sim.sh), so the queue starts no AMD render
+    process beside it (2026-12-09: a Gazebo server crashed in the card's driver while a render shared the card)."""
+    try:
+        out = subprocess.run(["wsl.exe", "-d", "Ubuntu-24.04", "--", "pgrep", "-f", "gz sim (--verbose|-s|-g)"],
+                             capture_output=True, timeout=20).stdout
+        return bool(out.replace(bytes(1), b"").strip())
+    except (OSError, subprocess.TimeoutExpired):
+        return False
 
 
 def recorded(folder):
@@ -86,7 +100,7 @@ def jobs(batch, plan, chunk):
 
 def main():
     argv = sys.argv[1:]
-    opts = {"--chunk": 20, "--workers": 3, "--stall": 15}
+    opts = {"--chunk": 20, "--workers": 3, "--stall": 15, "--hip-workers": 0, "--min-free-gb": 0}
     for k in list(opts):
         if k in argv:
             i = argv.index(k)
@@ -97,6 +111,20 @@ def main():
         i = argv.index("--gen")
         gen = shlex.split(argv[i + 1])
         del argv[i:i + 2]
+    # --hip-workers N (added 2026-12-09): N more Blender processes on the AMD RX 6700 XT (Cycles HIP, SHIRT_RENDER_DEVICE=HIP),
+    # beside --workers on the RTX card; --hip-skip a,b keeps heavy places off its 12 GB (default: Winter Forest, Grassland)
+    hip_skip = {"winter_forest", "grassland"}
+    if "--hip-skip" in argv:
+        i = argv.index("--hip-skip")
+        hip_skip = set(filter(None, argv[i + 1].split(",")))
+        del argv[i:i + 2]
+    # --hip-prefer a,b: the AMD card takes these places first and the RTX card leaves them to it while others remain
+    # (the AMD card matches the RTX card where there is no dense grass and is about half as fast in grass)
+    hip_prefer = set()
+    if "--hip-prefer" in argv:
+        i = argv.index("--hip-prefer")
+        hip_prefer = set(filter(None, argv[i + 1].split(",")))
+        del argv[i:i + 2]
     pin = "--pin" in argv
     argv = [a for a in argv if a != "--pin"]
     free_cores = list(range(0, 16, 2))
@@ -106,8 +134,21 @@ def main():
     queue = [(*j, 0) for j in jobs(batch, plan, opts["--chunk"])]
     print(f"{len(queue)} runs, {sum(j[2] for j in queue)} stills", flush=True)
     (batch / "logs").mkdir(exist_ok=True)
-    running, last_start = [], 0.0
+    running, last_start, hip_of = [], 0.0, {}
+    low = 0
     while queue or running:
+        # --min-free-gb N (added 2026-12-09): stop every process and end the queue when Windows has had under N GB of
+        # memory free for 15 s (other work on this PC shares the memory; a squeeze took WSL down on 2026-12-09).
+        # Stills already recorded stay; the same command resumes the rest.
+        if opts["--min-free-gb"] and running:
+            low = low + 1 if room()[0] < opts["--min-free-gb"] else 0
+            if low >= 3:
+                for p, job in running:
+                    p.kill()
+                print(f"{time.strftime('%H:%M')} under {opts['--min-free-gb']} GB of memory free: stopped {len(running)} process(es), "
+                      f"{len(queue)} run(s) not started", flush=True)
+                print("STOPPED LOW MEMORY", flush=True)
+                return
         for p, job in running[:]:
             log_path = batch / "logs" / f"{job[0]}_{job[1]:04d}.txt"
             if p.poll() is None and time.time() - log_path.stat().st_mtime > opts["--stall"] * 60:
@@ -124,17 +165,41 @@ def main():
                 print(f"{time.strftime('%H:%M')} {scene} {start}+{n} exit {p.returncode}, {len(left)} left", flush=True)
                 if left and tries < 3:
                     queue.append((scene, left[0], left[-1] - left[0] + 1, seed, tries + 1))
-        if queue and len(running) < opts["--workers"] and time.time() - last_start > 45:
+        n_hip = sum(1 for p, j in running if hip_of.get(p.pid))
+        n_rtx = len(running) - n_hip
+        pick = None
+        if queue and time.time() - last_start > 45 and (n_rtx < opts["--workers"] or n_hip < opts["--hip-workers"]):
             free, commit, vram = room()
-            if not running or (free > 12 and commit > 18 and vram > 4):
-                scene, start, n, seed, tries = queue.pop(0)
+            if n_hip < opts["--hip-workers"] and (not running or (free > 12 and commit > 18)) and not simulator_running():
+                k = next((k for k, j in enumerate(queue) if j[0] in hip_prefer), None)
+                if k is None:
+                    k = next((k for k, j in enumerate(queue) if j[0] not in hip_skip), None)
+                if k is not None:
+                    pick = (k, True)
+            if pick is None and n_rtx < opts["--workers"] and (not running or (free > 12 and commit > 18 and vram > 4)):
+                k = next((k for k, j in enumerate(queue) if j[0] not in hip_prefer), 0) if opts["--hip-workers"] else 0
+                pick = (k, False)
+        if (pick is None and not running and queue and opts["--workers"] == 0
+                and all(j[0] in hip_skip for j in queue)):
+            print("only places kept off the AMD card are left and --workers is 0: " + ", ".join(sorted({j[0] for j in queue})), flush=True)
+            break
+        if pick is not None:
+                k, on_hip = pick
+                scene, start, n, seed, tries = queue.pop(k)
                 log = open(batch / "logs" / f"{scene}_{start:04d}.txt", "a")
-                cmd = [BLENDER, "--background", "--disable-autoexec", str(ENVS / scene / "scene.blend"), "--python",
+                cmd = [BLENDER, "--background", "--disable-autoexec", str(ENVS / SCENE_FILE.get(scene, scene) / "scene.blend"), "--python",
                        str(HERE / "env_render.py"), "--", "--batch", str(batch), "--start", str(start), "--stills", str(n),
-                       "--seed", str(seed), *gen]
+                       "--seed", str(seed), *(["--scene", scene] if scene in SCENE_FILE else []), *gen]
                 log.write("# render_queue: " + " ".join(cmd) + "\n")
                 log.flush()
-                proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=HERE)
+                # the AMD process renders with HIP-RT (the card's ray-tracing hardware): 10-35% faster in tree places and no
+                # further from the RTX card's images than plain HIP is (tested 2026-12-09, hiprt_test.sh); SHIRT_HIPRT=0 in
+                # the queue's own environment turns it off
+                env = dict(os.environ, SHIRT_RENDER_DEVICE="HIP", SHIRT_HIPRT=os.environ.get("SHIRT_HIPRT", "1")) if on_hip else None
+                log.write("# device: " + ("HIP (RX 6700 XT)" if on_hip else "OPTIX (RTX 5060 Ti)") + chr(10))
+                log.flush()
+                proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=HERE, env=env)
+                hip_of[proc.pid] = on_hip
                 if pin and free_cores:
                     core = free_cores.pop(0)
                     busy[proc.pid] = core
@@ -147,7 +212,7 @@ def main():
                         print("pin failed:", e, flush=True)
                 running.append((proc, (scene, start, n, seed, tries)))
                 last_start = time.time()
-                print(f"{time.strftime('%H:%M')} start {scene} {start}+{n} (running {len(running)}; free {free:.0f} GB, "
+                print(f"{time.strftime('%H:%M')} start {scene} {start}+{n}{' on HIP' if on_hip else ''} (running {len(running)}; free {free:.0f} GB, "
                       f"commit {commit:.0f} GB, video {vram:.1f} GB)", flush=True)
         time.sleep(5)
     print("ALL DONE", flush=True)

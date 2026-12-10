@@ -1,0 +1,5 @@
+{
+ "what": "shirt classifier per-crop time on the Pi 4 (ultralytics NCNN in Python, one call per crop, 600 calls after 30 warm-up, 200 rendered test crops); the last run of each size is kept by the file name",
+ "measured": "2026-12-08 21:53-21:54 local, Pi at 1,500 MHz, not throttled",
+ "runs": []
+}

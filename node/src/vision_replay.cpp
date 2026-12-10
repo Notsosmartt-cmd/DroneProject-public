@@ -1,10 +1,12 @@
 // vision_replay: the vision pipeline alone on a video file, without PX4 (offline checks, and the Pi bench).
 //
 //   vision_replay <config file> video_path=<file> [key=value ...]
+//   vision_replay <config file> frame_source=camera [imx500_network=<file.rpk> detector=camera] [duration_s=30]
 //
 // Writes the same <log>_vision.csv as the node (the per-frame tracks, scores and lock events) and prints a summary.
 // Every frame is processed unless video_realtime = true (then frames the pipeline is too slow for are skipped, as with
-// a live camera).
+// a live camera). With frame_source = camera it runs on the Pi camera for duration_s seconds (record_video = path.avi
+// keeps the frames it processed, for tools/overlay_run.py).
 #include <chrono>
 #include <cstdio>
 #include <iostream>
@@ -35,7 +37,10 @@ int main(int argc, char** argv)
         std::cerr << e.what() << "\n";
         return 2;
     }
-    cfg.set("frame_source", "video");
+    const bool camera = cfg.str("frame_source", "") == "camera";
+    if (!camera) {
+        cfg.set("frame_source", "video");
+    }
     if (!cfg.has("video_realtime")) {
         cfg.set("video_realtime", "false");
     }
@@ -57,7 +62,8 @@ int main(int argc, char** argv)
     std::printf("vision: %s\n", vision.describe().c_str());
     vision.set_track_start(0.0);
     vision.start();
-    while (!vision.finished()) {
+    const double duration = cfg.num("duration_s", 30.0);
+    while (camera ? now() < duration : !vision.finished()) {
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
     }
     vision.stop();

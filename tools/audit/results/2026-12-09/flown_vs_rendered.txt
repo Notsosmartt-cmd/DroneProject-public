@@ -1,0 +1,14 @@
+Flown follow geometry against version 3.2's training viewpoints, 2026-12-09 18:10
+check: python3 -I flown.py / flown2.py over ~/node_logs/lock_pfx_follow_20261209_0035_fixed (5 Gazebo follow runs, per-frame lock rule,
+       shirt_follow world); version 3.2 batch a crops/index.csv
+
+Gazebo follow runs: 18,069 node log rows, 17,805 of them tracking
+  range to the target (ground-plane estimate, the follow law's own input): 5% 7.2 m, 25% 8.7, median 9.7, 75% 10.0, 95% 11.4
+  drone height held at 2.5 m (node/config/sim.conf hold_alt_m), camera level
+  target moving away from the drone (> 0.3 m/s along the line of sight) 66% of tracking rows, toward it 6%, neither 28%
+
+version 3.2 batch a: 4,185 crops
+  distance quartiles 9.2 / 13.3 / 18.3 m; camera height quartiles 3.6 / 5.8 / 8.8 m (2.0 to 13.0)
+  7-12 m: 31%; camera at or under 4 m: 31%; both: 9%
+  target crops 877: front 38%, side 32%, back 30%
+  target back views at 7-12 m from a camera at or under 4 m: 14 crops

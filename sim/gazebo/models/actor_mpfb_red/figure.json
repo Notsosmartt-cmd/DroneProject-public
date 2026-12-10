@@ -1,0 +1,66 @@
+{
+ "model": "actor_mpfb_red",
+ "figure": "red",
+ "role": "color",
+ "look": {
+  "top": [
+   150,
+   34,
+   36
+  ],
+  "grain": 0.8
+ },
+ "spec": {
+  "height": 1.8,
+  "gender": 1.0,
+  "weight": 0.65,
+  "top": [
+   128,
+   130,
+   134
+  ],
+  "sleeves": "long",
+  "skin": [
+   104,
+   70,
+   52
+  ],
+  "hair": [
+   22,
+   17,
+   14
+  ],
+  "legs": [
+   52,
+   58,
+   46
+  ],
+  "shoes": [
+   35,
+   36,
+   40
+  ]
+ },
+ "trousers": "cortu_cargo_pants",
+ "height_m": 1.823,
+ "width_m": 0.728,
+ "leg_m": 0.888,
+ "root_above_feet_m": 1.0,
+ "triangles": 11999,
+ "texture_px": 1024,
+ "bones": 39,
+ "walk": {
+  "clip": "dataset-2_walk_normal_018",
+  "frames": 66,
+  "loop_m": 3.08
+ },
+ "stand": {
+  "poses": [
+   "dataset-2_raise-up-both-hands_normal_001@49",
+   "dataset-2_raise-up-left-hand_normal_059@57"
+  ],
+  "seconds": 4.0
+ },
+ "made": "2026-12-09 16:52",
+ "script": "sim/gazebo/export_shirt_person.py"
+}

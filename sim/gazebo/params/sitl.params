@@ -7,12 +7,18 @@
 COM_OF_LOSS_T 1.0
 COM_OBL_RC_ACT 5        # 5 = Hold mode (0 Position, 3 Return, 4 Land)
 
+# Ground-station link loss: Return (2). Set here so every start has it, whatever an earlier session left saved in
+# PX4's parameter file (found 2026-12-08: a scene-copy flight's temporary 0 survived a restart). 0 would also let
+# PX4 arm with no ground station.
+NAV_DLL_ACT 2
+
 # No radio in simulation: allow Offboard without manual control. Bit 2 = Offboard. Simulation only;
 # the real drone keeps 0 so losing the radio always triggers the radio-loss failsafe.
 COM_RCL_EXCEPT 4
 
-# Geofence around home: 40 m out, 20 m up, then Return (v1.18 defaults are 0 = off, action Hold).
-GF_MAX_HOR_DIST 40
+# Geofence around home: 60 m out (Stage 5's slow-follow fence; 40 m until 2026-12-08), 20 m up, then Return
+# (v1.18 defaults are 0 = off, action Hold).
+GF_MAX_HOR_DIST 60
 GF_MAX_VER_DIST 20
 GF_ACTION 3             # 3 = Return mode
 

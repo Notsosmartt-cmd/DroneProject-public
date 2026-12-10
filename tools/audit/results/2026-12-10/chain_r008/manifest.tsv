@@ -1,0 +1,3 @@
+set	start	end	seconds	status	logs
+gt5_cam640	00:45:06	00:50:36	330	done	/home/user/node_logs/phase6_grass_trees_20261210_0045
+gt5_cam640_centre	00:50:41	00:54:34	233	done	/home/user/node_logs/phase6_grass_trees_20261210_0050

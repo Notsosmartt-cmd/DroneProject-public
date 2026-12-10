@@ -1,0 +1,3 @@
+set	start	end	seconds	status	logs
+lad_r25_near	23:39:51	23:44:57	306	done	/home/user/node_logs/follow_mpfb_20261209_2339
+lad_r25_near_pi	23:45:02	23:49:47	285	done	/home/user/node_logs/follow_mpfb_20261209_2345

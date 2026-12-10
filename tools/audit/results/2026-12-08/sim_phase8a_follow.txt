@@ -1,0 +1,21 @@
+command: bash -c python3 -I tools/score_follow.py --min-s 170 $(cat /home/user/node_logs/follow_pi5/follow_runs.txt); echo; python3 -I tools/audit/score_strict.py $(cat /home/user/node_logs/follow_pi5/follow_runs.txt)
+start: 2026-12-08T21:23:14-05:00
+end: 2026-12-08T21:23:14-05:00
+last commit: 2354f94 2026-12-08T16:43:58-05:00
+exit: 0
+
+run | result | s | flown m | dist m 50/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261208_181227.csv | pass | 179 | 130 | 9.7/6.5/12.8 | 97% | 0.10 | 100% | 0.25 | 0 | 13/13
+run_20261208_181640.csv | pass | 179 | 130 | 9.7/6.1/12.6 | 97% | 0.09 | 100% | 0.28 | 0 | 3/3
+run_20261208_182018.csv | pass | 179 | 128 | 9.7/6.5/12.4 | 98% | 0.11 | 100% | 0.26 | 0 | 13/13
+run_20261208_182356.csv | pass | 179 | 131 | 9.7/6.4/12.5 | 97% | 0.10 | 100% | 0.26 | 0 | 8/8
+run_20261208_182736.csv | pass | 179 | 131 | 9.7/6.5/12.6 | 98% | 0.09 | 100% | 0.26 | 0 | 12/12
+passed 5 of 5
+
+run | every | from 0.4 | in 0.4 | true in 0.4
+run_20261208_181227.csv | 0.34 | 0.34 | 100.0% | 100.0%
+run_20261208_181640.csv | 0.33 | 0.33 | 100.0% | 100.0%
+run_20261208_182018.csv | 0.37 | 0.37 | 100.0% | 100.0%
+run_20261208_182356.csv | 0.34 | 0.34 | 100.0% | 100.0%
+run_20261208_182736.csv | 0.32 | 0.32 | 100.0% | 100.0%
+runs inside 0.4 counting every sample: 5 of 5; from the first sample within 0.4: 5 of 5; tracking samples within 0.4: 100.0-100.0%

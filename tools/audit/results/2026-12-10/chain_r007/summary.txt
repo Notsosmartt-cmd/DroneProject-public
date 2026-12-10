@@ -1,0 +1,2 @@
+lad_r25_near_drift (303 s, done):  116 | 98% | 98% | 0.3% | 2% 
+lad_r25_near_drift_vh (197 s, done):  47 | 96% | 94% | 0.0% | 6% 

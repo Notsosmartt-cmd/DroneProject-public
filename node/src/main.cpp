@@ -3,6 +3,8 @@
 //   source = udp     sightings over UDP, such as the target's true position (phase 5, tools/truth_bridge.py)
 //   source = vision  camera frames, detector, tracker, identity check and lock-and-remember (phase 6,
 //                    src/vision/pipeline.hpp); needs a build with OpenCV
+//   source = route   no target: fly route_file (route.json) as position setpoints at a fixed height, facing along
+//                    the route, with the same speed and yaw caps and hand-back rules (control/route.hpp; phase 10A)
 //
 //   shirt_node <config file> [key=value ...]
 //
@@ -12,6 +14,9 @@
 // standby = true: tracking turns on and off with the pilot's Offboard switch. Selecting Offboard engages it (holding
 // the height it was engaged at); selecting any other mode hands the aircraft back and the node waits again. A 3 s
 // target loss also returns it to waiting (after asking PX4 for Hold, with on_lost_stop = hold).
+#include <vector>
+#include <deque>
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <cmath>
@@ -24,6 +29,10 @@
 #include "config.hpp"
 #include "control/altitude_hold.hpp"
 #include "control/controller.hpp"
+#include "control/follow.hpp"
+#include "control/pose_history.hpp"
+#include "control/route.hpp"
+#include "control/target_geometry.hpp"
 #include "link/px4_link.hpp"
 #include "log/csv_log.hpp"
 #include "safety/state_machine.hpp"
@@ -81,6 +90,7 @@ int main(int argc, char** argv)
     cp.max_backward_m_s = cfg.num("max_backward_m_s", cp.max_backward_m_s);
     cp.filter_tau_s = cfg.num("filter_tau_s", cp.filter_tau_s);
     cp.forward_enabled = cfg.flag("forward_enabled", cp.forward_enabled);
+    cp.max_forward_accel_m_s2 = cfg.num("max_forward_accel_m_s2", cp.max_forward_accel_m_s2);
     SafetyParams sp;
     sp.lost_coast_s = cfg.num("lost_coast_s", sp.lost_coast_s);
     sp.lost_stop_s = cfg.num("lost_stop_s", sp.lost_stop_s);
@@ -88,6 +98,48 @@ int main(int argc, char** argv)
     const bool lost_asks_hold = cfg.str("on_lost_stop", "hold") == "hold";
 
     Controller controller(cp);
+    // Turn correction (yaw) and slow follow (forward): both pair each frame with the drone's pose when it was taken.
+    CameraModel cam;
+    cam.width = cfg.num("image_width", cam.width);
+    cam.height = cfg.num("image_height", cam.height);
+    cam.fx = cfg.num("camera_fx", cam.fx);
+    cam.fy = cfg.num("camera_fy", cam.fx);
+    cam.cx = cfg.num("camera_cx", cam.width / 2.0);
+    cam.cy = cfg.num("camera_cy", cam.height / 2.0);
+    cam.mount_pitch_deg = cfg.num("camera_pitch_deg", cam.mount_pitch_deg);
+    cam.above_body_m = cfg.num("camera_above_body_m", cam.above_body_m);
+    const double camera_delay_s = cfg.num("camera_delay_s", 0.0);
+    const bool turn_correction = cfg.flag("turn_correction", true);
+    const std::string forward_mode = cfg.str("forward_mode", "range");  // range | box
+    if (forward_mode != "range" && forward_mode != "box") {
+        std::cerr << "unknown forward_mode " << forward_mode << " (range | box)\n";
+        return 2;
+    }
+    RangeParams rp;
+    rp.person_height_m = cfg.num("person_height_m", rp.person_height_m);
+    rp.max_disagree = cfg.num("range_max_disagree", rp.max_disagree);
+    rp.feet_offset_m = cfg.num("range_feet_offset_m", rp.feet_offset_m);
+    rp.head_above_min_m = cfg.num("range_head_above_min_m", rp.head_above_min_m);
+    const bool learn_width = cfg.flag("range_learn_width", true);
+    FollowParams fp;
+    fp.standoff_m = cfg.num("follow_standoff_m", fp.standoff_m);
+    fp.gain = cfg.num("follow_gain", fp.gain);
+    fp.deadband_m = cfg.num("follow_deadband_m", fp.deadband_m);
+    fp.feedforward = cfg.num("follow_feedforward", fp.feedforward);
+    fp.window_s = cfg.num("follow_window_s", fp.window_s);
+    fp.ff_fade_m = cfg.num("follow_ff_fade_m", fp.ff_fade_m);
+    fp.ff_fade_start_m = cfg.num("follow_ff_fade_start_m", fp.ff_fade_start_m);
+    fp.brake_floor_m = cfg.num("follow_brake_floor_m", fp.brake_floor_m);
+    fp.brake_accel_m_s2 = cfg.num("follow_brake_accel_m_s2", fp.brake_accel_m_s2);
+    fp.brake_react_s = cfg.num("follow_brake_react_s", fp.brake_react_s);
+    fp.integral_gain = cfg.num("follow_integral_gain", fp.integral_gain);
+    fp.integral_max_m_s = cfg.num("follow_integral_max_m_s", fp.integral_max_m_s);
+    fp.fast_window_s = cfg.num("follow_fast_window_s", fp.fast_window_s);
+    fp.fast_switch_m_s = cfg.num("follow_fast_switch_m_s", fp.fast_switch_m_s);
+    fp.max_forward_m_s = cp.max_forward_m_s;
+    fp.max_backward_m_s = cp.max_backward_m_s;
+    Follow follow(fp);
+    PoseHistory poses;
     StateMachine safety(sp);
     SweepSource sweep(cfg.num("sweep_period_s", 12.0), cfg.num("sweep_amplitude", 0.4), cfg.str("dropouts", ""));
     const std::string source_kind = cfg.str("source", "sweep");
@@ -100,9 +152,31 @@ int main(int argc, char** argv)
         std::cerr << "cannot open UDP port " << cfg.num("udp_port", 15550) << "\n";
         return 1;
     }
-    if (source_kind != "udp" && source_kind != "sweep" && source_kind != "vision") {
-        std::cerr << "unknown source " << source_kind << " (sweep | udp | vision)\n";
+    if (source_kind != "udp" && source_kind != "sweep" && source_kind != "vision" && source_kind != "route") {
+        std::cerr << "unknown source " << source_kind << " (sweep | udp | vision | route)\n";
         return 2;
+    }
+    // Route mode: the route file, its height (route_height_m overrides it) and the same caps as tracking.
+    const bool route_mode = source_kind == "route";
+    Route route;
+    if (route_mode) {
+        const std::string err = Route::load(cfg.str("route_file", ""), route);
+        if (!err.empty()) {
+            std::cerr << "route: " << err << "\n";
+            return 2;
+        }
+        route.set_height_m(cfg.num("route_height_m", route.height_m()));
+        if (route.height_m() < 1.0) {
+            std::cerr << "route: height " << route.height_m() << " m is below 1 m (set route_height_m)\n";
+            return 2;
+        }
+        RouteParams rtp;
+        rtp.speed_m_s = cfg.num("route_speed_m_s", rtp.speed_m_s);
+        rtp.max_speed_m_s = cp.max_forward_m_s;
+        rtp.max_yaw_rate_deg_s = cp.max_yaw_rate_deg_s;
+        rtp.lead_max_m = cfg.num("route_lead_max_m", rtp.lead_max_m);
+        rtp.arrive_m = cfg.num("route_arrive_m", rtp.arrive_m);
+        route.set_params(rtp);
     }
 #ifndef HAVE_VISION
     if (source_kind == "vision") {
@@ -111,11 +185,31 @@ int main(int argc, char** argv)
     }
 #endif
     const bool hold_alt = cfg.flag("hold_altitude", true);
+    // Bench only (SIM_PLAN phase 9, props off): also stream the zero setpoints that let Offboard be selected while the
+    // drone is on the ground. Off by default, so the node never offers Offboard on the ground in flight setups.
+    const bool bench_allow_ground = cfg.flag("bench_allow_ground", false);
     AltitudeParams ap;
     ap.target_m = cfg.num("hold_alt_m", cfg.num("takeoff_alt_m", ap.target_m));
     ap.gain = cfg.num("alt_gain", ap.gain);
     ap.max_speed = cfg.num("max_vertical_m_s", ap.max_speed);
     AltitudeHold altitude(ap);
+    // Height from the picture (problem F4): the height hold and the feet-row range use PX4's height less the
+    // difference the picture shows. sim_alt_*: a height error added to what the node reads from PX4, to test it
+    // (simulation only; it starts when tracking engages and grows by the drift, up to the maximum).
+    const bool visual_height = cfg.flag("visual_height", false);
+    VisualHeightParams vhp;
+    vhp.person_height_m = rp.person_height_m;
+    vhp.tau_s = cfg.num("visual_height_tau_s", vhp.tau_s);
+    VisualHeight seen_height(vhp);
+    const double sim_alt_bias_m = cfg.num("sim_alt_bias_m", 0.0);
+    const double sim_alt_drift_m_s = cfg.num("sim_alt_drift_m_s", 0.0);
+    const double sim_alt_err_max_m = cfg.num("sim_alt_err_max_m", 1.0);
+    double alt_err = 0.0;            // what the node's height reads over PX4's
+    double cam_height_pic = -1.0;    // the camera's height over the feet from the last whole box
+    std::deque<double> widths;       // the person's width from frames with a good feet-row range
+    if (route_mode) {
+        altitude.set_target(route.height_m());  // the zero setpoints streamed before Offboard hold the route height
+    }
     const double loop_hz = cfg.num("loop_hz", 20.0);
     const double run_s = cfg.num("run_s", 0.0);
 
@@ -134,6 +228,15 @@ int main(int argc, char** argv)
             std::cerr << "vision: " << err << "\n";
             return 1;
         }
+        vision.set_attitude_source([&poses](double t, double& yaw, double& pitch) {
+            Pose p;
+            if (!poses.at(t, p)) {
+                return false;
+            }
+            yaw = p.yaw_deg;
+            pitch = p.pitch_deg;
+            return true;
+        });
         vision.start();
         say(seconds_since(t0), "vision: " + vision.describe());
     }
@@ -145,8 +248,32 @@ int main(int argc, char** argv)
         return 1;
     }
     say(seconds_since(t0), "connected to PX4 on " + url + ", mode " + px4.flight_mode());
+    auto sample_pose = [&](double t) {
+        Pose p;
+        p.t = t;
+        if (px4.pose(p.north_m, p.east_m, p.down_m, p.yaw_deg, p.pitch_deg)) {
+            p.down_m -= alt_err;  // a simulated height error reaches everything that uses the pose's height
+            poses.add(p);
+        }
+    };
 
-    if (cfg.flag("auto_takeoff", false) && !px4.in_air()) {
+    // PX4's state arrives a moment after the connection; until then in_air() reads false. Without this wait the
+    // simulation node sent arm and take-off to a drone already hovering from the last run (found 2026-12-08: 7 of
+    // 24 start-up runs; PX4 stayed in the air, but each one switched modes needlessly).
+    for (int i = 0; i < 60; ++i) {
+        double n, e, d, y, p;
+        if (px4.pose(n, e, d, y, p)) {
+            break;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    }
+    // The landed state and the relative altitude come in other, slower messages and could still read "on the ground"
+    // after this wait, so a local-position height above 1 m (the message waited for above) counts as flying too.
+    auto flying = [&px4] {
+        double n, e, d, y, p;
+        return px4.in_air() || (px4.pose(n, e, d, y, p) && -d >= 1.0);
+    };
+    if (cfg.flag("auto_takeoff", false) && !flying()) {
         say(seconds_since(t0), "simulation: waiting for PX4 health checks");
         if (!px4.wait_ready(60.0)) {
             std::cerr << "PX4 not ready to arm\n";
@@ -158,8 +285,17 @@ int main(int argc, char** argv)
             return 1;
         }
     }
+    if (cfg.flag("start_at_home", false) && flying()) {
+        // Simulation only: every test run starts over the take-off point facing the course, as a pilot would line up.
+        // Route mode: facing along the first leg unless start_yaw_deg is given.
+        const double yaw = cfg.num("start_yaw_deg", route_mode ? route.leg_heading_deg(0.0) : 90.0);
+        say(seconds_since(t0), "simulation: flying back over the take-off point, facing " + std::to_string(yaw));
+        if (!px4.goto_home(cfg.num("takeoff_alt_m", 2.5), yaw, 60.0)) {
+            return 1;
+        }
+    }
     if (cfg.flag("start_offboard", false)) {
-        if (!px4.in_air()) {
+        if (!flying()) {
             std::cerr << "not in the air; refusing to start Offboard\n";
             return 1;
         }
@@ -172,17 +308,25 @@ int main(int argc, char** argv)
             // Not with the target at the edge of the picture: it would walk out of view before Offboard is active
             // (found 2026-12-06: runs that began with the drone still turned away from the last run's target).
             const double band = cfg.num("offboard_lock_band", 0.4);
+            // Nor with the person cut off by the top or bottom of the picture (found 2026-12-08 in the follow world:
+            // a run began as the target walked past 6 m below the hovering drone, and it left the view in 1 s).
+            const double img_h = cfg.num("image_height", 960.0);
+            auto engage_ok = [&](const VisionOut& v) {
+                return v.locked && v.s.seen && std::fabs(v.s.error_x) <= band && v.box.y1 > 3.0 &&
+                       v.box.y2 < img_h - 3.0;
+            };
             say(seconds_since(t0), "waiting for the vision lock before requesting Offboard");
             const double w0 = seconds_since(t0);
             while (!g_stop_requested && seconds_since(t0) - w0 < wait_s) {
+                sample_pose(seconds_since(t0));
                 const VisionOut vo = vision.latest(seconds_since(t0));
-                if (vo.locked && vo.s.seen && std::fabs(vo.s.error_x) <= band) {
+                if (engage_ok(vo)) {
                     break;
                 }
                 std::this_thread::sleep_for(std::chrono::milliseconds(50));
             }
             const VisionOut vo = vision.latest(seconds_since(t0));
-            if (!(vo.locked && vo.s.seen && std::fabs(vo.s.error_x) <= band)) {
+            if (!engage_ok(vo)) {
                 std::cerr << "no vision lock within " << wait_s << " s; not starting Offboard\n";
                 return 1;
             }
@@ -206,12 +350,16 @@ int main(int argc, char** argv)
     double track_t0 = -1.0;
     State prev = State::Idle;
     bool requested_hold = false;
+    long last_frame = -1;
+    long last_track = -1;
+    RangeEstimate last_range;
 
     while (true) {
         next += std::chrono::duration_cast<Clock::duration>(period);
         const double t = seconds_since(t0);
         const double dt = t - last_t;
         last_t = t;
+        sample_pose(t);
 
         if (g_stop_requested) {
             say(t, "stop requested: asking PX4 for Hold");
@@ -249,6 +397,8 @@ int main(int argc, char** argv)
             s = udp.latest(t);
         } else if (source_kind == "sweep" && track_t0 >= 0) {
             s = sweep.at(t - track_t0);
+        } else if (route_mode) {
+            s.seen = true;  // no target to lose: only the pilot's mode switch and the link end a route
         }
         const State st = safety.update(t, s.seen, offboard, px4.link_ok());
         const bool was_active = prev == State::Tracking || prev == State::Lost || prev == State::Holding;
@@ -259,7 +409,13 @@ int main(int argc, char** argv)
         }
         if (prev == State::Idle && safety.sends_setpoints()) {
             say(t, "tracking engaged (" + std::to_string(safety.engagements()) + ")");
-            if (sp.standby && hold_alt) {
+            Pose pe;
+            if (route_mode && poses.latest(pe)) {
+                route.engage(pe.north_m, pe.east_m, pe.yaw_deg);
+                say(t, "route engaged at " + std::to_string(route.progress()) + " of " + std::to_string(route.length()) +
+                           " m, height " + std::to_string(route.height_m()) + " m");
+            }
+            if (sp.standby && hold_alt && !route_mode) {
                 altitude.set_target(px4.relative_alt_m());
                 say(t, "holding " + std::to_string(altitude.target()) + " m");
             }
@@ -276,10 +432,77 @@ int main(int argc, char** argv)
             }
         }
         prev = st;
+        if (track_t0 >= 0.0 && (sim_alt_bias_m != 0.0 || sim_alt_drift_m_s != 0.0)) {
+            alt_err = std::clamp(sim_alt_bias_m + sim_alt_drift_m_s * (t - track_t0), -sim_alt_err_max_m, sim_alt_err_max_m);
+        }
+
+        // Turn correction and slow follow. Vision only: its frames carry their arrival time on the node's clock.
+        double ex = s.error_x;
+        FollowOut fo;
+        Pose pnow;
+        const bool have_now = poses.latest(pnow);
+#ifdef HAVE_VISION
+        if (source_kind == "vision" && vo.s.seen) {
+            Pose pcap;
+            const double tc = vo.capture_s - camera_delay_s;
+            const bool have_cap = have_now && poses.at(tc, pcap);
+            if (turn_correction && have_cap) {
+                // Where the target is now in the picture, after the turn the drone made since the frame was taken.
+                ex = turn_corrected_error_x(s.error_x, pnow.yaw_deg - pcap.yaw_deg, cam);
+            }
+            if (vo.track_id != last_track) {
+                follow.reset();  // a different track: its positions are not the old one's
+                last_track = vo.track_id;
+            }
+            if (vo.seq != last_frame && have_cap) {
+                last_frame = vo.seq;
+                const double cam_h_read = -pcap.down_m + cam.above_body_m;  // as the autopilot (and any test error) has it
+                const double cam_h = cam_h_read - (visual_height ? seen_height.bias_m() : 0.0);
+                last_range = estimate_range(vo.box.x1, vo.box.y1, vo.box.x2, vo.box.y2, cam_h, pcap.pitch_deg, cam, rp);
+                // A whole box gives the camera's height over the feet from the picture alone.
+                const bool whole = vo.box.y1 > rp.edge_px && vo.box.y2 < cam.height - rp.edge_px &&
+                                   vo.box.x1 > rp.edge_px && vo.box.x2 < cam.width - rp.edge_px;
+                if (whole) {
+                    const double h_pic = VisualHeight::camera_height_m(vo.box.y1, vo.box.y2, rp.person_height_m,
+                                                                       pcap.pitch_deg, cam);
+                    if (h_pic > 0.0) {
+                        cam_height_pic = h_pic;
+                        if (visual_height) {
+                            seen_height.update(tc, cam_h_read, h_pic);
+                        }
+                    }
+                }
+                // The person's width, while the feet-row range is good: the range when the frame later cuts them.
+                if (learn_width && last_range.source == "ground") {
+                    widths.push_back(width_from_range_m(vo.box.x2 - vo.box.x1, last_range.range_m, cam_h, pcap.pitch_deg,
+                                                        cam, rp.body_mid_frac * rp.person_height_m));
+                    if (widths.size() > 90) {
+                        widths.pop_front();
+                    }
+                    if (widths.size() >= 20) {
+                        std::vector<double> w(widths.begin(), widths.end());
+                        std::nth_element(w.begin(), w.begin() + w.size() / 2, w.end());
+                        rp.person_width_m = w[w.size() / 2];
+                    }
+                }
+                // A position no walking person could reach from the last ones: the track has probably slid onto
+                // someone else. Left out of the follow, and the lock is told to doubt the track.
+                if (!follow.measure(tc, last_range.range_m, bearing_deg(s.error_x, cam), pcap) &&
+                    last_range.source == "ground") {
+                    vision.doubt_lock(vo.track_id);
+                    last_range.source = "jump";
+                }
+            }
+        }
+#endif
+        if (cp.forward_enabled && forward_mode == "range" && have_now) {
+            fo = follow.command(t, pnow, ex);  // no recent range: 0
+        }
 
         Command cmd;
         if (st == State::Tracking) {
-            cmd = controller.update(s.error_x, s.error_h, dt);
+            const double fwd = fo.forward_m_s;
+            cmd = controller.update(ex, s.error_h, dt, forward_mode == "range" ? &fwd : nullptr);
         } else if (st == State::Lost) {
             const double k = safety.coast_scale(t);
             cmd.yaw_rate_deg_s = controller.last().yaw_rate_deg_s * k;
@@ -292,6 +515,22 @@ int main(int argc, char** argv)
         row.t_s = t;
         row.error_x = s.error_x;
         row.error_h = s.error_h;
+        row.error_x_used = ex;
+        row.range_m = last_range.range_m;
+        row.range_source = last_range.source;
+        row.ground_range_m = last_range.ground_m;
+        row.height_range_m = last_range.height_m;
+        if (fo.active) {
+            row.follow_range_m = fo.range_now_m;
+            row.target_along_m_s = fo.target_along_m_s;
+        }
+        if (have_now) {
+            row.has_pose = true;
+            row.pitch_deg = pnow.pitch_deg;
+            row.north_m = pnow.north_m;
+            row.east_m = pnow.east_m;
+            row.yaw_deg = std::remainder(pnow.yaw_deg, 360.0);
+        }
         row.state = to_string(st);
         if (source_kind == "udp") {
             const UdpLine& l = udp.last_line();
@@ -304,13 +543,42 @@ int main(int argc, char** argv)
                 row.true_py = l.v;
             }
         }
-        const double down = hold_alt ? altitude.down_speed(px4.relative_alt_m()) : 0.0;
-        if (safety.sends_setpoints()) {
+        const double alt_used = px4.relative_alt_m() + alt_err - (visual_height ? seen_height.bias_m() : 0.0);
+        const double down = hold_alt ? altitude.down_speed(alt_used) : 0.0;
+        row.alt_m = px4.relative_alt_m();
+        row.alt_seen_m = alt_used;
+        row.alt_bias_est_m = seen_height.bias_m();
+        row.cam_height_pic_m = cam_height_pic;
+        row.person_width_m = rp.person_width_m > 0.0 ? rp.person_width_m : -1.0;
+        bool route_done = false;
+        if (route_mode && safety.sends_setpoints()) {
+            // Route mode: a position setpoint on the route at the route height, facing along it.
+            if (have_now && !route.engaged()) {
+                route.engage(pnow.north_m, pnow.east_m, pnow.yaw_deg);
+            }
+            if (have_now) {
+                const RouteSetpoint rs = route.update(dt, pnow.north_m, pnow.east_m);
+                row.sent = px4.send_position(rs.north_m, rs.east_m, -route.height_m(), rs.yaw_deg, rs.vn_m_s, rs.ve_m_s);
+                row.forward_cmd = rs.speed_m_s;
+                route_done = rs.done;
+                static double last_report = -1e9;
+                if (t - last_report >= 5.0 || rs.done) {
+                    last_report = t;
+                    char buf[160];
+                    std::snprintf(buf, sizeof buf, "route: %.1f of %.1f m, %.2f m off the route, height %.2f m",
+                                  rs.progress_m, route.length(), rs.cross_track_m, px4.relative_alt_m());
+                    say(t, buf);
+                }
+            } else {
+                row.sent = px4.send_velocity(0.0, 0.0, down);  // no position from PX4 this step: hover
+            }
+            row.command_sent_s = seconds_since(t0);
+        } else if (safety.sends_setpoints()) {
             row.sent = px4.send_velocity(cmd.forward_m_s, cmd.yaw_rate_deg_s, down);
             row.command_sent_s = seconds_since(t0);
             row.yaw_rate_cmd = cmd.yaw_rate_deg_s;
             row.forward_cmd = cmd.forward_m_s;
-        } else if (safety.ready_to_engage() && !offboard && px4.in_air()) {
+        } else if (safety.ready_to_engage() && !offboard && (px4.in_air() || bench_allow_ground)) {
             // Out of Offboard: stream zero setpoints so the pilot (or the request above) can switch to it.
             // Never while PX4 is still in an Offboard the node has just left, or the stream would keep it there.
             if (sp.standby) {
@@ -318,7 +586,7 @@ int main(int argc, char** argv)
             }
             row.sent = px4.send_velocity(0.0, 0.0, down);
         }
-        row.identity_mode = source_kind == "udp" ? "truth" : "sweep";
+        row.identity_mode = source_kind == "udp" ? "truth" : route_mode ? "route" : "sweep";
 #ifdef HAVE_VISION
         if (source_kind == "vision") {
             row.identity_mode = vision.mode();
@@ -338,6 +606,12 @@ int main(int argc, char** argv)
         }
 #endif
         log.write(row);
+        if (route_done) {
+            say(t, "route complete: asking PX4 for Hold");
+            px4.stop_offboard();
+            requested_hold = true;
+            break;
+        }
 
         if (st == State::Stopped) {
             if (safety.dropped_for_target_loss() && lost_asks_hold) {

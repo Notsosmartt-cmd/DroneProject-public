@@ -1,0 +1,5 @@
+view | frames | cut as training (whole person, padded square): target / not target / can't tell | cut as the node does (middle of the box): target / not / can't tell | the node's own answers in the flight: target / not / can't tell
+front (under 60) | 159 | 97% / 0% / 3% | 97% / 2% / 1% | 97% / 1% / 2%
+side (60-110) | 325 | 83% / 17% / 0% | 82% / 18% / 0% | 88% / 12% / 0%
+back (over 110) | 241 | 4% / 0% / 96% | 4% / 50% / 46% | 4% / 46% / 50%
+person box height px: median 120 (p10 109, p90 153); distance median 8.0 m

@@ -1,0 +1,50 @@
+---
+title: >-
+  S5: The camera's noise is not measured
+category: projects
+tags: [drone, problem, simulator]
+node: problem
+id: S5
+area: simulator
+status: waiting
+lane: bench or field, then Gazebo
+track: software
+blocked_by: "H5"
+sources:
+  - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
+created: 2026-12-10T04:04:54Z
+updated: 2026-12-10T04:41:12Z
+summary: >-
+  Camera noise: Gazebo's own did not take; the node adds an estimated amount (sim_noise_sd)
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-10
+---
+
+# S5: The camera's noise is not measured
+
+**Status:** waiting (waits on the camera (candidate 12)) · **Area:** simulator · **Tested first in:** bench or field, then Gazebo · **Who:** software (an agent can close it); waits for H5
+
+## Problem and evidence
+
+Camera noise: Gazebo's own did not take; the node adds an estimated amount (`sim_noise_sd`)
+
+## Fix
+
+Measure the AI Camera's noise on the bench (dark and flat frames at the gains it uses) and put the figure in the profile
+
+## Test and pass mark
+
+The node's noise at mid-grey within 20% of the measured figure
+
+## History
+
+- Entered 2026-12-09 from the roadmap's register (state then: waits on the camera (candidate 12)).
+
+## Links
+
+- Index: [[projects/drone/problems/problems|all problems]] · order of work: [[projects/drone/plan/work-order|the work order]]

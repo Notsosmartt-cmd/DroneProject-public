@@ -1,0 +1,57 @@
+---
+title: >-
+  C15: The same cloth without the print is accepted too often
+category: projects
+tags: [drone, problem, data-candidate]
+node: problem
+id: C15
+area: data-candidate
+status: open
+lane: a data version
+relationships:
+  - target: "[[projects/drone/findings/finding-054-version-3-2-beats-version-3-1-on]]"
+    type: derived_from
+  - target: "[[projects/drone/findings/finding-059-at-192-px-version-3-2-is]]"
+    type: derived_from
+track: software
+blocked_by: "D1"
+sources:
+  - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
+created: 2026-12-10T04:04:54Z
+updated: 2026-12-10T05:48:01Z
+summary: >-
+  The same cloth without the print accepted too often (12.2% against version 3.1's 5.1%; 11.2% at 192 px with a seed spread of 0.8-17.9%)
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-10
+---
+
+# C15: The same cloth without the print is accepted too often
+
+**Status:** open (idea) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version, after candidate 3 · **Who:** software (an agent can close it); waits for D1
+
+## Candidate
+
+The same cloth without the print accepted too often (12.2% against version 3.1's 5.1%; 11.2% at 192 px with a seed spread of 0.8-17.9%)
+
+## Evidence
+
+Found 2026-12-09 (findings 54, 59). the spread follows a threshold picked on 48 validation targets, so candidate 3 comes first
+
+## Tested so far
+
+not yet: after a validation batch exists, count these look-alikes by view and distance and add them where they are accepted
+
+## History
+
+- 2026-12-10: where it is accepted, measured (`tools/audit/slice_scores.py`, top answer): side views under 120 px 14.9% (39 crops); side views of 120 px and more 3.7%; fronts and backs 0-2.4%. So the candidate is small side views of the same cloth without the print.
+- Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: idea).
+
+## Links
+
+- Index: [[projects/drone/problems/problems|all problems]] · the bundle it waits in: [[projects/drone/plan/data-version-3-5|data version 3.5]]
+- Evidence: [[projects/drone/findings/finding-054-version-3-2-beats-version-3-1-on|finding 54]], [[projects/drone/findings/finding-059-at-192-px-version-3-2-is|finding 59]]

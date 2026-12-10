@@ -37,7 +37,7 @@ long FrameSource::received() const
     return newest_.seq + 1;
 }
 
-void FrameSource::publish_i420(cv::Mat i420, double stamp_s, double rx_s)
+void FrameSource::publish_i420(cv::Mat i420, double stamp_s, double rx_s, const std::vector<Detection>* dets)
 {
     std::lock_guard<std::mutex> lk(m_);
     newest_.bgr = cv::Mat();
@@ -45,9 +45,11 @@ void FrameSource::publish_i420(cv::Mat i420, double stamp_s, double rx_s)
     newest_.seq++;
     newest_.stamp_s = stamp_s;
     newest_.rx_s = rx_s;
+    newest_.has_dets = dets != nullptr;
+    newest_.dets = dets ? *dets : std::vector<Detection>{};
 }
 
-void FrameSource::publish(cv::Mat bgr, double stamp_s, double rx_s)
+void FrameSource::publish(cv::Mat bgr, double stamp_s, double rx_s, const std::vector<Detection>* dets)
 {
     std::lock_guard<std::mutex> lk(m_);
     newest_i420_ = cv::Mat();
@@ -55,6 +57,8 @@ void FrameSource::publish(cv::Mat bgr, double stamp_s, double rx_s)
     newest_.seq++;
     newest_.stamp_s = stamp_s;
     newest_.rx_s = rx_s;
+    newest_.has_dets = dets != nullptr;
+    newest_.dets = dets ? *dets : std::vector<Detection>{};
 }
 
 VideoFrameSource::~VideoFrameSource()

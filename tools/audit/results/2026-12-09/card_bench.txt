@@ -1,0 +1,35 @@
+check:    card_bench
+command:  bash sim/shirt_render/card_bench.sh n2 n2a1 n3 n3a1 n4 n2a2; python sim/shirt_render/card_bench_report.py
+started:  2026-12-09T12:02-05:00
+finished: 2026-12-09T12:49-05:00 (stopped in the fourth configuration by the queue's low-memory stop; n4 and n2a2 not run)
+commit:   2354f94 2026-12-08T16:43:58-05:00 (working tree)
+workload: 120 version 3.3 stills in ten places, runs of 10, same seeds; other sessions held their work; usage.csv sampled from 12:35
+----------------------------------------------------------------------------------------------------
+n3a1: stopped at 50 of 120 stills after 329 s (see its queue.log); left out below
+n3: processor mean 22%, 90th percentile 37%, at 90% or more in 0% of samples; lowest free memory 21.6 GB (56 samples)
+config  wall s stills  a min  vs n2  sim s min free GB min video GB retries  start-up s (rtx/amd)
+n2         875    120    8.2   1.00    850          30          9.6       0  22 / 0
+n2a1       760    120    9.5   1.15    753          20          8.3       0  24 / 21
+n3         815    120    8.8   1.07    795          23          4.3       0  24 / 0
+
+seconds a still (render + identification pass + search), by place: rtx / amd
+place                      n2          n2a1            n3
+city_day           7.8/   nan    nan/   8.8    8.7/   nan
+desert_highway     5.3/   nan    nan/  12.7    5.6/   nan
+grass_trees       20.2/   nan   21.3/   nan   22.4/   nan
+grassland          8.0/   nan    8.7/   nan    7.8/   nan
+pine_ridge         5.5/   nan    5.4/   nan    6.1/   nan
+street             9.6/   nan   10.0/   nan   11.9/   nan
+summer_garden     10.0/   nan   10.5/   nan   12.2/   nan
+winter_forest     13.1/   nan   13.4/   nan   15.7/   nan
+woodland           9.7/   nan    nan/  31.2   10.6/   nan
+yard              23.6/   nan   22.2/   nan   27.6/   nan
+
+projected hours for the standard sizes (version 3.3 plans from batch_sizes.py)
+size      stills     n2   n2a1     n3
+calib        156   0.31   0.31   0.26
+pilot        600   1.01   0.87   0.81
+val          540   0.91   0.78   0.71
+full        2010   3.40   2.83   2.60
+
+n3a1 (three RTX processes + one AMD): free memory fell from 42 GB to under 8 GB in six minutes with Winter Forest, Summer Garden and two more places loaded at once; the queue stopped all four processes at 50 of 120 stills. Four processes do not fit in this PC's memory with the heavy places.

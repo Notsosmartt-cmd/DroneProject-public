@@ -1,0 +1,46 @@
+{
+ "model": "actor_mpfb_lookalike",
+ "kind": "walk",
+ "frames": 67,
+ "joints": 39,
+ "joints_animated": 17,
+ "joints_not_animated": [
+  "breast.L",
+  "breast.R",
+  "clavicle.L",
+  "clavicle.R",
+  "lowerarm02.L",
+  "lowerarm02.R",
+  "lowerleg02.L",
+  "lowerleg02.R",
+  "neck02",
+  "neck03",
+  "pelvis.L",
+  "pelvis.R",
+  "shoulder01.L",
+  "shoulder01.R",
+  "spine02",
+  "spine04",
+  "upperarm02.L",
+  "upperarm02.R",
+  "upperleg02.L",
+  "upperleg02.R",
+  "wrist.L",
+  "wrist.R"
+ ],
+ "lean_dae_deg": {
+  "median": 32.5,
+  "min": 31.0,
+  "max": 34.0
+ },
+ "lean_gltf_deg": {
+  "median": 10.8,
+  "min": 9.3,
+  "max": 12.3
+ },
+ "max_joint_gap_m": 0.2705,
+ "max_joint_gap_at": {
+  "frame": 8,
+  "joint": "head"
+ }
+}

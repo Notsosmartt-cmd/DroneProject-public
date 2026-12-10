@@ -1,0 +1,32 @@
+command: bash -c for s in follow_pi follow_pi2 follow_pi3 follow_pi4; do echo == $s; python3 -I tools/score_follow.py --min-s 0 /home/user/node_logs/$s/run_*[0-9].csv; done
+start: 2026-12-08T21:23:14-05:00
+end: 2026-12-08T21:23:15-05:00
+last commit: 2354f94 2026-12-08T16:43:58-05:00
+exit: 0
+
+== follow_pi
+run | result | s | flown m | dist m 50/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261208_173327.csv | stopped, flew 1 m, in band 0% | 0 | 1 | nan/nan/nan | 0% | nan | 0% | nan | 0 | 0/0
+run_20261208_173510.csv | never in Offboard
+passed 0 of 2
+== follow_pi2
+run | result | s | flown m | dist m 50/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261208_173630.csv | stopped, flew 7 m | 14 | 7 | 11.4/11.4/11.4 | 100% | 0.06 | 100% | 0.13 | 0 | 7/8
+run_20261208_173704.csv | flew 4 m, in band 0% | 6 | 4 | nan/nan/nan | 0% | nan | 0% | 0.08 | 0 | 0/0
+passed 0 of 2
+== follow_pi3
+run | result | s | flown m | dist m 50/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261208_173912.csv | pass | 180 | 129 | 9.7/6.7/11.4 | 100% | 0.10 | 100% | 0.27 | 0 | 8/8
+run_20261208_174341.csv | pass | 178 | 127 | 9.7/6.8/11.3 | 100% | 0.09 | 100% | 0.26 | 0 | 17/17
+run_20261208_174656.csv | pass | 180 | 131 | 9.7/6.7/11.4 | 100% | 0.09 | 100% | 0.25 | 0 | 22/22
+run_20261208_175011.csv | 1 switches | 180 | 126 | 9.7/6.5/11.4 | 100% | 0.11 | 100% | 0.28 | 1 | 7/7
+run_20261208_175454.csv | pass | 179 | 131 | 9.7/6.6/13.9 | 99% | 0.10 | 100% | 0.26 | 0 | 16/16
+passed 4 of 5
+== follow_pi4
+run | result | s | flown m | dist m 50/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261208_180008.csv | pass | 180 | 125 | 9.7/6.5/11.1 | 100% | 0.10 | 100% | 0.30 | 0 | 13/13
+run_20261208_180456.csv | pass | 179 | 136 | 9.7/6.4/12.1 | 100% | 0.10 | 100% | 0.26 | 0 | 8/8
+run_20261208_180811.csv | stopped, flew 0 m, in band 0% | 3 | 0 | nan/nan/nan | 0% | nan | 0% | 0.23 | 0 | 0/0
+run_20261208_180823.csv | never in Offboard
+run_20261208_181105.csv | never in Offboard
+passed 2 of 5

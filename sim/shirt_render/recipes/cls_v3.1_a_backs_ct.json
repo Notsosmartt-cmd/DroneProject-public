@@ -1,0 +1,48 @@
+{
+ "name": "cls_v3.1_a_backs_ct",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Label-rule test (audit of 2026-12-08, finding 32), not a model for use: version 3.1 batch a as in cls_v3.1_a, but back views of blue long-sleeve look-alikes are filed under can't tell instead of not target, as the target's own plain back is.",
+ "train": [
+  {
+   "pool": "v3.1",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.1",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.1",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.1",
+   "from": "not_target",
+   "to": "cant_tell",
+   "where": {
+    "role": [
+     "blue_long_exact",
+     "blue_long"
+    ],
+    "abs_heading_min": 120
+   },
+   "why": "From behind, the same cloth without print and a plain blue long sleeve show what the target's plain back shows; the pool rule calls the target can't tell there and these not target. Heading of 120 degrees or more stands in for 'a print could not have been read', which the renders do not record for other people."
+  }
+ ]
+}

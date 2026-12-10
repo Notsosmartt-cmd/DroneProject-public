@@ -13,6 +13,10 @@ add_library(node_core STATIC
   src/config.cpp
   src/control/controller.cpp
   src/control/altitude_hold.cpp
+  src/control/pose_history.cpp
+  src/control/target_geometry.cpp
+  src/control/follow.cpp
+  src/control/route.cpp
   src/safety/state_machine.cpp
   src/log/csv_log.cpp
   src/target/sweep_source.cpp
@@ -22,6 +26,8 @@ add_library(node_core STATIC
   src/vision/lock.cpp
   src/vision/identity_rules.cpp
   src/vision/frame_wire.cpp
+  src/vision/imx500_decode.cpp
+  src/vision/sim_noise.cpp
 )
 target_include_directories(node_core PUBLIC src)
 
@@ -29,6 +35,10 @@ enable_testing()
 add_executable(node_tests tests/test_main.cpp)
 target_link_libraries(node_tests PRIVATE node_core)
 add_test(NAME node_tests COMMAND node_tests)
+# Route mode (SIM_PLAN phase 10A step 5): its own test file and program
+add_executable(route_tests tests/test_route.cpp)
+target_link_libraries(route_tests PRIVATE node_core)
+add_test(NAME route_tests COMMAND route_tests)
 
 # The vision pipeline (phase 6) needs OpenCV; the YOLO detector and the shirt classifier need NCNN, and Gazebo
 # camera frames need Gazebo's transport library. Each is optional: a build without one says so at run time.
@@ -38,11 +48,24 @@ find_package(Threads REQUIRED)
 if(OpenCV_FOUND)
   add_library(node_vision STATIC
     src/vision/frame_source.cpp
+    src/vision/camera_source.cpp
     src/vision/colour.cpp
     src/vision/pipeline.cpp
   )
   target_link_libraries(node_vision PUBLIC node_core ${OpenCV_LIBS} Threads::Threads)
   target_include_directories(node_vision PUBLIC ${OpenCV_INCLUDE_DIRS})
+  # The Pi camera (frame_source = camera) and the AI Camera's on-camera detector need libcamera (the Pi's
+  # libcamera-dev); without it camera_source.cpp builds a stub that says so at run time.
+  find_package(PkgConfig QUIET)
+  if(PkgConfig_FOUND)
+    pkg_check_modules(LIBCAMERA QUIET IMPORTED_TARGET libcamera)
+  endif()
+  if(LIBCAMERA_FOUND)
+    target_link_libraries(node_vision PUBLIC PkgConfig::LIBCAMERA)
+    target_compile_definitions(node_vision PRIVATE HAVE_LIBCAMERA)
+  else()
+    message(STATUS "libcamera not found: no Pi camera in this build")
+  endif()
   find_package(ncnn QUIET)
   if(ncnn_FOUND)
     target_sources(node_vision PRIVATE src/vision/detector.cpp)

@@ -1,0 +1,48 @@
+set lad_r2_near, 22:26:25-22:29:44 (199 s wall), done; logs /home/user/node_logs/follow_mpfb_20261209_2226
+
+== /home/user/node_logs/follow_mpfb_20261209_2226: 2 runs, 91 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 74 | 98% | 99% | 0.0% | 1% | 64 / 0 / 36%
+0-6 m | 50 | 100% | 100% | 0.0% | 0% | 56 / 0 / 44%
+6-8 m | 2 | 100% | 100% | 0.0% | 0% | 41 / 0 / 59%
+8-10 m | 2 | 100% | 100% | 0.0% | 0% | 67 / 0 / 33%
+10-12 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+12-15 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+>15 m | 17 | 95% | 98% | 0.0% | 2% | 88 / 0 / 12%
+front | 10 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+side | 11 | 90% | 95% | 0.0% | 5% | 72 / 0 / 28%
+back | 53 | 100% | 100% | 0.0% | 0% | 56 / 0 / 44%
+events: drop track lost 0, drop not target 1, lock 1, doubt 15, wrong stretches >1 s 0, crossings 3, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261209_2226
+run_20261209_222700  on target   39.3 s  wrong   0.0 s  unmatched  10.2 s  end: stopped (target lost for 3.000000 s)
+    10.0 s lock 1
+    15.2 s doubt 1 range jump
+    15.9 s doubt 1 range jump
+    16.6 s doubt 1 range jump
+    16.7 s doubt 1 range jump
+    16.7 s doubt 1 range jump
+    17.4 s doubt 1 range jump
+    17.6 s doubt 1 range jump
+    18.6 s lock 4 (replaces empty 1)
+    19.1 s doubt 4 range jump
+    19.2 s doubt 4 range jump
+    23.8 s doubt 4 range jump
+    23.9 s doubt 4 range jump
+    24.6 s doubt 4 range jump
+    25.2 s doubt 4 range jump
+    25.4 s doubt 4 range jump
+    25.4 s doubt 4 range jump
+    59.6 s drop 4 track lost
+run_20261209_222811  on target   42.0 s  wrong   0.0 s  unmatched   4.2 s  end: stopped (target lost for 3.000000 s)
+    6.5 s lock 1
+    52.6 s drop 1 not target
+
+follow at 2 m: in band = 1.3-2.7 m, never nearer than 1.2 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261209_222700.csv | only 47 s, stopped, worst 0.56, flew 46 m, nearest 0.4 m, in band 83% | 47 | 46 | 36 | 2.3/0.4/35.8 | 83% | 0.35 | 100% | 0.56 | 0 | 15/15
+run_20261209_222811.csv | only 44 s, stopped, flew 40 m, nearest 0.3 m, in band 69% | 44 | 40 | 12 | 2.3/0.3/4.0 | 69% | 0.31 | 100% | 0.32 | 0 | 0/1
+passed 0 of 2
+
+follow: 2 runs, 76 s with the target in view; distance p5/p50/p95 1.79/3.32/36.2 m; camera height p5/p50/p95 1.28/2.1/2.44 m; views {'back': 0.7005, 'front': 0.1359, 'side': 0.1636}; motion {'across': 0.1992, 'away': 0.589, 'toward': 0.2117}
+wrote tools/audit/results/2026-12-09/chain_ladder/lad_r2_near_flown.json

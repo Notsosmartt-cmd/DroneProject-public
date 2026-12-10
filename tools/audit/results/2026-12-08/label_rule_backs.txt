@@ -1,0 +1,57 @@
+check:    label_rule_backs
+command:  python -I tools/audit/label_rule_backs.py
+started:  2026-12-08T17:14:34-05:00
+finished: 2026-12-08T17:14:40-05:00  (6 s)
+commit:   2354f94 2026-12-08T16:43:58-05:00 (working tree as it stood at the start time)
+exit:     0
+----------------------------------------------------------------------------------------------------
+== train: rule labels by person and view (target / can't tell / not target)
+   the target               front 192/  2/  0  side 162/ 22/  0  back  77/196/  0
+   same cloth, no print     front   0/  0/168  side   0/  1/122  back   0/ 17/221
+   plain blue long sleeves  front   0/  0/ 90  side   0/  2/ 81  back   0/ 14/144
+   navy long sleeves        front   0/  0/ 66  side   0/  0/ 40  back   0/  7/ 86
+   blue short sleeves       front   0/  0/ 50  side   0/  1/ 25  back   0/ 57/ 26
+   other colours            front   0/  1/290  side   0/  5/259  back   0/127/318
+   blue long-sleeve backs (target, same cloth, plain blue): 669 crops -> target 77 (12%), cant_tell 227 (34%), not_target 365 (55%)
+   the target               backs: print-bearing area at 128 px, median 451 px; readable print, median 29.1 px (the rule needs 30)
+   same cloth, no print     backs: print-bearing area at 128 px, median 464 px; readable print, median 0.0 px (the rule needs 30)
+== val: rule labels by person and view (target / can't tell / not target)
+   the target               front  21/  0/  0  side  15/  0/  0  back   8/ 27/  0
+   same cloth, no print     front   0/  0/ 15  side   0/  0/ 11  back   0/  2/ 40
+   plain blue long sleeves  front   0/  0/  8  side   0/  0/ 11  back   0/  1/ 15
+   navy long sleeves        front   0/  0/  0  side   0/  0/  6  back   0/  1/ 15
+   blue short sleeves       front   0/  0/  3  side   0/  1/  3  back   0/  5/  2
+   other colours            front   0/  0/ 25  side   0/  0/ 34  back   0/ 14/ 38
+   blue long-sleeve backs (target, same cloth, plain blue): 93 crops -> target 8 (9%), cant_tell 30 (32%), not_target 55 (59%)
+   the target               backs: print-bearing area at 128 px, median 475 px; readable print, median 27.6 px (the rule needs 30)
+   same cloth, no print     backs: print-bearing area at 128 px, median 482 px; readable print, median 0.0 px (the rule needs 30)
+== test: rule labels by person and view (target / can't tell / not target)
+   the target               front  38/  0/  0  side  41/  6/  0  back  28/ 62/  0
+   same cloth, no print     front   0/  0/ 35  side   0/  0/ 36  back   0/ 13/ 66
+   plain blue long sleeves  front   0/  0/ 37  side   0/  0/ 25  back   0/  3/ 52
+   navy long sleeves        front   0/  0/ 13  side   0/  0/ 11  back   0/  2/ 20
+   blue short sleeves       front   0/  0/ 14  side   0/  1/ 10  back   0/ 19/  7
+   other colours            front   0/  0/ 78  side   0/  4/ 67  back   0/ 49/ 90
+   blue long-sleeve backs (target, same cloth, plain blue): 224 crops -> target 28 (12%), cant_tell 78 (35%), not_target 118 (53%)
+   the target               backs: print-bearing area at 128 px, median 459 px; readable print, median 27.0 px (the rule needs 30)
+   same cloth, no print     backs: print-bearing area at 128 px, median 477 px; readable print, median 0.0 px (the rule needs 30)
+== the target, all splits: label by heading from the camera (0 = facing it); the rule needs 30 px of readable print
+     0- 15 deg  n=108  target 106  can't tell   2  print at 128 px, median 163.8 px
+    15- 30 deg  n= 88  target  88  can't tell   0  print at 128 px, median 157.5 px
+    30- 45 deg  n= 38  target  38  can't tell   0  print at 128 px, median 158.6 px
+    45- 60 deg  n= 19  target  19  can't tell   0  print at 128 px, median 139.1 px
+    60- 75 deg  n= 62  target  61  can't tell   1  print at 128 px, median 101.8 px
+    75- 90 deg  n= 63  target  61  can't tell   2  print at 128 px, median  73.9 px
+    90-105 deg  n= 48  target  43  can't tell   5  print at 128 px, median  61.5 px
+   105-120 deg  n= 73  target  53  can't tell  20  print at 128 px, median  53.4 px
+   120-135 deg  n= 19  target  14  can't tell   5  print at 128 px, median  45.5 px
+   135-150 deg  n= 55  target  20  can't tell  35  print at 128 px, median  31.8 px
+   150-165 deg  n=167  target  44  can't tell 123  print at 128 px, median  28.1 px
+   165-180 deg  n=157  target  35  can't tell 122  print at 128 px, median  26.5 px
+== test: the saved version 3.1 model's top label for back views (target / can't tell / not target)
+   the target               n= 90   20/ 54/ 16
+   same cloth, no print     n= 79    1/ 11/ 67
+   plain blue long sleeves  n= 55    0/  7/ 48
+   navy long sleeves        n= 22    0/  2/ 20
+   blue short sleeves       n= 26    0/ 18/  8
+   other colours            n=139    0/ 45/ 94

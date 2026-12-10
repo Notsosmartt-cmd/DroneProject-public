@@ -51,6 +51,18 @@ void Tracker::reset()
     last_t_ = -1;
 }
 
+void Tracker::shift(double dx, double dy)
+{
+    for (auto& tr : tracks_) {
+        tr.kx.x += dx;
+        tr.ky.x += dy;
+        tr.last_box.x1 += dx;
+        tr.last_box.x2 += dx;
+        tr.last_box.y1 += dy;
+        tr.last_box.y2 += dy;
+    }
+}
+
 const Track* Tracker::find(int id) const
 {
     for (const auto& t : tracks_) {

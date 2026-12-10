@@ -79,7 +79,28 @@ def main():
         problems.append(f"render changed after the pass: mean difference {diff:.3f} of 255")
     if len(counts) < 4:
         problems.append(f"shirt should use 4 material slots, uses {counts}")
-    print("CHECK_ID_PASS", "FAIL" if problems else "PASS", json.dumps({"slots": counts, "render_diff_255": round(diff, 4), "problems": problems}))
+    # version 3.2: the look-alike with another print (people.py role print_long) swaps the print image; going back to the
+    # target must bring the shirt's own print back exactly, and its would-be print pass must not touch the materials either
+    aim(cam, (0, -5, 1.5), (0, 0, 1.2))                         # from the front, where the other print shows most
+    render_to(out / "front_target.png")
+    person.restyle("print_long")
+    render_to(out / "print_long.png")
+    print("PRINT_LONG IMAGES", sorted({c["printed"].image.name for c in person.controls}))
+    person.wouldbe = True
+    id_pass([(0, person)], out / "id_print_long.png", TEXTURES)
+    person.wouldbe = False
+    person.restyle("target")
+    render_to(out / "after_print_long.png")
+    diff2 = float(np.abs(pixels(out / "front_target.png") - pixels(out / "after_print_long.png")).mean() * 255)
+    shown = float(np.abs(pixels(out / "front_target.png") - pixels(out / "print_long.png")).mean() * 255)
+    if diff2 > 0.05:
+        problems.append(f"target shirt changed after a print_long still: mean difference {diff2:.3f} of 255")
+    if slots() != before_slots:
+        problems.append("shirt face slots changed after the print_long still")
+    if shown < 0.3 and (TEXTURES / "other_print" / "torso_front.png").exists():
+        problems.append("print_long rendered the same as the target: the other print was not shown")
+    print("CHECK_ID_PASS", "FAIL" if problems else "PASS", json.dumps({"slots": counts, "render_diff_255": round(diff, 4), "print_long_diff_255": round(shown, 3),
+                                                                    "after_print_long_diff_255": round(diff2, 4), "problems": problems}))
     sys.exit(1 if problems else 0)
 
 

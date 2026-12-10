@@ -1,0 +1,65 @@
+{
+ "model": "actor_mpfb_lookalike",
+ "figure": "lookalike",
+ "role": "blue_long_exact",
+ "look": {
+  "shirt": [
+   1.05,
+   0.95,
+   0.5
+  ]
+ },
+ "spec": {
+  "height": 1.78,
+  "gender": 1.0,
+  "weight": 0.5,
+  "top": [
+   128,
+   130,
+   134
+  ],
+  "sleeves": "long",
+  "skin": [
+   196,
+   150,
+   124
+  ],
+  "hair": [
+   46,
+   30,
+   22
+  ],
+  "legs": [
+   30,
+   32,
+   38
+  ],
+  "shoes": [
+   35,
+   36,
+   40
+  ]
+ },
+ "trousers": "punkduck_male_classic_jeans",
+ "height_m": 1.803,
+ "width_m": 0.727,
+ "leg_m": 0.879,
+ "root_above_feet_m": 1.0,
+ "triangles": 12000,
+ "texture_px": 1024,
+ "bones": 39,
+ "walk": {
+  "clip": "dataset-2_walk_normal_018",
+  "frames": 66,
+  "loop_m": 3.048
+ },
+ "stand": {
+  "poses": [
+   "dataset-2_raise-up-both-hands_normal_001@49",
+   "dataset-2_raise-up-left-hand_normal_059@57"
+  ],
+  "seconds": 4.0
+ },
+ "made": "2026-12-09 16:46",
+ "script": "sim/gazebo/export_shirt_person.py"
+}

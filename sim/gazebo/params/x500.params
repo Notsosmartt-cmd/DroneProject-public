@@ -1,0 +1,31 @@
+# PX4 vehicle parameters of the stock x500 (airframe 4001_gz_x500, PX4 v1.18.0, and the default rate gains it flies
+# with), applied by sim/gazebo/run_sim.sh for the x500 models. They equal PX4's own values; they are set at every x500
+# start because PX4 keeps parameters in its parameter file between runs, so values from a QAV250 run (qav250.params)
+# would otherwise carry over.
+# Format: NAME VALUE  # comment
+CA_ROTOR0_PX 0.13
+CA_ROTOR0_PY 0.22
+CA_ROTOR0_KM 0.05
+CA_ROTOR1_PX -0.13
+CA_ROTOR1_PY -0.2
+CA_ROTOR1_KM 0.05
+CA_ROTOR2_PX 0.13
+CA_ROTOR2_PY -0.22
+CA_ROTOR2_KM -0.05
+CA_ROTOR3_PX -0.13
+CA_ROTOR3_PY 0.2
+CA_ROTOR3_KM -0.05
+SIM_GZ_EC_MAX1 1000
+SIM_GZ_EC_MAX2 1000
+SIM_GZ_EC_MAX3 1000
+SIM_GZ_EC_MAX4 1000
+MPC_THR_HOVER 0.6
+# rate controller gains: PX4 v1.18.0 defaults (the x500 airframe does not set them)
+MC_ROLLRATE_P 0.15
+MC_ROLLRATE_I 0.2
+MC_ROLLRATE_D 0.003
+MC_PITCHRATE_P 0.15
+MC_PITCHRATE_I 0.2
+MC_PITCHRATE_D 0.003
+MC_YAWRATE_P 0.2
+MC_YAWRATE_I 0.1

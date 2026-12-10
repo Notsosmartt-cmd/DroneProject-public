@@ -1,0 +1,35 @@
+{
+ "name": "cls_v3.2_a_share",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Version 3.2 batch a cut to a pilot's size (a fixed 37.5% of its training and validation stills, about 405 and 45), as the comparison for cls_v3.3_pilot1.",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ],
+   "share": 0.375
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ],
+   "share": 0.375
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.2",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "model": "actor_shirt",
+ "figure": "shirt",
+ "role": "target",
+ "look": {
+  "shirt": [
+   1.0,
+   1.0,
+   0.5
+  ]
+ },
+ "spec": {
+  "height": 1.7,
+  "gender": 0.5,
+  "top": "target",
+  "sleeves": "long",
+  "skin": [
+   150,
+   108,
+   84
+  ],
+  "hair": [
+   22,
+   17,
+   14
+  ],
+  "legs": [
+   77,
+   72,
+   64
+  ],
+  "shoes": [
+   30,
+   30,
+   34
+  ]
+ },
+ "trousers": "elvs_male_trouser",
+ "height_m": 1.723,
+ "width_m": 0.656,
+ "leg_m": 0.824,
+ "root_above_feet_m": 1.0,
+ "triangles": 11999,
+ "texture_px": 1024,
+ "bones": 39,
+ "walk": {
+  "clip": "dataset-2_walk_normal_018",
+  "frames": 66,
+  "loop_m": 2.857
+ },
+ "stand": {
+  "poses": [
+   "dataset-2_raise-up-both-hands_normal_001@49",
+   "dataset-2_raise-up-left-hand_normal_059@57"
+  ],
+  "seconds": 4.0
+ },
+ "made": "2026-12-09 16:44",
+ "script": "sim/gazebo/export_shirt_person.py"
+}

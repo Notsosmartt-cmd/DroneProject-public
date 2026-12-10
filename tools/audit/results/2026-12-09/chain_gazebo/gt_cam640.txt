@@ -1,0 +1,80 @@
+set gt_cam640, 17:42:17-17:48:48 (391 s wall), done; logs /home/user/node_logs/phase6_grass_trees_20261209_1742
+
+== /home/user/node_logs/phase6_grass_trees_20261209_1742: 10 runs, 192 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 183 | 100% | 84% | 0.0% | 16% | 76 / 18 / 6%
+6-8 m | 77 | 100% | 76% | 0.0% | 24% | 72 / 20 / 9%
+8-10 m | 106 | 100% | 91% | 0.0% | 9% | 80 / 17 / 3%
+front | 67 | 100% | 100% | 0.1% | 0% | 96 / 2 / 1%
+side | 87 | 100% | 100% | 0.0% | 0% | 86 / 14 / 0%
+back | 29 | 100% | 3% | 0.0% | 97% | 0 / 67 / 33%
+events: drop track lost 0, drop not target 16, lock 9, doubt 4, wrong stretches >1 s 0, crossings 15, crossings with no lock at the start 2, crossings with a not-target drop 5, crossings with a takeover 2
+
+== /home/user/node_logs/phase6_grass_trees_20261209_1742
+run_20261209_174252  on target   19.2 s  wrong   0.0 s  unmatched   0.0 s  end: 
+    wrong follow: 19.6-19.7 s on crosser_green
+    4.2 s lock 1
+    7.2 s drop 1 not target
+    7.5 s lock 1
+    19.7 s drop 1 not target
+    19.9 s lock 1
+    23.9 s drop 1 not target
+run_20261209_174326  on target   19.1 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    2.8 s lock 1
+    21.9 s drop 1 not target
+run_20261209_174358  on target   19.5 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    3.6 s lock 2
+    8.5 s drop 2 not target
+    8.7 s lock 2
+    23.3 s drop 2 not target
+run_20261209_174431  on target   18.9 s  wrong   0.0 s  unmatched   0.3 s  end: stopped (target lost for 3.000000 s)
+    2.9 s lock 2
+    4.5 s lock 3 (replaces empty 2)
+    22.0 s drop 3 not target
+run_20261209_174502  on target   18.9 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    3.7 s lock 2
+    12.1 s doubt 2 range jump
+    12.2 s doubt 2 range jump
+    12.2 s doubt 2 range jump
+    12.3 s doubt 2 range jump
+    20.0 s drop 2 not target
+    20.5 s lock 2
+    23.1 s drop 2 not target
+run_20261209_174535  on target   18.9 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    3.0 s lock 1
+    17.5 s drop 1 not target
+    17.7 s lock 1
+    22.1 s drop 1 not target
+run_20261209_174608  on target   19.5 s  wrong   0.1 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 22.8-22.9 s on crosser_green
+    3.5 s lock 1
+    23.1 s drop 1 not target
+run_20261209_174641  on target   19.0 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    3.1 s lock 2
+    20.2 s drop 2 not target
+    20.4 s lock 2
+    22.2 s drop 2 not target
+run_20261209_174714  on target   19.3 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    3.8 s lock 2
+    15.2 s lock 4 (replaces empty 2)
+    15.2 s lock 2 (replaces empty 4)
+    23.2 s drop 2 not target
+run_20261209_174748  on target   19.0 s  wrong   0.1 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 18.8-19.0 s on crosser_green
+    3.0 s lock 3
+    18.8 s lock 4 (replaces empty 3)
+    19.0 s drop 4 not target; lock 3
+    22.1 s drop 3 not target
+
+run | result | s | lock s | worst | mean | wrong | switch | cross kept | backs held | gaps <3 s | longest | box err | lat ms 50/95 | det ms
+run_20261209_174252.csv | only 12 s, stopped | 12 | 0.0 | 0.24 | 0.08 | 0 | 0 | 1/2 | 0/0 | 2/2 | 0.3 | 8 | 70/88 | 30.0
+run_20261209_174326.csv | only 19 s, stopped | 19 | 0.0 | 0.25 | 0.10 | 0 | 0 | 1/2 | 0/0 | 1/1 | 0.1 | 7 | 47/65 | 27.6
+run_20261209_174358.csv | only 21 s, stopped | 21 | 0.0 | 0.24 | 0.11 | 0 | 0 | 1/2 | 0/0 | 1/1 | 0.1 | 8 | 51/81 | 30.4
+run_20261209_174431.csv | only 19 s, stopped | 19 | 0.0 | 0.24 | 0.10 | 0 | 0 | 1/1 | 0/0 | 1/1 | 0.3 | 8 | 56/57 | 28.5
+run_20261209_174502.csv | only 20 s, stopped | 20 | 0.0 | 0.25 | 0.11 | 0 | 0 | 2/2 | 0/0 | 2/2 | 0.5 | 8 | 54/72 | 28.7
+run_20261209_174535.csv | only 19 s, stopped | 19 | 0.0 | 0.24 | 0.10 | 0 | 0 | 1/2 | 0/0 | 1/1 | 0.5 | 8 | 43/61 | 28.1
+run_20261209_174608.csv | only 20 s, stopped | 20 | 0.0 | 0.25 | 0.11 | 0 | 0 | 1/2 | 0/0 | 2/2 | 0.4 | 8 | 60/74 | 28.6
+run_20261209_174641.csv | only 19 s, stopped | 19 | 0.0 | 0.24 | 0.10 | 0 | 0 | 1/2 | 0/0 | 2/2 | 0.2 | 7 | 48/71 | 28.2
+run_20261209_174714.csv | only 20 s, stopped | 20 | 0.0 | 0.24 | 0.11 | 0 | 0 | 1/1 | 0/0 | 1/1 | 0.3 | 8 | 45/63 | 28.2
+run_20261209_174748.csv | only 19 s, stopped | 19 | 0.0 | 0.24 | 0.10 | 4 | 0 | 2/2 | 0/0 | 2/2 | 0.5 | 7 | 56/74 | 28.7
+passed 0 of 10; crossings kept 12/18; backs held 0/0; gaps re-seen within 3 s 15/15; switches 0

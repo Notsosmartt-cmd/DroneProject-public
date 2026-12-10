@@ -1,0 +1,40 @@
+set follow_cam640_ps, 19:03:35-19:14:05 (630 s wall), done; logs /home/user/node_logs/follow_mpfb_20261209_1903
+
+== /home/user/node_logs/follow_mpfb_20261209_1903: 5 runs, 103 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 103 | 100% | 86% | 0.0% | 14% | 28 / 21 / 51%
+8-10 m | 38 | 100% | 92% | 0.0% | 8% | 40 / 13 / 47%
+10-12 m | 63 | 100% | 82% | 0.0% | 18% | 20 / 25 / 55%
+12-15 m | 2 | 100% | 77% | 0.0% | 23% | 67 / 24 / 9%
+front | 22 | 100% | 100% | 0.0% | 0% | 96 / 4 / 0%
+side | 11 | 100% | 100% | 0.0% | 0% | 68 / 21 / 12%
+back | 70 | 100% | 79% | 0.0% | 21% | 0 / 26 / 74%
+events: drop track lost 0, drop not target 5, lock 0, doubt 0, wrong stretches >1 s 0, crossings 0, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261209_1903
+run_20261209_190410  on target   44.8 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    44.7 s lock 3
+    89.5 s drop 3 not target
+run_20261209_190557  on target   47.2 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    48.5 s lock 3
+    95.7 s drop 3 not target
+run_20261209_190751  on target   46.3 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    49.4 s lock 3
+    95.7 s drop 3 not target
+run_20261209_190947  on target   45.6 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    49.6 s lock 3
+    95.2 s drop 3 not target
+run_20261209_191140  on target   47.9 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    48.7 s lock 4
+    96.6 s drop 4 not target
+
+run | result | s | flown m | dist m 50/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261209_190410.csv | only 21 s, stopped, flew 9 m | 21 | 9 | 10.2/9.5/11.7 | 100% | 0.07 | 100% | 0.25 | 0 | 0/0
+run_20261209_190557.csv | only 20 s, stopped, flew 9 m | 20 | 9 | 10.6/9.4/11.5 | 100% | 0.09 | 100% | 0.25 | 0 | 0/0
+run_20261209_190751.csv | only 20 s, stopped, flew 9 m | 20 | 9 | 10.8/9.5/11.6 | 100% | 0.06 | 100% | 0.24 | 0 | 0/0
+run_20261209_190947.csv | only 19 s, stopped, flew 8 m | 19 | 8 | 10.7/9.5/11.7 | 100% | 0.10 | 100% | 0.25 | 0 | 0/0
+run_20261209_191140.csv | only 20 s, stopped, flew 9 m | 20 | 9 | 10.7/9.4/11.5 | 100% | 0.08 | 100% | 0.25 | 0 | 0/0
+passed 0 of 5
+
+hover: 5 runs, 88 s with the target in view; distance p5/p50/p95 9.49/10.28/11.62 m; camera height p5/p50/p95 4.56/5.28/5.58 m; views {'back': 0.6222, 'front': 0.2558, 'side': 0.122}; motion {'across': 0.3834, 'away': 0.2569, 'toward': 0.3596}
+wrote tools/audit/results/2026-12-09/chain_gazebo/follow_cam640_ps_flown.json

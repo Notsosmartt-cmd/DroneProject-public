@@ -94,15 +94,22 @@ class Weather:
                 o.hide_render = hide
             self.volumes_hidden = hide
 
+    fog_colour_mode = "horizon"     # "above_trees" (version 3.2): the band 12-30 degrees up, clear of trees and ground
+
     def horizon_colour(self, sky_name):
-        """Mean linear colour of the sky image within 6 degrees of the horizon, times the sky's strength."""
+        """Mean linear colour of the sky image within 6 degrees of the horizon, times the sky's strength. With
+        fog_colour_mode "above_trees", the band 12-30 degrees above the horizon instead: where trees or ground fill the
+        horizon band the fog came out near black (version 3.1 known fault, pool.json)."""
         if sky_name not in self.horizon:
             img = self.sky.images[sky_name]
             w, h = img.size
             px = np.empty(w * h * 4, np.float32)
             img.pixels.foreach_get(px)
             px = px.reshape(h, w, 4)[..., :3]
-            band = px[int(h * (0.5 - 6 / 180)):int(h * (0.5 + 6 / 180))]
+            if self.fog_colour_mode == "above_trees":
+                band = px[int(h * (0.5 + 12 / 180)):int(h * (0.5 + 30 / 180))]
+            else:
+                band = px[int(h * (0.5 - 6 / 180)):int(h * (0.5 + 6 / 180))]
             self.horizon[sky_name] = band.reshape(-1, 3).mean(0)
         return tuple(float(c) * self.sky.background.inputs["Strength"].default_value for c in self.horizon[sky_name])
 

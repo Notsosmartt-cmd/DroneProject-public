@@ -1,0 +1,27 @@
+check:    video_v32
+command:  python -I tools/audit/scoreboard.py video cls_v3.2_a_128 --sizes 1280,416 (stock detector; replayed under the node's per-frame rule and the per-second rule)
+finished: 2026-12-09T09:08:36-05:00
+commit:   2354f94 2026-12-08T16:43:58-05:00 (working tree)
+----------------------------------------------------------------------------------------------------
+== node per-frame rule {"runs": 10, "all_marks": 0, "marks_mean": 3.8, "worst_back_min": 0.0, "worst_back_mean": 0.126, "locked_mean": 0.887, "wrong_events": 1, "wrong_s": 0.73, "no_target_locks": 0}
+   seed1_det1280 4 of 5; worst back 0.31 ; wrong 0 0.0 s; failed: lock kept through back views
+   seed1_det416 3 of 5; worst back 0.04 ; wrong 1 0.73 s; failed: lock within 3 s of the first clear front view, lock kept through back views
+   seed2_det1280 4 of 5; worst back 0.16 ; wrong 0 0.0 s; failed: lock kept through back views
+   seed2_det416 4 of 5; worst back 0.04 ; wrong 0 0.0 s; failed: lock kept through back views
+   seed3_det1280 4 of 5; worst back 0.24 ; wrong 0 0.0 s; failed: lock kept through back views
+   seed3_det416 3 of 5; worst back 0.04 ; wrong 0 0.0 s; failed: lock kept through back views, re-lock after a hidden stretch
+   seed4_det1280 4 of 5; worst back 0.41 ; wrong 0 0.0 s; failed: lock kept through back views
+   seed4_det416 4 of 5; worst back 0.03 ; wrong 0 0.0 s; failed: lock kept through back views
+   seed5_det1280 4 of 5; worst back 0.0 ; wrong 0 0.0 s; failed: lock kept through back views
+   seed5_det416 4 of 5; worst back 0.0 ; wrong 0 0.0 s; failed: lock kept through back views
+== per-second rule (finding 44) {"runs": 10, "all_marks": 5, "marks_mean": 4.1, "worst_back_min": 0.281, "worst_back_mean": 0.641, "locked_mean": 0.935, "wrong_events": 1, "wrong_s": 2.33, "no_target_locks": 0}
+   seed1_det1280 5 of 5; worst back 1.0 ; wrong 0 0.0 s; failed: none
+   seed1_det416 3 of 5; worst back 0.28 ; wrong 1 2.33 s; failed: lock within 3 s of the first clear front view, lock kept through back views
+   seed2_det1280 5 of 5; worst back 1.0 ; wrong 0 0.0 s; failed: none
+   seed2_det416 4 of 5; worst back 0.28 ; wrong 0 0.0 s; failed: lock kept through back views
+   seed3_det1280 5 of 5; worst back 1.0 ; wrong 0 0.0 s; failed: none
+   seed3_det416 3 of 5; worst back 0.28 ; wrong 0 0.0 s; failed: lock kept through back views, re-lock after a hidden stretch
+   seed4_det1280 5 of 5; worst back 1.0 ; wrong 0 0.0 s; failed: none
+   seed4_det416 3 of 5; worst back 0.28 ; wrong 0 0.0 s; failed: lock within 3 s of the first clear front view, lock kept through back views
+   seed5_det1280 5 of 5; worst back 1.0 ; wrong 0 0.0 s; failed: none
+   seed5_det416 3 of 5; worst back 0.28 ; wrong 0 0.0 s; failed: lock kept through back views, re-lock after a hidden stretch

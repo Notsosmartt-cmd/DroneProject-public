@@ -75,8 +75,8 @@ What follows for this project (inference, not measurement):
 Inputs that replace defaults, in the order they become available:
 
 1. The boundary polygons (in hand, kept local).
-2. A tape and photo survey of the trees: position, trunk width, lowest branch, kind; a clear path.
-3. Photos of bark and forest floor for textures; the sun's direction for the season and hour.
+2. A tape survey of the trees: position, trunk width, lowest branch, kind; a clear path.
+3. The sun's direction for the season and hour. Bark and forest-floor textures come from Poly Haven and the downloaded tree scenes: no step waits on photos or filmed footage (the owner's direction, 2026-12-08).
 4. Public elevation and tree-height data from airborne laser surveys may cover the area. Fetching it means giving the site's location to a download service, so that is the owner's call.
 5. The weighed aircraft and its hover throttle; the camera's calibration.
 6. The logged GPS error from the carried walk, replayed in the simulator.
@@ -86,3 +86,7 @@ Inputs that replace defaults, in the order they become available:
 - [[references/drone-gazebo-vehicle-models]]
 - [[references/drone-synthetic-shirt-data]]
 - [[references/drone-video-test-standard]]
+
+## Measured in the simulator (2026-12-09)
+- PX4's stock simulated GPS was measured at 0.025 m rms horizontal error against Gazebo's true position while reporting eph 0.9 m: the "0.8 m amplitude" in its source comment does not describe what it does.
+- A local patch (`sim/gazebo/px4_patches/gps_error_switch.patch`, parameter `SIM_GPS_ZONE`) gives zone presets taken from the Forestry vol. 90 figures above. Flown: open 1.74 m rms, forest edge 2.0 m, under trees 5.45 m rms (worst 10.5 m), switchable in flight or by position from a polygon file. Details and the full table: `docs/SIM_SETUP.md`, phase 10 step 6.

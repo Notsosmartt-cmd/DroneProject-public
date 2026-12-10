@@ -1,0 +1,33 @@
+{
+ "name": "det_v3.2_a",
+ "task": "detect",
+ "scheme": "evidence3",
+ "about": "Detector, version 3.2 batch a (boxes over the visible extent; trained single-class for the person detector of vision track step 14).",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.2",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ]
+}

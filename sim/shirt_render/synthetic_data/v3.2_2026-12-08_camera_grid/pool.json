@@ -1,0 +1,58 @@
+{
+ "version": "v3.2_2026-12-08_camera_grid",
+ "created": "2026-12-08",
+ "replaces": "nothing: version 3.1 stays, frozen once its batches are done",
+ "scheme": "evidence3",
+ "generator": {
+  "script": "env_render.py --v32 --weather mix --no-target 0.25 (render_queue.py --gen); prepare_v3.py with this pool's label rule",
+  "changes_from_v3.1": [
+   "camera: the Raspberry Pi AI Camera's published lens (66.3 +-3 degrees horizontal, 4:3; product brief RP-008147-DS, read 2026-12-08), rendered 1344 x 1008; camera_model.py: exposure time and gain by light, motion blur from a drawn yaw rate and the exposure, rolling-shutter shear, mild barrel distortion, exposure and white-balance swings, noise growing with gain, JPEG; lens haze, flare, dirt, water drops and glass for variety (contrast loss counted by the label rule)",
+   "viewpoints from a grid (viewpoints.py): distance 4-8, 8-12, 12-18, 18-28 m x camera height 2-3.5, 3.5-6, 6-9, 9-13 m x the target's facing in twelve 30-degree steps",
+   "would-be print: the identification pass draws where the shirt's print would be on blue and navy look-alikes, so they are not target only when that print would be readable, otherwise can't tell, as the target's plain back is",
+   "a new look-alike, print_long: the same blue cloth with another white print (make_other_print.py); navy long sleeves more often (role weights blue_long_exact 0.24, blue_long 0.16, navy_long 0.18, print_long 0.12, other colours 0.30)",
+   "sun behind the group on 20% of stills; exposure target drawn per still from 0.32-0.48 (centre-weighted mean display brightness), not set from any footage",
+   "fog colour from the sky 12-30 degrees up (version 3.1 known fault: near-black fog under skies whose horizon is trees)",
+   "composed places (env_compose_v32.py): yard (training) and yard_test (test only, other City buildings) on the Grass and trees lawn, woodland (training) with trees at 3, 5 or 8 m spacing on a leaf-litter floor",
+   "render speed (render_speed.py, raycast_bvh.py): grass blades and tufts thinned to a share drawn per run from 0.3-0.6 (Grassland's render density, Grass and trees' child particles), camera culling of grass outside the view (margin 0.1, kept within 4 m), exposure from the image's own render (no previews), the camera-place search casting against one BVH per process"
+  ],
+  "unchanged_from_v3.1": "cast of ten MPFB bodies with trousers and short hair, motion-capture poses, weather mix and its own random stream, training and test-only scenes, held-out skies, 25% of stills without the target, 32 samples, AgX"
+ },
+ "scenes": {
+  "train_and_val": [
+   "pine_ridge",
+   "grassland",
+   "city_day",
+   "grass_trees",
+   "yard",
+   "woodland"
+  ],
+  "test_only": [
+   "summer_garden",
+   "winter_forest",
+   "desert_highway",
+   "yard_test"
+  ]
+ },
+ "skies": "training and held-out skies of sky_common.LIGHT, plus sky_common.WEATHER_SKIES for weather, as version 3.1",
+ "label_rule": {
+  "min_area_128": 300,
+  "min_print_128": 30,
+  "margin_128": [
+   24,
+   36
+  ],
+  "effective_print": true,
+  "blur_scale_px": 8,
+  "max_overlap": 0.2,
+  "wouldbe_roles": [
+   "blue_long_exact",
+   "blue_long",
+   "navy_long",
+   "blue_short",
+   "print_long"
+  ],
+  "min_area_colour_128": 120,
+  "meaning": "Counts are visible pixels inside the detector box, scaled to the 128 px classifier crop. Readable print = print_128 x fog transmittance x (1 - the camera model's contrast loss) / (1 + motion blur px / blur_scale_px). The target, and the blue and navy look-alikes in wouldbe_roles (whose identification pass draws where the shirt's print would be): print-bearing area under min_area_128 -> cant_tell; readable print at least margin_128[1] -> target (the target) or not_target (a look-alike: a print would be readable and it is absent or another); under margin_128[0] -> cant_tell; between -> kept out of training and validation, labelled at min_print_128 in the test split. People in other colours: not_target from min_area_colour_128 of print-bearing area, else cant_tell. Others filling more than max_overlap of the box: dropped."
+ },
+ "label_rule_note": "set from batch calib of this version (2026-12-08 22:48, prepare_v3.py --calibrate, calib_report.py): 312 detected people with at least 300 px of print-bearing area. Readable print by facing, median (10th-90th percentile): the target front 126.8 (87-167), side 76.1 (43-105), back 24.0 (16-42); the would-be look-alikes front 123.7 (76-233), side 61.9 (33-92), back 23.0 (11-48), so the target and the look-alikes now get the same label for the same view. With the margin 24-36, back views: the target 7 above, 7 in the band, 14 below; look-alikes 10, 22 and 33. The 40 crops nearest the threshold were looked at by eye (calib_near_threshold_*.jpg): sleeve lettering is plain above about 36, faint to unreadable below about 24; some hazed crops read higher than they look. min_print_128 30 and the 300 area threshold are kept from version 3.1; min_area_colour_128 120 follows the version 3.1 label audit (small or blurred people in other colours labelled can't tell)."
+}

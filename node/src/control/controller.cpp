@@ -16,14 +16,19 @@ double Controller::clamp(double v, double lo, double hi)
     return v < lo ? lo : (v > hi ? hi : v);
 }
 
-Command Controller::update(double error_x, double error_h, double dt_s)
+Command Controller::update(double error_x, double error_h, double dt_s, const double* forward_m_s)
 {
     Command raw;
     raw.yaw_rate_deg_s = clamp(p_.yaw_gain_deg_s * apply_deadband(error_x, p_.deadband_x),
                                -p_.max_yaw_rate_deg_s, p_.max_yaw_rate_deg_s);
     if (p_.forward_enabled) {
-        raw.forward_m_s = clamp(p_.forward_gain_m_s * apply_deadband(error_h, p_.deadband_h),
-                                -p_.max_backward_m_s, p_.max_forward_m_s);
+        const double f = forward_m_s ? *forward_m_s : p_.forward_gain_m_s * apply_deadband(error_h, p_.deadband_h);
+        raw.forward_m_s = clamp(f, -p_.max_backward_m_s, p_.max_forward_m_s);
+        if (p_.max_forward_accel_m_s2 > 0.0 && dt_s > 0.0) {
+            const double step = p_.max_forward_accel_m_s2 * dt_s;
+            ramped_forward_ += clamp(raw.forward_m_s - ramped_forward_, -step, step);
+            raw.forward_m_s = ramped_forward_;
+        }
     }
 
     if (p_.filter_tau_s <= 0.0 || dt_s <= 0.0) {

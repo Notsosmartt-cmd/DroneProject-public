@@ -1,0 +1,23 @@
+{
+ "model": "actor_mpfb_blue",
+ "kind": "walk",
+ "frames": 67,
+ "joints": 39,
+ "joints_animated": 39,
+ "joints_not_animated": [],
+ "lean_dae_deg": {
+  "median": 10.8,
+  "min": 9.3,
+  "max": 12.3
+ },
+ "lean_gltf_deg": {
+  "median": 10.8,
+  "min": 9.3,
+  "max": 12.3
+ },
+ "max_joint_gap_m": 0.0,
+ "max_joint_gap_at": {
+  "frame": 12,
+  "joint": "foot.L"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "model": "actor_shirt",
+ "kind": "stand",
+ "frames": 121,
+ "joints": 39,
+ "joints_animated": 39,
+ "joints_not_animated": [],
+ "lean_dae_deg": {
+  "median": 8.5,
+  "min": 7.9,
+  "max": 9.1
+ },
+ "lean_gltf_deg": {
+  "median": 8.5,
+  "min": 7.9,
+  "max": 9.1
+ },
+ "max_joint_gap_m": 0.0,
+ "max_joint_gap_at": {
+  "frame": 41,
+  "joint": "upperarm02.L"
+ }
+}

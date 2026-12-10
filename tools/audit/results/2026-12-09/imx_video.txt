@@ -1,0 +1,25 @@
+Check:    AI Camera models on video test set 1, fed the camera's way (test only)
+command:  bash tools/imx500/score_all.sh (WSL, ~/venvs/imx); the stock run crashed (exit 139) with both running at once and
+          was rerun alone: tools/imx500/score_imx_video.py ... --modes lb320,sq640,imx --stride 5
+finished: 2026-12-09T10:58-05:00
+commit:   2354f94 (working tree)
+----------------------------------------------------------------------------------------------------
+Every fifth frame; the centre 4:3 of each 16:9 clip (1152 x 864); only frames with the target's visible box inside it.
+Found = any person box (score >= 0.1) matching the target's visible box (video_eval match rule, IoU 0.3).
+Detection only, no tracker: not the same number as video_eval / recall_by_distance (track-based).
+  lb320 = float .pt, letterboxed to 320 (the Pi's own detector)
+  sq640 = float .pt, squeezed to 640 x 640 (the camera's geometry)
+  imx   = the exported 8-bit camera model on the PC CPU through Sony's quantizers, squeezed to 640 (geometry and arithmetic)
+
+Stock YOLO11n (sources/downloads/yolo/yolo11n_imx_model)
+lb320  8-10 m: 92% of 276  10-12 m: 95% of 478  12-15 m: 95% of 41  15-30 m: 50% of 4  fog: 61% of 75
+sq640  8-10 m: 94% of 276  10-12 m: 98% of 478  12-15 m: 100% of 41  15-30 m: 100% of 4  fog: 89% of 75
+imx    8-10 m: 91% of 276  10-12 m: 97% of 478  12-15 m: 93% of 41  15-30 m: 100% of 4  fog: 85% of 75
+
+Version 3.2 fine-tuned one-class detector (runs/det_v3.2_a/det_416_1cls_s1/weights/best_imx_model)
+lb320  8-10 m: 99% of 276  10-12 m: 99% of 478  12-15 m: 100% of 41  15-30 m: 100% of 4  fog: 99% of 75
+sq640  8-10 m: 99% of 276  10-12 m: 100% of 478  12-15 m: 98% of 41  15-30 m: 100% of 4  fog: 97% of 75
+imx    8-10 m: 97% of 276  10-12 m: 99% of 478  12-15 m: 98% of 41  15-30 m: 75% of 4  fog: 95% of 75
+
+Seconds per frame on the PC: imx 2.3-2.6 (emulation only; the camera's own speed is not measured here).
+JSON: imx_video_yolo11n.json, imx_video_det_v32.json

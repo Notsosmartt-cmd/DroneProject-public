@@ -1,0 +1,89 @@
+set pr_tuned640, 18:48:17-18:53:09 (292 s wall), done; logs /home/user/node_logs/phase6_pine_ridge_20261209_1848
+
+== /home/user/node_logs/phase6_pine_ridge_20261209_1848: 5 runs, 130 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 112 | 100% | 83% | 0.0% | 17% | 65 / 2 / 32%
+0-6 m | 31 | 100% | 97% | 0.0% | 3% | 81 / 5 / 14%
+6-8 m | 81 | 99% | 78% | 0.0% | 22% | 59 / 1 / 39%
+front | 40 | 100% | 98% | 0.0% | 2% | 95 / 3 / 2%
+side | 35 | 98% | 100% | 0.0% | 0% | 99 / 1 / 0%
+back | 38 | 100% | 52% | 0.0% | 48% | 3 / 2 / 94%
+events: drop track lost 0, drop not target 16, lock 14, doubt 22, wrong stretches >1 s 0, crossings 17, crossings with no lock at the start 2, crossings with a not-target drop 7, crossings with a takeover 1
+
+== /home/user/node_logs/phase6_pine_ridge_20261209_1848
+run_20261209_184855  on target   33.9 s  wrong   0.3 s  unmatched   1.9 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 18.1-18.4 s on crosser_green
+    12.5 s lock 3
+    21.6 s drop 3 not target
+    21.7 s lock 6
+    28.4 s drop 6 not target
+    33.7 s lock 6
+    53.4 s drop 6 not target
+    54.0 s lock 6
+    54.6 s drop 6 not target
+run_20261209_185005  on target   16.7 s  wrong   0.0 s  unmatched   1.8 s  end: stopped (target lost for 3.000000 s)
+    0.6 s lock 1
+    12.8 s doubt 1 range jump
+    12.8 s doubt 1 range jump
+    12.9 s doubt 1 range jump
+    16.2 s drop 1 not target
+    17.2 s lock 1
+    20.1 s drop 1 not target
+run_20261209_185036  on target   42.8 s  wrong   0.0 s  unmatched   3.6 s  end: stopped (target lost for 3.000000 s)
+    1.9 s lock 2
+    20.1 s drop 2 not target
+    22.3 s lock 2
+    31.1 s drop 2 not target
+    31.4 s lock 2
+    38.2 s lock 6 (replaces empty 2)
+    38.3 s doubt 6 range jump
+    38.3 s doubt 6 range jump
+    38.4 s doubt 6 range jump
+    38.5 s doubt 6 range jump
+    38.6 s doubt 6 range jump
+    38.6 s doubt 6 range jump
+    38.7 s doubt 6 range jump
+    38.7 s doubt 6 range jump
+    38.7 s doubt 6 range jump
+    38.8 s doubt 6 range jump
+    38.9 s doubt 6 range jump
+    41.8 s doubt 6 range jump
+    41.9 s drop 6 not target
+    42.0 s lock 6
+    45.2 s drop 6 not target
+    45.5 s lock 6
+    47.9 s drop 6 not target
+    48.1 s lock 6
+    51.4 s drop 6 not target
+run_20261209_185141  on target   20.8 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 18.2-18.3 s on crosser_green
+    1.4 s lock 2
+    4.5 s drop 2 not target
+    6.4 s lock 4
+    20.1 s drop 4 not target
+    21.5 s lock 6
+    25.2 s drop 6 not target
+    31.0 s lock 6
+run_20261209_185217  on target   14.5 s  wrong   0.0 s  unmatched   2.1 s  end: stopped (target lost for 3.000000 s)
+    0.3 s lock 2
+    4.5 s lock 3 (replaces empty 2)
+    5.1 s doubt 3 range jump
+    5.1 s doubt 3 range jump
+    5.2 s doubt 3 range jump
+    5.3 s drop 3 not target; lock 2
+    5.4 s lock 3 (replaces empty 2)
+    9.5 s doubt 3 range jump
+    9.6 s doubt 3 range jump
+    9.6 s doubt 3 range jump
+    9.7 s doubt 3 range jump
+    9.8 s drop 3 not target
+    9.9 s lock 3
+    17.0 s drop 3 not target
+
+run | result | s | lock s | worst | mean | wrong | switch | cross kept | backs held | gaps <3 s | longest | box err | lat ms 50/95 | det ms
+run_20261209_184855.csv | only 19 s, stopped | 19 | 1.4 | 0.22 | 0.08 | 0 | 0 | 1/3 | 0/1 | 2/2 | 0.6 | 8 | 49/62 | 26.3
+run_20261209_185005.csv | only 20 s, stopped | 20 | 0.0 | 0.25 | 0.08 | 0 | 0 | 2/3 | 0/0 | 2/2 | 1.9 | 8 | 50/62 | 27.2
+run_20261209_185036.csv | only 48 s, stopped | 48 | 0.0 | 0.25 | 0.09 | 0 | 0 | 5/7 | 0/1 | 7/7 | 2.2 | 7 | 47/62 | 26.8
+run_20261209_185141.csv | only 22 s, stopped | 22 | 0.0 | 0.21 | 0.09 | 1 | 0 | 2/3 | 0/1 | 3/4 | 5.8 | 7 | 45/62 | 27.0
+run_20261209_185217.csv | only 15 s, stopped | 15 | 0.9 | 0.30 | 0.10 | 0 | 0 | 2/3 | 0/0 | 3/3 | 0.1 | 8 | 45/59 | 26.9
+passed 0 of 5; crossings kept 12/19; backs held 0/3; gaps re-seen within 3 s 17/18; switches 0

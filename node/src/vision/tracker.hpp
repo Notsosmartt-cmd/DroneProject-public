@@ -67,6 +67,10 @@ public:
     const std::vector<int>& removed() const { return removed_; }
     const Track* find(int id) const;
     void reset();
+    // Move every track by (dx, dy) pixels before the next update: the picture's own motion when the camera turned or
+    // tipped since the last frame (the drone's yaw and pitch from PX4). Without it a quad braking or speeding up tips
+    // a forward camera enough to throw a small, distant person outside the overlap gate (slow follow, 2026-12-08).
+    void shift(double dx, double dy);
 
 private:
     void start_track(const Detection& d, double t);

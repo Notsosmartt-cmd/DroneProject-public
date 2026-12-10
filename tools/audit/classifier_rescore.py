@@ -35,12 +35,12 @@ def load_sets():
     return views, real, test
 
 
-def probs(model, paths):
+def probs(model, paths, imgsz=128):
     import numpy as np
     out = []
     names = None
     for start in range(0, len(paths), 256):
-        for r in model.predict([str(p) for p in paths[start:start + 256]], imgsz=128, device=0, verbose=False):
+        for r in model.predict([str(p) for p in paths[start:start + 256]], imgsz=imgsz, device=0, verbose=False):
             names = r.names
             out.append(r.probs.data.cpu().numpy())
     return np.array(out), names

@@ -22,8 +22,9 @@ bool YoloDetector::load(const std::string& dir, int size, int threads)
 
 std::vector<Detection> YoloDetector::detect(const cv::Mat& bgr, double min_score, double nms_iou)
 {
-    const float scale = std::min(size_ / float(bgr.cols), size_ / float(bgr.rows));
-    const int nw = int(bgr.cols * scale + 0.5f), nh = int(bgr.rows * scale + 0.5f);
+    const float lb = std::min(size_ / float(bgr.cols), size_ / float(bgr.rows));
+    const float sx = squeeze_ ? size_ / float(bgr.cols) : lb, sy = squeeze_ ? size_ / float(bgr.rows) : lb;
+    const int nw = squeeze_ ? size_ : int(bgr.cols * lb + 0.5f), nh = squeeze_ ? size_ : int(bgr.rows * lb + 0.5f);
     const int px = (size_ - nw) / 2, py = (size_ - nh) / 2;
     cv::Mat resized, boxed(size_, size_, CV_8UC3, cv::Scalar(114, 114, 114));
     cv::resize(bgr, resized, cv::Size(nw, nh), 0, 0, cv::INTER_LINEAR);
@@ -52,7 +53,7 @@ std::vector<Detection> YoloDetector::detect(const cv::Mat& bgr, double min_score
         }
         Detection d;
         d.score = person[i];
-        d.box = Box::from_centre((cx[i] - px) / scale, (cy[i] - py) / scale, w[i] / scale, h[i] / scale);
+        d.box = Box::from_centre((cx[i] - px) / sx, (cy[i] - py) / sy, w[i] / sx, h[i] / sy);
         dets.push_back(d);
     }
     std::sort(dets.begin(), dets.end(), [](const Detection& a, const Detection& b) { return a.score > b.score; });
@@ -93,23 +94,49 @@ bool ShirtClassifier::load(const std::string& dir, int size, int threads, const 
            net_->load_model((dir + "/model.ncnn.bin").c_str()) == 0;
 }
 
+cv::Mat ShirtClassifier::cut(const cv::Mat& bgr, const Box& b) const
+{
+    if (centre_crop_) {
+        // The earlier cut: the person box with 10% margin, clipped to the image; the shorter side to the input size;
+        // the middle kept.
+        const double mx = 0.1 * b.w(), my = 0.1 * b.h();
+        const int x1 = std::max(0, int(b.x1 - mx)), y1 = std::max(0, int(b.y1 - my));
+        const int x2 = std::min(bgr.cols, int(b.x2 + mx)), y2 = std::min(bgr.rows, int(b.y2 + my));
+        if (x2 - x1 < 8 || y2 - y1 < 8) {
+            return cv::Mat();
+        }
+        cv::Mat crop = bgr(cv::Rect(x1, y1, x2 - x1, y2 - y1));
+        const double k = double(size_) / std::min(crop.cols, crop.rows);
+        cv::Mat resized;
+        cv::resize(crop, resized,
+                   cv::Size(std::max(size_, int(crop.cols * k + 0.5)), std::max(size_, int(crop.rows * k + 0.5))), 0, 0,
+                   cv::INTER_LINEAR);
+        return resized(cv::Rect((resized.cols - size_) / 2, (resized.rows - size_) / 2, size_, size_)).clone();
+    }
+    // As the training crops are cut (prepare_v3.py: the detector's box, clipped to the image, padded with grey 114 to
+    // a square), then the whole square scaled to the input. Shrinking averages the pixels it covers, as the Python
+    // scorer's resize does.
+    const int x1 = std::max(0, int(b.x1)), y1 = std::max(0, int(b.y1));
+    const int x2 = std::min(bgr.cols, int(b.x2)), y2 = std::min(bgr.rows, int(b.y2));
+    if (x2 - x1 < 8 || y2 - y1 < 8) {
+        return cv::Mat();
+    }
+    const int w = x2 - x1, h = y2 - y1, side = std::max(w, h);
+    cv::Mat square(side, side, CV_8UC3, cv::Scalar(114, 114, 114));
+    bgr(cv::Rect(x1, y1, w, h)).copyTo(square(cv::Rect((side - w) / 2, (side - h) / 2, w, h)));
+    cv::Mat out;
+    cv::resize(square, out, cv::Size(size_, size_), 0, 0, side > size_ ? cv::INTER_AREA : cv::INTER_LINEAR);
+    return out;
+}
+
 IdScores ShirtClassifier::classify(const cv::Mat& bgr, const Box& b) const
 {
     IdScores s;
     const auto t0 = std::chrono::steady_clock::now();
-    // The person box with 10% margin, clipped to the image.
-    const double mx = 0.1 * b.w(), my = 0.1 * b.h();
-    const int x1 = std::max(0, int(b.x1 - mx)), y1 = std::max(0, int(b.y1 - my));
-    const int x2 = std::min(bgr.cols, int(b.x2 + mx)), y2 = std::min(bgr.rows, int(b.y2 + my));
-    if (x2 - x1 < 8 || y2 - y1 < 8) {
+    const cv::Mat centre = cut(bgr, b);
+    if (centre.empty()) {
         return s;
     }
-    cv::Mat crop = bgr(cv::Rect(x1, y1, x2 - x1, y2 - y1));
-    const double k = double(size_) / std::min(crop.cols, crop.rows);
-    cv::Mat resized;
-    cv::resize(crop, resized, cv::Size(std::max(size_, int(crop.cols * k + 0.5)), std::max(size_, int(crop.rows * k + 0.5))),
-               0, 0, cv::INTER_LINEAR);
-    cv::Mat centre = resized(cv::Rect((resized.cols - size_) / 2, (resized.rows - size_) / 2, size_, size_)).clone();
     ncnn::Mat in = ncnn::Mat::from_pixels(centre.data, ncnn::Mat::PIXEL_BGR2RGB, size_, size_);
     const float norm[3] = {1 / 255.f, 1 / 255.f, 1 / 255.f};
     in.substract_mean_normalize(nullptr, norm);

@@ -1,0 +1,33 @@
+{
+ "name": "cls_v3.2_a",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Step 1 classifier, three labels by what the crop shows, version 3.2 batch a (would-be print rule, AI Camera lens and effects, viewpoint grid, composed yards and woodland).",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.2",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ]
+}

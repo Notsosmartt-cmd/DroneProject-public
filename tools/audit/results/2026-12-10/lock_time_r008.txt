@@ -1,0 +1,6 @@
+Hover-and-turn with the shirt classifier, matched crop (R008): /home/user/node_logs/phase6_grass_trees_20261210_0045
+004542 | no lock again after the drop at 57.7 s (back view), run ended 5.9 s later
+004650 | first lock 2.85 s after the first detection (back view, 8.9 m); first 'target' answer after 2.81 s; no lock again after the drop at 27.2 s (back view), run ended 6.1 s later
+004727 | first lock 0.04 s after the first detection (side view, 8.7 m); first 'target' answer after 0.00 s; lock back 1.80 s after a drop (dropped in back view; back in back view); no lock again after the drop at 81.3 s (back view), run ended 6.0 s later
+004901 | first lock 1.04 s after the first detection (back view, 8.9 m); first 'target' answer after 0.98 s; lock back 4.85 s after a drop (dropped in back view; back in side view)
+004941 | first lock 0.03 s after the first detection (side view, 8.0 m); first 'target' answer after 0.00 s; no lock again after the drop at 20.1 s (back view), run ended 6.1 s later

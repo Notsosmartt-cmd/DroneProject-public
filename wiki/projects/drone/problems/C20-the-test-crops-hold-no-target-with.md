@@ -1,0 +1,50 @@
+---
+title: >-
+  C20: Targets crouching, sitting, kneeling or bending are missed twice as often, and the test holds only 18 of them
+category: projects
+tags: [drone, problem, data-candidate]
+node: problem
+id: C20
+area: data-candidate
+status: waiting
+lane: a data version
+track: software
+blocked_by: "D1"
+sources:
+  - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
+created: 2026-12-10T05:48:01Z
+updated: 2026-12-10T06:01:20Z
+summary: >-
+  On the 18 test targets in a crouch, sit, kneel or bend the classifier says not target 31% of the time against 14% upright, also after training on the version 3.3 pilot; too few test crops to judge each state.
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-10
+---
+
+# C20: Targets crouching, sitting, kneeling or bending are missed twice as often, and the test holds only 18 of them
+
+**Status:** waiting · **Who:** software (an agent can close it); waits for D1 · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
+
+## Candidate
+
+More target stills in a crouch, a sit, a kneel and a bend (version 3.3's pilot holds 45 such target crops for training), and test-only stills and video clips (set 2) with at least 30 target crops of each state, so the result can be judged.
+
+## Evidence
+
+The test crops of version 3.2 and the version 3.3 pilot (`tools/audit/slice_scores.py`, top answer over five seeds). Targets in a crouch, sit, kneel or bend (18 crops: 3 to 7 of each): version 3.2's classifier, which never saw them, calls them target 59% / not target 31% / can't tell 10%, against 77% / 14% / 9% upright. The pilot's own classifier, trained on 45 such target crops: 61% / 31% / 8% against 78% / 17% / 4%. Worn things made no difference on what there is to judge (a cap or beanie: 80% target on 21 crops; a backpack, handbag or strap: 75% on 24; nothing worn 76%).
+
+## Tested so far
+
+The slices above. Goes with [[projects/drone/problems/C6-a-second-video-test-set-with-the|C6]] (the second video test set).
+
+## History
+
+- Opened 2026-12-10 from the review of the trained classifier's test answers (finding 85). Corrected the same day: the first slice dropped groups under 8 crops and so read the test as holding none of these; it holds 18.
+
+## Links
+
+- Index: [[projects/drone/problems/problems|all problems]] · the bundle it would join: [[projects/drone/plan/data-version-3-5|data version 3.5]]

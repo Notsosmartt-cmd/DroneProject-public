@@ -1,0 +1,358 @@
+{
+ "batch": "pilot1",
+ "version": "v3.3_2026-12-09_people_states",
+ "purpose": "pilot of version 3.3: does the version help, by a lot? (standard size pilot, about 600 stills)",
+ "generator": "batch_sizes.py v3.3 pilot pilot1 (render_queue.py with one RTX and one AMD process; see render_started.txt for the stops and resumes); prepare_v3.py with the pool's label rule",
+ "scenes": {
+  "city_day": {
+   "stills": 100,
+   "seed": 801802,
+   "use": "training",
+   "speed": {
+    "grass": 0.3316817167629956,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "desert_highway": {
+   "stills": 25,
+   "seed": 801809,
+   "use": "testing",
+   "speed": {
+    "grass": 0.45936862389679634,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "grass_trees": {
+   "stills": 50,
+   "seed": 801803,
+   "use": "training",
+   "speed": {
+    "grass": 0.5201064125012758,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "child particles rendered x 0.5201064125012758 (Simplify)",
+     "camera culling margin 0.1, kept within 4.0 m: grass_system_lowpoly"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "grassland": {
+   "stills": 50,
+   "seed": 801801,
+   "use": "training",
+   "speed": {
+    "grass": 0.5552946059685087,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "Geometry Nodes.002: input 'Grass dencity Render' x 0.5552946059685087",
+     "camera culling margin 0.1, kept within 4.0 m: Plane"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "pine_ridge": {
+   "stills": 100,
+   "seed": 801800,
+   "use": "training",
+   "speed": {
+    "grass": 0.5817677880534677,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "camera culling margin 0.1, kept within 4.0 m: grass scatter, grass scatter.001"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "street": {
+   "stills": 50,
+   "seed": 801806,
+   "use": "training",
+   "speed": {
+    "grass": 0.5114408335270006,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "street_test": {
+   "stills": 25,
+   "seed": 801811,
+   "use": "testing",
+   "speed": {
+    "grass": 0.42784953619774446,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "summer_garden": {
+   "stills": 25,
+   "seed": 801807,
+   "use": "testing",
+   "speed": {
+    "grass": 0.49204568425343964,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "camera culling margin 0.1, kept within 4.0 m: Plane.023"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "winter_forest": {
+   "stills": 25,
+   "seed": 801808,
+   "use": "testing",
+   "speed": {
+    "grass": 0.49204568425343964,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "camera culling margin 0.1, kept within 4.0 m: Plane.008"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "woodland": {
+   "stills": 50,
+   "seed": 801805,
+   "use": "training",
+   "speed": {
+    "grass": 0.5986375658947274,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "woodland_test": {
+   "stills": 25,
+   "seed": 801812,
+   "use": "testing",
+   "speed": {
+    "grass": 0.35011154859819665,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "yard": {
+   "stills": 50,
+   "seed": 801804,
+   "use": "training",
+   "speed": {
+    "grass": 0.5986375658947274,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "child particles rendered x 0.5986375658947274 (Simplify)",
+     "camera culling margin 0.1, kept within 4.0 m: grass_system_lowpoly"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "yard_test": {
+   "stills": 25,
+   "seed": 801810,
+   "use": "testing",
+   "speed": {
+    "grass": 0.41403345356941385,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "child particles rendered x 0.41403345356941385 (Simplify)",
+     "camera culling margin 0.1, kept within 4.0 m: grass_system_lowpoly"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  }
+ },
+ "stills": 600,
+ "stills by split": {
+  "train": 405,
+  "val": 45,
+  "test": 150
+ },
+ "stills by weather": {
+  "fog": 40,
+  "clear": 256,
+  "high_sun": 64,
+  "haze": 85,
+  "rain": 55,
+  "snow": 50,
+  "dawn_dusk": 50
+ },
+ "people by role": {
+  "target": 453,
+  "blue_long_exact": 325,
+  "color": 603,
+  "navy_long": 216,
+  "print_long": 146,
+  "blue_short": 128,
+  "blue_long": 181
+ },
+ "grid cells used": 183,
+ "stills per cell (min, max)": [
+  1,
+  7
+ ],
+ "seconds per still (mean, from the records)": 20.3,
+ "history": [
+  "2026-12-09 10:26-14:40 with pauses: rendered around a card benchmark and other sessions' work; the queue stopped itself four times on low memory and was resumed (no still lost). 370 of 600 stills were rendered on the AMD card (295 plain HIP, 75 HIP-RT), 230 on the RTX card; the card is recorded per run. AMD and RTX renders of tree places differ (29-42 dB, audit finding 67)."
+ ]
+}

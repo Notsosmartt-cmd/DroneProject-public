@@ -1,0 +1,177 @@
+check:    gazebo_lock_per_second
+command:  bash tools/audit/gazebo_lock_check.sh (in WSL), then python3 tools/audit/gazebo_lock_review.py on each log folder
+started:  2026-12-08T22:53-05:00 (phase 6 set), follow set from 23:17
+finished: 2026-12-08T23:36-05:00
+commit:   2354f94 2026-12-08T16:43:58-05:00 (working tree as it stood: node with evidence_mode, own build ~/build/shirt_node_lock)
+rule:     evidence_mode=per_second evidence_rate_hz=4 evidence_cap=20 evidence_clip_neg=1.5 lock_drop_at=-6 (node overrides; sim.conf unchanged)
+simulation: run_sim.sh --headless --no-qgc, card drawing; two Blender processes rendering on the same card throughout
+----------------------------------------------------------------------------------------------------
+== score tables (score_vision.py, score_follow.py)
+run | result | s | lock s | worst | mean | wrong | switch | cross kept | backs held | gaps <3 s | longest | box err | lat ms 50/95 | det ms
+run_20261208_225438.csv | pass | 125 | 0.0 | 0.25 | 0.08 | 0 | 0 | 11/11 | 4/4 | 22/22 | 2.1 | 6 | 30/48 | 9.0
+run_20261208_225713.csv | pass | 125 | 0.0 | 0.25 | 0.08 | 15 | 0 | 9/9 | 4/4 | 25/25 | 2.1 | 6 | 25/42 | 9.5
+run_20261208_225957.csv | only 113 s, stopped, worst 0.42, 1 switches | 113 | 0.0 | 0.42 | 0.10 | 154 | 1 | 9/10 | 3/3 | 23/23 | 2.3 | 6 | 28/42 | 9.4
+run_20261208_230224.csv | pass | 125 | 0.0 | 0.26 | 0.08 | 0 | 0 | 11/11 | 4/4 | 38/38 | 2.3 | 6 | 26/33 | 8.5
+run_20261208_230449.csv | only 23 s, stopped, worst 0.43, 1 switches | 23 | 1.5 | 0.43 | 0.15 | 158 | 1 | 1/2 | 0/1 | 1/1 | 0.5 | 9 | 32/35 | 8.6
+run_20261208_230542.csv | pass | 125 | 0.0 | 0.25 | 0.08 | 0 | 0 | 10/10 | 4/4 | 27/27 | 2.4 | 6 | 32/39 | 8.5
+run_20261208_230802.csv | pass | 124 | 1.4 | 0.25 | 0.08 | 0 | 0 | 11/11 | 4/4 | 36/36 | 1.9 | 6 | 28/42 | 8.5
+run_20261208_231039.csv | pass | 125 | 0.0 | 0.25 | 0.08 | 0 | 0 | 10/10 | 4/4 | 29/29 | 2.4 | 5 | 27/45 | 8.4
+run_20261208_231328.csv | pass | 123 | 1.6 | 0.25 | 0.08 | 0 | 0 | 10/10 | 4/4 | 32/32 | 2.6 | 6 | 23/33 | 8.2
+run_20261208_231607.csv | never in Offboard
+passed 7 of 10; crossings kept 82/84; backs held 31/32; gaps re-seen within 3 s 233/233; switches 2
+run | result | s | flown m | dist m 50/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261208_231750.csv | 1 switches, in band 86% | 179 | 131 | 9.9/6.7/16.1 | 86% | 0.23 | 100% | 0.36 | 1 | 6/7
+run_20261208_232204.csv | pass | 179 | 129 | 9.9/6.7/12.8 | 97% | 0.23 | 100% | 0.27 | 0 | 8/8
+run_20261208_232554.csv | pass | 179 | 129 | 9.9/6.6/13.1 | 96% | 0.29 | 100% | 0.26 | 0 | 10/10
+run_20261208_232936.csv | pass | 179 | 131 | 9.8/6.2/12.9 | 96% | 0.22 | 100% | 0.27 | 0 | 9/9
+run_20261208_233320.csv | pass | 179 | 130 | 9.8/6.3/12.8 | 96% | 0.21 | 100% | 0.27 | 0 | 7/7
+passed 4 of 5
+
+== who the lock was on (gazebo_lock_review.py), per-second rule
+== /home/user/node_logs/lock_ps_vision_20261208_2253
+run_20261208_225438  on target  139.0 s  wrong   0.7 s  unmatched   6.6 s  end: tracking
+    wrong follow: 4.0-4.2 s on crosser_green; 39.3-39.5 s on crosser_green; 128.6-128.9 s on crosser_green
+    1.8 s lock 1
+run_20261208_225713  on target  122.0 s  wrong   0.5 s  unmatched   6.1 s  end: tracking
+    wrong follow: 41.9-42.4 s on crosser_green; 131.4-131.4 s on crosser_green
+    26.3 s lock 4
+run_20261208_225957  on target  118.8 s  wrong   5.3 s  unmatched   6.6 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 38.1-38.3 s on crosser_green; 127.3-132.4 s on crosser_green
+    1.7 s lock 2
+    132.4 s drop 2 not target
+run_20261208_230224  on target  121.1 s  wrong   0.2 s  unmatched   7.7 s  end: holding
+    wrong follow: 50.6-50.8 s on crosser_green
+    5.5 s lock 2
+run_20261208_230449  on target   34.4 s  wrong   5.5 s  unmatched   2.2 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 3.4-3.6 s on crosser_green; 38.5-43.7 s on crosser_green
+    1.7 s lock 1
+    43.7 s drop 1 not target
+run_20261208_230542  on target  120.6 s  wrong   0.6 s  unmatched   8.1 s  end: holding
+    wrong follow: 15.3-15.5 s on crosser_green; 50.3-50.4 s on crosser_green; 50.5-50.5 s on crosser_green; 104.6-104.9 s on crosser_green
+    1.8 s lock 2
+    50.2 s doubt 2 range jump
+run_20261208_230802  on target  136.4 s  wrong   0.3 s  unmatched   8.4 s  end: tracking
+    wrong follow: 35.0-35.3 s on crosser_green
+    1.7 s lock 1
+run_20261208_231039  on target  120.6 s  wrong   0.2 s  unmatched   8.4 s  end: holding
+    wrong follow: 74.3-74.5 s on crosser_green
+    27.7 s lock 4
+    81.6 s doubt 4 range jump
+run_20261208_231328  on target  135.3 s  wrong   0.3 s  unmatched   8.6 s  end: tracking
+    wrong follow: 68.3-68.5 s on crosser_green
+    1.7 s lock 2
+run_20261208_231607  on target    0.0 s  wrong   0.0 s  unmatched   0.0 s  end: 
+== /home/user/node_logs/lock_ps_follow_20261208_2253
+run_20261208_231750  on target  189.4 s  wrong   6.1 s  unmatched   0.0 s  end: tracking
+    wrong follow: 185.1-191.2 s on crosser_green
+    41.3 s lock 2
+    191.2 s drop 2 not target; lock 6
+run_20261208_232204  on target  192.6 s  wrong   0.0 s  unmatched   0.2 s  end: tracking
+    19.1 s lock 6
+run_20261208_232554  on target  188.9 s  wrong   0.0 s  unmatched   1.1 s  end: tracking
+    16.2 s lock 8
+run_20261208_232936  on target  188.8 s  wrong   0.2 s  unmatched   0.0 s  end: tracking
+    wrong follow: 152.7-152.9 s on crosser_green
+    16.8 s lock 6
+run_20261208_233320  on target  190.6 s  wrong   0.0 s  unmatched   0.4 s  end: tracking
+    15.0 s lock 5
+
+== the same review of the earlier per-frame sets (phase 6 p6_again2, 10 of 10; follow follow_pi5, 5 of 5)
+== /home/user/node_logs/p6_again2
+run_20261208_185010  on target  144.6 s  wrong   0.9 s  unmatched   7.1 s  end: tracking
+    wrong follow: 10.2-10.5 s on crosser_green; 45.4-45.8 s on crosser_green; 134.9-135.2 s on crosser_green
+    0.3 s lock 2
+    10.5 s drop 2 not target
+    11.1 s lock 3
+    45.8 s drop 3 not target
+    46.7 s lock 3
+    65.5 s doubt 3 range jump
+run_20261208_185255  on target  123.8 s  wrong   0.3 s  unmatched  18.8 s  end: tracking
+    wrong follow: 42.0-42.3 s on crosser_green
+    1.9 s lock 2
+    14.5 s drop 2 track lost
+    23.9 s lock 5
+    42.3 s drop 5 not target
+    42.9 s lock 5
+run_20261208_185540  on target  139.5 s  wrong   0.5 s  unmatched   6.9 s  end: tracking
+    wrong follow: 38.3-38.4 s on crosser_green; 45.1-45.2 s on crosser_green; 127.3-127.7 s on crosser_green
+    0.3 s lock 2
+    44.8 s doubt 2 range jump
+    127.7 s drop 2 not target
+    128.4 s lock 8
+run_20261208_185819  on target  121.5 s  wrong   1.0 s  unmatched  12.3 s  end: tracking
+    wrong follow: 41.0-41.3 s on crosser_green; 130.2-130.9 s on crosser_green
+    0.3 s lock 2
+    6.0 s drop 2 track lost
+    24.8 s lock 4
+    41.3 s drop 4 not target
+    42.0 s lock 4
+    61.5 s doubt 4 range jump
+    120.1 s lock 10 (replaces empty 4)
+    121.4 s lock 4 (replaces empty 10)
+    121.4 s lock 10 (replaces empty 4)
+    121.4 s lock 4 (replaces empty 10)
+    121.5 s lock 10 (replaces empty 4)
+    121.5 s lock 4 (replaces empty 10)
+    121.5 s lock 10 (replaces empty 4)
+    121.6 s lock 4 (replaces empty 10)
+    121.6 s lock 10 (replaces empty 4)
+    121.6 s lock 4 (replaces empty 10)
+    121.7 s lock 10 (replaces empty 4)
+    121.7 s lock 4 (replaces empty 10)
+    121.8 s lock 10 (replaces empty 4)
+    130.9 s drop 10 not target
+    131.2 s lock 9
+run_20261208_190105  on target  141.6 s  wrong   0.1 s  unmatched   7.0 s  end: tracking
+    wrong follow: 126.7-126.8 s on crosser_green
+    0.3 s lock 2
+run_20261208_190342  on target  122.8 s  wrong   0.3 s  unmatched  11.0 s  end: tracking
+    wrong follow: 39.1-39.4 s on crosser_green
+    1.6 s lock 2
+    5.7 s drop 2 track lost
+    23.9 s lock 4
+    74.9 s doubt 4 range jump
+run_20261208_190627  on target  142.8 s  wrong   0.1 s  unmatched   6.4 s  end: tracking
+    wrong follow: 8.1-8.1 s on crosser_green; 36.5-36.5 s on crosser_green
+    0.6 s lock 2
+run_20261208_190908  on target  142.7 s  wrong   0.8 s  unmatched   8.2 s  end: tracking
+    wrong follow: 8.9-9.0 s on crosser_green; 72.4-73.0 s on crosser_green
+    1.0 s lock 2
+    9.0 s drop 2 not target
+    9.3 s lock 3
+    73.1 s doubt 3 range jump
+    73.2 s doubt 3 range jump
+    73.3 s doubt 3 range jump
+    73.3 s doubt 3 range jump
+    73.4 s doubt 3 range jump
+run_20261208_191151  on target  142.3 s  wrong   0.8 s  unmatched   6.8 s  end: tracking
+    wrong follow: 6.8-7.1 s on crosser_green; 70.3-70.8 s on crosser_green
+    0.3 s lock 2
+    7.1 s drop 2 not target
+    7.8 s lock 3
+    77.8 s doubt 3 range jump
+run_20261208_191431  on target  142.8 s  wrong   0.4 s  unmatched   8.4 s  end: tracking
+    wrong follow: 70.5-70.8 s on crosser_green
+    0.7 s lock 2
+    7.3 s lock 4 (replaces empty 2)
+    70.8 s drop 4 not target
+    71.5 s lock 4
+== /home/user/node_logs/follow_pi5
+run_20261208_181227  on target  199.2 s  wrong   0.0 s  unmatched   0.4 s  end: tracking
+    38.9 s lock 1
+run_20261208_181640  on target  192.2 s  wrong   0.0 s  unmatched   0.0 s  end: tracking
+    14.0 s lock 8
+run_20261208_182018  on target  191.0 s  wrong   0.7 s  unmatched   3.2 s  end: tracking
+    wrong follow: 49.7-49.9 s on crosser_green; 50.5-51.0 s on crosser_green
+    1.0 s lock 1
+    5.8 s drop 1 track lost
+    15.6 s lock 10
+    51.0 s drop 10 not target
+    51.6 s lock 11
+run_20261208_182356  on target  193.1 s  wrong   0.0 s  unmatched   2.6 s  end: tracking
+    0.9 s lock 1
+    5.3 s drop 1 track lost
+    15.9 s lock 4
+run_20261208_182736  on target  191.6 s  wrong   0.4 s  unmatched   0.2 s  end: tracking
+    wrong follow: 151.7-152.1 s on crosser_green
+    13.8 s lock 5

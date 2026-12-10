@@ -18,6 +18,10 @@ struct ControllerParams {
     double max_backward_m_s = 0.5;
     double filter_tau_s = 0.3;        // first-order low-pass on the outputs; 0 = off
     bool forward_enabled = false;     // yaw-track only until the slow-follow stage
+    // Largest change of the forward command per second, both ways; 0 = no limit. A quad leans to accelerate, and a
+    // forward camera tips with it: a 1.5 m/s step tipped the picture about 150 px between two of the Pi's frames
+    // and the tracker lost the target (slow follow, 2026-12-08).
+    double max_forward_accel_m_s2 = 0.0;
 };
 
 struct Command {
@@ -29,10 +33,15 @@ class Controller {
 public:
     explicit Controller(const ControllerParams& p) : p_(p) {}
 
-    // One control step. dt_s is the time since the previous step.
-    Command update(double error_x, double error_h, double dt_s);
+    // One control step. dt_s is the time since the previous step. With forward_m_s given (slow follow's range
+    // controller, control/follow.hpp), it replaces the box-height law; either way the caps and filter apply.
+    Command update(double error_x, double error_h, double dt_s, const double* forward_m_s = nullptr);
     // Forget the filter state (after a gap, start from zero rather than from an old command).
-    void reset() { filtered_ = Command{}; }
+    void reset()
+    {
+        filtered_ = Command{};
+        ramped_forward_ = 0.0;
+    }
     const Command& last() const { return filtered_; }
 
     // Exposed for the unit tests.
@@ -42,4 +51,5 @@ public:
 private:
     ControllerParams p_;
     Command filtered_{};
+    double ramped_forward_ = 0.0;
 };

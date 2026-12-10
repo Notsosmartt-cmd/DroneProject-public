@@ -1,0 +1,158 @@
+{
+ "batch": "calib",
+ "version": "v3.2_2026-12-08_camera_grid",
+ "purpose": "label-rule calibration of version 3.2; test only, not for training",
+ "generator": "render_queue.py ... pine_ridge:40:501 city_day:40:502 yard:30:503 woodland:30:504 --chunk 20 --workers 2 --gen \"--v32 --weather mix --no-target 0.25\"; prepare_v3.py --calibrate, then prepare_v3.py with the pool's label rule",
+ "scenes": {
+  "city_day": {
+   "stills": 40,
+   "seed": 502,
+   "use": "training",
+   "speed": {
+    "grass": 0.3375592364667958,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "pine_ridge": {
+   "stills": 40,
+   "seed": 501,
+   "use": "training",
+   "speed": {
+    "grass": 0.35076345345774945,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "camera culling margin 0.1, kept within 4.0 m: grass scatter, grass scatter.001"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "woodland": {
+   "stills": 30,
+   "seed": 504,
+   "use": "training",
+   "speed": {
+    "grass": 0.3920228346309146,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "yard": {
+   "stills": 30,
+   "seed": 503,
+   "use": "training",
+   "speed": {
+    "grass": 0.4021160655410801,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "child particles rendered x 0.4021160655410801 (Simplify)",
+     "camera culling margin 0.1, kept within 4.0 m: grass_system_lowpoly"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  }
+ },
+ "stills": 140,
+ "stills by split": {
+  "train": 126,
+  "val": 14
+ },
+ "stills by weather": {
+  "fog": 10,
+  "haze": 22,
+  "clear": 55,
+  "high_sun": 14,
+  "rain": 13,
+  "dawn_dusk": 14,
+  "snow": 12
+ },
+ "people by role": {
+  "target": 94,
+  "navy_long": 62,
+  "blue_short": 29,
+  "color": 130,
+  "blue_long_exact": 75,
+  "blue_long": 44,
+  "print_long": 28
+ },
+ "grid cells used": 96,
+ "stills per cell (min, max)": [
+  1,
+  3
+ ],
+ "seconds per still (mean, from the records)": 13.1,
+ "history": [
+  "2026-12-08 22:27-22:47: rendered with two Blender processes. Two processes in one scene folder clashed over one exposure meter file (one run stopped; env_render.py now keeps one meter file per process; the queue re-ran the stopped stills). Ten Pine Ridge and six woodland stills found no camera place in any of six grid cells and were re-rendered with the fallback to version 3.1's camera draw (recorded with no cell)."
+ ],
+ "people": 451,
+ "crops by split and label": {
+  "train": {
+   "missed by the detector": 80,
+   "target": 45,
+   "not_target": 178,
+   "cant_tell": 58,
+   "print band (kept out of training)": 31,
+   "two people in the crop": 12
+  },
+  "val": {
+   "cant_tell": 5,
+   "not_target": 19,
+   "missed by the detector": 16,
+   "print band (kept out of training)": 2,
+   "target": 4,
+   "two people in the crop": 1
+  },
+  "test": {}
+ },
+ "checked": "2026-12-08 22:50: target and look-alike crops looked at by eye by label and facing (a sheet of 48): look-alike backs are can't tell like the target's plain back, look-alike fronts and sides not target, target fronts and sides target; no target crop is labelled target below the margin. The 40 crops nearest the print threshold (calib_near_threshold_*.jpg) were looked at to set the margin. 96 of 451 people were missed by the stock detector at 1280 px (21%; version 3.1 batch a: 11%), mostly the far and low cells."
+}

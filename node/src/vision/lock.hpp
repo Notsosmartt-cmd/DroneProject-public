@@ -1,6 +1,7 @@
 // Lock and remember (SIM_PLAN phase 6 step 6, decided 2026-12-04). The tracker keeps *who*; a per-track evidence
 // score keeps *how sure*:
-//   E = E * d + (1 - p_cant) * clip(ln(p_target / p_not), -clip, +clip),   d = 0.5^(dt / half_life)
+//   E = E * d + w * (1 - p_cant) * clip(ln(p_target / p_not), -clip_neg, +clip),   d = 0.5^(dt / half_life)
+// w is a per-frame weight (default) or, with per_second, the seconds since the track's last answer x rate_hz.
 // "Can't tell" frames leave E almost unchanged; the clip stops one frame from deciding alone; E is kept within
 // +-cap so the same few clear frames decide at any frame rate.
 //   Lock on:   not locked, a track's E reaches lock_on and no other track is above rival_max.
@@ -29,6 +30,15 @@ struct LockParams {
     double max_weight = 2.0;
     double cap = 8.0;  // E stays within +-cap: at 30 frames a second it would otherwise grow to hundreds (found in
                        // simulation 2026-12-05) and a lock that picked up the wrong person would take seconds to drop
+    // Per-second evidence (config evidence_mode = per_second; proposed 2026-12-08, not the default): a frame's evidence
+    // is weighted by the seconds since the track's last answer times rate_hz, so the score moves at the same speed in
+    // seconds at any frame rate, and a frame's log-odds is clipped to +clip / -clip_neg. Chosen by replaying 26 saved
+    // video-test runs (tools/audit/lock_search.py): rate 4, cap 20, clip +3 / -1.5, drop at -6 held the lock through
+    // every back view of 15 v3.1 model runs with no wrong lock, where the per-frame rule failed all 15. Cost: a lock
+    // needs about 4.3 s of steady clear "not target" to drop (per-frame: about 0.1-0.4 s).
+    bool per_second = false;
+    double rate_hz = 4.0;
+    double clip_neg = 3.0;  // used in both modes; the per-frame default keeps it equal to clip
 };
 
 class LockManager {
@@ -51,9 +61,20 @@ public:
     // The latest lock event ("lock 3", "drop 3 not target", "drop 3 track lost"), cleared by take_event().
     std::string take_event();
     int locks() const { return locks_; }
+    // Something outside the identity check says this track is probably no longer the target (slow follow: its range
+    // jumped further than a walking person can move, as when the track slid onto someone passing behind): its evidence
+    // falls to 0 at most, so the next clear "not target" answers drop it. The lock itself stays until then.
+    void doubt(int track_id);
+    // The locked track's box overlapped another person's and has now come apart (config crossing_doubt, proposed
+    // 2026-12-08, off by default): the tracker may have swapped the two, so neither keeps its earned score. The locked
+    // track falls to the doubt level at most (as doubt()), the other rises to it at least, so a few clear answers
+    // decide again which one is the target. Found in Gazebo: with per-second evidence at its cap a swap at a crossing
+    // took 5-6 s of "not target" answers to drop (audit finding 52).
+    void crossing(int locked_track, int other_track);
 
     // Exposed for the unit tests.
     static double frame_evidence(const IdScores& s, double clip);
+    static double frame_evidence(const IdScores& s, double clip, double clip_neg);
 
 private:
     struct Entry {

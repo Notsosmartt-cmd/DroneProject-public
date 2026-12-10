@@ -1,0 +1,116 @@
+check:    v32_nearcopy
+command:  python -I tools/audit/evidence3_checks.py nearcopy <batch a> <out> (version 3.2, and version 3.1 again for comparison)
+started:  2026-12-09T02:25-05:00
+finished: 2026-12-09T07:49:25-05:00
+commit:   2354f94 2026-12-08T16:43:58-05:00 (working tree)
+----------------------------------------------------------------------------------------------------
+First run with the hash as it was: version 3.2 test 4.18% of crops with a training twin against 2.27% among training crops (fail). By eye the 24 pairs looked at were different people in different places: thin far crops in a wide grey-padded square, where the always-equal padding bits made the hash distance small.
+Fix: the distance now leaves out comparisons that fall wholly in padding in both crops (scaled to 256 bits). On altered copies of 60 crops (JPEG 70; 1 px crop and JPEG) 97% and 67% stay within 10 bits.
+
+== v3.2_2026-12-08_camera_grid
+{
+ "train": {
+  "crops": 2600,
+  "with a training twin (other stills, at most 10 of 256 bits)": 10,
+  "share": 0.0038,
+  "nearest distance median": 53.0,
+  "twins by scene (twins / crops)": {
+   "city_day": "2 / 655",
+   "grass_trees": "3 / 319",
+   "grassland": "3 / 350",
+   "pine_ridge": "0 / 704",
+   "woodland": "1 / 176",
+   "yard": "1 / 396"
+  },
+  "twins by label": {
+   "not_target": 3,
+   "target": 3,
+   "cant_tell": 4
+  }
+ },
+ "val": {
+  "crops": 270,
+  "with a training twin (other stills, at most 10 of 256 bits)": 3,
+  "share": 0.0111,
+  "nearest distance median": 53.5,
+  "twins by scene (twins / crops)": {
+   "city_day": "0 / 66",
+   "grass_trees": "0 / 37",
+   "grassland": "3 / 37",
+   "pine_ridge": "0 / 88",
+   "woodland": "0 / 16",
+   "yard": "0 / 26"
+  },
+  "twins by label": {
+   "cant_tell": 2,
+   "not_target": 1
+  }
+ },
+ "test": {
+  "crops": 1315,
+  "with a training twin (other stills, at most 10 of 256 bits)": 8,
+  "share": 0.0061,
+  "nearest distance median": 50.0,
+  "twins by scene (twins / crops)": {
+   "desert_highway": "4 / 329",
+   "summer_garden": "1 / 346",
+   "winter_forest": "2 / 335",
+   "yard_test": "1 / 305"
+  },
+  "twins by label": {
+   "cant_tell": 4,
+   "not_target": 3,
+   "target": 1
+  }
+ },
+ "spec point 5": "fail: test 0.0061 against train 0.0038"
+}
+== v3.1_2026-12-04_fixed_weather
+{
+ "train": {
+  "crops": 2869,
+  "with a training twin (other stills, at most 10 of 256 bits)": 2,
+  "share": 0.0007,
+  "nearest distance median": 55.0,
+  "twins by scene (twins / crops)": {
+   "city_day": "1 / 1126",
+   "grass_trees": "0 / 482",
+   "grassland": "1 / 269",
+   "pine_ridge": "0 / 992"
+  },
+  "twins by label": {
+   "cant_tell": 2
+  }
+ },
+ "val": {
+  "crops": 321,
+  "with a training twin (other stills, at most 10 of 256 bits)": 1,
+  "share": 0.0031,
+  "nearest distance median": 55.0,
+  "twins by scene (twins / crops)": {
+   "city_day": "1 / 110",
+   "grass_trees": "0 / 55",
+   "grassland": "0 / 40",
+   "pine_ridge": "0 / 116"
+  },
+  "twins by label": {
+   "cant_tell": 1
+  }
+ },
+ "test": {
+  "crops": 827,
+  "with a training twin (other stills, at most 10 of 256 bits)": 1,
+  "share": 0.0012,
+  "nearest distance median": 54.0,
+  "twins by scene (twins / crops)": {
+   "desert_highway": "1 / 389",
+   "summer_garden": "0 / 204",
+   "winter_forest": "0 / 234"
+  },
+  "twins by label": {
+   "cant_tell": 1
+  }
+ },
+ "spec point 5": "fail: test 0.0012 against train 0.0007"
+}
+By eye: the 7 version 3.2 test crops with a twin are all different people from their twins (one test-yard crop against a Grass and trees crop on the same lawn). At 7 of 1,315 and 5 of 1,315 the share comparison is noise; no copy found.

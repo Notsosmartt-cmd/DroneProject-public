@@ -1,0 +1,7 @@
+1210_0152/015301 100 s | frames a second 30.0 | detector 29 ms, identity 0.1 ms | frame to command 45 ms median, 63 ms 95% | drone speed 0.99 median, 2.02 95%, 2.55 max m/s | turn rate 16 95%, 24 max deg/s
+      a stop of the person at 2.4 m: forward command at zero after 0.60 s, drone still after 0.95 s, nearest 1.11 m
+      a stop of the person at 2.3 m: forward command at zero after 0.45 s, drone still after 0.80 s, nearest 1.27 m
+      a stop of the person at 2.2 m: forward command at zero after 0.45 s, drone still after 0.85 s, nearest 1.16 m
+1210_0152/015504 43 s | frames a second 29.9 | detector 29 ms, identity 0.0 ms | frame to command 50 ms median, 64 ms 95% | drone speed 1.09 median, 2.27 95%, 2.51 max m/s | turn rate 4 95%, 8 max deg/s
+      a stop of the person at 3.9 m: forward command at zero after 1.10 s, drone still after 1.45 s, nearest 1.09 m
+      a stop of the person at 2.1 m: forward command at zero after 0.40 s, drone still after nan s, nearest 1.19 m

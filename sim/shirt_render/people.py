@@ -17,12 +17,17 @@ OUT = Path(__file__).resolve().parent / "out"
 # which shirt textures the target wears: the ones built from the owner's photos (make_textures_real.py) when present
 TEXTURES = Path(os.environ.get("SHIRT_TEXTURES", OUT / "real" if (OUT / "real" / "torso_front.png").exists() else OUT))
 BLANK = TEXTURES / "blank" if (TEXTURES / "blank").is_dir() else OUT / "blank"
+OTHER_PRINT = TEXTURES / "other_print"                    # make_other_print.py (version 3.2 look-alike)
 # Shirt cut. Fitted 2026-12-03 to the flat-lay photos with shirt_profile.py + shirt_outline.py (flat-outline overlap,
 # torso 0.909 -> 0.939, sleeves 0.744 -> 0.880); before that: 0.215 / 0.150 hem, 0.91 sleeve end, 0.020 taper from 0.35,
 # chest 1.0 from 0.17 to 0.34.
 HEM_SHARE, HEM_A, HEM_B = 0.47, 0.1849, 0.129          # hem height (share of body height); hem ellipse half-axes, m
 SLEEVE_END = 1.13                                         # sleeve cut, as a share of the way from elbow to wrist
 SLEEVE_R, SLEEVE_TAPER = 0.076, 0.040                     # sleeve radius at the shoulder (m) and how much it narrows
+SLEEVE_GROW_FROM, SLEEVE_GROW_TO = 0.0, 0.12             # the sleeve widens to its full size between these shares of the arm
+SLEEVE_CUFF_IN = 0.0                                     # how much the sleeve narrows at the cuff (m)
+SLEEVE_SEAM_T = 0.15                                      # must match make_textures_real.py (SEAM_T)
+SLEEVE_UV = "aligned"                                     # "aligned": texture rows seam (shoulder joint) to cuff (sleeve end); "arm": version 3.2 (15% down the arm to the wrist)
 SLEEVE_TAPER_FROM = 0.1                                   # where along the arm (0 shoulder, 1 wrist) the narrowing starts
 CHEST_SCALE = 1.2                                         # chest girth the shirt grows to, relative to the hem ellipse
 CHEST_FROM, CHEST_TO = 0.10, 0.24                         # the body of the shirt widens from this depth below the neck to this (m)
@@ -31,6 +36,7 @@ if (TEXTURES / "base.json").exists():                     # textures from make_t
     _base = json.loads((TEXTURES / "base.json").read_text())
     SHIRT_BASE, RIB_BLUE = tuple(_base["shirt_base"]), tuple(_base["rib"])
 FLAT_HALF, TEX_LENGTH = 0.31, 0.85          # must match make_textures.py
+HEAD_LEVEL = True        # version 3.4 on; env_render.py sets False for earlier versions (their heads tip back about 20 degrees)
 ARM = ("upperarm", "lowerarm", "wrist")
 TORSO = ("spine", "clavicle", "shoulder", "breast", "root", "pelvis", "upperleg", "neck")
 
@@ -77,9 +83,9 @@ class Person:
         self.role = "target" if spec["top"] == "target" else "color"
         scene = bpy.context.scene
         body = HumanService.create_human(macro_detail_dict={
-            "gender": spec["gender"], "age": 0.45, "muscle": 0.5, "weight": spec.get("weight", 0.5),
-            "proportions": 0.5, "height": 0.55, "cupsize": 0.35, "firmness": 0.5,
-            "race": {"asian": 0.33, "caucasian": 0.34, "african": 0.33}})
+            "gender": spec["gender"], "age": spec.get("age", 0.45), "muscle": spec.get("muscle", 0.5),
+            "weight": spec.get("weight", 0.5), "proportions": spec.get("proportions", 0.5), "height": 0.55, "cupsize": 0.35,
+            "firmness": 0.5, "race": spec.get("race", {"asian": 0.33, "caucasian": 0.34, "african": 0.33})})
         rig = HumanService.add_builtin_rig(body, "default")
         # optional MPFB hair and trousers (.mhclo from the asset packs), fitted to this body and skinned to the rig
         extras = []
@@ -286,11 +292,11 @@ class Person:
             else:
                 t, centre, _ = along_arm(v.co, "L" if number == 1 else "R")
                 radial = v.co - centre
-                want = (SLEEVE_R - SLEEVE_TAPER * ramp(t, SLEEVE_TAPER_FROM, 0.8)) - 0.016 * ramp(t, 0.84, 0.95)
+                want = (SLEEVE_R - SLEEVE_TAPER * ramp(t, SLEEVE_TAPER_FROM, 0.8)) - SLEEVE_CUFF_IN * ramp(t, 0.84, 0.95)
                 if short:
                     want = 0.066
                 if radial.length and radial.length < want:
-                    v.co = centre + radial * (1 + (want / radial.length - 1) * ramp(t, 0.08, 0.28))
+                    v.co = centre + radial * (1 + (want / radial.length - 1) * ramp(t, SLEEVE_GROW_FROM, SLEEVE_GROW_TO))
 
         ring = [e for e in bm.edges if e.is_boundary and e.link_faces[0][arm_layer] == 0
                 and all(abs(v.co.z - split_z) < 0.03 for v in e.verts)]
@@ -363,6 +369,8 @@ class Person:
             else:
                 s = "L" if number == 1 else "R"
                 f.material_index = 2 if s == "L" else 3
+                upper, lower = (elbows[s] - arms[s][0]).length, (arms[s][1] - elbows[s]).length
+                t_end = (upper + SLEEVE_END * lower) / (upper + lower)          # the sleeve's end as a share of the arm
                 turn = 1 if s == "L" else -1
                 us = []
                 for loop in f.loops:
@@ -374,7 +382,8 @@ class Person:
                         outward.negate()
                     radial = loop.vert.co - centre
                     phi = math.atan2(radial.dot(outward), radial.dot(ahead))
-                    us.append([0.5 + turn * phi / (2 * math.pi), min(max(1 - t, 0.002), 0.998)])
+                    row = SLEEVE_SEAM_T + (1 - SLEEVE_SEAM_T) * t / t_end if (SLEEVE_UV == "aligned" and not short) else t
+                    us.append([0.5 + turn * phi / (2 * math.pi), min(max(1 - row, 0.002), 0.998)])
                 if max(u for u, _ in us) - min(u for u, _ in us) > 0.5:
                     for item in us:
                         if item[0] < 0.5:
@@ -533,7 +542,8 @@ class Person:
         links.new(colour.outputs[0], b)
         links.new(final, bsdf.inputs["Base Color"])
         self.controls.append({"print": show_print, "tint": tint, "shade": shade,
-                              "grain": grain.inputs["Scale"], "colour": colour.inputs[1]})
+                              "grain": grain.inputs["Scale"], "colour": colour.inputs[1],
+                              "printed": printed, "own_print": printed.image, "slot": slot})
         return mat
 
     def restyle(self, role=None, shirt=(1.0, 1.0, 0.5), top=None, grain=1.0, **colours):
@@ -547,9 +557,15 @@ class Person:
         if role is None:
             return
         self.role = role
-        same_cloth = role in ("target", "blue_long_exact")
+        same_cloth = role in ("target", "blue_long_exact", "print_long")
         for c in self.controls:
-            c["print"].default_value = 1.0 if role == "target" else 0.0
+            # print_long (version 3.2): the same cloth with another white print (make_other_print.py)
+            other = OTHER_PRINT / f"{c['slot']}.png"
+            if role == "print_long" and other.exists():
+                c["printed"].image = bpy.data.images.load(str(other), check_existing=True)
+            elif c["printed"].image != c["own_print"]:
+                c["printed"].image = c["own_print"]
+            c["print"].default_value = 1.0 if role in ("target", "print_long") else 0.0
             c["tint"].default_value = 0.0 if same_cloth else 1.0
             if same_cloth:
                 node = c["shade"]
@@ -638,6 +654,14 @@ class Person:
             if turn is not None:
                 h = m0.translation.copy()
                 m = Matrix.Translation(h) @ turn.to_4x4() @ Matrix.Translation(-h) @ m0
+            if name == "head" and HEAD_LEVEL:
+                # The clips give the neck's line but not the head's attitude. The neck bones are swung onto that line, which
+                # is 10-20 degrees more upright than this skeleton's rest neck; left to follow them, the head tipped back by
+                # that much (audit finding 66: 18-25 degrees in every posed person, versions 3 to 3.3). The head instead keeps
+                # its rest attitude relative to the chest, so it turns and leans with the torso and looks ahead.
+                anchor = bones["neck01"].parent.name
+                keep = (posed[anchor] @ rest[anchor].inverted() @ rest[name]).to_3x3()
+                m = Matrix.Translation(m0.translation) @ keep.to_4x4()
             posed[name] = m
             pb = pose[name]
             pb.rotation_mode = "QUATERNION"

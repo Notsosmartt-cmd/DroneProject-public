@@ -14,6 +14,22 @@
   one clip at once (each a frame range; video_queue.py).
 video_finish.py joins the parts into truth.json, encodes clip.mp4 and draws a labelled check sheet.
 
+Flight playback (docs/SIM_PLAN.md phase 10 step 8, phase 10A step 7): --flight FLIGHT.json in place of the scenario
+plays back a Gazebo flight logged by tools/flight_log.py in the scene the Gazebo copy was made from:
+
+    blender --background --disable-autoexec ../environments/grass_trees/scene.blend --python env_video.py -- \
+        --flight ../flights/<name>/flight.json --set ../flights/<name>/render (--plan | --frames START COUNT)
+
+The camera stands where the logged drone's camera was (Gazebo position + the layout's frame offset; aim along the
+drone's view, roll not kept), with the drone camera's lens and picture size (1.74 rad across, 1280 x 960, as Gazebo's
+x500_mono_cam). Each walking figure becomes a person on its logged path (the target figure wears the shirt: role
+"target"; the others plain tops), playing mocap clips. No place search: the scene frame is the layout's. --plan also
+checks the camera path against the Blender scene (people hidden): every frame, the distance to the nearest geometry in
+26 directions up to 2 m, and whether the camera is inside a closed shape (back faces hit in most directions); the result
+goes into plan.json ("camera_check") and the plan fails if the camera is ever inside geometry. Truth per frame also
+carries the frame's simulation time and the logged drone pose. Write render output outside synthetic_data (e.g.
+sim/flights/, git-ignored).
+
 Same people, cloth, roles, sky pools, weather and identification pass as the stills (env_render.py with the 3.1 options),
 with these differences: placement is scripted (video_motion.plan_clip), not searched per still; skies come from the
 held-out pools in every scene (a test set); exposure is metered every 2 s at the plan step and followed with a 1 s lag,
@@ -46,23 +62,35 @@ from env_compose import COMPOSE  # noqa: E402
 from env_scenes import SCENES  # noqa: E402
 from people import TEXTURES, Person  # noqa: E402
 from sky_common import Sky, kind_of, pool  # noqa: E402
-from video_motion import CHEST_M, Clips, plan_clip  # noqa: E402
+from video_motion import CHEST_M, Clips, flight_scenario, plan_clip, plan_flight  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 ap = argparse.ArgumentParser()
-ap.add_argument("scenario")
+ap.add_argument("scenario", nargs="?", help="scenario JSON (not with --flight)")
+ap.add_argument("--flight", help="a flight log from tools/flight_log.py to play back instead of a scenario")
+ap.add_argument("--no-persistent", action="store_true", help="render without Cycles persistent data (as env_render.py; flight mode always does)")
 ap.add_argument("--set", required=True, help="video test set folder, e.g. synthetic_data/videotest_v1_2026-12-05_first_set")
 ap.add_argument("--plan", action="store_true")
 ap.add_argument("--frames", nargs=2, type=int, metavar=("START", "COUNT"))
+ap.add_argument("--frame-list", help="flight only: comma-separated frames to render instead of --frames (render setting tests)")
 ap.add_argument("--samples", type=int, default=32)
+ap.add_argument("--scale", type=float, default=1.0, help="flight only: picture size as a share of 1280 x 960 (0.5 = 640 x 480)")
+ap.add_argument("--grass", type=float, default=100.0, help="flight only: grass blades kept, percent of the scene's particle count")
 ap.add_argument("--shutter", type=float, default=0.15, help="shutter open time as a fraction of a frame (0 = no motion blur)")
 ap.add_argument("--seconds", type=float, help="shorten the clip (tests of the renderer only)")
 ap.add_argument("--rule", default=str(HERE / "synthetic_data" / "v3.1_2026-12-04_fixed_weather" / "pool.json"))
 args = ap.parse_args(argv)
+if args.frame_list:                     # flight only: render chosen frames (tests of the render settings)
+    if not args.flight:
+        raise SystemExit("--frame-list is for --flight only")
+    args.frames = [min(int(v) for v in args.frame_list.split(",")), 1]
 if not (args.plan or args.frames):
     raise SystemExit("give --plan or --frames START COUNT")
 
-scenario = json.loads(Path(args.scenario).read_text())
+FLIGHT = json.loads(Path(args.flight).read_text()) if args.flight else None
+if FLIGHT is None and not args.scenario:
+    raise SystemExit("give a scenario JSON or --flight FLIGHT.json")
+scenario = flight_scenario(FLIGHT) if FLIGHT else json.loads(Path(args.scenario).read_text())
 if args.seconds:
     scenario["seconds"] = args.seconds
 NAME = Path(bpy.data.filepath).parent.name
@@ -72,8 +100,11 @@ CFG = SCENES[NAME]
 SET = (HERE / args.set).resolve() if not Path(args.set).is_absolute() else Path(args.set)
 CLIP = SET / "clips" / scenario["name"]
 CLIP.mkdir(parents=True, exist_ok=True)
-W, H = 1536, 864
-FPS = scenario["fps"]
+if not FLIGHT and (args.scale != 1.0 or args.grass != 100.0):
+    raise SystemExit("--scale and --grass are for --flight only (the video test set renders as it always has)")
+W, H = (round(1280 * args.scale), round(960 * args.scale)) if FLIGHT else (1536, 864)    # flight: the Gazebo drone camera's picture
+FOV_DEG = math.degrees(1.74) if FLIGHT else 66.0                  # flight: x500_mono_cam, 1.74 rad across
+FPS = int(round(scenario["fps"]))    # flight logs store it as a float (15.0)
 N = int(round(scenario["seconds"] * FPS))
 SEED = scenario["seed"]
 TOP = CFG["z"][1] + 60
@@ -87,6 +118,25 @@ F0 = scene.frame_current
 scene.frame_set(F0)
 if CFG.get("compose"):
     COMPOSE[CFG["compose"]]()
+GRASS = []
+if FLIGHT and args.grass != 100.0:
+    # cheaper flight playback (2026-12-09): fewer grass blades. Every particle system on the ground objects gets its
+    # particle count scaled; the blades are drawn afresh, so their places change. Recorded in flight_render.json.
+    seen_settings = set()
+    for obj in bpy.data.objects:
+        if obj.name not in CFG["ground"]:
+            continue
+        for mod in obj.modifiers:
+            if mod.type == "PARTICLE_SYSTEM" and mod.particle_system.settings.name not in seen_settings:
+                ps = mod.particle_system.settings
+                seen_settings.add(ps.name)
+                before = ps.count
+                ps.count = max(1, round(before * args.grass / 100.0))
+                GRASS.append({"object": obj.name, "settings": ps.name, "count_before": before, "count_after": ps.count,
+                              "children": ps.child_type, "rendered_child_count": getattr(ps, "rendered_child_count", None)})
+    if not GRASS:
+        raise SystemExit(f"--grass: no particle system found on {CFG['ground']}")
+    print("GRASS", json.dumps(GRASS), flush=True)
 if CFG["match"]:
     match_render()
 
@@ -138,7 +188,7 @@ for k, spec in enumerate(scenario["people"]):
     spec["leg_m"] = (rest["upperleg01.L"].head_local - rest["foot.L"].head_local).length * person.rig.matrix_world.to_scale()[0]
 
 clips = Clips(HERE / "out" / "motion_clips.json")
-tracks, campath = plan_clip(scenario, clips)
+tracks, campath = plan_flight(FLIGHT, scenario, clips) if FLIGHT else plan_clip(scenario, clips)
 WATCH = scenario["camera"].get("watch", next((p["id"] for p in scenario["people"] if p["role"] == "target"), scenario["people"][0]["id"]))
 EYE, LOOK = np.array(campath.eye), np.array(campath.look)
 
@@ -287,6 +337,51 @@ def _find_place():
     return None
 
 
+def flight_place():
+    """Flight playback: the scene frame is the layout's (Blender = Gazebo + offset, no turn), so there is no search. Checks
+    the camera path against the scene with the people hidden; returns (place, 0, share of frames with the watched
+    person's chest in clear sight) like find_place, and keeps the path check in CAMERA_CHECK."""
+    global CAMERA_CHECK
+    ox, oy, oz = FLIGHT["offset_to_blender"]
+    place = Place((ox, oy), 0.0, oz)
+    dirs = [Vector((a, b, c)).normalized() for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1) if a or b or c]
+    for person in people.values():
+        person.show(False)
+    try:
+        nearest, inside, close, seen = [], [], 0, 0
+        for f in range(N):
+            ex, ey = place.xy(EYE[f])
+            eye = Vector((ex, ey, place.z0 + EYE[f][2]))
+            near = 2.0
+            for d in dirs:
+                hit = cast(eye, d, 2.0)
+                if hit is not None:
+                    near = min(near, (hit[0] - eye).length)
+            nearest.append(round(near, 3))
+            close += near < 0.3
+            back = 0
+            for d in (Vector((1, 0, 0)), Vector((-1, 0, 0)), Vector((0, 1, 0)), Vector((0, -1, 0)), Vector((0, 0, 1)), Vector((0, 0, -1))):
+                hit = cast(eye, d, 200.0)
+                back += hit is not None and hit[1].dot(d) > 0     # a back face first: the ray started inside a closed shape
+            if back >= 4:
+                inside.append(f)
+            wx, wy = place.xy(tracks[WATCH].frames[f]["xy"])
+            seen += clear_line(eye, (wx, wy, person_z(WATCH, f, place) + CHEST_M))
+    finally:
+        for person in people.values():
+            person.show(True)
+    CAMERA_CHECK = {"frames": N, "nearest_geometry_m_min": min(nearest), "nearest_geometry_m_median": sorted(nearest)[N // 2],
+                    "frames_within_0.3_m": close, "frames_inside_geometry": len(inside), "inside_frames": inside[:50],
+                    "watched_chest_in_sight": round(seen / N, 3)}
+    print("CAMERA CHECK", json.dumps(CAMERA_CHECK), flush=True)
+    if inside:
+        raise SystemExit(f"the logged camera path is inside Blender geometry in {len(inside)} frames (first {inside[0]})")
+    return place, 0, seen / N
+
+
+CAMERA_CHECK = None
+
+
 # ---------- per-frame posing ----------
 ground_cache = {}
 
@@ -316,7 +411,8 @@ def camera_at(f, place):
     f = min(max(f, 0), N - 1)
     ex, ey = place.xy(EYE[f])
     lx, ly = place.xy(LOOK[f])
-    return Vector((ex, ey, place.z0 + EYE[f][2])), Vector((lx, ly, person_z(WATCH, f, place) + LOOK[f][2]))
+    base = place.z0 if FLIGHT else person_z(WATCH, f, place)    # flight: the aim point is a logged position too
+    return Vector((ex, ey, place.z0 + EYE[f][2])), Vector((lx, ly, base + LOOK[f][2]))
 
 
 def camera_matrix(eye, look):
@@ -397,8 +493,10 @@ def add_props(place):
 # ---------- renderer, sky, weather ----------
 sky = Sky(scene)
 setup_cycles(args.samples, W, H)
+if FLIGHT or args.no_persistent:    # flight renders crashed in Cycles' object sync every 11-12 frames with it on
+    scene.render.use_persistent_data = False
 scene.view_settings.view_transform, scene.view_settings.look = "AgX", "None"
-cam = new_camera("video_cam")
+cam = new_camera("video_cam", FOV_DEG)
 scene.camera = cam
 from weather import OVERCAST_ONLY, Weather  # noqa: E402
 
@@ -430,7 +528,7 @@ def write_json(path, data):
 
 if args.plan:
     t = time.time()
-    found = find_place()
+    found = flight_place() if FLIGHT else find_place()
     if found is None:
         raise SystemExit(f"NO PLACE for {scenario['name']} in {NAME}")
     place, attempts, seen = found
@@ -461,8 +559,12 @@ if args.plan:
             "sky": plan_sky["sky"], "light": kind_of(plan_sky["sky"]), "sun_azimuth": plan_sky["sun_azimuth"], "weather": wmeta,
             "exposure_keys": keys, "ground_z": ground_table, "people": looks, "codes": code_of, "watch": WATCH,
             "camera": {"max_speed": round(campath.max_speed, 2), "acc_99th": round(campath.max_acc, 2)},
-            "render": {"width": W, "height": H, "samples": args.samples, "shutter": args.shutter, "view_transform": "AgX", "fov_deg": 66},
+            "render": {"width": W, "height": H, "samples": args.samples, "shutter": args.shutter, "view_transform": "AgX", "fov_deg": round(FOV_DEG, 2)},
             "label_rule": RULE, "label_rule_from": str(Path(args.rule).relative_to(HERE)) if Path(args.rule).is_relative_to(HERE) else args.rule}
+    if FLIGHT:
+        plan["flight"] = {"log": str(Path(args.flight).resolve()), "world": FLIGHT["world"], "offset_to_blender": FLIGHT["offset_to_blender"],
+                          "sim_s": [FLIGHT["frames"][0]["sim_s"], FLIGHT["frames"][-1]["sim_s"]]}
+        plan["camera_check"] = CAMERA_CHECK
     write_json(plan_file, plan)
     (CLIP / "scenario.json").write_text(json.dumps(scenario, indent=1))
     print("PLAN", scenario["name"], NAME, "attempts", attempts, "in sight", round(seen, 2), "sky", plan_sky["sky"],
@@ -476,6 +578,17 @@ if plan["frames"] != N or plan["seed"] != SEED or plan["people"] != json.loads(j
 place = Place(plan["place"]["origin"], math.radians(plan["place"]["theta_deg"]), plan["place"]["z0"])
 for pid, zs in plan.get("ground_z", {}).items():     # plans from 2026-12-05 13:20 on: no ray casts while rendering
     ground_cache.update({(pid, f): z for f, z in enumerate(zs)})
+if FLIGHT:
+    # the cheaper-render options of this folder: written by the first frames run, and every later run must match
+    options = {"width": W, "height": H, "scale": args.scale, "samples": args.samples, "grass_percent": args.grass, "grass": GRASS,
+               "shutter": args.shutter, "persistent_data": False}
+    opt_file = CLIP / "flight_render.json"
+    if opt_file.exists():
+        old = json.loads(opt_file.read_text())
+        if {k: old.get(k) for k in options} != json.loads(json.dumps(options)):
+            raise SystemExit(f"this folder was rendered with {old}; these options differ: {options}")
+    else:
+        write_json(opt_file, options)
 wmeta = setup_light(plan)
 if wmeta.get("beta_per_m") != plan["weather"].get("beta_per_m"):
     raise SystemExit("weather differs from the plan")
@@ -497,7 +610,7 @@ def heading_to_camera(person_heading, xy, eye):
     return round(((person_heading - toward + 180) % 360) - 180, 1)
 
 
-for f in range(first, last):
+for f in (sorted({int(v) for v in args.frame_list.split(",")}) if args.frame_list else range(first, last)):
     frame_png, id_png = CLIP / "frames" / f"frame_{f:05d}.png", CLIP / "id" / f"id_{f:05d}.png"
     if f in records and frame_png.exists() and id_png.exists():
         continue
@@ -564,6 +677,8 @@ for f in range(first, last):
         rows.append(row)
     records[f] = {"frame": f, "camera": [round(v, 3) for v in eye], "look": [round(v, 3) for v in look],
                   "exposure_stops": scene.view_settings.exposure, "render_seconds": render_s, "id_seconds": id_s, "people": rows}
+    if FLIGHT:                                 # the frame's simulation time and the logged drone pose (Gazebo frame)
+        records[f]["flight"] = {"sim_s": FLIGHT["frames"][f]["sim_s"], "drone_gazebo": FLIGHT["frames"][f]["drone"]}
     write_json(part, {"first": first, "count": count, "pid": os.getpid(), "frames": [records[k] for k in sorted(records)]})
     print("FRAME", scenario["name"], f, render_s, id_s, " ".join(f"{r['id']}:{r['label']}" for r in rows), flush=True)
 print("DONE", scenario["name"], first, last, round(time.time() - start_time, 1), "s", flush=True)

@@ -1,0 +1,58 @@
+{
+ "version": "v3.4_2026-12-09_level_head_back_rule",
+ "created": "2026-12-09",
+ "replaces": "nothing: version 3.3 stays as rendered (a calibration batch, a pilot and a stopped batch a)",
+ "scheme": "evidence3",
+ "generator": {
+  "command": "env_render.py --v34 (all of --v33 plus the level head)",
+  "changed_from_v3.3": [
+   "the head keeps its rest attitude relative to the chest under motion-capture poses (people.HEAD_LEVEL): about +5 to +9 degrees instead of +18 to +25 tipped back",
+   "label rule: back views need 80 px of readable print (back_min_print_128) to be target or not target",
+   "the queue's AMD process renders with HIP-RT and starts only when no Gazebo is running (render_queue.py)"
+  ],
+  "unchanged_from_v3.3": "everything else: body states, worn things, body shapes, the sleeve lettering, places, camera model, viewpoint grid"
+ },
+ "scenes": {
+  "train_and_val": [
+   "pine_ridge",
+   "grassland",
+   "city_day",
+   "grass_trees",
+   "yard",
+   "woodland",
+   "street"
+  ],
+  "test_only": [
+   "summer_garden",
+   "winter_forest",
+   "desert_highway",
+   "yard_test",
+   "street_test",
+   "woodland_test"
+  ]
+ },
+ "skies": "training and held-out skies of sky_common.LIGHT, plus sky_common.WEATHER_SKIES for weather, as version 3.1",
+ "label_rule": {
+  "min_area_128": 300,
+  "min_print_128": 30,
+  "margin_128": [
+   24,
+   36
+  ],
+  "effective_print": true,
+  "blur_scale_px": 8,
+  "max_overlap": 0.2,
+  "wouldbe_roles": [
+   "blue_long_exact",
+   "blue_long",
+   "navy_long",
+   "blue_short",
+   "print_long"
+  ],
+  "min_area_colour_128": 120,
+  "meaning": "Counts are visible pixels inside the detector box, scaled to the 128 px classifier crop. Readable print = print_128 x fog transmittance x (1 - the camera model's contrast loss) / (1 + motion blur px / blur_scale_px). The target, and the blue and navy look-alikes in wouldbe_roles (whose identification pass draws where the shirt's print would be): print-bearing area under min_area_128 -> cant_tell; readable print at least margin_128[1] -> target (the target) or not_target (a look-alike: a print would be readable and it is absent or another); under margin_128[0] -> cant_tell; between -> kept out of training and validation, labelled at min_print_128 in the test split. People in other colours: not_target from min_area_colour_128 of print-bearing area, else cant_tell. Others filling more than max_overlap of the box: dropped. Back views (back_from_deg or more from facing the camera) of the target and the would-be look-alikes need back_min_print_128 of readable print to be target or not target; below it they are cant_tell.",
+  "back_min_print_128": 80,
+  "back_from_deg": 120
+ },
+ "label_rule_note": "version 3.3's rule plus the back-view threshold, set from audit finding 70: out of fold the classifier sided with the target on 42-70% of target backs with 36-80 px of readable print; on version 3.2 a recipe with this threshold cut target backs called \"not target\" from 19 to 12 and raised the worst back-view lock share under the node's rule from 0-41% to 47-83% (three seeds). To be checked on this version's pilot."
+}

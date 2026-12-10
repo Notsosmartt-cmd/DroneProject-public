@@ -1,0 +1,92 @@
+[
+ {
+  "fraction": 0.25,
+  "seed": 1,
+  "train stills": 238,
+  "train crops": 705,
+  "after balancing": {
+   "cant_tell": 324,
+   "not_target": 491,
+   "target": 318
+  },
+  "test top-label accuracy": 0.792,
+  "test targets top label target": 0.785,
+  "test not-target and can't-tell called target (top label)": 0.043,
+  "test target backs called not target": 42
+ },
+ {
+  "fraction": 0.25,
+  "seed": 2,
+  "train stills": 238,
+  "train crops": 705,
+  "after balancing": {
+   "cant_tell": 324,
+   "not_target": 491,
+   "target": 318
+  },
+  "test top-label accuracy": 0.792,
+  "test targets top label target": 0.738,
+  "test not-target and can't-tell called target (top label)": 0.028,
+  "test target backs called not target": 42
+ },
+ {
+  "fraction": 0.5,
+  "seed": 1,
+  "train stills": 476,
+  "train crops": 1438,
+  "after balancing": {
+   "cant_tell": 615,
+   "not_target": 1010,
+   "target": 669
+  },
+  "test top-label accuracy": 0.832,
+  "test targets top label target": 0.748,
+  "test not-target and can't-tell called target (top label)": 0.011,
+  "test target backs called not target": 35
+ },
+ {
+  "fraction": 0.5,
+  "seed": 2,
+  "train stills": 476,
+  "train crops": 1438,
+  "after balancing": {
+   "cant_tell": 615,
+   "not_target": 1010,
+   "target": 669
+  },
+  "test top-label accuracy": 0.842,
+  "test targets top label target": 0.794,
+  "test not-target and can't-tell called target (top label)": 0.013,
+  "test target backs called not target": 34
+ },
+ {
+  "fraction": 1.0,
+  "seed": 1,
+  "train stills": 953,
+  "train crops": 2869,
+  "after balancing": {
+   "cant_tell": 1356,
+   "not_target": 1986,
+   "target": 1293
+  },
+  "test top-label accuracy": 0.863,
+  "test targets top label target": 0.738,
+  "test not-target and can't-tell called target (top label)": 0.014,
+  "test target backs called not target": 17
+ },
+ {
+  "fraction": 1.0,
+  "seed": 2,
+  "train stills": 953,
+  "train crops": 2869,
+  "after balancing": {
+   "cant_tell": 1356,
+   "not_target": 1986,
+   "target": 1293
+  },
+  "test top-label accuracy": 0.866,
+  "test targets top label target": 0.841,
+  "test not-target and can't-tell called target (top label)": 0.008,
+  "test target backs called not target": 19
+ }
+]

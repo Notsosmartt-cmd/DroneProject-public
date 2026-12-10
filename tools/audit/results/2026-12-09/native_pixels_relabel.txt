@@ -1,0 +1,32 @@
+check:    native_pixels_relabel
+command:  python -I tools/audit/scoreboard.py train sim/shirt_render/recipes/cls_v3.2_a_native.json --seeds 1,2,3,4,5 --imgsz 128; scoreboard.py score v31_baseline cls_v3.2_a_128 cls_v3.2_a_native_128
+finished: 2026-12-09T08:32:20-05:00
+commit:   2354f94 2026-12-08T16:43:58-05:00 (working tree)
+----------------------------------------------------------------------------------------------------
+Question: are version 3.2's plain same-cloth accepts (12.2%) caused by labels that count upscaled pixels? 52% of batch a's crops are boxes under 128 px a side, whose pixel counts were multiplied by (128/side)^2. The recipe relabels train and val as if counts were capped at the pixels rendered: 50 target and 151 not-target crops to can't tell, 39 and 77 band crops dropped; test labels unchanged.
+
+measure (mean over seeds, lowest-highest)                                                v31_baseline               cls_v3.2_a_128        cls_v3.2_a_native_128
+threshold                                                                         0.150 (0.070-0.290)          0.096 (0.020-0.190)          0.128 (0.010-0.400)
+v3.1 test: top-label accuracy                                                     0.858 (0.848-0.871)          0.753 (0.722-0.767)          0.719 (0.689-0.761)
+v3.1 test: targets found                                                          0.891 (0.850-0.944)          0.862 (0.822-0.879)          0.839 (0.794-0.860)
+v3.1 test: safety: not-target and can't-tell called target                        0.044 (0.029-0.071)          0.035 (0.019-0.078)          0.041 (0.015-0.079)
+v3.1 test: target back: accepted / called not target                              0.396 (0.211-0.589)          0.218 (0.156-0.289)          0.236 (0.133-0.300)
+v3.1 test: target back: called not target (count)                                          22 (16-31)                    14 (8-18)                    12 (6-19)
+v3.2 test: top-label accuracy                                                     0.667 (0.655-0.681)          0.820 (0.811-0.827)          0.743 (0.722-0.768)
+v3.2 test: targets found                                                          0.829 (0.787-0.872)          0.842 (0.810-0.886)          0.735 (0.649-0.820)
+v3.2 test: safety: not-target and can't-tell called target                        0.110 (0.091-0.125)          0.071 (0.044-0.102)          0.056 (0.024-0.094)
+v3.2 test: can't tell called target                                               0.145 (0.102-0.190)          0.096 (0.063-0.124)          0.068 (0.033-0.088)
+v3.2 test: target front: accepted / called not target                             0.965 (0.944-0.989)          0.954 (0.922-0.967)          0.891 (0.822-0.933)
+v3.2 test: target front: called not target (count)                                            5 (3-6)                      4 (2-8)                      5 (2-7)
+v3.2 test: target side: accepted / called not target                              0.821 (0.774-0.860)          0.858 (0.806-0.914)          0.712 (0.602-0.828)
+v3.2 test: target side: called not target (count)                                          24 (11-37)                   19 (17-21)                   12 (11-13)
+v3.2 test: target back: accepted / called not target                              0.366 (0.312-0.452)          0.325 (0.258-0.376)          0.235 (0.151-0.290)
+v3.2 test: target back: called not target (count)                                          32 (21-44)                   20 (14-25)                   14 (10-20)
+v3.2 test: look-alike blue_long_exact accepted                                    0.051 (0.033-0.073)          0.122 (0.089-0.146)          0.104 (0.041-0.163)
+v3.2 test: look-alike blue_long accepted                                          0.042 (0.024-0.059)          0.056 (0.024-0.094)          0.057 (0.024-0.118)
+v3.2 test: look-alike navy_long accepted                                          0.051 (0.032-0.074)          0.080 (0.032-0.137)          0.095 (0.032-0.189)
+v3.2 test: look-alike blue_short accepted                                         0.026 (0.000-0.065)          0.045 (0.000-0.194)          0.013 (0.000-0.065)
+v3.2 test: look-alike print_long accepted                                         0.822 (0.782-0.873)          0.167 (0.091-0.273)          0.142 (0.073-0.273)
+v3.2 test: look-alike color accepted                                              0.023 (0.014-0.040)          0.016 (0.011-0.026)          0.009 (0.000-0.026)
+
+Answer: no. Plain same-cloth accepts 10.4% (4.1-16.3%) against 12.2% (8.9-14.6%); targets found fall 84.2% to 73.5%. Not adopted; prepare_v3.py keeps the option (native_pixels, off by default).

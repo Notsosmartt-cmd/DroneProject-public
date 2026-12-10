@@ -25,7 +25,18 @@ CHECKS = {
     "classifier_crop_check": ["classifier_crop_check.py"],
     "lock_replay": ["lock_replay.py"],
     "lock_detail": ["lock_detail.py", "v31a_det1280", "v31a_det416_5fps"],
+    "label_rule_backs": ["label_rule_backs.py"],
+    "relabel_backs": ["relabel_backs.py", "report", "1", "2", "3", "4", "5"],   # needs the trainings (see that script)
+    "relabel_video": ["relabel_backs.py", "video", "1", "2", "3", "4", "5"],    # needs relabel_video.sh to have run
+    "real_backs_breakdown": ["real_backs_breakdown.py"],                        # uses whichever seed models exist
+    "input_size": ["input_size.py", "report", "128", "160", "192", "224"],      # needs input_size.py train to have run
+    "size_video": ["lock_table.py", "video_relabel", "video_size192"],          # needs relabel_video.sh and size_video.sh 192
+    "chain320": ["lock_search.py", "audit/chain320", "--rules", "tools/audit/per_second_rule.json"],   # needs the 320 px whole-chain runs
+    "chain320_v32": ["lock_search.py", "audit/chain320_v32", "--rules", "tools/audit/per_second_rule.json"],   # version 3.2 seeds 1-3
+    "shirt_lettering": ["../../sim/shirt_render/shirt_lettering.py", "sim/shirt_render/runs/audit/shirt/profile_now.json",
+                        "sim/shirt_render/runs/audit/shirt/outline/outline_scores.json"],          # needs shirt_profile.py and shirt_outline.py output
 }
+ON_REQUEST = {"relabel_backs", "relabel_video", "real_backs_breakdown", "input_size", "size_video", "chain320", "chain320_v32", "shirt_lettering"}   # run only when named: they read seed models and runs that are not kept in git
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 
 
@@ -42,7 +53,7 @@ def clean(text):
 
 
 def main():
-    names = sys.argv[1:] or list(CHECKS)
+    names = sys.argv[1:] or [n for n in CHECKS if n not in ON_REQUEST]
     unknown = [n for n in names if n not in CHECKS]
     if unknown:
         sys.exit(f"unknown check: {', '.join(unknown)} (known: {', '.join(CHECKS)})")

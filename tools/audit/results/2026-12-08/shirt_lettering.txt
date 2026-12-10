@@ -1,0 +1,17 @@
+check:    shirt_lettering
+command:  python -I tools/audit/../../sim/shirt_render/shirt_lettering.py sim/shirt_render/runs/audit/shirt/profile_now.json sim/shirt_render/runs/audit/shirt/outline/outline_scores.json
+started:  2026-12-08T23:04:37-05:00
+finished: 2026-12-08T23:04:37-05:00  (1 s)
+commit:   2354f94 2026-12-08T16:43:58-05:00 (working tree as it stood at the start time)
+exit:     0
+----------------------------------------------------------------------------------------------------
+== sleeve L: texture rows t [0.332, 0.82], 0.406 of the girth
+             start    end  length  to cuff  height  sleeve   ratio to real (length, height, start, end)
+   real       11.0   40.3    29.4     10.9    13.5    51.2
+   model       9.0   33.0    24.0     11.5    13.2    44.5   0.82, 0.98, 0.82, 0.82
+   aligned    11.1   40.9    29.8     11.0    13.7    51.9   1.01, 1.02, 1.01, 1.01
+== sleeve R: texture rows t [0.334, 0.818], 0.464 of the girth
+             start    end  length  to cuff  height  sleeve   ratio to real (length, height, start, end)
+   real       11.3   41.2    29.8     11.2    15.2    52.4
+   model       9.1   32.9    23.9     11.6    15.1    44.5   0.80, 0.99, 0.80, 0.80
+   aligned    11.2   40.8    29.5     11.1    15.8    51.9   0.99, 1.03, 0.99, 0.99

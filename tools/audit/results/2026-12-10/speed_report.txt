@@ -1,0 +1,16 @@
+Follow at 2.5 m behind, 2 m up. PC speed (R006): /home/user/node_logs/follow_mpfb_20261209_2352; the Pi's speed (R006, one frame per 0.13 s and 0.2 s extra delay): /home/user/node_logs/follow_mpfb_20261209_2355; PC speed with the height correction (R007): /home/user/node_logs/follow_mpfb_20261210_0010
+1209_2352/235308 42 s | frames a second 29.7 | detector 30 ms, identity 0.0 ms | frame to command 60 ms median, 75 ms 95% | drone speed 1.04 median, 2.24 95%, 2.52 max m/s | turn rate 3 95%, 7 max deg/s
+      a stop of the person at 2.1 m: forward command at zero after 0.55 s, drone still after 0.90 s, nearest 1.07 m
+      a stop of the person at 2.1 m: forward command at zero after 0.45 s, drone still after nan s, nearest 1.16 m
+1209_2355/235630 100 s | frames a second 5.6 | detector 28 ms, identity 0.1 ms | frame to command 219 ms median, 237 ms 95% | drone speed 1.00 median, 1.94 95%, 2.50 max m/s | turn rate 14 95%, 31 max deg/s
+      a stop of the person at 2.3 m: forward command at zero after 0.55 s, drone still after 0.85 s, nearest 1.13 m
+      a stop of the person at 2.3 m: forward command at zero after 0.45 s, drone still after 0.80 s, nearest 1.05 m
+      a stop of the person at 2.3 m: forward command at zero after 0.50 s, drone still after 0.90 s, nearest 1.04 m
+      a stop of the person at 2.3 m: forward command at zero after 0.55 s, drone still after 0.95 s, nearest 1.02 m
+1210_0010/001100 100 s | frames a second 29.9 | detector 29 ms, identity 0.1 ms | frame to command 48 ms median, 67 ms 95% | drone speed 0.99 median, 2.45 95%, 2.63 max m/s | turn rate 18 95%, 28 max deg/s
+      a stop of the person at 2.1 m: forward command at zero after 0.40 s, drone still after 0.75 s, nearest 1.27 m
+      a stop of the person at 2.3 m: forward command at zero after 0.50 s, drone still after 2.30 s, nearest 1.22 m
+      a stop of the person at 2.2 m: forward command at zero after 0.50 s, drone still after 0.80 s, nearest 1.17 m
+1210_0010/001305 42 s | frames a second 29.9 | detector 29 ms, identity 0.0 ms | frame to command 44 ms median, 76 ms 95% | drone speed 1.06 median, 2.24 95%, 2.52 max m/s | turn rate 3 95%, 6 max deg/s
+      a stop of the person at 2.3 m: forward command at zero after 0.55 s, drone still after 0.90 s, nearest 1.11 m
+      a stop of the person at 2.2 m: forward command at zero after 0.45 s, drone still after nan s, nearest 1.19 m

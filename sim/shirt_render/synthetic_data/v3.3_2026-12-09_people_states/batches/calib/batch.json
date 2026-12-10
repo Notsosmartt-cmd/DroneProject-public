@@ -1,0 +1,207 @@
+{
+ "batch": "calib",
+ "version": "v3.3_2026-12-09_people_states",
+ "purpose": "label-rule check of version 3.3; test only, not for training",
+ "generator": "render_queue.py ... pine_ridge:30:701 city_day:30:702 yard:20:703 woodland:25:704 street:25:705 street_test:15:706 woodland_test:15:707 --chunk 15 --workers 2 --gen \"--v33 --weather mix --no-target 0.25\"; prepare_v3.py --calibrate, then prepare_v3.py with the pool's label rule",
+ "scenes": {
+  "city_day": {
+   "stills": 30,
+   "seed": 702,
+   "use": "training",
+   "speed": {
+    "grass": 0.3872442930443294,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "pine_ridge": {
+   "stills": 30,
+   "seed": 701,
+   "use": "training",
+   "speed": {
+    "grass": 0.5526688042089352,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "camera culling margin 0.1, kept within 4.0 m: grass scatter, grass scatter.001"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "street": {
+   "stills": 25,
+   "seed": 705,
+   "use": "training",
+   "speed": {
+    "grass": 0.3400271695246828,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "street_test": {
+   "stills": 15,
+   "seed": 706,
+   "use": "testing",
+   "speed": {
+    "grass": 0.3278744183670062,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "woodland": {
+   "stills": 25,
+   "seed": 704,
+   "use": "training",
+   "speed": {
+    "grass": 0.5272794706605416,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "woodland_test": {
+   "stills": 15,
+   "seed": 707,
+   "use": "testing",
+   "speed": {
+    "grass": 0.5238016973475295,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "yard": {
+   "stills": 20,
+   "seed": 703,
+   "use": "training",
+   "speed": {
+    "grass": 0.41850165212434154,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "child particles rendered x 0.41850165212434154 (Simplify)",
+     "camera culling margin 0.1, kept within 4.0 m: grass_system_lowpoly"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  }
+ },
+ "stills": 160,
+ "stills by split": {
+  "train": 118,
+  "val": 12,
+  "test": 30
+ },
+ "stills by weather": {
+  "dawn_dusk": 12,
+  "high_sun": 13,
+  "clear": 71,
+  "haze": 29,
+  "fog": 15,
+  "rain": 14,
+  "snow": 6
+ },
+ "people by role": {
+  "target": 115,
+  "navy_long": 65,
+  "color": 141,
+  "blue_short": 44,
+  "blue_long_exact": 81,
+  "print_long": 40,
+  "blue_long": 46
+ },
+ "grid cells used": 111,
+ "stills per cell (min, max)": [
+  1,
+  3
+ ],
+ "seconds per still (mean, from the records)": 14.5,
+ "history": [
+  "2026-12-09 08:17-08:42: rendered with two Blender processes; all 160 stills, every one from a grid cell (version 3.2's calibration batch: 16 fell back to the old camera draw)."
+ ]
+}

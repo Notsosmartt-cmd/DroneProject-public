@@ -1,0 +1,106 @@
+check:    data_splits
+command:  python -I tools/audit/data_splits.py
+started:  2026-12-09T07:55:07-05:00
+finished: 2026-12-09T07:55:07-05:00  (1 s)
+commit:   2354f94 2026-12-08T16:43:58-05:00 (working tree as it stood at the start time)
+exit:     0
+----------------------------------------------------------------------------------------------------
+index rows 4615
+
+== scene x split (people rows) ==
+  city_day         train  1209
+  city_day         val    121
+  desert_highway   test   427
+  grass_trees      train  582
+  grass_trees      val    65
+  grassland        train  286
+  grassland        val    42
+  pine_ridge       train  1257
+  pine_ridge       val    135
+  summer_garden    test   234
+  winter_forest    test   257
+
+== sky x split (people rows) ==
+  autumn_field                             train  313
+  autumn_field                             val    32
+  autumn_park                              test   190 HELD
+  cannon                                   train  170
+  cannon                                   val    17
+  evening_field                            train  63
+  evening_field                            val    9
+  golf_course_sunrise                      test   59 HELD
+  kloofendal_28d_misty_puresky             train  133
+  kloofendal_28d_misty_puresky             val    18
+  kloofendal_48d_partly_cloudy_puresky     train  626
+  kloofendal_48d_partly_cloudy_puresky     val    72
+  kloofendal_misty_morning                 train  141
+  kloofendal_misty_morning                 val    14
+  kloofendal_overcast_puresky              train  308
+  kloofendal_overcast_puresky              val    19
+  lythwood_field                           train  209
+  lythwood_field                           val    23
+  meadow_2                                 train  311
+  meadow_2                                 val    39
+  misty_dawn                               train  58
+  misty_dawn                               val    17
+  misty_farm_road                          test   67 HELD
+  misty_pines                              train  105
+  misty_pines                              val    17
+  mud_road_puresky                         train  283
+  mud_road_puresky                         val    21
+  overcast_soil_puresky                    train  254
+  overcast_soil_puresky                    val    21
+  physical (multiple scattering)           test   154
+  physical (multiple scattering)           train  360
+  physical (multiple scattering)           val    44
+  rural_asphalt_road                       test   191 HELD
+  tiergarten                               test   257 HELD
+
+train/val rows in a test scene or held-out sky: 0
+test rows that are neither a test scene nor a held-out sky: 0
+test rows: test scene 918 of 918 | held-out sky 764 | both 764
+stills in more than one split: 0 of 1366
+stills with people rows by split: {'train': 990, 'val': 110, 'test': 266}
+val still numbers mod 10: Counter({9: 110})
+
+== labelled crops by split and label ==
+  test   cant_tell   159
+  test   not_target  561
+  test   target      107
+  train  cant_tell   452
+  train  not_target  1986
+  train  target      431
+  val    cant_tell   51
+  val    not_target  226
+  val    target      44
+
+== target-role people by split: label / view ==
+  train 651 {('back', 'cant_tell'): 196, ('back', 'target'): 77, ('front', 'cant_tell'): 2, ('front', 'target'): 192, ('side', 'cant_tell'): 22, ('side', 'target'): 162}
+  val 71 {('back', 'cant_tell'): 27, ('back', 'target'): 8, ('front', 'target'): 21, ('side', 'target'): 15}
+  test 175 {('back', 'cant_tell'): 62, ('back', 'target'): 28, ('front', 'target'): 38, ('side', 'cant_tell'): 6, ('side', 'target'): 41}
+
+== bodies wearing the target, by split ==
+  train {'b01': 81, 'b02': 98, 'b03': 105, 'b04': 69, 'b05': 77, 'b06': 73, 'b07': 76, 'b08': 72}
+  val {'b01': 8, 'b02': 11, 'b03': 5, 'b04': 10, 'b05': 12, 'b06': 9, 'b07': 7, 'b08': 9}
+  test {'b01': 22, 'b02': 23, 'b03': 25, 'b04': 20, 'b05': 13, 'b06': 24, 'b07': 21, 'b08': 27}
+
+== test targets (label target) by weather / scene ==
+  weather {'haze': 9, 'clear': 61, 'rain': 4, 'dawn_dusk': 11, 'snow': 5, 'high_sun': 14, 'fog': 3}
+  scene   {'desert_highway': 42, 'summer_garden': 29, 'winter_forest': 36}
+  stills  107
+  not_target by role {'blue_long': 114, 'navy_long': 44, 'blue_long_exact': 137, 'color': 235, 'blue_short': 31}
+  not_target stills 229
+
+== train targets by distance / side px / weather ==
+  distance m: min 5.0 median 10.1 max 21.9
+  crop side px: min 66 median 184 max 480 ; under 64: 0 ; under 96: 7
+  camera height m: min 3.0 median 5.5 max 8.0
+  weather {'clear': 202, 'rain': 39, 'haze': 62, 'snow': 31, 'dawn_dusk': 33, 'high_sun': 31, 'fog': 33}
+
+index crops missing on disk: 0 | disk counts: {('train', 'target'): 431, ('train', 'not_target'): 1986, ('train', 'cant_tell'): 452, ('val', 'target'): 44, ('val', 'not_target'): 226, ('val', 'cant_tell'): 51, ('test', 'target'): 107, ('test', 'not_target'): 561, ('test', 'cant_tell'): 159}
+exact-duplicate crop content across splits: 0 | across labels: 0
+
+== runs/cls_v3.1_a/view.json counts == {"train": {"cant_tell": 452, "not_target": 1986, "target": 431}, "val": {"cant_tell": 51, "not_target": 226, "target": 44}, "test": {"cant_tell": 159, "not_target": 561, "target": 107}}
+train_counts.json: {  "after balancing": {   "cant_tell": 1356,   "not_target": 1986,   "target": 1293  } }
+view files in more than one role: 0 of 4017
+view train/val files from test scenes, held-out skies or the test split: 0 | view files not in the index: 0

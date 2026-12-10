@@ -1,0 +1,4 @@
+target height 2 m
+run | s | true height lowest / median / highest m | within 0.3 m | error given at the end m | correction at the end m | camera height from the picture (median) m
+000713 | no tracking rows with height columns
+000743 | 46 | 2.02 / 2.05 / 2.09 | 100% | +0.43 | +0.48 | 2.19

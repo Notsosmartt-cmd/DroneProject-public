@@ -1,0 +1,21 @@
+{
+ "train": {
+  "crops": 2869,
+  "with a training twin (other stills, at most 10 of 256 bits)": 46,
+  "share": 0.016,
+  "nearest distance median": 36.0
+ },
+ "val": {
+  "crops": 321,
+  "with a training twin (other stills, at most 10 of 256 bits)": 6,
+  "share": 0.0187,
+  "nearest distance median": 38.0
+ },
+ "test": {
+  "crops": 827,
+  "with a training twin (other stills, at most 10 of 256 bits)": 13,
+  "share": 0.0157,
+  "nearest distance median": 35.0
+ },
+ "spec point 5": "pass: test 0.0157 against train 0.016"
+}

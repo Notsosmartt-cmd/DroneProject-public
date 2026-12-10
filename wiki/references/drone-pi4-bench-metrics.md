@@ -228,6 +228,24 @@ The node's vision pipeline (`vision_replay`, INT8 ACIQ YOLO11n at 320 px, colour
 - Hardware encoding costs little CPU on its own, yet still cost the detector 24-35% in this test, and leaving it a core (3 detector threads) only partly helped. The likely cause is memory traffic: here the CPU streams about 93 MB of raw 1080p a second into the encoder, crowding the detector's data out of the 1 MB shared cache. The camera's own path avoids that copy, so the real cost should be smaller; to be measured with the camera, and at the recording size actually needed (1280 x 960 or smaller moves less data).
 - Throttle flags 0x0 throughout, 53 °C at the end.
 
+### The recording setting chosen: H.264, 1280 x 960, 30 fps, 4 Mbit/s (2026-12-09)
+Same script (`detect_while_encoding.sh`, now with `REC_SIZE`, `REC_RATE`, `REC_DIR` and `RUNS` options), source `p6_check.avi` (Gazebo, 600 frames), 4 detector threads, hardware encoder `h264_v4l2m2m` asked for 4 Mbit/s:
+
+| Run | Detector | Median / p95 detect time |
+|---|---|---|
+| Alone | 9.79 FPS | 100.5 / 108.5 ms |
+| Recording, output thrown away | 7.76 FPS | 128.3 / 137.8 ms |
+| Recording written to the SD card | 7.78 / 7.73 FPS (two runs) | 128.0-128.7 / 137.4-138.5 ms |
+
+- Cost to the detector: 21% (9.79 to 7.7-7.8 FPS), against 24-35% for 1080p. Still above the 5 FPS gate. Writing to the card costs nothing extra.
+- The encoder kept 30 fps (2,401 frames in 80 s). It came in under the 4 Mbit/s asked for: 2.49 Mbit/s, 24.9 MB in 80 s, about 1.1 GB an hour, on this plain simulated scene. Real footage with grass and trees will use more of the 4 Mbit/s (up to about 1.8 GB an hour; estimate). With 21 GB free on the card that is at least 10 hours.
+- Written as MPEG-TS: an MP4 from this encoder had no usable stream headers and would not play. MPEG-TS carries them in the stream, and a file cut off by a power loss still plays up to the cut. The recording decoded with no errors; a frame looked the same as the source by eye.
+- 45-47 °C, throttle flags 0x0.
+- Still an upper bound: frames reach the encoder through the CPU here. With the AI Camera they go from the camera's processor to the encoder directly, so the real cost should be smaller. To be measured once the camera is fitted.
+
+### How much of the Pi the detector takes (2026-12-09)
+`vision_replay` alone (INT8 ACIQ YOLO11n at 320 px, 4 threads, colour identity, 600 Gazebo frames from `/dev/shm`), CPU read from `/proc` over the run: 64.1 s, the Pi 72% busy (2.88 of 4 cores), the process itself 2.76 cores, peak memory 111 MB. The figure includes decoding the test video, which a camera feed would not need. Everything in all the tests above runs the detector on the Pi's CPU; none used the AI Camera's on-sensor inference.
+
 ## What these numbers do not cover
 - The full loop: camera capture, tracker, shirt classifier and MAVLink on top of the detector. (The tracker, colour check and lock were measured since: 0.16 ms a frame in C++; see `docs/SIM_SETUP.md`, phase 6.)
 - Temperatures inside the airframe, in sun, or with the Pi in an enclosure.

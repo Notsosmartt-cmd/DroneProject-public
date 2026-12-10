@@ -2,7 +2,9 @@
 // these; only the config's frame_source line does:
 //   gazebo  the drone's camera in Gazebo, through Gazebo's transport library (this PC, phases 6-7)
 //   video   a video file, played at its own rate or as fast as the pipeline takes it (offline tests, the Pi bench)
-//   (later) network frames from the PC (phase 8) and the Pi camera through libcamera (the real drone)
+//   network frames from the PC (phase 8)
+//   camera  the Pi camera through libcamera (the real drone; vision/camera_source.hpp), with the AI Camera's own
+//           detections attached to the frames that have them
 #pragma once
 
 #include <functional>
@@ -14,11 +16,15 @@
 
 #include <opencv2/core.hpp>
 
+#include "vision/types.hpp"
+
 struct Frame {
     cv::Mat bgr;
     long seq = -1;          // increases by one per frame received
     double stamp_s = 0.0;   // capture time on the source's clock (Gazebo: simulation time; video: frame / fps)
     double rx_s = 0.0;      // when the node received it, node clock
+    bool has_dets = false;          // the source detected people itself (the AI Camera) for this frame
+    std::vector<Detection> dets;    // those people, in this frame's pixels
 };
 
 using NowFn = std::function<double()>;
@@ -34,10 +40,11 @@ public:
     long received() const;
 
 protected:
-    void publish(cv::Mat bgr, double stamp_s, double rx_s);
+    // dets: people the source detected itself in this frame (nullptr: the source has no result for it).
+    void publish(cv::Mat bgr, double stamp_s, double rx_s, const std::vector<Detection>* dets = nullptr);
     // A frame as raw I420 ((height * 3 / 2) rows by width, one byte per sample). It is turned into BGR only when the
     // pipeline takes it, so frames that arrive faster than the pipeline works cost no colour conversion.
-    void publish_i420(cv::Mat i420, double stamp_s, double rx_s);
+    void publish_i420(cv::Mat i420, double stamp_s, double rx_s, const std::vector<Detection>* dets = nullptr);
 
 private:
     mutable std::mutex m_;

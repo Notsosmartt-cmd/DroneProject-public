@@ -7,7 +7,8 @@ Each time Gazebo publishes the world's poses it reads the drone's position and a
 figure is from its scripted path at that simulation time (tools/actor_truth.py), projects the torso, head and feet
 into the camera, and sends one UDP line to the node:
     <sim time s> <seen 0/1> <torso u px> <torso v px> <box height px>
-"seen" is 0 when the torso is outside the image, behind the camera, hidden by a box in the world (unless
+"seen" is 0 when the torso is outside the image, behind the camera, hidden by a box in the world (in a scene copy: more
+than half its body covered by trunks and crowns, actor_truth.body_cover) (unless
 --no-occlusion), or inside a scheduled --hide window. Faults for the phase 5 tests: --hide, --noise, --jump.
 
 Phase 6: with --figures-port (default 15551; 0 = off) it also sends every figure's true box, one datagram per pose
@@ -28,33 +29,48 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import math  # noqa: E402
 
-from actor_truth import load_actors, load_boxes, project_full, segment_hits_box, CAM_OFFSET, FX  # noqa: E402
+from actor_truth import load_actors, load_boxes, project_full, segment_hits_box, CAM_OFFSET, FX, CAMERA  # noqa: E402
+from actor_truth import load_cylinders, body_cover, BODY_COVER_HIDDEN  # noqa: E402  (trunks and crowns of the scene copies)
+from actor_truth import figure_sizes  # noqa: E402  (MPFB figures: their own height and width)
 
 from gz.msgs10.pose_v_pb2 import Pose_V  # noqa: E402
 from gz.transport13 import Node  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-W, H = 1280, 960
+W, H = CAMERA["width"], CAMERA["height"]  # the flight profile's camera (DRONE_CAM=stock: PX4's mono_cam)
 TORSO_Z, HEAD_Z, FEET_Z = 1.2, 1.75, 0.0
+WAYPOINT_Z = 1.0  # make_world.py puts every walking-figure waypoint 1 m above the ground
 TOP_Z, BODY_W = 1.80, 0.55  # top of the head and the walking figure's width (arms swinging), metres, for its box
 
 
-def figure_box(traj, t, pos, q, cam, boxes):
-    """True box and facing of one figure at sim time t, or None when it is behind the camera."""
+def hidden_from(cam, x, y, g, boxes, cylinders):
+    """Whether the world hides a figure standing at (x, y) on ground height g. Worlds without cylinders (the shirt_*
+    worlds, boxes only): the line to the torso passes through a box, as before. Worlds with trunks and crowns (the scene
+    copies): more than half of the figure's body is covered (actor_truth.body_cover, the rule make_world.py fits the
+    figure paths with)."""
+    if cylinders:
+        return body_cover(cam, x, y, g, cylinders, boxes) > BODY_COVER_HIDDEN
+    return any(segment_hits_box(cam, (x, y, g + TORSO_Z), c, s) for _n, c, s in boxes)
+
+
+def figure_box(traj, t, pos, q, cam, boxes, cylinders=(), size=(TOP_Z, BODY_W)):
+    """True box and facing of one figure at sim time t, or None when it is behind the camera. size: the figure's
+    height and width (actor_truth.figure_sizes; the stock actor's by default)."""
     x, y, _z, yaw = traj.pose_at(t)
-    torso = project_full((x, y, TORSO_Z), pos, q)
-    top = project_full((x, y, TOP_Z), pos, q)
-    feet = project_full((x, y, FEET_Z), pos, q)
+    g = _z - WAYPOINT_Z                  # ground under the figure (0 in the flat worlds; scene copies lift waypoints)
+    torso = project_full((x, y, g + TORSO_Z), pos, q)
+    top = project_full((x, y, g + size[0]), pos, q)
+    feet = project_full((x, y, g + FEET_Z), pos, q)
     if not (torso and top and feet):
         return None
-    half_w = 0.5 * FX * BODY_W / torso[2]
+    half_w = 0.5 * FX * size[1] / torso[2]
     x1, x2 = torso[0] - half_w, torso[0] + half_w
     y1, y2 = top[1], feet[1]
     in_image = x2 > 0 and x1 < W and y2 > 0 and y1 < H and 0 <= torso[0] < W and 0 <= torso[1] < H
-    blocked = any(segment_hits_box(cam, (x, y, TORSO_Z), c, s) for _n, c, s in boxes)
+    blocked = hidden_from(cam, x, y, g, boxes, cylinders)
     to_cam = math.atan2(cam[1] - y, cam[0] - x)
     facing = abs(math.degrees(math.remainder(to_cam - yaw, 2 * math.pi)))
-    return dict(box=(x1, y1, x2, y2), visible=in_image and not blocked, facing=facing, dist=torso[2])
+    return dict(box=(x1, y1, x2, y2), visible=in_image and not blocked, facing=facing, dist=torso[3])  # along the nose
 
 
 def covered_share(box, nearer):
@@ -110,8 +126,12 @@ def main():
 
     actors = load_actors(args.world_sdf)
     target = actors[args.target]
+    sizes = figure_sizes(args.world_sdf)
+    head_z = sizes[args.target][0] - 0.05 if sizes[args.target] != (TOP_Z, BODY_W) else HEAD_Z
     world_boxes = load_boxes(args.world_sdf)
     boxes = [] if args.no_occlusion else world_boxes
+    world_cylinders = load_cylinders(args.world_sdf)   # none in the shirt_* worlds
+    cylinders = [] if args.no_occlusion else world_cylinders
     hides, jumps = windows(args.hide), windows(args.jump)
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     dest = ("127.0.0.1", args.port)
@@ -131,13 +151,14 @@ def main():
         pos = (drone.position.x, drone.position.y, drone.position.z)
         q = (drone.orientation.w, drone.orientation.x, drone.orientation.y, drone.orientation.z)
         x, y, _z, _yaw = target.pose_at(t)
-        torso = project_full((x, y, TORSO_Z), pos, q)
-        head = project_full((x, y, HEAD_Z), pos, q)
-        feet = project_full((x, y, FEET_Z), pos, q)
+        g = _z - WAYPOINT_Z
+        torso = project_full((x, y, g + TORSO_Z), pos, q)
+        head = project_full((x, y, g + head_z), pos, q)
+        feet = project_full((x, y, g + FEET_Z), pos, q)
         seen = torso is not None and 0 <= torso[0] < W and 0 <= torso[1] < H
-        if seen and boxes:
+        if seen and (boxes or cylinders):
             cam = (pos[0] + CAM_OFFSET[0], pos[1] + CAM_OFFSET[1], pos[2] + CAM_OFFSET[2])  # small-angle: offset in world
-            seen = not any(segment_hits_box(cam, (x, y, TORSO_Z), c, s) for _n, c, s in boxes)
+            seen = not hidden_from(cam, x, y, g, boxes, cylinders)
         el = now - start
         if any(a <= el < a + b for a, b in hides):
             seen = False
@@ -150,7 +171,8 @@ def main():
         sock.sendto(f"{t:.3f} {int(seen)} {u:.1f} {v:.1f} {h:.1f}\n".encode(), dest)
         if args.figures_port:
             cam_w = cam_xyz(pos, q)
-            figs = {name: figure_box(traj, t, pos, q, cam_w, world_boxes) for name, traj in actors.items()}
+            figs = {name: figure_box(traj, t, pos, q, cam_w, world_boxes, world_cylinders, sizes[name])
+                    for name, traj in actors.items()}
             lines = []
             for name, f in figs.items():
                 if f is None:
@@ -171,7 +193,8 @@ def main():
     topic = f"/world/{args.world}/pose/info"
     if not node.subscribe(Pose_V, topic, on_poses):
         sys.exit(f"subscribe failed: {topic}")
-    print(f"truth bridge: {topic} -> udp {dest[0]}:{dest[1]}, occlusion {'off' if args.no_occlusion else 'on'}, "
+    print(f"truth bridge: {topic} -> udp {dest[0]}:{dest[1]}, occlusion {'off' if args.no_occlusion else 'on'} "
+          f"({len(world_boxes)} boxes, {len(world_cylinders)} cylinders), "
           f"hide {hides}, noise {args.noise} px, jump {jumps}, all figures -> udp {args.figures_host}:{args.figures_port or 'off'}",
           flush=True)
     try:

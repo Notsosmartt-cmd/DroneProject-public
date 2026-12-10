@@ -1,0 +1,45 @@
+# PX4 parameters for the QAV250 model (sim/gazebo/models/qav250), applied by sim/gazebo/run_sim.sh --model qav250
+# after sitl.params, as PX4_PARAM_<name> variables. PX4 starts with the x500 camera airframe (4010_gz_x500_mono_cam)
+# and these replace its vehicle values. ESTIMATES (2026-12-09), to be refitted when the drone is weighed and its first
+# real hover throttle is logged: docs/SIM_SETUP.md, "Phase 10 step 4: QAV250 model (estimated)".
+# Format: NAME VALUE  # comment
+
+# Rotor positions for control allocation (PX4 body frame: x forward, y right), 250 mm diagonal, X layout, not measured.
+# Same numbering and spin directions as the x500 airframe: 0 front right, 1 rear left (counter-clockwise),
+# 2 front left, 3 rear right (clockwise).
+CA_ROTOR0_PX 0.0884
+CA_ROTOR0_PY 0.0884
+CA_ROTOR0_KM 0.05
+CA_ROTOR1_PX -0.0884
+CA_ROTOR1_PY -0.0884
+CA_ROTOR1_KM 0.05
+CA_ROTOR2_PX 0.0884
+CA_ROTOR2_PY -0.0884
+CA_ROTOR2_KM -0.05
+CA_ROTOR3_PX -0.0884
+CA_ROTOR3_PY 0.0884
+CA_ROTOR3_KM -0.05
+
+# Motor command range: top = the model's maxRotVelocity (2000 KV x 11.1 V x 0.8 = 17,760 rpm = 1860 rad/s).
+# The bottom stays at the x500's 150 rad/s (SIM_GZ_EC_MIN, not set here).
+SIM_GZ_EC_MAX1 1860
+SIM_GZ_EC_MAX2 1860
+SIM_GZ_EC_MAX3 1860
+SIM_GZ_EC_MAX4 1860
+
+# Rate controller gains from PX4's own HolyBro QAV250 airframe (ROMFS init.d/airframes/4052_holybro_qav250, PX4 v1.18.0;
+# a 250 mm frame like this one). With the x500's defaults (roll rate P 0.15, D 0.003) the model rolled back and forth
+# at 89 deg/s rms in the hover (first flight, 2026-12-09): this frame turns about 3.8 times faster per unit of
+# command than the x500 (estimate from the motor thrust, arm length and inertia above).
+MC_ROLLRATE_P 0.076
+MC_ROLLRATE_I 0.3
+MC_ROLLRATE_D 0.0012
+MC_PITCHRATE_P 0.082
+MC_PITCHRATE_I 0.35
+MC_PITCHRATE_D 0.0012
+MC_YAWRATE_P 0.25
+MC_YAWRATE_I 0.3
+
+# Hover throttle: what the model showed in the simulator (PX4's hover thrust estimate 0.598 in the Grass and trees copy,
+# 2026-12-09), not a flight measurement. Refit from the first real hover.
+MPC_THR_HOVER 0.6

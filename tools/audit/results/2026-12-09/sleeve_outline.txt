@@ -1,0 +1,50 @@
+Sleeve outline against the flat-lay photos (roadmap step 6, exit 0.9), scratch copies of people.py, 2026-12-09 17:00
+flat width every 5 cm from the seam, cm; overlap = shirt_outline.py sleeve score
+
+real                                [14.9, 24.2, 21.9, 20.2, 17.3, 16.8, 13.2, 15.1, 13.6, 13.0, 11.9]
+now                           0.884 [13.9, 16.4, 21.9, 20.0, 17.5, 19.8, 15.6, 14.8, 13.8, 12.3, 8.8]
+seam_r0.09_from0.0            0.873 [13.9, 18.0, 27.6, 20.0, 17.5, 19.8, 15.6, 14.8, 13.8, 12.3, 8.8]
+seam_r0.09_from0.03           0.869 [13.9, 18.0, 27.6, 20.0, 17.5, 19.8, 15.6, 14.8, 13.8, 12.3, 8.8]
+seam_r0.11_from0.0            0.855 [13.9, 19.9, 29.8, 20.0, 17.5, 19.8, 15.6, 14.8, 13.8, 12.3, 8.8]
+seam_r0.11_from0.03           0.848 [13.9, 18.8, 29.8, 20.1, 17.5, 19.8, 15.6, 14.8, 13.8, 12.3, 8.8]
+seam_r0.13_from0.0            0.830 [13.9, 20.8, 31.8, 27.1, 17.5, 20.5, 15.6, 14.8, 13.8, 12.3, 8.8]
+seam_r0.13_from0.03           0.821 [13.9, 18.9, 31.8, 27.1, 17.5, 20.4, 15.6, 14.8, 13.8, 12.3, 8.8]
+seam_r0.11_from0.0_grow0.06   0.858 [14.0, 20.2, 29.8, 20.0, 17.5, 19.8, 15.6, 14.8, 13.8, 12.3, 8.8]
+
+real                                [14.9, 24.2, 21.9, 20.2, 17.3, 16.8, 13.2, 15.1, 13.6, 13.0, 11.9]
+now                           0.885 [13.9, 16.4, 21.9, 20.0, 17.5, 19.8, 15.6, 14.8, 13.8, 12.3, 8.8]
+cuff-0.006                    0.888 [13.9, 16.4, 21.9, 20.0, 17.5, 19.8, 15.6, 14.8, 13.8, 12.8, 9.8]
+cuff-0.012                    0.884 [13.9, 16.4, 21.9, 20.0, 17.5, 19.8, 15.6, 14.8, 13.8, 14.0, 11.1]
+cuff-0.018                    0.878 [13.9, 16.4, 21.9, 20.0, 17.5, 19.8, 15.6, 14.8, 13.8, 15.2, 12.4]
+grow0.06                      0.888 [14.0, 16.7, 21.9, 20.0, 17.5, 19.8, 15.6, 14.8, 13.8, 12.3, 8.8]
+grow0.02                      0.889 [14.5, 16.7, 21.9, 20.0, 17.5, 19.8, 15.6, 14.8, 13.8, 12.3, 8.8]
+cuff-0.012_grow0.02           0.889 [14.5, 16.7, 21.9, 20.0, 17.5, 19.8, 15.6, 14.8, 13.8, 14.0, 11.1]
+cuff-0.012_grow0.02_R0.082    0.879 [15.1, 18.2, 23.6, 21.4, 18.5, 21.1, 15.7, 14.8, 13.8, 14.0, 11.1]
+cuff-0.012_taperfrom0.0       0.885 [14.0, 16.5, 21.9, 20.1, 17.6, 19.9, 15.6, 14.8, 13.8, 14.0, 11.1]
+
+seam_rR_fromF: body-panel faces within R m of the arm's axis, from share F along it, counted as sleeve
+cuff: SLEEVE_CUFF_IN (negative widens the cuff); grow: SLEEVE_GROW_TO; R0.082: SLEEVE_R 0.082 with SLEEVE_TAPER 0.046
+
+third search 17:25: the sleeve allowed to lie up to SLEEVE_TUCK m closer to the arm between 40% and 70% of the arm
+now                           0.885 [13.9, 16.4, 21.9, 20.0, 17.5, 19.8, 15.6, 14.8, 13.8, 12.3, 8.8]
+tuck0.004                     0.880 [13.9, 16.4, 21.9, 20.0, 17.4, 19.8, 14.8, 13.8, 13.8, 12.3, 8.8]
+tuck0.008                     0.877 [13.9, 16.4, 21.9, 20.0, 17.4, 19.8, 14.3, 13.1, 13.8, 12.3, 8.8]
+tuck0.011                     0.875 [13.9, 16.4, 21.9, 20.0, 17.4, 19.8, 14.3, 12.9, 13.8, 12.3, 8.8]
+tuck0.008_0.35-0.80           0.865 [13.9, 16.4, 21.9, 20.0, 17.4, 19.8, 14.3, 12.8, 11.8, 12.3, 8.8]
+tuck0.008_cuff-0.006_grow0.02 0.885 [14.5, 16.7, 21.9, 20.0, 17.4, 19.8, 14.3, 13.1, 13.8, 12.8, 9.8]
+tuck0.011_cuff-0.006_grow0.02 0.883 [14.5, 16.7, 21.9, 20.0, 17.4, 19.8, 14.3, 12.9, 13.8, 12.8, 9.8]
+
+the model's width centimetre by centimetre, left sleeve, 22-27 cm: 16.8 17.0 17.9 19.2 17.7 16.5 16.0
+(the 19.2 is one centimetre, where the cut passes the elbow joint)
+
+tools/audit/sleeve_photo_agreement.py, 17:35:
+each photographed sleeve against the median of the other five (same overlap score as the model's sleeve):
+   front viewer_left    0.901   length 52 cm, width at 5/25/45 cm 34.8 / 16.4 / 12.5
+   front viewer_right   0.827   length 46 cm, width at 5/25/45 cm 23.1 / 17.3 / 7.8
+   paper viewer_left    0.885   length 54 cm, width at 5/25/45 cm 34.7 / 16.2 / 13.0
+   paper viewer_right   0.887   length 51 cm, width at 5/25/45 cm 22.8 / 17.3 / 13.8
+   back viewer_left     0.896   length 51 cm, width at 5/25/45 cm 21.4 / 17.5 / 13.4
+   back viewer_right    0.883   length 52 cm, width at 5/25/45 cm 25.4 / 15.6 / 13.0
+   mean 0.880, best 0.901, worst 0.827
+the model's sleeve against the median of all six: 0.885
+the model's sleeve against each photographed sleeve: 0.853, 0.802, 0.838, 0.855, 0.927, 0.885

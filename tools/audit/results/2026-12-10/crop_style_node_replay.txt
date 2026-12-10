@@ -1,0 +1,8 @@
+the node's own classifier (NCNN, vision_replay) on the recording of R001 gt_cam640 run 1, by crop setting
+log | view | frames | target / not target / can't tell
+replay_padded.csv | front | 159 | 97% / 0% / 3%
+replay_padded.csv | side | 325 | 85% / 15% / 0%
+replay_padded.csv | back | 241 | 3% / 0% / 97%
+replay_centre.csv | front | 159 | 97% / 1% / 1%
+replay_centre.csv | side | 325 | 79% / 21% / 0%
+replay_centre.csv | back | 241 | 5% / 54% / 41%

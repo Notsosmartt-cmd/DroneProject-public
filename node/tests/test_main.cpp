@@ -1,6 +1,8 @@
 // Unit tests for the node's core logic: controller maths, lost-target timers, state machine, config, sweep source.
 // A small self-contained harness (no test library to install). Run: ctest, or ./node_tests
+#include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
 #include <cstring>
 #include <fstream>
@@ -16,12 +18,17 @@
 #include "config.hpp"
 #include "control/altitude_hold.hpp"
 #include "control/controller.hpp"
+#include "control/follow.hpp"
+#include "control/pose_history.hpp"
+#include "control/target_geometry.hpp"
 #include "safety/state_machine.hpp"
 #include "target/sweep_source.hpp"
 #include "target/udp_source.hpp"
 #include "vision/frame_wire.hpp"
 #include "vision/identity_rules.hpp"
+#include "vision/imx500_decode.hpp"
 #include "vision/lock.hpp"
+#include "vision/sim_noise.hpp"
 #include "vision/tracker.hpp"
 #include "vision/truth_source.hpp"
 
@@ -132,6 +139,475 @@ TEST(filter_moves_towards_target_without_overshoot)
     // first step: a = dt / (tau + dt) = 0.05 / 0.35
     Controller d(p);
     CHECK(near(d.update(1.0, 0.0, 0.05).yaw_rate_deg_s, 30.0 * 0.05 / 0.35, 1e-9));
+}
+
+TEST(forward_request_replaces_box_law_and_is_capped)
+{
+    ControllerParams p = unfiltered();
+    p.forward_enabled = true;
+    Controller c(p);
+    double f = 0.7;
+    CHECK(near(c.update(0.0, 0.9, 0.05, &f).forward_m_s, 0.7));   // error_h ignored when a request is given
+    f = 4.0;
+    CHECK(near(c.update(0.0, 0.0, 0.05, &f).forward_m_s, 1.5));
+    f = -4.0;
+    CHECK(near(c.update(0.0, 0.0, 0.05, &f).forward_m_s, -0.5));
+    Controller off(unfiltered());                                   // forward disabled: request ignored
+    CHECK(near(off.update(0.0, 0.0, 0.05, &f).forward_m_s, 0.0));
+}
+
+TEST(forward_acceleration_is_limited)
+{
+    ControllerParams p = unfiltered();
+    p.forward_enabled = true;
+    p.max_forward_accel_m_s2 = 0.5;
+    Controller c(p);
+    double f = 1.5;
+    CHECK(near(c.update(0.0, 0.0, 0.1, &f).forward_m_s, 0.05));     // 0.5 m/s^2 for 0.1 s
+    double v = 0.0;
+    for (int i = 0; i < 40; ++i) {
+        v = c.update(0.0, 0.0, 0.1, &f).forward_m_s;
+    }
+    CHECK(near(v, 1.5, 1e-9));                                      // reached after 3 s, then held
+    f = -0.5;
+    CHECK(near(c.update(0.0, 0.0, 0.1, &f).forward_m_s, 1.45));     // slowing down is limited too
+    c.reset();
+    f = 1.5;
+    CHECK(near(c.update(0.0, 0.0, 0.1, &f).forward_m_s, 0.05));     // reset starts from zero
+}
+
+// ---------- turn correction, range, pose history, slow follow ----------
+
+TEST(turn_correction_removes_the_drones_own_turn)
+{
+    CameraModel cam;
+    CHECK(near(turn_corrected_error_x(0.3, 0.0, cam), 0.3, 1e-12));
+    const double b = bearing_deg(0.3, cam);                         // about 19.6 degrees right
+    CHECK(b > 19.0 && b < 20.0);
+    CHECK(near(turn_corrected_error_x(0.3, b, cam), 0.0, 1e-9));   // turned all the way: centred now
+    CHECK(turn_corrected_error_x(0.3, 2 * b, cam) < -0.25);         // turned past it: now on the left
+    CHECK(near(turn_corrected_error_x(-0.3, -b, cam), 0.0, 1e-9));
+    CHECK(near(turn_corrected_error_x(1.0, 0.0, cam), 1.0, 1e-12)); // image edge maps back to itself
+}
+
+TEST(ground_and_height_range)
+{
+    CameraModel cam;
+    const double h = 5.0;
+    const double v = cam.cy + cam.fy * h / 9.0;                     // feet of a person 9 m away, camera level
+    CHECK(near(ground_range_m(v, h, 0.0, cam), 9.0, 1e-9));
+    // Nose up 2 degrees: the same feet sit lower in the picture; the range must not change.
+    const double dep = std::atan(h / 9.0) * 180.0 / 3.14159265358979323846;
+    const double v_up = cam.cy + cam.fy * std::tan((dep + 2.0) * 3.14159265358979323846 / 180.0);
+    CHECK(near(ground_range_m(v_up, h, 2.0, cam), 9.0, 1e-9));
+    CHECK(ground_range_m(cam.cy, h, 0.0, cam) < 0);                 // at the horizon: unusable
+    CHECK(near(height_range_m(cam.fy * 1.8 / 9.0, 1.8, cam), 9.0, 1e-9));
+    CHECK(height_range_m(0.0, 1.8, cam) < 0);
+    // The head-and-feet form equals the box-height form for a level lens ...
+    const double v_head = cam.cy + cam.fy * (h - 1.8) / 9.0;
+    CHECK(near(height_range_m(v_head, v, 1.8, 0.0, cam), 9.0, 1e-9));
+    CHECK(height_range_m(v, v, 1.8, 0.0, cam) < 0);
+}
+
+TEST(ranges_with_a_tilted_lens)
+{
+    // The flight profile's camera: the AI Camera's lens tilted 25 degrees down, 2 m behind a 1.72 m person at 2 m up.
+    const double pi = 3.14159265358979323846;
+    CameraModel cam;
+    cam.fx = cam.fy = 979.89;
+    cam.mount_pitch_deg = -25.0;
+    const double h = 2.0, d = 2.0, person = 1.72;
+    auto row = [&](double below_horizon_m, double pitch_deg) {      // row of a point that far below the lens at d
+        const double dep = std::atan(below_horizon_m / d) * 180.0 / pi;
+        return cam.cy + cam.fy * std::tan((dep + pitch_deg + cam.mount_pitch_deg) * pi / 180.0);
+    };
+    const double y2 = row(h, 0.0), y1 = row(h - person, 0.0);
+    CHECK(y1 > 0 && y2 < cam.height);                               // head and feet both in the picture
+    CHECK(near(ground_range_m(y2, h, 0.0, cam), d, 1e-9));
+    CHECK(near(height_range_m(y1, y2, person, 0.0, cam), d, 1e-9));
+    CHECK(height_range_m(y2 - y1, person, cam) > 1.2 * d);          // the level form reads 2.6 m for 2.0 m here
+    RangeParams rp;
+    rp.person_height_m = person;
+    RangeEstimate r = estimate_range(600, y1, 680, y2, h, 0.0, cam, rp);
+    CHECK(r.source == "ground");
+    CHECK(near(r.range_m, d, 1e-9));
+    // Nose down 6 degrees while speeding up: the rows move, both ranges stay.
+    const double y2p = row(h, -6.0), y1p = row(h - person, -6.0);
+    CHECK(near(ground_range_m(y2p, h, -6.0, cam), d, 1e-9));
+    CHECK(near(height_range_m(y1p, y2p, person, -6.0, cam), d, 1e-9));
+}
+
+TEST(range_from_the_head_when_the_frame_cuts_the_feet)
+{
+    // The profile camera 2.24 m up (the x500 at 2 m), a 1.72 m person 1.0 m ahead: the feet are below the picture.
+    const double pi = 3.14159265358979323846;
+    CameraModel cam;
+    cam.fx = cam.fy = 979.89;
+    cam.mount_pitch_deg = -25.0;
+    const double h = 2.24, person = 1.72, d = 1.0;
+    const double dep_head = std::atan((h - person) / d) * 180.0 / pi;
+    const double y1 = cam.cy + cam.fy * std::tan((dep_head + cam.mount_pitch_deg) * pi / 180.0);
+    RangeParams rp;
+    rp.person_height_m = person;
+    RangeEstimate r = estimate_range(500, y1, 780, cam.height, h, 0.0, cam, rp);
+    CHECK(r.source == "head");
+    CHECK(near(r.range_m, d, 1e-6));                                // not the 1.8 m of the bottom row
+    CHECK(ground_range_m(cam.height, h, 0.0, cam) > 1.7);
+    // Lens only 0.2 m above the head: the head's row is not trusted, the old answer stands.
+    r = estimate_range(500, y1, 780, cam.height, person + 0.2, 0.0, cam, rp);
+    CHECK(r.source == "height");
+}
+
+TEST(follow_short_fit_sees_a_stop_at_once)
+{
+    // 2 s of walking away at 1 m/s seen from a still drone, then 0.6 s standing still.
+    FollowParams slow;
+    FollowParams quick = slow;
+    quick.fast_window_s = 0.5;
+    Follow a(slow), b(quick);
+    Pose at;
+    for (int i = 0; i <= 16; ++i) {
+        at.t = i * 0.125;
+        a.measure(at.t, 5.0 + at.t, 0.0, at);
+        b.measure(at.t, 5.0 + at.t, 0.0, at);
+    }
+    for (int i = 1; i <= 5; ++i) {
+        at.t = 2.0 + i * 0.125;
+        a.measure(at.t, 7.0, 0.0, at);
+        b.measure(at.t, 7.0, 0.0, at);
+    }
+    double n, e, vn, ve;
+    a.target_at(at.t, n, e, vn, ve);
+    CHECK(vn > 0.4);                                                // the 1.5 s fit still has the person walking
+    b.target_at(at.t, n, e, vn, ve);
+    CHECK(std::fabs(vn) < 0.1);                                     // the short fit has them standing
+    CHECK(near(n, 7.0, 0.05));
+    // Steady walking: the two fits agree, so the long (smoother) one is used and the answers match.
+    Follow c(slow), d(quick);
+    for (int i = 0; i <= 16; ++i) {
+        at.t = i * 0.125;
+        c.measure(at.t, 5.0 + at.t, 0.0, at);
+        d.measure(at.t, 5.0 + at.t, 0.0, at);
+    }
+    double n2, e2, vn2, ve2;
+    c.target_at(2.0, n, e, vn, ve);
+    d.target_at(2.0, n2, e2, vn2, ve2);
+    CHECK(near(vn, vn2, 1e-9) && near(n, n2, 1e-9));
+}
+
+TEST(follow_slow_correction_takes_out_a_steady_offset)
+{
+    // A still person read 0.15 m beyond the set distance, inside the dead band: the plain law does nothing.
+    FollowParams fp;
+    fp.standoff_m = 2.5;
+    fp.deadband_m = 0.2;
+    FollowParams fi = fp;
+    fi.integral_gain = 0.3;
+    Follow plain(fp), slow(fi);
+    Pose at;
+    FollowOut o, oi;
+    for (int i = 0; i <= 80; ++i) {                                  // 4 s at 20 steps a second
+        at.t = i * 0.05;
+        plain.measure(at.t, 2.65, 0.0, at);
+        slow.measure(at.t, 2.65, 0.0, at);
+        o = plain.command(at.t, at, 0.0);
+        oi = slow.command(at.t, at, 0.0);
+    }
+    CHECK(near(o.forward_m_s, 0.0, 1e-9));
+    CHECK(oi.forward_m_s > 0.1);                                    // 0.3 x 0.15 m x 4 s = 0.18 m/s
+    CHECK(oi.forward_m_s <= fi.integral_max_m_s + 1e-9);
+    // The person is now inside the set distance: the correction must not keep pushing forward.
+    for (int i = 81; i <= 100; ++i) {
+        at.t = i * 0.05;
+        slow.measure(at.t, 2.2, 0.0, at);
+        oi = slow.command(at.t, at, 0.0);
+    }
+    CHECK(slow.integral() < 0.02);
+    CHECK(oi.forward_m_s < 0.0);
+}
+
+TEST(range_feet_offset_and_width)
+{
+    const double pi = 3.14159265358979323846;
+    CameraModel cam;
+    cam.fx = cam.fy = 979.89;
+    cam.mount_pitch_deg = -25.0;
+    const double h = 2.24, person = 1.72, d = 2.5;
+    auto row = [&](double drop_m, double dist) {
+        return cam.cy + cam.fy * std::tan((std::atan(drop_m / dist) * 180.0 / pi + cam.mount_pitch_deg) * pi / 180.0);
+    };
+    RangeParams rp;
+    rp.person_height_m = person;
+    rp.feet_offset_m = 0.15;
+    RangeEstimate r = estimate_range(560, row(h - person, d), 720, row(h, d), h, 0.0, cam, rp);
+    CHECK(r.source == "ground");
+    CHECK(near(r.range_m, d + 0.15, 1e-9));                         // the feet-row range, moved to the body
+    CHECK(near(r.ground_m, d, 1e-9));                               // the log keeps the feet-row figure
+    // Width: what a 0.5 m wide person 1.2 m away spans, and back again.
+    const double mid = 0.55 * person;
+    const double box_w = 0.5 * cam.fx / (1.2 * std::cos(25.0 * pi / 180.0) + (h - mid) * std::sin(25.0 * pi / 180.0));
+    CHECK(near(width_range_m(box_w, 0.5, h, 0.0, cam, mid), 1.2, 1e-9));
+    CHECK(near(width_from_range_m(box_w, 1.2, h, 0.0, cam, mid), 0.5, 1e-9));
+    // Feet and head both cut by the frame, sides in view: the width gives the range once it is known.
+    rp.person_width_m = 0.5;
+    r = estimate_range(640 - box_w / 2, 0, 640 + box_w / 2, cam.height, h, 0.0, cam, rp);
+    CHECK(r.source == "width");
+    CHECK(near(r.range_m, 1.2, 1e-6));
+    rp.person_width_m = 0.0;                                         // not learned yet: the old answer
+    r = estimate_range(640 - box_w / 2, 0, 640 + box_w / 2, cam.height, h, 0.0, cam, rp);
+    CHECK(r.source == "height");
+}
+
+TEST(height_from_the_picture)
+{
+    const double pi = 3.14159265358979323846;
+    CameraModel cam;
+    cam.fx = cam.fy = 979.89;
+    cam.mount_pitch_deg = -25.0;
+    const double h = 2.24, person = 1.72, d = 2.5;
+    auto row = [&](double drop_m, double pitch) {
+        return cam.cy + cam.fy * std::tan((std::atan(drop_m / d) * 180.0 / pi + pitch + cam.mount_pitch_deg) * pi / 180.0);
+    };
+    CHECK(near(VisualHeight::camera_height_m(row(h - person, 0.0), row(h, 0.0), person, 0.0, cam), h, 1e-9));
+    CHECK(near(VisualHeight::camera_height_m(row(h - person, -5.0), row(h, -5.0), person, -5.0, cam), h, 1e-9));  // nose down 5
+    CHECK(VisualHeight::camera_height_m(400, 402, person, 0.0, cam) < 0);     // no span: no height
+    // The autopilot reads 0.5 m too high: the difference settles there, and one wild box does not move it.
+    VisualHeight vh;
+    CHECK(near(vh.bias_m(), 0.0, 1e-12));
+    for (int i = 0; i < 200; ++i) {
+        vh.update(i * 0.05, h + 0.5, h);
+    }
+    CHECK(near(vh.bias_m(), 0.5, 1e-6));
+    vh.update(10.05, h + 0.5, h - 1.5);
+    CHECK(near(vh.bias_m(), 0.5, 1e-6));
+    // A slow drift is followed: after 20 s at 1 cm a second the estimate is within a few centimetres.
+    for (int i = 0; i < 400; ++i) {
+        vh.update(10.1 + i * 0.05, h + 0.5 + 0.01 * i * 0.05, h);
+    }
+    CHECK(vh.bias_m() > 0.65 && vh.bias_m() < 0.71);
+}
+
+TEST(follow_keeps_braking_room)
+{
+    // A person 2.5 m ahead walking away at 1.5 m/s: the plain law matches their speed.
+    FollowParams fp;
+    fp.standoff_m = 2.5;
+    fp.max_forward_m_s = 2.5;
+    FollowParams fb = fp;
+    fb.brake_floor_m = 1.3;                                          // 2 m/s2, 0.5 s to react
+    Pose at;
+    Follow plain(fp), safe(fb);
+    for (int i = 0; i <= 16; ++i) {
+        at.t = i * 0.125;
+        at.north_m = 1.5 * at.t;
+        plain.measure(at.t, 2.5, 0.0, at);
+        safe.measure(at.t, 2.5, 0.0, at);
+    }
+    CHECK(near(plain.command(at.t, at, 0.0).forward_m_s, 1.5, 1e-6));
+    // With braking room: sqrt(2 x 2 x 1.2) - 2 x 0.5 = 1.19 m/s at most from 2.5 m.
+    CHECK(near(safe.command(at.t, at, 0.0).forward_m_s, std::sqrt(4.8) - 1.0, 1e-6));
+    // Inside the floor the answer is to back away, whatever the person's speed.
+    Follow close(fb);
+    for (int i = 0; i <= 16; ++i) {
+        at.t = i * 0.125;
+        at.north_m = 1.5 * at.t;
+        close.measure(at.t, 1.2, 0.0, at);
+    }
+    CHECK(close.command(at.t, at, 0.0).forward_m_s < -0.4);
+}
+
+TEST(follow_drops_the_targets_speed_inside_the_standoff)
+{
+    // A person 2.5 m ahead walking away at 1 m/s, the drone keeping pace, then the person stops and the drone has
+    // closed to 1.9 m: the fit still holds most of the walking speed.
+    FollowParams fp;
+    fp.standoff_m = 2.5;
+    fp.deadband_m = 0.2;
+    fp.gain = 0.8;
+    fp.max_backward_m_s = 1.5;
+    Follow f(fp);
+    FollowParams fade = fp;
+    fade.ff_fade_m = 0.5;
+    Follow g(fade);
+    Pose at;
+    for (int i = 0; i <= 16; ++i) {                                  // 2 s of walking, drone 2.5 m behind throughout
+        at.t = i * 0.125;
+        at.north_m = 1.0 * at.t;
+        f.measure(at.t, 2.5, 0.0, at);
+        g.measure(at.t, 2.5, 0.0, at);
+    }
+    for (int i = 1; i <= 5; ++i) {                                   // person stopped at 4.5 m north; the drone flies on
+        at.t = 2.0 + i * 0.125;
+        at.north_m = 2.0 + 0.95 * i * 0.125;
+        f.measure(at.t, 4.5 - at.north_m, 0.0, at);
+        g.measure(at.t, 4.5 - at.north_m, 0.0, at);
+    }
+    const FollowOut old = f.command(at.t, at, 0.0), now = g.command(at.t, at, 0.0);
+    CHECK(old.target_along_m_s > 0.5);                               // the fit has not caught up with the stop
+    CHECK(old.forward_m_s > 0.3);                                    // old law: still flying at the person
+    CHECK(now.forward_m_s <= 0.0);                                   // with the fade: no forward speed inside the standoff
+}
+
+TEST(range_estimate_cross_check)
+{
+    CameraModel cam;
+    RangeParams rp;
+    const double h = 5.0, d = 9.0;
+    const double y2 = cam.cy + cam.fy * h / d, y1 = y2 - cam.fy * 1.8 / d;
+    RangeEstimate r = estimate_range(600, y1, 660, y2, h, 0.0, cam, rp);
+    CHECK(r.source == "ground");
+    CHECK(near(r.range_m, 9.0, 1e-9));
+    // Lower 40% of the person hidden (box ends at the knees): the ground range reads long, the check refuses it.
+    const double y2_hidden = y2 - 0.4 * (y2 - y1);
+    r = estimate_range(600, y1, 660, y2_hidden, h, 0.0, cam, rp);
+    CHECK(r.source == "disagree");
+    CHECK(r.range_m < 0);
+    // Feet below the bottom of the picture (2 m away): a range no further than the bottom row's ground.
+    r = estimate_range(500, 300, 780, cam.height, h, 0.0, cam, rp);
+    CHECK(r.source == "height");
+    CHECK(r.range_m > 0 && r.range_m <= ground_range_m(cam.height, h, 0.0, cam) + 1e-9);
+    // Head cut by the top edge, feet in view: ground only.
+    r = estimate_range(600, 0, 660, y2, h, 0.0, cam, rp);
+    CHECK(r.source == "ground_only");
+    CHECK(near(r.range_m, 9.0, 1e-9));
+}
+
+TEST(pose_history_unwraps_and_interpolates)
+{
+    PoseHistory ph(3.0);
+    Pose a;
+    a.t = 1.0;
+    a.yaw_deg = 179.0;
+    a.north_m = 0.0;
+    ph.add(a);
+    Pose b = a;
+    b.t = 1.1;
+    b.yaw_deg = -179.0;   // crossed +-180: stored as 181
+    b.north_m = 1.0;
+    ph.add(b);
+    Pose m;
+    CHECK(ph.at(1.05, m));
+    CHECK(near(m.yaw_deg, 180.0, 1e-9));
+    CHECK(near(m.north_m, 0.5, 1e-9));
+    CHECK(ph.at(1.3, m) && near(m.yaw_deg, 181.0, 1e-9));           // just past the end: last sample
+    CHECK(!ph.at(2.0, m));                                          // too far past
+    Pose latest;
+    CHECK(ph.latest(latest) && near(latest.yaw_deg - a.yaw_deg, 2.0, 1e-9));
+}
+
+namespace {
+// Feed a target walking along north at speed v (starting dist0 ahead of a drone at the origin facing north) for 2 s.
+Follow walked(double dist0, double v, const FollowParams& fp)
+{
+    Follow f(fp);
+    Pose at;
+    for (int i = 0; i <= 16; ++i) {
+        const double t = i * 0.125;
+        at.t = t;
+        f.measure(t, dist0 + v * t, 0.0, at);
+    }
+    return f;
+}
+} // namespace
+
+TEST(follow_holds_standoff_and_matches_a_walking_target)
+{
+    FollowParams fp;                // standoff 9, gain 0.4, deadband 0.5
+    Pose now;
+    now.t = 2.0;
+    FollowOut o = walked(9.0, 0.0, fp).command(2.0, now, 0.0);
+    CHECK(o.active);
+    CHECK(near(o.forward_m_s, 0.0, 1e-9));                          // still target at the standoff: stay
+    o = walked(12.0, 0.0, fp).command(2.0, now, 0.0);
+    CHECK(near(o.forward_m_s, 0.4 * 2.5, 1e-9));                    // 3 m too far, 0.5 m deadband
+    o = walked(7.0, 1.0, fp).command(2.0, now, 0.0);               // walking away at 1 m/s, now 9 m off
+    CHECK(near(o.target_along_m_s, 1.0, 1e-6));
+    CHECK(near(o.range_now_m, 9.0, 1e-6));
+    CHECK(near(o.forward_m_s, 1.0, 1e-6));                          // matches its speed
+    o = walked(5.0, 0.0, fp).command(2.0, now, 0.0);
+    CHECK(near(o.forward_m_s, -0.5, 1e-9));                         // too close: back off, capped
+}
+
+TEST(follow_no_forward_off_centre_or_without_range)
+{
+    FollowParams fp;
+    Pose now;
+    now.t = 2.0;
+    const Follow far = walked(14.0, 0.0, fp);
+    CHECK(far.command(2.0, now, 0.6).forward_m_s == 0.0);           // target at 0.6 off centre: no forward
+    CHECK(near(far.command(2.0, now, 0.4).forward_m_s, 0.4 * 4.5 * 0.5, 1e-9));  // halfway: half of 1.8 m/s
+    const Follow near_one = walked(5.0, 0.0, fp);
+    CHECK(near(near_one.command(2.0, now, 0.8).forward_m_s, -0.5, 1e-9));  // backing off is never scaled down
+    const FollowOut stale = far.command(3.0, now, 0.0);             // last range 1 s old
+    CHECK(!stale.active);
+    CHECK(stale.forward_m_s == 0.0);
+}
+
+TEST(follow_leaves_out_a_jump_no_walker_could_make)
+{
+    FollowParams fp;
+    Follow f = walked(9.0, 0.0, fp);             // still target 9 m ahead, positions up to t = 2 s
+    Pose at;
+    at.t = 2.1;
+    CHECK(!f.measure(2.1, 17.0, 0.0, at));         // 8 m further in 0.1 s: someone behind, left out
+    CHECK(f.measure(2.2, 9.1, 0.0, at));           // the target again: accepted
+    double n, e, vn, ve;
+    CHECK(f.target_at(2.2, n, e, vn, ve) && n < 9.5);
+    // Only far positions for longer than gate_reset_s: the fit starts again from them.
+    bool last = false;
+    for (int i = 1; i <= 14; ++i) {
+        last = f.measure(2.2 + 0.125 * i, 17.0, 0.0, at);
+    }
+    CHECK(last);
+    CHECK(f.target_at(4.0, n, e, vn, ve) && n > 16.0);
+}
+
+TEST(lock_doubt_lowers_evidence_but_keeps_the_lock)
+{
+    LockManager lm;
+    IdScores yes;
+    yes.valid = true;
+    yes.p_target = 0.9;
+    yes.p_not = 0.05;
+    yes.p_cant = 0.05;
+    for (int i = 0; i < 10; ++i) {
+        lm.add_evidence(1, yes, i * 0.1);
+        lm.decide({1}, i * 0.1);
+    }
+    CHECK(lm.locked() && lm.locked_id() == 1 && lm.evidence(1) > 4.0);
+    lm.take_event();
+    lm.doubt(1);
+    CHECK(near(lm.evidence(1), 0.0));
+    CHECK(lm.take_event().find("doubt 1") != std::string::npos);
+    lm.decide({1}, 1.1);
+    CHECK(lm.locked() && lm.locked_id() == 1);     // still locked until clear "not target" answers
+    IdScores no;
+    no.valid = true;
+    no.p_target = 0.05;
+    no.p_not = 0.9;
+    no.p_cant = 0.05;
+    lm.add_evidence(1, no, 1.2);
+    lm.add_evidence(1, no, 1.3);
+    lm.decide({1}, 1.3);
+    CHECK(!lm.locked());                           // two clear answers now drop it (from +8 it took about five)
+}
+
+TEST(follow_target_position_uses_heading_and_bearing)
+{
+    FollowParams fp;
+    Follow f(fp);
+    Pose at;
+    at.north_m = 10.0;
+    at.east_m = 5.0;
+    at.yaw_deg = 90.0;            // facing east
+    f.measure(1.0, 8.0, 0.0, at); // straight ahead 8 m: (10, 13)
+    double n, e, vn, ve;
+    CHECK(f.target_at(1.0, n, e, vn, ve));
+    CHECK(near(n, 10.0, 1e-9) && near(e, 13.0, 1e-9));
+    Follow g(fp);
+    g.measure(1.0, 8.0, 45.0, at); // 45 degrees right of east: 8 m ahead, 8 m to the right (south)
+    CHECK(g.target_at(1.0, n, e, vn, ve));
+    CHECK(near(n, 2.0, 1e-9) && near(e, 13.0, 1e-9));
 }
 
 TEST(reset_clears_filter)
@@ -428,6 +904,22 @@ TEST(tracker_follows_a_moving_person)
     CHECK(std::fabs(tk.tracks()[0].kx.v - 180.0) < 20.0);  // learnt about 180 px/s
 }
 
+TEST(tracker_shift_keeps_a_small_person_through_a_camera_tip)
+{
+    // A distant person (80 px tall) at the Pi's frame rate; the camera tips and the whole picture moves 60 px down.
+    Tracker without, with;
+    for (int i = 0; i < 10; ++i) {
+        without.update({det(600, 700, 80)}, i * 0.13);
+        with.update({det(600, 700, 80)}, i * 0.13);
+    }
+    without.update({det(600, 760, 80)}, 10 * 0.13);
+    with.shift(0.0, 60.0);
+    with.update({det(600, 760, 80)}, 10 * 0.13);
+    CHECK(!without.find(1)->matched);                 // overlap too small: the old track misses its box
+    CHECK(with.find(1) && with.find(1)->matched);     // shifted first: same track
+    CHECK(with.tracks().size() == 1);
+}
+
 TEST(tracker_regains_a_hidden_person_then_forgets_after_keep_lost)
 {
     TrackerParams p;
@@ -695,6 +1187,93 @@ TEST(evidence_drop_time_is_similar_at_the_pi_frame_rate)
     CHECK(at8 < 0.6);  // about 0.42 s: three or four frames, the weight 2 per frame
 }
 
+namespace {
+LockParams per_second_rule()
+{
+    LockParams p;
+    p.per_second = true;
+    p.rate_hz = 4.0;
+    p.cap = 20.0;
+    p.clip = 3.0;
+    p.clip_neg = 1.5;
+    p.drop_at = -6.0;
+    return p;
+}
+} // namespace
+
+TEST(per_second_evidence_is_the_same_in_seconds_at_any_frame_rate)
+{
+    // Under evidence_mode = per_second the score after one second of the same answers does not depend on the frame
+    // rate, and a wrong lock takes about 4.3 s of steady clear "not target" to drop at 30 and at 7.7 frames a second.
+    auto run = [](double fps, double* after_one_s) {
+        LockManager lm(per_second_rule());
+        double t = 0;
+        for (int i = 0; t < 1.0 - 1e-9; ++i, t += 1 / fps) {
+            lm.add_evidence(1, ids(0.9, 0.05, 0.05), t);
+            lm.decide({1}, t);
+        }
+        *after_one_s = lm.evidence(1);
+        for (; t < 20.0; t += 1 / fps) {  // to the cap
+            lm.add_evidence(1, ids(0.999, 0.0005, 0.0005), t);
+            lm.decide({1}, t);
+        }
+        const double t0 = t;
+        for (; t < t0 + 30.0 && lm.locked(); t += 1 / fps) {
+            lm.add_evidence(1, ids(0.0005, 0.999, 0.0005), t);
+            lm.decide({1}, t);
+        }
+        return t - t0;
+    };
+    double e30 = 0, e8 = 0;
+    const double d30 = run(30.0, &e30), d8 = run(7.7, &e8);
+    CHECK(std::fabs(e30 - e8) < 0.6);          // about 11 after one second at either rate (0.95 x ln 18 x 4 per second)
+    CHECK(d30 > 4.0 && d30 < 4.6);             // (20 + 6) / (1.5 x 4) = 4.3 s
+    CHECK(d8 > 4.0 && d8 < 4.8);
+}
+
+TEST(per_second_lock_holds_through_bursts_of_not_target_on_a_back_view)
+{
+    // A back view answered "can't tell" with bursts of clear "not target" (one second in every four, as the v3.1
+    // classifier does on some rendered backs) keeps the lock under per_second, and drops it under the per-frame rule.
+    auto locked_after = [](const LockParams& p) {
+        LockManager lm(p);
+        double t = 0;
+        for (int i = 0; i < 60; ++i, t += 1 / 30.0) {
+            lm.add_evidence(1, ids(0.9, 0.05, 0.05), t);
+            lm.decide({1}, t);
+        }
+        for (int i = 0; i < 30 * 12; ++i, t += 1 / 30.0) {
+            const bool burst = (i / 30) % 4 == 0;
+            lm.add_evidence(1, burst ? ids(0.05, 0.9, 0.05) : ids(0.05, 0.05, 0.90), t);
+            lm.decide({1}, t);
+        }
+        return lm.locked();
+    };
+    CHECK(locked_after(per_second_rule()));
+    CHECK(!locked_after(LockParams{}));
+}
+
+TEST(per_second_doubt_goes_halfway_to_the_drop)
+{
+    LockManager lm(per_second_rule());
+    double t = 0;
+    for (int i = 0; i < 90; ++i, t += 1 / 30.0) {
+        lm.add_evidence(1, ids(0.9, 0.05, 0.05), t);
+        lm.decide({1}, t);
+    }
+    CHECK(lm.locked() && lm.evidence(1) > 10.0);
+    lm.doubt(1);
+    CHECK(near(lm.evidence(1), -3.0));
+    lm.decide({1}, t);
+    CHECK(lm.locked());
+    int frames = 0;
+    for (; frames < 60 && lm.locked(); ++frames, t += 1 / 30.0) {
+        lm.add_evidence(1, ids(0.05, 0.9, 0.05), t);
+        lm.decide({1}, t);
+    }
+    CHECK(!lm.locked() && frames <= 18);     // about half a second of clear "not target" after a doubt
+}
+
 TEST(lock_passes_to_a_new_track_when_the_locked_track_is_empty)
 {
     LockManager lm;
@@ -752,6 +1331,268 @@ TEST(lock_drops_when_the_tracker_removes_the_track)
     CHECK(!lm.locked());
     CHECK(lm.take_event() == "drop 7 track lost");
     CHECK(lm.evidence(7) == 0.0);
+}
+
+TEST(per_second_crossing_swap_drops_the_wrong_person_and_locks_the_target_again)
+{
+    // Gazebo, 2026-12-08 (audit finding 52): the tracker swapped the target's and the crosser's ids where they overlapped;
+    // with the locked score at the cap the wrong person was followed for 5-6 s. After LockManager::crossing both scores
+    // sit at the doubt level, so the swap is undone in about a second.
+    LockManager lm(per_second_rule());
+    double t = 0;
+    for (int i = 0; i < 150; ++i, t += 1 / 30.0) {
+        lm.add_evidence(1, ids(0.9, 0.05, 0.05), t);   // the target
+        lm.add_evidence(2, ids(0.05, 0.9, 0.05), t);   // the crosser
+        lm.decide({1, 2}, t);
+    }
+    CHECK(lm.locked() && lm.locked_id() == 1 && near(lm.evidence(1), 20.0) && near(lm.evidence(2), -20.0));
+    lm.take_event();
+    lm.crossing(1, 2);
+    CHECK(near(lm.evidence(1), -3.0) && near(lm.evidence(2), -3.0));
+    CHECK(lm.take_event() == "doubt 1 and lift 2 crossing");  // no comma: the event goes into a CSV column
+    // the ids were swapped: track 1 is now the crosser, track 2 the target
+    double dropped = -1, relocked = -1;
+    for (int i = 0; i < 90 && relocked < 0; ++i, t += 1 / 30.0) {
+        lm.add_evidence(1, ids(0.05, 0.9, 0.05), t);
+        lm.add_evidence(2, ids(0.9, 0.05, 0.05), t);
+        lm.decide({1, 2}, t);
+        if (dropped < 0 && lm.locked_id() != 1) {
+            dropped = i / 30.0;
+        }
+        if (lm.locked_id() == 2) {
+            relocked = i / 30.0;
+        }
+    }
+    CHECK(dropped >= 0 && dropped <= 0.6);
+    CHECK(relocked >= 0 && relocked <= 1.0);
+}
+
+TEST(crossing_without_a_swap_keeps_the_lock_and_never_raises_or_lowers_the_wrong_way)
+{
+    LockManager lm(per_second_rule());
+    double t = 0;
+    for (int i = 0; i < 60; ++i, t += 1 / 30.0) {
+        lm.add_evidence(1, ids(0.9, 0.05, 0.05), t);
+        lm.add_evidence(2, ids(0.05, 0.9, 0.05), t);
+        lm.decide({1, 2}, t);
+    }
+    lm.crossing(1, 2);
+    for (int i = 0; i < 30; ++i, t += 1 / 30.0) {        // no swap: the target keeps giving target answers
+        lm.add_evidence(1, ids(0.9, 0.05, 0.05), t);
+        lm.add_evidence(2, ids(0.05, 0.9, 0.05), t);
+        lm.decide({1, 2}, t);
+    }
+    CHECK(lm.locked() && lm.locked_id() == 1 && lm.evidence(1) > 4.0);
+    // a locked score already under the doubt level is not raised; another track's score above it is not lowered
+    LockManager low(per_second_rule());
+    low.add_evidence(1, ids(0.05, 0.9, 0.05), 0.0);
+    low.add_evidence(1, ids(0.05, 0.9, 0.05), 1.0);       // -1.5 x 4 one second later: -6
+    low.add_evidence(2, ids(0.9, 0.05, 0.05), 0.0);
+    low.add_evidence(2, ids(0.9, 0.05, 0.05), 1.0);
+    const double e1 = low.evidence(1), e2 = low.evidence(2);
+    CHECK(e1 < -3.0 && e2 > -3.0);
+    low.crossing(1, 2);
+    CHECK(near(low.evidence(1), e1) && near(low.evidence(2), e2));
+    CHECK(low.take_event().empty());
+}
+
+TEST(crossing_per_frame_goes_to_zero)
+{
+    LockManager lm;
+    double t = 0;
+    for (int i = 0; i < 10; ++i, t += 1 / 30.0) {
+        lm.add_evidence(1, ids(0.9, 0.05, 0.05), t);
+        lm.add_evidence(2, ids(0.05, 0.9, 0.05), t);
+        lm.decide({1, 2}, t);
+    }
+    CHECK(lm.evidence(1) > 4.0 && lm.evidence(2) < -4.0);
+    lm.crossing(1, 2);
+    CHECK(near(lm.evidence(1), 0.0) && near(lm.evidence(2), 0.0));
+}
+
+// --- The AI Camera's output tensors (vision/imx500_decode) ---
+
+// The 708-byte CnnOutputTensorInfo for the given shapes, as libcamera packs it.
+static std::vector<std::uint8_t> imx_info(const std::vector<std::vector<int>>& shapes, const char* name = "yolo")
+{
+    std::vector<std::uint8_t> b(708, 0);
+    std::memcpy(b.data(), name, std::strlen(name));
+    auto put32 = [&](std::size_t at, std::uint32_t v) {
+        for (int k = 0; k < 4; ++k) b[at + k] = std::uint8_t(v >> (8 * k));
+    };
+    put32(64, std::uint32_t(shapes.size()));
+    for (std::size_t t = 0; t < shapes.size(); ++t) {
+        const std::size_t q = 68 + 40 * t;
+        std::uint32_t n = 1;
+        for (int d : shapes[t]) n *= std::uint32_t(d);
+        put32(q, n);
+        put32(q + 4, std::uint32_t(shapes[t].size()));
+        for (std::size_t k = 0; k < shapes[t].size(); ++k) {
+            b[q + 8 + 2 * k] = std::uint8_t(shapes[t][k] & 0xff);
+            b[q + 9 + 2 * k] = std::uint8_t(shapes[t][k] >> 8);
+        }
+    }
+    return b;
+}
+
+TEST(imx_output_info_parses_and_rejects_bad_buffers)
+{
+    const auto b = imx_info({{300, 4}, {300}, {300}}, "yolo11n_imx");
+    CnnOutputInfo oi;
+    CHECK(parse_cnn_output_info(b.data(), b.size(), oi));
+    CHECK(oi.network == "yolo11n_imx");
+    CHECK(oi.shapes.size() == 3 && oi.shapes[0] == std::vector<int>({300, 4}) && oi.shapes[2] == std::vector<int>({300}));
+    CnnOutputInfo untouched;
+    CHECK(!parse_cnn_output_info(b.data(), b.size() - 1, untouched) && untouched.shapes.empty());
+    auto zero = b;
+    zero[64] = 0;
+    CHECK(!parse_cnn_output_info(zero.data(), zero.size(), untouched));
+
+    std::vector<std::uint8_t> in(76, 0);
+    std::memcpy(in.data(), "yolo11n_imx", 11);
+    in[64] = 0x80, in[65] = 0x02;  // 640
+    in[68] = 0x80, in[69] = 0x02;  // 640
+    in[72] = 3;
+    std::string name;
+    int w = 0, h = 0, ch = 0;
+    CHECK(parse_cnn_input_info(in.data(), in.size(), name, w, h, ch));
+    CHECK(name == "yolo11n_imx" && w == 640 && h == 640 && ch == 3);
+    CHECK(!parse_cnn_input_info(in.data(), 75, name, w, h, ch));
+}
+
+TEST(imx_decodes_column_major_boxes_keeps_people_and_drops_padding)
+{
+    // N = 4 rows: a person, a car (class 2), a low-score person, and a padding row of zeros.
+    const int N = 4;
+    std::vector<float> data(N * 4 + N + N, 0.0f);
+    auto box = [&](int i, float x1, float y1, float x2, float y2) {  // column-major N x 4: (i, j) at i + N * j
+        data[i + N * 0] = x1, data[i + N * 1] = y1, data[i + N * 2] = x2, data[i + N * 3] = y2;
+    };
+    box(0, 64, 128, 192, 512);
+    box(1, 300, 300, 400, 380);
+    box(2, 10, 10, 20, 40);
+    float* scores = data.data() + N * 4;
+    float* classes = scores + N;
+    scores[0] = 0.8f, scores[1] = 0.9f, scores[2] = 0.05f;
+    classes[0] = 0, classes[1] = 2, classes[2] = 0;
+    const auto info_b = imx_info({{N, 4}, {N}, {N}});
+    CnnOutputInfo oi;
+    CHECK(parse_cnn_output_info(info_b.data(), info_b.size(), oi));
+    ImxDecodeParams p;  // 640 x 640, xy, pixels, person only, min 0.1
+    std::string err;
+    auto d = decode_imx_detections(data.data(), data.size(), oi, p, &err);
+    CHECK(err.empty());
+    CHECK(d.size() == 1);
+    if (d.size() == 1) {
+        CHECK(near(d[0].x1, 0.1) && near(d[0].y1, 0.2) && near(d[0].x2, 0.3) && near(d[0].y2, 0.8));
+        CHECK(near(d[0].score, 0.8, 1e-6) && d[0].cls == 0);
+    }
+    p.person_class = -1;  // all classes, best first
+    d = decode_imx_detections(data.data(), data.size(), oi, p);
+    CHECK(d.size() == 2 && d[0].cls == 2 && d[1].cls == 0);
+}
+
+TEST(imx_decodes_row_major_and_yx_and_normalized_boxes)
+{
+    // The same person as a 4 x N tensor (coordinate j of box i at j + 4 * i), y-first and already 0-1.
+    const int N = 2;
+    std::vector<float> data(4 * N + N + N, 0.0f);
+    const float yx[4] = {0.2f, 0.1f, 0.8f, 0.3f};
+    for (int j = 0; j < 4; ++j) data[j + 4 * 0] = yx[j];
+    data[4 * N + 0] = 0.7f;      // score
+    data[4 * N + N + 0] = 0.0f;  // class
+    const auto info_b = imx_info({{4, N}, {1, N}, {N, 1}});
+    CnnOutputInfo oi;
+    CHECK(parse_cnn_output_info(info_b.data(), info_b.size(), oi));
+    ImxDecodeParams p;
+    p.bbox_xy = false;
+    p.bbox_normalized = true;
+    const auto d = decode_imx_detections(data.data(), data.size(), oi, p);
+    CHECK(d.size() == 1);
+    if (d.size() == 1) {
+        CHECK(near(d[0].x1, 0.1, 1e-6) && near(d[0].y1, 0.2, 1e-6) && near(d[0].x2, 0.3, 1e-6) && near(d[0].y2, 0.8, 1e-6));
+    }
+}
+
+TEST(imx_rejects_layouts_that_do_not_fit)
+{
+    std::vector<float> data(10, 0.0f);
+    std::string err;
+    CnnOutputInfo two;
+    two.shapes = {{2, 4}, {2}};
+    CHECK(decode_imx_detections(data.data(), data.size(), two, ImxDecodeParams{}, &err).empty() && !err.empty());
+    CnnOutputInfo big;
+    big.shapes = {{300, 4}, {300}, {300}};  // needs 1800 values
+    err.clear();
+    CHECK(decode_imx_detections(data.data(), data.size(), big, ImxDecodeParams{}, &err).empty() && !err.empty());
+    CnnOutputInfo odd;
+    odd.shapes = {{2, 3}, {2}, {2}};  // boxes not N x 4
+    err.clear();
+    CHECK(decode_imx_detections(data.data(), data.size(), odd, ImxDecodeParams{}, &err).empty() && !err.empty());
+}
+
+TEST(imx_boxes_map_to_the_image_through_the_scaler_crop)
+{
+    ImxDetection d;
+    d.x1 = 0.25, d.y1 = 0.5, d.x2 = 0.5, d.y2 = 1.0;
+    // Whole sensor as the inference window and as the ISP crop: a plain scale to 1280 x 960
+    Box b = imx_to_image(d, SensorRect{}, SensorRect{}, 1280, 960);
+    CHECK(near(b.x1, 320) && near(b.y1, 480) && near(b.x2, 640) && near(b.y2, 960));
+    // The ISP shows only the centre half of the sensor: the box moves and grows, and is clipped to the image
+    const SensorRect crop{1014, 760, 2028, 1520};
+    b = imx_to_image(d, SensorRect{}, crop, 1280, 960);
+    CHECK(near(b.x1, (0.25 * 4056 - 1014) * 1280 / 2028) && near(b.y1, (0.5 * 3040 - 760) * 960 / 1520));
+    CHECK(near(b.y2, 960));
+    // A centred square inference window: x is measured across the square, not the whole sensor
+    const SensorRect square{508, 0, 3040, 3040};
+    b = imx_to_image(d, square, SensorRect{}, 1280, 960);
+    CHECK(near(b.x1, (508 + 0.25 * 3040) * 1280 / 4056) && near(b.x2, (508 + 0.5 * 3040) * 1280 / 4056));
+    CHECK(near(b.y1, 0.5 * 3040 * 960 / 3040));
+}
+
+// ---------- simulated camera noise (sim_noise_sd) ----------
+
+TEST(sim_noise_off_leaves_frame_unchanged)
+{
+    std::vector<std::uint8_t> px(3000, 128);
+    SimNoise off(0.0, 1);
+    CHECK(!off.active());
+    off.apply(px.data(), px.size());
+    bool same = true;
+    for (auto v : px) {
+        same = same && v == 128;
+    }
+    CHECK(same);
+}
+
+TEST(sim_noise_has_the_asked_spread_and_saturates)
+{
+    const std::size_t n = 1280 * 960 * 3;
+    std::vector<std::uint8_t> px(n, 128);
+    SimNoise noise(6.0, 7, std::size_t(1) << 16);   // a short table, so a frame wraps round it many times
+    CHECK(noise.active());
+    noise.apply(px.data(), n);
+    double sum = 0, sq = 0;
+    for (auto v : px) {
+        sum += v - 128.0;
+        sq += (v - 128.0) * (v - 128.0);
+    }
+    const double mean = sum / n, sd = std::sqrt(sq / n - mean * mean);
+    CHECK(std::fabs(mean) < 0.2);
+    CHECK(sd > 5.7 && sd < 6.3);
+    // Saturation, not wrap-around: on a white frame about half the samples get positive noise and must stay 255
+    std::vector<std::uint8_t> white(10000, 255), black(10000, 0);
+    SimNoise big(100.0, 3);
+    big.apply(white.data(), white.size());
+    big.apply(black.data(), black.size());
+    const auto at_white = std::count(white.begin(), white.end(), std::uint8_t(255));
+    const auto at_black = std::count(black.begin(), black.end(), std::uint8_t(0));
+    CHECK(at_white > 4500 && at_black > 4500);
+    std::vector<std::uint8_t> a(1000, 100), b(1000, 100);
+    SimNoise s1(4.0, 11), s2(4.0, 11);
+    s1.apply(a.data(), a.size());
+    s2.apply(b.data(), b.size());
+    CHECK(a == b);   // the same seed gives the same noise
 }
 
 int main()

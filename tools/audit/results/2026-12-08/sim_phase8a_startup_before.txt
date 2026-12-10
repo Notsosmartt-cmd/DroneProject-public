@@ -1,0 +1,20 @@
+command: bash -c python3 -I tools/score_startup.py $(cat /home/user/node_logs/startup_off/startup_runs.txt)
+start: 2026-12-08T21:23:14-05:00
+end: 2026-12-08T21:23:14-05:00
+last commit: 2354f94 2026-12-08T16:43:58-05:00
+exit: 0
+
+run | first offset | overshoot | settle s | worst after settling
+run_20261208_171322.csv | +0.61 | 0.03 | 2.6 | 0.03
+run_20261208_171357.csv | -0.78 | 0.38 | 7.2 | 0.38
+run_20261208_171442.csv | +0.04 | 0.22 | 0.0 | 0.22
+run_20261208_171507.csv | -0.47 | 0.00 | 2.0 | 0.08
+run_20261208_171536.csv | +0.58 | 0.39 | 6.4 | 0.39
+run_20261208_171616.csv | -0.03 | 0.07 | 0.0 | 0.07
+run_20261208_171638.csv | +0.67 | 0.34 | 7.8 | 0.34
+run_20261208_171730.csv | +0.47 | 0.00 | 7.0 | 0.09
+run_20261208_171803.csv | -0.32 | 0.00 | 8.2 | 0.10
+run_20261208_171825.csv | -0.03 | 0.07 | 0.0 | 0.07
+run_20261208_171853.csv | +0.61 | 0.40 | never | 0.40
+run_20261208_171933.csv | -0.02 | 0.42 | 0.0 | 0.42
+starts at |offset| >= 0.3: 8; overshoot median 0.18, worst 0.40; over 0.4 on the far side: 1; settled 7/8, median 7.0 s

@@ -1,0 +1,162 @@
+set lad_r25_conf, 01:52:27-01:57:31 (304 s wall), done; logs /home/user/node_logs/follow_mpfb_20261210_0152
+
+== /home/user/node_logs/follow_mpfb_20261210_0152: 2 runs, 146 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 131 | 97% | 94% | 0.2% | 6% | 42 / 0 / 57%
+0-6 m | 113 | 98% | 95% | 0.3% | 5% | 37 / 0 / 63%
+6-8 m | 1 | 100% | 100% | 0.0% | 0% | 53 / 0 / 47%
+8-10 m | 2 | 96% | 96% | 0.0% | 4% | 93 / 0 / 7%
+10-12 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+12-15 m | 1 | 100% | 100% | 0.0% | 0% | 75 / 0 / 25%
+>15 m | 13 | 88% | 85% | 0.0% | 15% | 81 / 0 / 19%
+front | 13 | 98% | 91% | 0.0% | 9% | 91 / 2 / 8%
+side | 14 | 86% | 85% | 0.0% | 15% | 54 / 0 / 45%
+back | 104 | 99% | 96% | 0.3% | 4% | 35 / 0 / 65%
+events: drop track lost 1, drop not target 3, lock 67, doubt 59, wrong stretches >1 s 0, crossings 5, crossings with no lock at the start 0, crossings with a not-target drop 1, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261210_0152
+run_20261210_015301  on target   88.9 s  wrong   0.0 s  unmatched  14.3 s  end: tracking
+    9.5 s lock 1
+    13.8 s doubt 1 range jump
+    14.7 s doubt 1 range jump
+    15.6 s lock 3 (replaces empty 1)
+    15.7 s doubt 3 range jump
+    15.8 s doubt 3 range jump
+    17.0 s doubt 3 range jump
+    18.0 s doubt 3 range jump
+    18.8 s lock 5 (replaces empty 3)
+    19.6 s lock 6 (replaces empty 5)
+    19.8 s lock 5 (replaces empty 6)
+    19.9 s lock 6 (replaces empty 5)
+    19.9 s lock 5 (replaces empty 6)
+    19.9 s lock 6 (replaces empty 5)
+    20.0 s lock 5 (replaces empty 6)
+    20.0 s lock 6 (replaces empty 5)
+    20.0 s lock 5 (replaces empty 6)
+    20.1 s lock 6 (replaces empty 5)
+    20.1 s lock 5 (replaces empty 6)
+    20.1 s lock 6 (replaces empty 5)
+    20.2 s lock 5 (replaces empty 6)
+    20.2 s lock 6 (replaces empty 5)
+    20.2 s lock 5 (replaces empty 6)
+    20.3 s lock 6 (replaces empty 5)
+    20.3 s lock 5 (replaces empty 6)
+    20.3 s lock 6 (replaces empty 5)
+    20.4 s lock 5 (replaces empty 6)
+    20.4 s lock 6 (replaces empty 5)
+    20.4 s lock 5 (replaces empty 6)
+    20.5 s lock 6 (replaces empty 5)
+    20.5 s lock 5 (replaces empty 6)
+    20.5 s lock 6 (replaces empty 5)
+    20.6 s lock 5 (replaces empty 6)
+    20.6 s lock 6 (replaces empty 5)
+    20.6 s lock 5 (replaces empty 6)
+    20.7 s lock 6 (replaces empty 5)
+    20.7 s lock 5 (replaces empty 6)
+    20.7 s lock 6 (replaces empty 5)
+    20.8 s lock 5 (replaces empty 6)
+    20.8 s lock 6 (replaces empty 5)
+    20.8 s lock 5 (replaces empty 6)
+    20.9 s lock 6 (replaces empty 5)
+    20.9 s lock 5 (replaces empty 6)
+    20.9 s lock 6 (replaces empty 5)
+    21.0 s lock 5 (replaces empty 6)
+    21.0 s lock 6 (replaces empty 5)
+    21.0 s lock 5 (replaces empty 6)
+    21.1 s lock 6 (replaces empty 5)
+    21.1 s lock 5 (replaces empty 6)
+    21.1 s lock 6 (replaces empty 5)
+    21.2 s lock 5 (replaces empty 6)
+    21.2 s lock 6 (replaces empty 5)
+    21.2 s lock 5 (replaces empty 6)
+    21.3 s lock 6 (replaces empty 5)
+    21.3 s lock 5 (replaces empty 6)
+    21.3 s lock 6 (replaces empty 5)
+    21.4 s lock 5 (replaces empty 6)
+    21.4 s lock 6 (replaces empty 5)
+    21.4 s lock 5 (replaces empty 6)
+    21.5 s lock 6 (replaces empty 5)
+    21.5 s lock 5 (replaces empty 6)
+    21.5 s lock 6 (replaces empty 5)
+    21.6 s lock 5 (replaces empty 6)
+    21.6 s lock 6 (replaces empty 5)
+    21.6 s lock 5 (replaces empty 6)
+    21.7 s lock 6 (replaces empty 5)
+    21.7 s lock 5 (replaces empty 6)
+    21.7 s lock 6 (replaces empty 5)
+    21.8 s lock 5 (replaces empty 6)
+    21.8 s drop 5 track lost; lock 6
+    23.9 s doubt 6 range jump
+    24.0 s doubt 6 range jump
+    24.7 s doubt 6 range jump
+    24.7 s doubt 6 range jump
+    25.5 s lock 7 (replaces empty 6)
+    25.5 s doubt 7 range jump
+    25.6 s doubt 7 range jump
+    25.6 s doubt 7 range jump
+    25.7 s doubt 7 range jump
+    25.7 s doubt 7 range jump
+    25.8 s doubt 7 range jump
+    25.9 s doubt 7 range jump
+    25.9 s doubt 7 range jump
+    26.0 s doubt 7 range jump
+    26.0 s doubt 7 range jump
+    26.1 s doubt 7 range jump
+    26.1 s doubt 7 range jump
+    26.2 s doubt 7 range jump
+    26.2 s doubt 7 range jump
+    26.3 s doubt 7 range jump
+    26.7 s doubt 7 range jump
+    26.7 s doubt 7 range jump
+    26.8 s doubt 7 range jump
+    26.8 s doubt 7 range jump
+    27.5 s doubt 7 range jump
+    28.2 s doubt 7 range jump
+    28.2 s doubt 7 range jump
+    28.3 s doubt 7 range jump
+    29.0 s doubt 7 range jump
+    29.0 s doubt 7 range jump
+    29.1 s doubt 7 range jump
+    29.2 s doubt 7 range jump
+    29.7 s doubt 7 range jump
+    29.8 s doubt 7 range jump
+    29.8 s doubt 7 range jump
+    29.9 s doubt 7 range jump
+    30.4 s doubt 7 range jump
+    30.5 s doubt 7 range jump
+    30.5 s doubt 7 range jump
+    31.2 s doubt 7 range jump
+    31.2 s doubt 7 range jump
+    31.3 s doubt 7 range jump
+    31.4 s doubt 7 range jump
+    32.1 s lock 8 (replaces empty 7)
+    33.6 s doubt 8 range jump
+    33.7 s doubt 8 range jump
+    33.8 s doubt 8 range jump
+    34.3 s doubt 8 range jump
+    34.4 s doubt 8 range jump
+    34.4 s doubt 8 range jump
+    35.0 s doubt 8 range jump
+    35.1 s doubt 8 range jump
+    35.1 s doubt 8 range jump
+    35.2 s doubt 8 range jump
+    35.2 s doubt 8 range jump
+    77.5 s drop 8 not target
+    78.4 s lock 8
+run_20261210_015504  on target   71.1 s  wrong   0.3 s  unmatched   8.2 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 82.5-82.8 s on crosser_green
+    0.4 s lock 1
+    33.3 s drop 1 track lost
+    56.0 s lock 3
+    82.8 s drop 3 not target
+    84.7 s lock 6
+    104.5 s drop 6 not target
+
+follow at 2.5 m: in band = 1.8-3.2 m, never nearer than 1 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261210_015301.csv | worst 0.59, in band 70% | 100 | 96 | 29 | 2.8/1.1/36.0 | 70% | 0.23 | 100% | 0.59 | 0 | 29/29
+run_20261210_015504.csv | only 45 s, stopped, flew 46 m, in band 72% | 45 | 46 | 12 | 2.8/1.1/5.1 | 72% | 0.21 | 100% | 0.39 | 0 | 4/4
+passed 0 of 2
+
+follow: 2 runs, 132 s with the target in view; distance p5/p50/p95 1.72/2.83/35.66 m; camera height p5/p50/p95 1.2/2.2/2.68 m; views {'back': 0.7767, 'front': 0.1027, 'side': 0.1205}; motion {'across': 0.279, 'away': 0.6247, 'toward': 0.0963}
+wrote tools/audit/results/2026-12-10/chain_conf/lad_r25_conf_flown.json

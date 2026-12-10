@@ -1,0 +1,15 @@
+set	start	end	seconds	status	logs
+gt_cam640	17:42:17	17:48:48	391	done	/home/user/node_logs/phase6_grass_trees_20261209_1742
+gt_pi320	17:48:53	17:55:29	396	done	/home/user/node_logs/phase6_grass_trees_20261209_1748
+gt_tuned640	17:55:34	18:02:06	392	done	/home/user/node_logs/phase6_grass_trees_20261209_1755
+follow_cam640	18:02:11	18:08:28	377	done	/home/user/node_logs/follow_mpfb_20261209_1802
+gt_look_cam640	18:08:33	18:15:11	398	done	/home/user/node_logs/phase6_grass_trees_20261209_1808
+follow_pi320	18:15:16	18:25:22	606	done	/home/user/node_logs/follow_mpfb_20261209_1815
+gt_cam640_n3	18:25:27	18:29:22	235	done	/home/user/node_logs/phase6_grass_trees_20261209_1825
+gt_cam640_n6	18:29:27	18:33:22	235	done	/home/user/node_logs/phase6_grass_trees_20261209_1829
+pr_cam640	18:33:30	18:38:01	271	exit 1	-
+pr_tuned640	18:38:09	18:42:42	273	exit 1	-
+pr_cam640	18:43:18	18:48:12	294	done	/home/user/node_logs/phase6_pine_ridge_20261209_1843
+pr_tuned640	18:48:17	18:53:09	292	done	/home/user/node_logs/phase6_pine_ridge_20261209_1848
+gt_cam640_ps	18:53:17	19:03:30	613	done	/home/user/node_logs/phase6_grass_trees_20261209_1853
+follow_cam640_ps	19:03:35	19:14:05	630	done	/home/user/node_logs/follow_mpfb_20261209_1903

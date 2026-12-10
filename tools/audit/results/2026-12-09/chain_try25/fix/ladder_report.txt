@@ -1,0 +1,7 @@
+set | run | s | arrives s | dist held 50 / min | in band | under floor | 95% of |offset| | feet cut / head cut | range from | end: target at (offset min..max), m, in view
+lad_r25_near | 230440 | 100 | 37 | 2.9 / 1.5 | 65% | 0% | 0.37 | 6% / 8% | {'ground': 88, 'head': 5, 'ground_only': 3, 'height': 2, 'jump': 1, 'none': 1} | (-0.01, 0.05), 2.9, True
+lad_r25_near | 230645 | 24 | 13 | 2.9 / 2.7 | 85% | 0% | 0.14 | 0% / 7% | {'ground': 92, 'ground_only': 8, 'jump': 0} | (-0.01, 0.05), 4.8, True
+lad_r2_near | 230937 | 100 | 33 | 2.4 / 0.9 | 67% | 6% | 0.40 | 11% / 7% | {'ground': 81, 'head': 10, 'height': 5, 'ground_only': 4, 'jump': 1, 'none': 0} | (0.05, 0.12), 2.4, True
+lad_r2_near | 231147 | 45 | 13 | 2.4 / 0.8 | 63% | 14% | 0.10 | 20% / 3% | {'ground': 80, 'head': 10, 'height': 6, 'ground_only': 4} | (-3.67, 0.07), 0.9, False
+lad_r25_near_pi | 231458 | 8 | nan | nan / nan | 0% | 0% | 0.09 | 0% / 21% | {'ground': 44, 'jump': 44, 'none': 6, 'ground_only': 6} | (-0.18, -0.09), 39.0, False
+lad_r25_near_pi | 231529 | 100 | 14 | 3.0 / 1.3 | 65% | 0% | 0.32 | 8% / 2% | {'ground': 89, 'head': 6, 'height': 3, 'ground_only': 2} | (-0.13, 0.05), 3.0, True

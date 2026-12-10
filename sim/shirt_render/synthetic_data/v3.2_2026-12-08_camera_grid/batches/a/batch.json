@@ -1,0 +1,316 @@
+{
+ "batch": "a",
+ "version": "v3.2_2026-12-08_camera_grid",
+ "purpose": "first training and test batch of version 3.2",
+ "generator": "render_queue.py synthetic_data/v3.2_2026-12-08_camera_grid/batches/a pine_ridge:300:601 city_day:300:602 grass_trees:150:603 grassland:150:604 yard:200:605 woodland:150:606 summer_garden:120:607 winter_forest:120:608 desert_highway:120:609 yard_test:120:610 --chunk 25 --workers 2 --gen \"--v32 --weather mix --no-target 0.25\"; prepare_v3.py with the pool's label rule",
+ "scenes": {
+  "city_day": {
+   "stills": 300,
+   "seed": 602,
+   "use": "training",
+   "speed": {
+    "grass": 0.31524605140641765,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "desert_highway": {
+   "stills": 120,
+   "seed": 609,
+   "use": "testing",
+   "speed": {
+    "grass": 0.5639653132683844,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "grass_trees": {
+   "stills": 150,
+   "seed": 603,
+   "use": "training",
+   "speed": {
+    "grass": 0.3215668931047996,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "child particles rendered x 0.3215668931047996 (Simplify)",
+     "camera culling margin 0.1, kept within 4.0 m: grass_system_lowpoly"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "grassland": {
+   "stills": 150,
+   "seed": 604,
+   "use": "training",
+   "speed": {
+    "grass": 0.4717691341763318,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "Geometry Nodes.002: input 'Grass dencity Render' x 0.4717691341763318",
+     "camera culling margin 0.1, kept within 4.0 m: Plane"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "pine_ridge": {
+   "stills": 300,
+   "seed": 601,
+   "use": "training",
+   "speed": {
+    "grass": 0.5490899541390251,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "camera culling margin 0.1, kept within 4.0 m: grass scatter, grass scatter.001"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "summer_garden": {
+   "stills": 120,
+   "seed": 607,
+   "use": "testing",
+   "speed": {
+    "grass": 0.5238016973475295,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "camera culling margin 0.1, kept within 4.0 m: Plane.023"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "winter_forest": {
+   "stills": 120,
+   "seed": 608,
+   "use": "testing",
+   "speed": {
+    "grass": 0.4191922290915776,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "camera culling margin 0.1, kept within 4.0 m: Plane.008"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "woodland": {
+   "stills": 100,
+   "seed": 606,
+   "use": "training",
+   "speed": {
+    "grass": 0.48423257623746774,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": []
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "yard": {
+   "stills": 200,
+   "seed": 605,
+   "use": "training",
+   "speed": {
+    "grass": 0.3112556338322554,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "child particles rendered x 0.3112556338322554 (Simplify)",
+     "camera culling margin 0.1, kept within 4.0 m: grass_system_lowpoly"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  },
+  "yard_test": {
+   "stills": 120,
+   "seed": 610,
+   "use": "testing",
+   "speed": {
+    "grass": 0.35780419524493845,
+    "cull": 0.1,
+    "cull_keep_m": 4.0,
+    "expose_once": true,
+    "expose_target": 0.4,
+    "changed": [
+     "child particles rendered x 0.35780419524493845 (Simplify)",
+     "camera culling margin 0.1, kept within 4.0 m: grass_system_lowpoly"
+    ]
+   },
+   "v32": {
+    "grid": true,
+    "camera_model": true,
+    "wouldbe": true,
+    "roles": "v32",
+    "backlight": 0.2,
+    "expose_range": "0.32,0.48",
+    "fog_colour": "above_trees",
+    "res": "1344x1008"
+   }
+  }
+ },
+ "stills": 1680,
+ "stills by split": {
+  "train": 1080,
+  "val": 120,
+  "test": 480
+ },
+ "stills by weather": {
+  "haze": 262,
+  "dawn_dusk": 136,
+  "clear": 725,
+  "rain": 186,
+  "snow": 103,
+  "high_sun": 122,
+  "fog": 146
+ },
+ "people by role": {
+  "target": 1239,
+  "blue_long_exact": 873,
+  "blue_short": 383,
+  "print_long": 422,
+  "color": 1573,
+  "navy_long": 667,
+  "blue_long": 510
+ },
+ "grid cells used": 192,
+ "stills per cell (min, max)": [
+  4,
+  18
+ ],
+ "seconds per still (mean, from the records)": 12.9,
+ "history": [
+  "2026-12-08 22:49 to 2026-12-09 02:12: rendered with two Blender processes. 1,680 of 1,730 stills: the two woodland runs from still 100 drew trees every 5 m and every 3 m; full-size oaks that close leave no line of sight, and with each tree a solid box in the camera-place search no grid cell and no fallback found a camera place (NO VIEW for all 50 stills). All 100 woodland stills are from runs that drew 8 m spacing, so this batch's woodland is the sparse kind only (fixed in version 3.3: trees scaled to the spacing, stacked boxes in the search). 60 Pine Ridge stills fell back to version 3.1's camera draw (recorded with no cell)."
+ ],
+ "people": 5630,
+ "crops by split and label": {
+  "train": {
+   "print band (kept out of training)": 319,
+   "cant_tell": 553,
+   "two people in the crop": 98,
+   "missed by the detector": 634,
+   "not_target": 1616,
+   "target": 431
+  },
+  "val": {
+   "target": 48,
+   "missed by the detector": 69,
+   "not_target": 160,
+   "cant_tell": 62,
+   "print band (kept out of training)": 35,
+   "two people in the crop": 12
+  },
+  "test": {
+   "missed by the detector": 221,
+   "not_target": 741,
+   "cant_tell": 363,
+   "target": 211,
+   "two people in the crop": 57
+  }
+ },
+ "checked": "2026-12-09: near-copy check passes by eye (tools/audit/results/2026-12-09/v32_nearcopy.txt: the hash now leaves out padding; 7 test crops with a training twin, all different people); target crops per grid cell: 147 of 192 cells have one in train, none has 30 (431 training targets); fog 17 training and 7 test targets."
+}

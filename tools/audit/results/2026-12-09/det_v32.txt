@@ -1,0 +1,9 @@
+check:    det_v32
+command:  python -I sim/shirt_render/train_detector.py recipes/det_v3.2_a.json --imgsz 416 --epochs 40 --seed 1 --single-class; bash tools/audit/det_video.sh <best.pt> v32ft416 320
+finished: 2026-12-09T09:16-05:00
+commit:   2354f94 2026-12-08T16:43:58-05:00 (working tree)
+----------------------------------------------------------------------------------------------------
+validation (images, boxes, P, R, mAP50, mAP50-95):                    all        120        386      0.963      0.894      0.943      0.695
+09:16:33 v32ft416 at 320 px
+audit/det_v32ft416_320                       detector det_416_1cls_s1 at 320 px | 8-10 m: 100% of 1376  10-12 m: 98% of 2389  12-15 m: 100% of 232  15-30 m: 38% of 86 | fog clips 100% of 375
+version 3.1 detector, same test: 8-10 m 99%, 10-12 m 98%, 12-15 m 100%, 15-30 m 31%, fog 100% (finding 49)

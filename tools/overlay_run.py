@@ -1,6 +1,6 @@
 """Draw the node's boxes on a recorded run afterwards: the recording stays raw, the drawing is done on the PC.
 
-    python -I tools/overlay_run.py <run>_vision.csv <recording.avi> <out.mp4> [--truth]
+    python -I tools/overlay_run.py <run>_vision.csv <recording.avi> <out.mp4> [--truth] [--node <run>.csv]
 
 The node records the frames it processed (record_video = path.avi) and logs, for each, the recording's frame number
 (rec_index), every track's box and evidence score, and the lock. This tool puts them back together:
@@ -8,6 +8,8 @@ The node records the frames it processed (record_video = path.avi) and logs, for
   red box         the lock is on a track that has no box in this frame (hidden; predicted position)
   grey boxes      other tracks (track number and evidence)
   thin yellow     the simulation's true boxes (--truth; simulation runs only)
+  bottom line     with --node (the node's own log): state, the distance estimate and its source, the true distance
+                  (simulation), forward speed and yaw rate commanded (slow follow, added 2026-12-08)
 Drawing afterwards keeps the Pi's CPU for the detector in flight, and the clean video can be looked at again with
 other settings or used for labelling.
 """
@@ -41,7 +43,16 @@ def main():
     ap.add_argument("video")
     ap.add_argument("out")
     ap.add_argument("--truth", action="store_true")
+    ap.add_argument("--node", help="the node's log (run_<stamp>.csv) for the follow line at the bottom")
+    ap.add_argument("--target", default="target_blue")
     a = ap.parse_args()
+
+    node = {}  # frame id -> the last control step that used it
+    if a.node:
+        with open(a.node, newline="") as f:
+            for r in csv.DictReader(f):
+                if r["frame_id"]:
+                    node[int(r["frame_id"])] = r
 
     rows = {}
     with open(a.vision_csv, newline="") as f:
@@ -80,6 +91,15 @@ def main():
             if r["event"]:
                 label += f"  [{r['event']}]"
             cv2.putText(img, label, (10, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2, cv2.LINE_AA)
+            n = node.get(int(r["seq"]))
+            if n:
+                true_d = next((item.split(":")[8] for item in r["truth"].split("|")
+                               if item.startswith(a.target + ":") and len(item.split(":")) > 8), "")
+                est = f"{float(n['range_m']):.1f} m ({n['range_source']})" if n.get("range_m") else "none"
+                line = (f"{n['state']}  distance est {est}" + (f"  true {float(true_d):.1f} m" if true_d else "") +
+                        f"  forward {float(n['forward_cmd_m_s']):+.2f} m/s  yaw {float(n['yaw_rate_cmd_deg_s']):+.1f} deg/s")
+                cv2.rectangle(img, (0, h - 34), (w, h), (0, 0, 0), -1)
+                cv2.putText(img, line, (10, h - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (255, 255, 255), 2, cv2.LINE_AA)
         out.write(img)
         i += 1
     out.release()

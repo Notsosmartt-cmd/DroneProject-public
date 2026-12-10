@@ -1,0 +1,23 @@
+{
+ "model": "actor_mpfb_lookalike",
+ "kind": "stand",
+ "frames": 121,
+ "joints": 39,
+ "joints_animated": 39,
+ "joints_not_animated": [],
+ "lean_dae_deg": {
+  "median": 7.8,
+  "min": 7.2,
+  "max": 8.3
+ },
+ "lean_gltf_deg": {
+  "median": 7.8,
+  "min": 7.2,
+  "max": 8.3
+ },
+ "max_joint_gap_m": 0.0,
+ "max_joint_gap_at": {
+  "frame": 2,
+  "joint": "foot.R"
+ }
+}

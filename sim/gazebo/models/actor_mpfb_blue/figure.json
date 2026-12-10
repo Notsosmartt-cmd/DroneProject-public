@@ -1,0 +1,66 @@
+{
+ "model": "actor_mpfb_blue",
+ "figure": "blue",
+ "role": "color",
+ "look": {
+  "top": [
+   45,
+   90,
+   185
+  ],
+  "grain": 0.8
+ },
+ "spec": {
+  "height": 1.76,
+  "gender": 1.0,
+  "weight": 0.5,
+  "top": [
+   128,
+   130,
+   134
+  ],
+  "sleeves": "short",
+  "skin": [
+   222,
+   182,
+   160
+  ],
+  "hair": [
+   112,
+   76,
+   44
+  ],
+  "legs": [
+   110,
+   112,
+   116
+  ],
+  "shoes": [
+   35,
+   36,
+   40
+  ]
+ },
+ "trousers": "mindfront_male_trousers_1",
+ "height_m": 1.783,
+ "width_m": 0.682,
+ "leg_m": 0.869,
+ "root_above_feet_m": 1.0,
+ "triangles": 12000,
+ "texture_px": 1024,
+ "bones": 39,
+ "walk": {
+  "clip": "dataset-2_walk_normal_018",
+  "frames": 66,
+  "loop_m": 3.013
+ },
+ "stand": {
+  "poses": [
+   "dataset-2_raise-up-both-hands_normal_001@49",
+   "dataset-2_raise-up-left-hand_normal_059@57"
+  ],
+  "seconds": 4.0
+ },
+ "made": "2026-12-09 16:46",
+ "script": "sim/gazebo/export_shirt_person.py"
+}

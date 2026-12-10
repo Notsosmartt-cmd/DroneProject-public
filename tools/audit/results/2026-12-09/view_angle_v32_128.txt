@@ -1,0 +1,97 @@
+Shirt classifier cls_v3.2_a_128 (128 px), seeds [1, 2, 3, 4, 5]; 381 rendered target crops (test splits: v3.2 test, v3.3 pilot test)
+
+View angle (0 = facing the camera, 180 = back to it)
+bin | crops | top answer target / not target / can't tell (mean over seeds) | seed 1 alone
+0-30 deg | 64 | 90% / 8% / 2% | 94 / 5 / 2
+30-60 deg | 60 | 93% / 4% / 2% | 95 / 3 / 2
+60-90 deg | 62 | 82% / 15% / 2% | 81 / 19 / 0
+90-120 deg | 67 | 72% / 23% / 5% | 72 / 21 / 7
+120-150 deg | 67 | 39% / 20% / 41% | 46 / 24 / 30
+150-180 deg | 61 | 9% / 19% / 72% | 10 / 25 / 66
+
+Look-down angle to the chest, all views
+bin | crops | top answer target / not target / can't tell (mean over seeds) | seed 1 alone
+-10-10 deg | 99 | 65% / 12% / 23% | 65 / 14 / 21
+10-20 deg | 96 | 64% / 14% / 22% | 65 / 17 / 19
+20-30 deg | 75 | 57% / 17% / 26% | 59 / 20 / 21
+30-40 deg | 45 | 71% / 14% / 16% | 73 / 11 / 16
+40-60 deg | 60 | 69% / 18% / 13% | 77 / 15 / 8
+60-90 deg | 6 | 43% / 53% / 3% | 50 / 50 / 0
+
+Look-down angle to the chest, front (under 60 deg)
+bin | crops | top answer target / not target / can't tell (mean over seeds) | seed 1 alone
+-10-10 deg | 37 | 91% / 3% / 5% | 95 / 0 / 5
+10-20 deg | 31 | 92% / 7% / 1% | 94 / 6 / 0
+20-30 deg | 21 | 93% / 5% / 2% | 95 / 5 / 0
+30-40 deg | 14 | 99% / 1% / 0% | 100 / 0 / 0
+40-60 deg | 20 | 85% / 15% / 0% | 90 / 10 / 0
+60-90 deg | 1 | 100% / 0% / 0% | 100 / 0 / 0
+
+Camera height over horizontal distance, front (under 60 deg)
+bin | crops | top answer target / not target / can't tell (mean over seeds) | seed 1 alone
+0.00-0.20 | 15 | 95% / 5% / 0% | 100 / 0 / 0
+0.20-0.35 | 34 | 89% / 4% / 6% | 91 / 3 / 6
+0.35-0.50 | 21 | 94% / 6% / 0% | 95 / 5 / 0
+0.50-0.70 | 20 | 93% / 5% / 2% | 95 / 5 / 0
+0.70-1.00 | 13 | 98% / 2% / 0% | 100 / 0 / 0
+1.00-3.00 | 21 | 86% / 14% / 0% | 90 / 10 / 0
+
+Person box side in the render (px), front (under 60 deg)
+bin | crops | top answer target / not target / can't tell (mean over seeds) | seed 1 alone
+0-80 px | 36 | 87% / 11% / 2% | 92 / 8 / 0
+80-120 px | 34 | 92% / 5% / 4% | 94 / 3 / 3
+120-170 px | 22 | 92% / 5% / 4% | 95 / 0 / 5
+170-250 px | 22 | 100% / 0% / 0% | 100 / 0 / 0
+250-2000 px | 10 | 90% / 10% / 0% | 90 / 10 / 0
+
+Look-down angle to the chest, side (60-120 deg)
+bin | crops | top answer target / not target / can't tell (mean over seeds) | seed 1 alone
+-10-10 deg | 28 | 77% / 18% / 5% | 71 / 25 / 4
+10-20 deg | 35 | 79% / 17% / 4% | 74 / 23 / 3
+20-30 deg | 22 | 71% / 22% / 7% | 73 / 18 / 9
+30-40 deg | 15 | 84% / 13% / 3% | 80 / 13 / 7
+40-60 deg | 27 | 79% / 21% / 0% | 85 / 15 / 0
+60-90 deg | 2 | 20% / 80% / 0% | 50 / 50 / 0
+
+Camera height over horizontal distance, side (60-120 deg)
+bin | crops | top answer target / not target / can't tell (mean over seeds) | seed 1 alone
+0.00-0.20 | 16 | 62% / 29% / 9% | 50 / 44 / 6
+0.20-0.35 | 32 | 86% / 13% / 1% | 81 / 16 / 3
+0.35-0.50 | 16 | 69% / 25% / 6% | 69 / 31 / 0
+0.50-0.70 | 19 | 76% / 16% / 8% | 79 / 11 / 11
+0.70-1.00 | 17 | 86% / 12% / 2% | 82 / 12 / 6
+1.00-3.00 | 28 | 76% / 24% / 0% | 82 / 18 / 0
+
+Person box side in the render (px), side (60-120 deg)
+bin | crops | top answer target / not target / can't tell (mean over seeds) | seed 1 alone
+0-80 px | 25 | 61% / 36% / 3% | 44 / 48 / 8
+80-120 px | 47 | 72% / 22% / 6% | 74 / 23 / 2
+120-170 px | 34 | 86% / 12% / 2% | 91 / 6 / 3
+170-250 px | 16 | 86% / 11% / 2% | 88 / 6 / 6
+250-2000 px | 7 | 100% / 0% / 0% | 100 / 0 / 0
+
+Look-down angle to the chest, back (120 deg and more)
+bin | crops | top answer target / not target / can't tell (mean over seeds) | seed 1 alone
+-10-10 deg | 34 | 27% / 16% / 57% | 26 / 21 / 53
+10-20 deg | 30 | 18% / 17% / 65% | 23 / 20 / 57
+20-30 deg | 32 | 24% / 21% / 56% | 25 / 31 / 44
+30-40 deg | 16 | 34% / 25% / 41% | 44 / 19 / 38
+40-60 deg | 13 | 23% / 18% / 58% | 38 / 23 / 38
+60-90 deg | 3 | 40% / 53% / 7% | 33 / 67 / 0
+
+Camera height over horizontal distance, back (120 deg and more)
+bin | crops | top answer target / not target / can't tell (mean over seeds) | seed 1 alone
+0.00-0.20 | 15 | 20% / 32% / 48% | 20 / 40 / 40
+0.20-0.35 | 29 | 34% / 8% / 57% | 38 / 10 / 52
+0.35-0.50 | 24 | 8% / 25% / 67% | 8 / 33 / 58
+0.50-0.70 | 29 | 21% / 14% / 65% | 24 / 21 / 55
+0.70-1.00 | 16 | 41% / 25% / 34% | 56 / 19 / 25
+1.00-3.00 | 15 | 27% / 27% / 47% | 33 / 33 / 33
+
+Person box side in the render (px), back (120 deg and more)
+bin | crops | top answer target / not target / can't tell (mean over seeds) | seed 1 alone
+0-80 px | 25 | 22% / 21% / 58% | 24 / 28 / 48
+80-120 px | 46 | 32% / 27% / 41% | 33 / 35 / 33
+120-170 px | 33 | 19% / 20% / 61% | 27 / 21 / 52
+170-250 px | 13 | 28% / 3% / 69% | 31 / 0 / 69
+250-2000 px | 11 | 15% / 7% / 78% | 27 / 9 / 64

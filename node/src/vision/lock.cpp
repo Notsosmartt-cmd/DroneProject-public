@@ -5,9 +5,14 @@
 
 double LockManager::frame_evidence(const IdScores& s, double clip)
 {
+    return frame_evidence(s, clip, clip);
+}
+
+double LockManager::frame_evidence(const IdScores& s, double clip, double clip_neg)
+{
     const double eps = 1e-6;
     const double llr = std::log(std::max(s.p_target, eps) / std::max(s.p_not, eps));
-    return (1.0 - s.p_cant) * std::clamp(llr, -clip, clip);
+    return (1.0 - s.p_cant) * std::clamp(llr, -clip_neg, clip);
 }
 
 void LockManager::add_evidence(int track_id, const IdScores& s, double t)
@@ -20,8 +25,14 @@ void LockManager::add_evidence(int track_id, const IdScores& s, double t)
         const double dt = std::max(0.0, t - en.t);
         en.e *= std::pow(0.5, dt / p_.half_life_s);
     }
-    const double weight = en.t >= 0 ? std::clamp((t - en.t) * p_.ref_rate_hz, 1.0, p_.max_weight) : 1.0;
-    en.e = std::clamp(en.e + weight * frame_evidence(s, p_.clip), -p_.cap, p_.cap);
+    double weight;
+    if (p_.per_second) {
+        // seconds since the last answer x rate; a track's first answer counts as one frame at the camera rate
+        weight = (en.t >= 0 ? std::max(0.0, t - en.t) : 1.0 / p_.ref_rate_hz) * p_.rate_hz;
+    } else {
+        weight = en.t >= 0 ? std::clamp((t - en.t) * p_.ref_rate_hz, 1.0, p_.max_weight) : 1.0;
+    }
+    en.e = std::clamp(en.e + weight * frame_evidence(s, p_.clip, p_.clip_neg), -p_.cap, p_.cap);
     en.t = t;
 }
 
@@ -87,4 +98,35 @@ std::string LockManager::take_event()
     std::string e;
     e.swap(event_);
     return e;
+}
+
+void LockManager::doubt(int track_id)
+{
+    auto it = scores_.find(track_id);
+    // Per-second evidence drops slowly, so a doubt there goes halfway to the drop level: about half a second of
+    // clear "not target" answers then drops the lock. Per-frame evidence keeps the earlier behaviour (to 0).
+    const double floor = p_.per_second ? 0.5 * p_.drop_at : 0.0;
+    if (it != scores_.end() && it->second.e > floor) {
+        it->second.e = floor;
+        event_ = (event_.empty() ? "" : event_ + "; ") + "doubt " + std::to_string(track_id) + " range jump";
+    }
+}
+
+void LockManager::crossing(int locked_track, int other_track)
+{
+    const double floor = p_.per_second ? 0.5 * p_.drop_at : 0.0;
+    std::string what;
+    auto mine = scores_.find(locked_track);
+    if (mine != scores_.end() && mine->second.e > floor) {
+        mine->second.e = floor;
+        what = "doubt " + std::to_string(locked_track);
+    }
+    auto other = scores_.find(other_track);
+    if (other != scores_.end() && other->second.e < floor) {
+        other->second.e = floor;
+        what += (what.empty() ? "" : " and ") + std::string("lift ") + std::to_string(other_track);
+    }
+    if (!what.empty()) {
+        event_ = (event_.empty() ? "" : event_ + "; ") + what + " crossing";
+    }
 }
