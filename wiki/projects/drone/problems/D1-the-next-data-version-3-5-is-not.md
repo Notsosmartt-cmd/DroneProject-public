@@ -27,7 +27,7 @@ lifecycle_changed: 2026-12-10
 
 # D1: The next data version (3.5) is not agreed
 
-**Status:** in progress (agreed 2026-12-10, every row but row 6) · **Area:** data · **Tested first in:** a data version · **Who:** software (an agent can close it); waits for the owner's yes on version 3.5's table
+**Status:** in progress (version 3.5 lost its pilot; version 3.6 approved 2026-12-15) · **Area:** data · **Tested first in:** a data version · **Who:** software (an agent can close it)
 
 ## Problem and evidence
 
@@ -48,6 +48,10 @@ The loop's stations 2 to 6 against version 3.2's figures
 - 2026-12-10 13:22: version 3.5's pilot trained, scored and flown: worse offline, the same in Gazebo ([[projects/drone/findings/finding-106-version-3-5s-pilot-loses-targets-to|finding 106]], [[projects/drone/findings/finding-110-the-lock-needs-no-target-answer|finding 110]]); no full batch. Waiting for the owner's choice of what the next version (3.6) changes.
 - 2026-12-11: what a next version would carry, from findings 117 and 118: the near band, the flown places and the other prints kept; row 3's back-view rule dropped or changed; a larger validation batch (C3). Waiting for the owner.
 - 2026-12-11: the proposal for the next version is written: [[projects/drone/plan/data-version-3-6|data version 3.6]] (proposed; waits for the owner's yes).
+- 2026-12-15: [[projects/drone/plan/data-version-3-6|the version 3.6 proposal]] reworked at the owner's request with what has been learned since 2026-12-11: the back-view rule's replacement chosen ([[projects/drone/findings/finding-171-changing-the-back-view-rule-affects|finding 171]]), the look-alike and validation rows given counts ([[projects/drone/findings/finding-173-a-validation-only-2-percent-cap|finding 173]], [[projects/drone/findings/finding-180-the-validation-cap-leaves-the-broad|finding 180]]), and two new rows, the mounted camera's tall shape ([[projects/drone/problems/C24-the-stills-are-landscape-the-mounted-cameras|C24]]) and the cloth's brightness and shading ([[projects/drone/problems/C25-the-rendered-shirt-is-a-third-darker|C25]]). Still waits for the owner's yes; nothing rendered.
+- 2026-12-15, later: rows 8 (a second person, [[projects/drone/problems/C10-a-person-crossing-in-front-of-the|C10]]) and 9 (objects in front, [[projects/drone/problems/C19-people-cut-by-the-frame-or-half|C19]]) added to [[projects/drone/plan/data-version-3-6|the version 3.6 proposal]] at the owner's word. Still waits for the yes to render.
+- 2026-12-15, later: the nine rows of version 3.6 have build plans ([[projects/drone/plan/data-version-3-6-build|the order of work]]). Still waits for the yes to render.
+- 2026-12-15: the owner: "set data version 3.6 as approved". All nine rows. Nothing built or rendered yet; the next step is step 1 of [[projects/drone/plan/data-version-3-6-build|the order of work]].
 
 ## Links
 

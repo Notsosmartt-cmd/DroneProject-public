@@ -1,0 +1,14 @@
+1. REAL: the wearer with the print in view; how many the model called target
+   IMG_2642  clear 98/178 (55%)     person 60/118 (51%)     object 16/26 (62%)
+   IMG_2643  clear 37/125 (30%)     person 0/7 (0%)         object 3/22 (14%)
+   IMG_2645  clear 40/59 (68%)      person 0/0              object 0/0
+   IMG_2646  clear 47/69 (68%)      person 14/27 (52%)      object 0/0
+   IMG_2647  clear 25/40 (62%)      person 3/4 (75%)        object 0/0
+   IMG_2648  clear 12/17 (71%)      person 0/9 (0%)         object 14/16 (88%)
+   all       clear 259/488 (53%)    person 77/165 (47%)     object 33/64 (52%)
+2. REAL: print hidden (label can't tell) among the wearer's crops: clear  55/543 | person 14/179 | object 19/83
+3. REAL: somebody else called target 33 of which the wearer's box covers over 20%: beside the wearer 7/194; elsewhere 26/3525; 
+4. RENDERED: the wearer
+   v3.2 a: dropped as two people (over 20% of the box's pixels) 30/1011 (3.0%); by the real footage's box measure, print in view 131/886 (15%); under 0.85 visible 273/1231 (22%)
+   v3.5 pilot1: dropped as two people (over 20% of the box's pixels) 18/412 (4.4%); by the real footage's box measure, print in view 37/207 (18%); under 0.85 visible 85/477 (18%)
+   real, same box measure, print in view: 165/710 (23%)

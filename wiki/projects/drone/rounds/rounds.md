@@ -9,7 +9,7 @@ id: rounds
 sources:
   - "local: tools/wiki_nodes.py"
 created: 2026-12-09T23:00:00Z
-updated: 2026-12-15T16:16:37Z
+updated: 2026-12-15T22:05:41Z
 summary: >-
   Index of the round pages, a linked list from the first round to the latest; the latest is where the work stands. Rebuilt by tools/wiki_nodes.py index.
 provenance:
@@ -25,7 +25,7 @@ lifecycle_changed: 2026-12-15
 
 One page per round of [[projects/drone/plan/iteration-loop|the iteration loop]], in order; each page links the round before and after it. Start a round with `python -I tools/wiki_nodes.py new round "title" --kind logic|simulator|data|model|measure`. Rebuilt by `tools/wiki_nodes.py index`. Back to the [[projects/drone/drone-project-overview|project hub]].
 
-**Latest:** [[projects/drone/rounds/R041-smoke-test-the-moving-portrait-foreground-crossing|R041]] (running): Smoke test the moving portrait foreground crossing
+**Latest:** [[projects/drone/rounds/R041-smoke-test-the-moving-portrait-foreground-crossing|R041]] (done): Smoke test the moving portrait foreground crossing
 
 | Round | What | Kind | Status | Call |
 |---|---|---|---|---|
@@ -69,4 +69,4 @@ One page per round of [[projects/drone/plan/iteration-loop|the iteration loop]],
 | [[projects/drone/rounds/R038-compare-tree-occlusion-against-the-clear-semantic|R038]] | Compare tree occlusion against the clear semantic baseline | simulator | done | adopted |
 | [[projects/drone/rounds/R039-measure-alternate-print-foreground-cover-with-separate|R039]] | Measure alternate-print foreground cover with separate actor masks | simulator | done | adopted |
 | [[projects/drone/rounds/R040-audit-recorded-moving-camera-look-alike-identity|R040]] | Audit recorded moving-camera look-alike identity events | simulator | done | adopted |
-| [[projects/drone/rounds/R041-smoke-test-the-moving-portrait-foreground-crossing|R041]] | Smoke test the moving portrait foreground crossing | simulator | running |  |
+| [[projects/drone/rounds/R041-smoke-test-the-moving-portrait-foreground-crossing|R041]] | Smoke test the moving portrait foreground crossing | simulator | done | needs data |

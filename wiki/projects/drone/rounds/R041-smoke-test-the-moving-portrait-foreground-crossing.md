@@ -7,12 +7,13 @@ node: round
 id: R041
 seq: 41
 kind: simulator
-status: running
+status: done
 prev: "[[projects/drone/rounds/R040-audit-recorded-moving-camera-look-alike-identity]]"
+call: needs data
 sources:
   - "conversation"
 created: 2026-12-13T04:54:06Z
-updated: 2026-12-13T04:54:06Z
+updated: 2026-12-15T17:08:10Z
 summary: >-
   Smoke test the moving portrait foreground crossing
 provenance:
@@ -40,7 +41,11 @@ The generated foreground world passed the existing scenario dry-run. Its declare
 
 ## Results
 
+None. The first capture was queued on 2026-12-12 to wait for 12 GB of free memory and never started; the session ended. On 2026-12-15 both lanes of `tools/heavy_guard.py` are free and no flight folder exists beyond the dry run (`sim/flights/s26_foreground_seed15_plan/`).
+
 ## Call
+
+Needs data. Closed on 2026-12-15 so that later rounds can open; the smoke pair is still owed under S26.
 
 ## Problems touched
 

@@ -6,12 +6,12 @@ tags: [drone, finding, audit]
 node: finding
 id: 166
 number: 166
-status: recorded
+status: corrected
 when: 2026-12-12
 sources:
   - "conversation"
 created: 2026-12-13T02:53:28Z
-updated: 2026-12-13T02:53:28Z
+updated: 2026-12-15T20:28:42Z
 summary: >-
   The shirt model agreed with 132 of 202 visually reviewed crops from the new recordings
 provenance:
@@ -63,3 +63,5 @@ Capture-day verification on December 12 used the offset-qualified phone tag `com
 `tools/audit/real_capture_sessions.py` verified SHA-256 against all seven original MOVs and joined the labels. Output: `sources/downloads/real_coverage_r031/capture_days.json`. The probe requested only duration and the two timestamp tags. Do not make independent training and evaluation splits out of the clip or venue groups from this day.
 
 [[references/drone-real-footage-blender-review|Blender comparisons and limits]]. Keep this sample as development reference. The December 3 identity-only importer would mislabel other people here. Keep related clips together by capture day and location, verify dates before splitting, and use fresh sessions for independent evaluation. No training recipe or pool registration changed.
+
+**Corrected 2026-12-15.** All 4,695 crops are now labelled by two passes and a third look ([[projects/drone/findings/finding-204-the-real-footage-is-labelled-4|finding 204]]). Of the 202 labels here, 162 stand and 40 changed (39 of the 53 "can't tell", and 1 that was not a person). On the full set the same model finds 371 of 729 targets ([[projects/drone/findings/finding-205-in-the-real-footage-another-person|finding 205]]).

@@ -1,0 +1,50 @@
+---
+title: >-
+  H12: The take-off settings and the radio's logic are not on the drone
+category: projects
+tags: [drone, problem, bench]
+node: problem
+id: H12
+area: bench
+status: open
+track: hardware
+blocked_by: "S28"
+sources:
+  - "conversation"
+created: 2026-12-15T17:06:10Z
+updated: 2026-12-15T17:06:10Z
+summary: >-
+  The take-off settings and the radio's logic are not on the drone
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-15
+---
+
+# H12: The take-off settings and the radio's logic are not on the drone
+
+## Problem and evidence
+
+Nothing of the one-button take-off is set on the Pixhawk or on the Pocket ([[projects/drone/plan/one-button-takeoff|the one-button take-off plan]]). The owner, 2026-12-15: no hover by hand first; the next real flight is the automatic take-off, with what was tested in the simulator. [[projects/drone/problems/S28-the-one-button-take-off-has-only|S28]] ends in a frozen package for this.
+
+## Fix
+
+The owner's hands, with an agent at QGroundControl:
+
+1. Save the Pixhawk's settings, load the package's settings file, read every one back and compare (as on 2026-12-13).
+2. Faster logging for this flight (`SDLOG_PROFILE`), so the next fit of the drone's model is not held to 50 samples a second ([[projects/drone/findings/finding-194-the-simulated-qav250-turns-more-sharply|finding 194]]).
+3. The radio's file onto the Pocket ([[projects/drone/problems/S29-the-radios-take-off-logic-exists-only|S29]]). Then the Pocket in USB joystick mode: it sends its real channels 1 to 8 to the PC, so every case is tried on the real radio, and one press flies the simulated drone, before the Pixhawk is involved.
+4. Propellers off: every switch, every wrong press, the radio switched on with the button held, the radio switched off, the kill. This is the props-off part of [[projects/drone/problems/H4-failsafe-and-range-checks-are-owed|H4]].
+5. Outdoors under open sky, GPS accepted before the press ([[projects/drone/findings/finding-193-gps-position-was-accepted-in-2|finding 193]]), nobody within 10 m, the radio in hand, a phone standing still and filming so the height can be read from the video. One press.
+
+## Test and pass mark
+
+The settings read back equal the package's, hash for hash. Propellers off, every case goes as it did in the simulator. In the flight the drone holds its height and place within the marks S28 reached, measured from the video and the log by the same scripts.
+
+## History
+
+- 2026-12-15: opened. Waits for S28 (and S29). Replaces "a steady hover by hand" as the step before the automatic take-off.
+

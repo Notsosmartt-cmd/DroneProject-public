@@ -27,7 +27,7 @@ lifecycle_changed: 2026-12-10
 
 # C22: A blue long-sleeve with another print is the look-alike accepted most often
 
-**Status:** open (in version 3.5, agreed 2026-12-10) · **Who:** software (an agent can close it); waits for D1 · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
+**Status:** open (row 3 of version 3.6, approved 2026-12-15) · **Who:** software (an agent can close it) · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
 
 ## Candidate
 
@@ -41,11 +41,34 @@ Version 3.2's 128 px classifier, five seeds, the test crops of version 3.2 and t
 
 The existing v3.5 checkpoints' validation cap still accepts 46.5% of definite broad-test alternate-print negatives and 10.0% in the pilot test. The 2–4 m pilot slice has only five definite alternate-print test crops. The proposed v3.6 render remains pending. [[projects/drone/findings/finding-180-the-validation-cap-leaves-the-broad|180]].
 
+## Plan
+
+Row 3 of version 3.6. **Needs:** row 2's rule. **Built with:** row 4 (C3), which uses the same options.
+
+**Change:** `sim/shirt_render/env_render.py` (new options), `sim/shirt_render/batch_sizes.py` (a size `near`).
+**Leave alone:** the role weights of versions 3.2 to 3.5; the old test sets.
+
+**Why the pilot alone cannot do it:** version 3.5's validation batch had 193 stills with somebody under 4 m, and 45 sightings of another print among them; 19 of those gave a firm label. Its pilot's test split had 5.
+
+**Steps**
+
+1. `--lead-roles target:1,print_long:1,blue_long_exact:1`: in stills from the near band, who the lead person is comes from these weights. The lead is the one placed at the drawn distance and facing (`group[0]`). Draw from a random stream of its own, so every other still of a seed stays the same.
+2. `--near-share S`: the share of stills whose camera place is under 4 m.
+3. In the near band, aim a third of the look-alikes' facings at 60 to 120 degrees, where the sleeve print is only just readable.
+4. A size `near` in `batch_sizes.py`: test-only places, about 25 stills each, for a batch `neartest1`. The pilot keeps its usual mix, with the lead weights on.
+5. From the calibration batch, count firm other-print crops for each near still, and set the stills needed for 60. *Check:* at least 60 firm other-print crops at 2-4 m in validation and in test, from at least 8 scenes in validation and all 6 test places; all four prints present.
+
+**If it fails:** fewer than 60: add a second batch with another name; never count the same still twice. If most are "can't tell", move the facings forward before adding stills.
+
+Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order of version 3.6]].
+
 ## History
 
 - Opened 2026-12-10 from the review of the trained classifier's test answers (finding 85).
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
 - 2026-12-11: measured in flight. In Gazebo the print look-alike (`mpfb_print`, rounds R027b-R030) took a wrong lock for over 1 s in 10 of 30 hover runs (up to 15 s), the classifiers answering "target" on it at close range; no lock option removed it (problem L13). This is now the largest wrong-follow risk measured.
+- 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
+- 2026-12-15: version 3.6 approved by the owner, with this in it.
 
 ## Links
 

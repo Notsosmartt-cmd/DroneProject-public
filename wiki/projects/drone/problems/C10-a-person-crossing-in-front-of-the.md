@@ -6,17 +6,17 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C10
 area: data-candidate
-status: waiting
+status: open
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-079-in-closed-loop-with-the-people]]"
     type: derived_from
 track: software
-blocked_by: "a later data version (left out of 3.5 by the owner, 2026-12-10)"
+blocked_by: ""
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T08:01:13Z
+updated: 2026-12-15T21:57:27Z
 summary: >-
   A person crossing in front of the target in the classifier's crop: a front view turns "not target"
 provenance:
@@ -30,7 +30,7 @@ lifecycle_changed: 2026-12-10
 
 # C10: A person crossing in front of the target in the crop
 
-**Status:** waiting (left out of version 3.5) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
+**Status:** open (row 8 of version 3.6, approved 2026-12-15) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -40,14 +40,49 @@ A person crossing in front of the target in the classifier's crop: a front view 
 
 Found 2026-12-09 17:48. finding 79: 30 of 111 crossings in eight phase 6 sets had a "not target" drop while the crosser's box overlapped the target's; in 11 the lock went to another track for under 1 s
 
+## Label rule (proposed 2026-12-15)
+
+In place of dropping every crop in which others fill over 20% of the box. Pixels are counted in the identification mask, inside the detector's box:
+
+1. **The wearer's crop:** kept while the wearer fills more of it than anybody else. Target at 30 px of readable print or more, else "can't tell" (the rule of version 3.6's row 2).
+2. **Somebody else's crop:** kept while they fill at least twice what the wearer fills, and labelled as usual, even if some of the wearer's print shows at its edge.
+3. **Anything between** (one box round both): out of training and validation; kept in the test and reported apart, as `both` is in the real pool ([[projects/drone/findings/finding-204-the-real-footage-is-labelled-4|finding 204]]).
+
+The factor of two is a first guess; a calibration batch looked at by eye sets it. To change: `sim/shirt_render/prepare_v3.py` and `torso_cut.py` (both hold the 20% rule). Older versions keep their rule.
+
 ## Tested so far
 
 not yet: count the training crops with a second person over the target's box
+
+## Plan
+
+Row 8 of version 3.6. **Needs:** row 2's rule.
+
+**Change:** `sim/shirt_render/env_render.py` (`--beside 0.25`), `sim/shirt_render/prepare_v3.py` and `sim/shirt_render/torso_cut.py` (the label rule above).
+**Leave alone:** `max_overlap` for every older version: the new rule runs only when the pool's `label_rule` has a `shared_crop` entry.
+
+**Steps**
+
+1. **Place the second person.** For a quarter of the wearer's stills, put one of the group 0.7 to 1.2 m from the wearer on the camera's side, shifted 0 to 0.45 m sideways (`place()` already keeps people 0.7 m apart). In a third of these the second person wears a look-alike top. Own random stream; `beside` written into the still's record.
+2. **Measure who fills the crop.** In `measures()`, add the largest share of any one other person and the wearer's share. Today it only has all the others together.
+3. **The rule** as one function, `shared_crop(...)`, used by both scripts: keep, or leave out of training with the reason "shared crop". Test-split crops it leaves out go to the index with that reason and are scored apart.
+4. **Unit test** the function: the wearer alone; a quarter, half and most of the crop covered; somebody else with a slice of the wearer at the edge; two people filling it equally.
+5. **Paired stills:** one still with the second person absent, then at a quarter, a half and most of the wearer's box, 6 sets. Two crops a set, checked by eye. This sets the factor of two.
+6. *Check on the pilot:* the wearer covered over 20% of the box in 20 to 30% of their sightings (`data/real-footage-review-2026-12-15/cover_effect.py` has the measure); at least 60 crops of each kind in validation and in test.
+7. Train with and without the tagged crops.
+
+**If it fails:** targets found drops and wrong accepts beside the wearer does not: leave the crops out by recipe and keep the stills for the detector.
+
+Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order of version 3.6]].
 
 ## History
 
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: idea).
 - 2026-12-10: left out of version 3.5 by the owner (row 6). The lock handles crossings under the per-second rule (0 of 42 dropped, round R010).
+- 2026-12-15: measured on the labelled real footage: another person covers more than 20% of the wearer's box in 179 of 794 sightings (23%), and 27 more boxes hold both. The renders drop such crops (3.8 to 5.6% of them) ([[projects/drone/findings/finding-205-in-the-real-footage-another-person|finding 205]]). Still left out by the owner's word of 2026-12-10; this is the evidence it lacked.
+- 2026-12-15, later: the owner: "Add both rows". Row 8 of [[projects/drone/plan/data-version-3-6|the version 3.6 proposal]], with the label rule above. Corrected evidence: by one box measure the wearer is covered in 23% of real and 15-18% of rendered sightings; the model finds 47% of covered real targets against 53% of clear ones, so the likelier gain is in wrong accepts beside the wearer (3.6% against 0.7%) ([[projects/drone/findings/finding-205-in-the-real-footage-another-person|finding 205]]).
+- 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
+- 2026-12-15: version 3.6 approved by the owner, with this in it.
 
 ## Links
 

@@ -48,6 +48,8 @@ The folder `v3.4_2026-12-09_level_head_back_rule` was started before this rule a
 
 **Version 3.5 was agreed by the owner on 2026-12-10, every row but row 6.** Its "Proposed improvements" table is in `sim/shirt_render/synthetic_data/v3.5_2026-12-09_near_follow_bundle/MANIFEST.md` (candidates C1, C2, C3, C5, C6, C10, C13 and C15; wiki page `wiki/projects/drone/plan/data-version-3-5.md`). Nothing is rendered and the pool is not registered; each step (smoke test, calibration batch, pilot) waits for the owner's yes on that table.
 
+**Version 3.6 was approved by the owner on 2026-12-15, all nine rows.** The table is the wiki page `wiki/projects/drone/plan/data-version-3-6.md`, the order of work `wiki/projects/drone/plan/data-version-3-6-build.md`. Nothing is rendered or registered yet.
+
 ## Before a new version: write what it is expected to improve (the owner's rule, 2026-12-09)
 Before anything of a new version is rendered beyond its smoke test, its `MANIFEST.md` gets a section "Proposed improvements over version <previous>": one row per change with what it is expected to improve, the evidence behind that (a measured fault with its audit finding, a plan step, or "assumption"), and how it will be judged (which test, against which numbers of the previous version). It also lists every known problem the version does not address, each with where it will be fixed (the next version, a roadmap step, a change outside the data such as the model's input size) or what stands in the way; a known problem is never listed without one of the two. After the pilot or batch is scored, a "Result" column is filled in beside each row, so each version shows what was expected and what happened.
 

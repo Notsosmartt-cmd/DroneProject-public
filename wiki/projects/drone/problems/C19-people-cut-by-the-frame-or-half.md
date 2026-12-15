@@ -27,7 +27,7 @@ lifecycle_changed: 2026-12-10
 
 # C19: People cut by the frame or half hidden are rare in the stills
 
-**Status:** open (in version 3.5, agreed 2026-12-10) · **Who:** software (an agent can close it); waits for D1 · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
+**Status:** open (row 9 of version 3.6, approved 2026-12-15) · **Who:** software (an agent can close it) · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
 
 ## Candidate
 
@@ -41,10 +41,35 @@ The same scores by the share of the person visible: under 0.5 visible 60% target
 
 Not yet.
 
+## Plan
+
+Row 9 of version 3.6: the props in front. (The cut by the frame is version 3.5's and stays.) **Needs:** row 2's rule.
+
+**Change:** `sim/shirt_render/occluders.py` (new), `sim/shirt_render/env_render.py` (`--cover 0.15`), `sim/shirt_render/raycast_bvh.py` (props in the people's ray test).
+**Leave alone:** `id_pass()` in `sim/shirt_render/env_common.py`: it already cuts out everything that is not a person, so a prop in front hides the person there without a change.
+
+**Steps**
+
+1. **Four props from plain shapes:** a post (5 to 15 cm thick), a rail (one to three bars, 2 to 6 cm), a slide's edge (a curved board), a trunk (15 to 40 cm, rough). Colours and roughness drawn; made once, then moved and hidden as people are.
+2. **Place one** between the camera and the lead person, 0.3 to 1.5 m in front of them, standing on the ground there. Draw which part it covers: legs, torso, one side. Own random stream.
+3. **Measure the cover:** a second pass of `id_pass()` without the prop; hidden share = 1 - pixels with / pixels without. Keep 10 to 60%. Write `cover` and `cover_prop` into the still's record and the index.
+4. **The ray test:** add the prop to `PeopleCaster`, or `visible_raycast` will say the person is in full view.
+5. **Paired stills** for each prop: clear, partly covered, fully covered. *Check:* full cover leaves no print pixel and no "target" label; colour picture and mask agree along the prop's edge.
+6. Put props on other people too, at the same rate. Otherwise the prop itself becomes a sign of the wearer.
+7. *Check on the pilot:* people found on the tagged test stills within 10 points of the clear ones; then train with and without them.
+
+**If it fails:** the stock detector misses most people covered by over 40%: cap the cover there and note it. The shirt classifier never sees a person the detector missed.
+
+Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order of version 3.6]].
+
 ## History
 
 - Opened 2026-12-10 from the review of the trained classifier's test answers and the simulation rounds (finding 85).
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
+- 2026-12-15: on the labelled real footage the wearer's torso is partly behind an object in 83 of 794 sightings (10%; 15% at the playground), and the detector missed the wearer altogether in 23 frames, 12 of them at the playground ([[projects/drone/findings/finding-205-in-the-real-footage-another-person|finding 205]]).
+- 2026-12-15, later: the owner: "Add both rows". Props in front of the person (post, rail, slide edge, trunk) are row 9 of [[projects/drone/plan/data-version-3-6|the version 3.6 proposal]]; the cut by the frame stays in its row 1. The shirt model finds real targets as often behind an object (33 of 64) as clear (259 of 488), so the gain looked for is the detector's ([[projects/drone/findings/finding-205-in-the-real-footage-another-person|finding 205]]).
+- 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
+- 2026-12-15: version 3.6 approved by the owner, with this in it.
 
 ## Links
 

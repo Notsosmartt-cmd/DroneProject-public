@@ -104,7 +104,7 @@
    "allowed": [
     "test"
    ],
-   "note": "Test only until more recording days exist; needs a three-way label pass for evidence3."
+   "note": "Test only. Labelled by who it is. The same crops labelled by what they show are the pool real_2026-12-03_evidence3 (2026-12-15)."
   },
   "grid_2026-12-04": {
    "path": "../environments",
@@ -277,6 +277,34 @@
     "calib"
    ],
    "note": "Version 3.4 plus the near band, camera places from the flown follow, cut-off people, more sun, snow, body states, the plain cloth and four other prints, woodland doubled (env_render.py --v35); agreed by the owner 2026-12-10 (every MANIFEST row except row 6). Test split = test-only scenes and held-out skies; batch calib is not for training."
+  },
+  "real_2026-12-03_evidence3": {
+   "path": "../../sources/downloads/real_2026-12-03_evidence3",
+   "kind": "real",
+   "scheme": "evidence3",
+   "status": "labelled by eye 2026-12-15: two passes, a third look where they differed (256 crops: 234 target, 19 can't tell, 3 legs only left out)",
+   "crops": "crops/{split}/{class}",
+   "splits": [
+    "test"
+   ],
+   "allowed": [
+    "test"
+   ],
+   "note": "The 256 crops of real_2026-12-03 copied and labelled again by what they show (docs/DATA_POOLS.md rule 3: re-labelling an old pool makes a new pool). The wearer alone at a house, one day. Test only; never train on it. Record: its MANIFEST.md and wiki finding 204."
+  },
+  "real_2026-12-12": {
+   "path": "../../sources/downloads/real_2026-12-12",
+   "kind": "real",
+   "scheme": "evidence3",
+   "status": "labelled by eye 2026-12-15: 2,180 crops by two passes and a third look where they differed, 2,515 by a colour rule checked on 288 (4,695 people found: 729 target, 3,719 not target, 145 can't tell, 102 no person)",
+   "crops": "crops/{split}/{class}",
+   "splits": [
+    "test"
+   ],
+   "allowed": [
+    "test"
+   ],
+   "note": "Every person the stock detector found in 1,215 frames of six phone clips of 2026-12-12 (park, playground, parking lot, mall), labelled by what the crop shows and by who it is; crops/index.csv carries who, hidden_by_object, overlap, edge and height for filtering; frames.csv has the wearer's box in each frame. One recording day and a phone, so a reference set: test only, never train on it, and tune no rule on it without saying so. Record: its MANIFEST.md and wiki finding 204."
   }
  }
 }

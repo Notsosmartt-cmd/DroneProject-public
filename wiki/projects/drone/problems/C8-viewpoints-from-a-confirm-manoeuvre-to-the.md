@@ -6,17 +6,17 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C8
 area: data-candidate
-status: waiting
+status: dropped
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-071-distance-changes-how-well-side-views]]"
     type: derived_from
 track: software
-blocked_by: "the owner's go on following from the side"
+blocked_by: ""
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T04:41:12Z
+updated: 2026-12-15T21:49:44Z
 summary: >-
   Viewpoints from a confirm manoeuvre (to the side or front at the follow distance)
 provenance:
@@ -30,7 +30,7 @@ lifecycle_changed: 2026-12-10
 
 # C8: Viewpoints from a confirm manoeuvre to the side or front
 
-**Status:** waiting (waits on the owner) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** when the roadmap takes up a confirm manoeuvre · **Who:** software (an agent can close it); waits for the owner's go on following from the side
+**Status:** dropped (the owner, 2026-12-15) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** when the roadmap takes up a confirm manoeuvre · **Who:** software (an agent can close it)
 
 ## Candidate
 
@@ -47,6 +47,7 @@ not yet
 ## History
 
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: waits on the owner).
+- 2026-12-15: dropped by the owner ("drop following from the side"). The lock holds from behind without it (findings 110 and 117, in simulation). Open it again only if the lock fails from behind in real flight.
 
 ## Links
 

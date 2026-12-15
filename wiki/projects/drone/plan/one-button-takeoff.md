@@ -79,14 +79,13 @@ The owner, 2026-12-15: no more hardware tests or flights by hand first. The next
 | GPS was accepted in 2 of 27 indoor logs ([[projects/drone/findings/finding-193-gps-position-was-accepted-in-2|finding 193]]) | open sky; in simulation, GPS of that quality and GPS that arrives late |
 | The simulated drone answers more sharply than the logs suggest ([[projects/drone/findings/finding-194-the-simulated-qav250-turns-more-sharply|finding 194]]) | flown over a range of responses |
 
-The model itself is [[projects/drone/problems/S7-the-qav250-model-is-built-from-estimates|S7]]. Steps 2 to 5 below are unchanged; what step 1 becomes is the owner's call.
+The model itself is [[projects/drone/problems/S7-the-qav250-model-is-built-from-estimates|S7]]. The test of the take-off itself is [[projects/drone/problems/S28-the-one-button-take-off-has-only|S28]].
 
 ## Before the real drone
 
-In this order; each needs the owner.
+Changed 2026-12-15 by the owner: no hover by hand first. The take-off is tested here and the next real flight uses what was tested.
 
-1. The checks after the second flight ([[projects/drone/plan/second-flight-checks]]) and a steady hover by hand ([[projects/drone/problems/H10-first-manual-flight-tipped-and-did-not|H10]]).
-2. Radio-loss and kill checks ([[projects/drone/problems/H4-failsafe-and-range-checks-are-owed|H4]]).
-3. A good GPS fix outdoors, and a hover in Position mode. Without a position the Pixhawk refuses Takeoff.
-4. The settings above, tried with the propellers off: every switch, every wrong press, the radio switched on with the button held.
-5. One press in an open place, nobody within 10 m, the radio in hand. Follow only on a later flight.
+1. The take-off and hover flown in the simulator on the drone's own model with the measured faults, and passed ([[projects/drone/problems/S28-the-one-button-take-off-has-only|S28]], after [[projects/drone/problems/S7-the-qav250-model-is-built-from-estimates|S7]] and [[projects/drone/problems/S27-the-simulated-barometer-has-none-of-the|S27]]). This takes the place of a steady hover by hand.
+2. The frozen settings and the radio's file on the drone, tried with the propellers off: every switch, every wrong press, the radio switched on with the button held, the radio switched off, the kill ([[projects/drone/problems/H12-the-take-off-settings-and-the-radios|H12]], with the props-off part of [[projects/drone/problems/H4-failsafe-and-range-checks-are-owed|H4]]).
+3. Open sky and GPS accepted before the press. Without a position the Pixhawk refuses Takeoff.
+4. One press in an open place, nobody within 10 m, the radio in hand, a phone filming from a fixed place. Follow only on a later flight.

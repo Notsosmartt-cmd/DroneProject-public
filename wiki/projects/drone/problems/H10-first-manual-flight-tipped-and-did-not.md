@@ -80,6 +80,7 @@ For motor response, a props-off comparison of all four motors at the same known 
 - 2026-12-11: two props-off ESC calibration attempts reported failure; review and individual motor checks pending.
 - 2026-12-11: owner confirmed the new propellers are correctly positioned; charger showed cells 4.117/4.118/4.119 V.
 - 2026-12-11: opened after first flight review; owner reports ground contact and props feeling fine. Live QGC reports 12.39 V and charge state OK. See findings 125–127.
+- 2026-12-15: the owner: no further flights by hand; the first hover is to be the automatic take-off (H12, after S28).
 
 ## Links
 

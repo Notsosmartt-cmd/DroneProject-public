@@ -352,6 +352,24 @@ def health(accept=False):
             warn.append(f"{p.name}: status {h.get('status')} but a later round exists; close it with its results and a call")
         if h.get("status") == "done" and not h.get("call"):
             warn.append(f"{p.name}: done without a call (adopted, rejected, needs data)")
+    # A plan before the work (wiki/AGENTS.md, 2026-12-15): a round that is planned or running touches only problems with a
+    # Plan section, and the files a Plan names exist unless "(new)" follows them.
+    problems = {h["id"]: (p, h, p.read_text(encoding="utf-8")) for p, h in pages("problem")}
+    for p, h in rounds:
+        if h.get("status") in ("planned", "running"):
+            body = p.read_text(encoding="utf-8")
+            part = body[body.find("## Problems touched"):].split(NL + "## ")[0] if "## Problems touched" in body else ""
+            for i in sorted(set(re.findall(r"\|([A-Z]\d+)\]\]", part))):
+                if i in problems and problems[i][1].get("status") in ("found", "open", "in-progress") and NL + "## Plan" + NL not in problems[i][2]:
+                    warn.append(f"{h['id']} works on {i}, which has no Plan section (wiki/AGENTS.md, \"A plan before the work\")")
+    for i, (p, h, text) in problems.items():
+        if h.get("status") in ("done", "dropped") or NL + "## Plan" + NL not in text:
+            continue
+        plan = text[text.index(NL + "## Plan" + NL) + 9:].split(NL + "## ")[0]
+        fresh = set(re.findall(r"`([^`\s]+)` \(new", plan))
+        for f in sorted(set(re.findall(r"`((?:sim|tools|node|data|docs|sources)/[^`\s*]+)`", plan)) - fresh):
+            if not (REPO / f).exists() and not any(f.startswith(n.rstrip("/") + "/") for n in fresh):
+                warn.append(f"{p.name}: its Plan names {f}, which is not there; correct it, or mark it (new)")
     # The two work orders (plan/work-order.md has the rules): software an agent can close, hardware for the owner's
     # hands. The software list's Ready section may hold only software that waits for nothing.
     plan_dir = BASE / "plan"

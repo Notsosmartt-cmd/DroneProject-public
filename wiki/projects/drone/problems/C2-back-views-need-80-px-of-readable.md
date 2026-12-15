@@ -30,7 +30,7 @@ lifecycle_changed: 2026-12-10
 
 # C2: Back views need 80 px of readable print for a firm label
 
-**Status:** open (in version 3.5, agreed 2026-12-10) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
+**Status:** open (row 2 of version 3.6, approved 2026-12-15) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -44,10 +44,30 @@ Found 2026-12-09 16:20. finding 70
 
 relabel recipe `cls_v3.2_a_backs80` on version 3.2: target backs called "not target" 19 to 12; worst back-view lock share 0-41% to 47-83% on the video test
 
+## Plan
+
+Row 2 of version 3.6. **Needs:** the version's folder (step 1 of [[projects/drone/plan/data-version-3-6-build|the build order of version 3.6]]). **Unblocks:** rows 3, 4, 8 and 9, which use this label rule.
+
+**Change:** version 3.6's `pool.json`; `sim/shirt_render/prepare_v3.py` (two options, below); one recipe.
+**Leave alone:** `label_of` itself and every older pool's rule.
+
+**Steps**
+
+1. In the new `pool.json`, copy version 3.5's `label_rule` and set `back_min_print_128` to 30 (it was 80); keep `back_from_deg` 120. That is the whole rule: from behind, 30 px of readable print or more is firm for the wearer and the look-alikes alike, less is "can't tell", with no band between. No code change.
+2. Give `prepare_v3.py` the options `--rule FILE` and `--out FOLDER`, so the same stills can be prepared twice without one run deleting the other's crops.
+3. **Control A, the wearer's backs only:** a recipe with a `relabel` rule that puts other people's backs of 30 to 80 px back to "can't tell". Model it on `sim/shirt_render/recipes/cls_v3.5_pilot1_nobackrule.json`.
+4. **Control B, the older margin:** a rule file without the two back keys, prepared into a folder of its own; the 24 to 36 px band then applies to backs as well.
+
+*Check before training:* run the new rule on version 3.5's pilot into a scratch folder. It must give finding 171's counts: 68 crops to target and 105 to not target in the training split.
+
+**If it fails:** if control A beats the main rule, use A and say so in the manifest; the main rule's extra "not target" backs are then the suspect.
+
 ## History
 
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: ready (label rule key)).
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
+- 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
+- 2026-12-15: version 3.6 approved by the owner, with this in it.
 
 ## Links
 

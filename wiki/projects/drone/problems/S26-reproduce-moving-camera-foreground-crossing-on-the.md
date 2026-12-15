@@ -41,3 +41,4 @@ Capture and score matched planned seeds, retain terminal events, and report any 
 
 - 2026-12-12 — Opened after R040 to extend the portrait baseline with the foreground world.
 - 2026-12-12 — [[projects/drone/rounds/R041-smoke-test-the-moving-portrait-foreground-crossing|R041]] passed scenario validation and queued the first guarded run. Runtime provenance and overlap exposure remain to be checked after capture.
+- 2026-12-15: R041's capture never started (queued for memory on 2026-12-12, then the session ended); R041 closed as needs data. The scenario and its dry run are kept; the pair is still to be flown.

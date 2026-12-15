@@ -6,13 +6,14 @@ tags: [drone, problem, data]
 node: problem
 id: C24
 area: data
-status: found
+status: open
 track: software
 found_in: R030
+blocked_by: ""
 sources:
   - "conversation"
 created: 2026-12-12T06:13:34Z
-updated: 2026-12-12T06:13:34Z
+updated: 2026-12-15T21:57:27Z
 summary: >-
   The stills are landscape; the mounted camera's picture, turned upright, is portrait
 provenance:
@@ -26,7 +27,7 @@ lifecycle_changed: 2026-12-12
 
 # C24: The stills are landscape; the mounted camera's picture, turned upright, is portrait
 
-**Status:** found (2026-12-12; a data candidate, waits for a data version the owner agrees to, `docs/DATA_POOLS.md`) · **Area:** data · **Who:** software.
+**Status:** open (row 6 of version 3.6, approved 2026-12-15) · **Area:** data · **Who:** software.
 
 ## Problem and evidence
 
@@ -40,8 +41,31 @@ In a later data version, render the stills (or a share of them) as 3:4 portrait 
 
 Score a model trained with the portrait share on the video test sets turned to portrait (`tools/imx500/score_imx_video.py --rot` and a portrait cut of set 2), against the same model trained on landscape only: the wearer's recall and the wrong accepts at 0-6 m not worse, and better on clips where the wearer is cut by the side edges. Never as a new data version on its own: it goes in the next bundle the owner agrees to.
 
+## Plan
+
+Row 6 of version 3.6. **Needs:** row 2's rule.
+
+**Change:** `sim/shirt_render/env_render.py` (`--portrait alternate`, the cut-off's edges), `sim/shirt_render/batch_sizes.py` (smaller chunks for this version), `sim/shirt_render/prepare_v3.py` (one index column).
+**Leave alone:** `sim/shirt_render/camera_model.py`; it already takes the picture's width and lens from its caller.
+
+**Steps**
+
+1. **One shape for each Blender run.** The picture's size is fixed when a run starts (`--res`, and the weather is built with it), so changing it still by still would touch much more code. With `--portrait alternate`, every second chunk of stills is tall: 1008 x 1344 and 49 to 55 degrees across. Chunks of 12 or 13 stills, so every place, the test places too, gets both shapes.
+2. **The lens.** Blender applies the view angle to the longer side. Set the camera to fit the width (`sensor_fit = "HORIZONTAL"`) so that 52 degrees is the width. *Check:* a person at the same distance is within 2% of the same height in pixels in both shapes.
+3. **The cut-off** (`--cutoff`): work out the half-width and half-height from the width's angle in both shapes, and add the top edge to left, right and bottom. Version 3.5's cuts never used the top.
+4. Write `shape` (landscape or portrait) and `cutoff` into the still's record, and from there into `crops/index.csv`, so a recipe can filter on them.
+5. **Paired stills first:** one seed in both shapes, 6 pairs, two of them cut at a side. *Check:* the label of every cut person agrees with the picture at 128 px.
+6. Score on the video test sets turned to portrait (`tools/imx500/score_imx_video.py`, `--rot`, and a portrait cut of set 2).
+
+**If it fails:** labels of cut people wrong: check the crop's padding before the rule. Portrait worse at 0-6 m: take the tall stills out by recipe; if that restores it, the row is out.
+
+Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order of version 3.6]].
+
 ## History
 
 - 2026-12-12 — [[projects/drone/findings/finding-172-saved-render-framing-underrepresents-the-edges|172]] measured the potential side cuts on saved metadata and checked five matched Gazebo seeds. On these courses vertical edge events dominated in both profiles. The pilot should test both axes before weighting the portrait stills toward side cuts.
 
 - 2026-12-12: logged while answering whether 22 degrees should be the standard for simulation and training. Related: [[projects/drone/problems/F10-the-node-cannot-read-a-camera-rolled|F10]], [[projects/drone/problems/S15-the-simulated-camera-is-not-the-one|S15]], [[projects/drone/problems/C13-near-views-for-the-follow-goal|C13]].
+- 2026-12-15: weighed at the owner's request ("add to the open data version as needed"): row 6 of [[projects/drone/plan/data-version-3-6|the version 3.6 proposal]], half the stills, all four edges. Waits for the owner's yes to the version.
+- 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
+- 2026-12-15: version 3.6 approved by the owner, with this in it.

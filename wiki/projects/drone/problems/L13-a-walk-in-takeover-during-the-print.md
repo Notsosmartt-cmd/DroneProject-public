@@ -8,11 +8,11 @@ id: L13
 area: lock
 status: waiting
 track: software
-blocked_by: "D1 (the next data version, with C22)"
+blocked_by: "D1 (version 3.6's trained models)"
 sources:
   - "conversation"
 created: 2026-12-11T10:02:20Z
-updated: 2026-12-11T10:43:41Z
+updated: 2026-12-15T21:59:17Z
 summary: >-
   A walk-in takeover during the print look-alike crossing followed the look-alike
 provenance:
@@ -45,3 +45,5 @@ Three print look-alike sets (15 runs) with no wrong follow over 1 s.
 - 2026-12-11 05:45 (round R029): the takeover wait did not help (3 of 10 print look-alike runs with a wrong follow, against 2 of 10 without). The wrong runs come from the tracker swapping the two people where they overlap at the picture's edge and from the classifiers answering "target" on the print look-alike at close range on some frames, which keeps the evidence above the drop for 7-9 s. Waits for the next data version (C22: more of the other prints at the sizes where the wearer's print is only just readable). A lock-side option to try meanwhile: after a crossing doubt, count "not target" answers at the full clip (-3 a second) rather than -1.5, so a doubted track drops in about 2 s.
 - 2026-12-11 05:55: a faster drop of clear answers is not the need (a doubted track already drops in 0.5 s on clear "not target"); the mixed answers are. Built `doubt_clip_pos` instead (target answers capped after a doubt); round R030.
 - 2026-12-11 07:25 (round R030): the cap on "target" answers after a doubt did not help (4 of 10 print look-alike runs with a wrong follow, one of 15.1 s). Over R027b-R030 the print look-alike takes a wrong lock in 10 of 30 runs, whatever the lock option. Left to the data (C22 in the next version); no more lock options for it.
+- 2026-12-15: version 3.6 is approved, so this waits for its trained models, not for the owner. Fix: its rows 3 (close look-alikes) and 5 (torso crops). Test: the same Gazebo crossings, 15 runs. If wrong follows stay after the classifiers pass offline, what is left is the tracker swapping two people who overlap at the picture's edge (R029).
+- 2026-12-15: approved by the owner ("set it as approved"), as part of version 3.6. No further yes is needed: the 15 Gazebo crossings run when the version's models are trained (step 10 of [[projects/drone/plan/data-version-3-6-build|the build order]]).

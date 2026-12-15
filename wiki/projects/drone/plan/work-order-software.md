@@ -56,6 +56,16 @@ An agent can start any of these now, in this order. None needs the drone, the ca
 
 19. **The drone's own flight model, from the flight logs** ([[projects/drone/problems/S7-the-qav250-model-is-built-from-estimates|S7]]): the owner, 2026-12-15: the logs and videos of flights 8 to 34 are the measurement. Refit the simulated QAV250 to [[projects/drone/findings/finding-190-hover-throttle-follows-the-battery-voltage|finding 190]] (hover command against battery voltage, 10.5 degrees of tilt) and judge it on the flights it was not fitted to. Then [[projects/drone/plan/one-button-takeoff|the one-button take-off]] is flown on it.
 
+**The owner, 2026-12-15: the automatic take-off and hover are tested here and then flown, with no hover by hand first. Items 19 to 21 come before the rest.** Items 19, 20, 21 and 24 have a Plan section on their pages.
+
+20. **The barometer's error in the simulator** ([[projects/drone/problems/S27-the-simulated-barometer-has-none-of-the|S27]]): 0.7 to 2 m low with the motors running, and PX4's ten-second limit ([[projects/drone/findings/finding-201-against-the-videos-the-autopilots-height|finding 201]], [[projects/drone/findings/finding-202-flight-34-climbed-when-px4s-ten|finding 202]]). After 19.
+21. **The one-button take-off on the drone's own model, with the measured faults** ([[projects/drone/problems/S28-the-one-button-take-off-has-only|S28]]): the faults one at a time, the height settings compared, every way out flown, 60 take-offs; ends in a frozen package for the drone (row 14 of the hardware work order). After 19 and 20.
+22. **The camera's measured look in the simulator** ([[projects/drone/problems/S5-the-cameras-noise-is-not-measured|S5]]): the noise is measured ([[projects/drone/findings/finding-156-the-real-cameras-look-measured-and|finding 156]]); left: put it in the node's simulated camera and fly the baseline once.
+23. **A scoreboard column for the labelled real crops** ([[projects/drone/problems/D14-the-scoreboard-has-no-real-crops-labelled|D14]]): the labelling and the two test-only pools are done ([[projects/drone/findings/finding-204-the-real-footage-is-labelled-4|finding 204]]); left: `tools/audit/scoreboard.py` scores each model on them.
+24. **The radio's take-off logic run in EdgeTX's own simulator** ([[projects/drone/problems/S29-the-radios-take-off-logic-exists-only|S29]]): Companion 2.12.6 is on this PC since 2026-12-15. Needed for the package of item 21; can be done before or beside 19 and 20.
+
+25. **Data version 3.6** ([[projects/drone/plan/data-version-3-6|the nine rows]], approved by the owner 2026-12-15; [[projects/drone/problems/D1-the-next-data-version-3-5-is-not|D1]]): built in the order of [[projects/drone/plan/data-version-3-6-build|the build page]]; each row's Plan is on its own page: [[projects/drone/problems/C2-back-views-need-80-px-of-readable|C2]], [[projects/drone/problems/C22-a-blue-long-sleeve-with-another-print|C22]], [[projects/drone/problems/C3-a-validation-batch-from-runs-of-its|C3]], [[projects/drone/problems/C24-the-stills-are-landscape-the-mounted-cameras|C24]], [[projects/drone/problems/C25-the-rendered-shirt-is-a-third-darker|C25]], [[projects/drone/problems/C10-a-person-crossing-in-front-of-the|C10]], [[projects/drone/problems/C19-people-cut-by-the-frame-or-half|C19]]. The paired stills go to the owner before the pilot. Renders use the other card and lane, so it can run beside items 19 to 21.
+
 ## Found while iterating
 
 Problems logged while working on something else, not yet weighed against the list above (status `found`; the rule: `wiki/AGENTS.md`, "Issues found while working"). They are evaluated together at the end of a chain, after its training and its simulation rounds, and each then moves to Ready, to a waiting section, into an existing problem, or is dropped with its reason. Never planned from here.
@@ -65,23 +75,24 @@ The chain of 2026-12-10 was evaluated on 2026-12-11 (round R024's page). Since t
 - **The camera's mount** ([[projects/drone/plan/camera-mount-changes|what the mount changes]]): the page with the order of work for D11 and the next three.
 - **The camera looks a little left of the nose** ([[projects/drone/problems/F14-the-camera-looks-a-little-left-of|F14]], found 2026-12-11).
 - **The follow reads the wearer 0.3 m too close** ([[projects/drone/problems/F11-the-follow-reads-the-wearer-0-3-m|F11]], found 2026-12-11): the camera offset is a setting, not adopted; the height's 0.1 m is left.
-- **The stills are landscape; the mounted camera's picture, turned upright, is portrait** ([[projects/drone/problems/C24-the-stills-are-landscape-the-mounted-cameras|C24]], found 2026-12-12): a data candidate for the next version; the tilt itself is not a training parameter, the stills are aimed at the person.
-- **The simulated barometer has none of the error measured on the drone** ([[projects/drone/problems/S27-the-simulated-barometer-has-none-of-the|S27]], found 2026-12-15): 1 to 3 m low on the ground, a missed 2 m climb in the air ([[projects/drone/findings/finding-191-measured-from-the-video-the-autopilot|finding 191]], [[projects/drone/findings/finding-192-the-barometer-reads-1-to-3|finding 192]]).
+- **The measured camera look is not in training or in the video tests** ([[projects/drone/problems/D13-the-measured-camera-look-is-not-in|D13]], found 2026-12-15): a training setting and a second scoring, no render.
+- **The lock chain has not been run on the real clips** ([[projects/drone/problems/L16-the-lock-chain-has-not-been-run|L16]], found 2026-12-15): only single crops were scored.
+- **The flight logs and videos have one copy and no single list** ([[projects/drone/problems/P7-the-flight-logs-and-videos-have-one|P7]], found 2026-12-15): a list with hashes in git; a second copy is the owner's word.
+- **The Gazebo figure's shirt is half as bright and far more saturated than the real one** ([[projects/drone/problems/S30-the-gazebo-figures-shirt-is-half-as|S30]], found 2026-12-15): [[projects/drone/findings/finding-203-the-real-footage-shows-the-renders|finding 203]].
 
 ## Waiting for the owner's yes
 
-- **The print look-alike at close range** ([[projects/drone/problems/L13-a-walk-in-takeover-during-the-print|L13]]): waits for the next data version (D1, with C22); round R029.
-Software, but not to be started: each needs a decision that is the owner's.
+Software, but not to be started: each needs a decision that is the owner's, or, where it says so, an earlier item's result.
 
 - **VIO/SLAM: the timing test on the Pi** ([[projects/drone/plan/slam-proposal|the proposal]], step 1; no flying). The owner, 2026-12-11: may need ground speed, VIO/SLAM and GPS, all three ([[projects/drone/plan/position-and-speed-sources|ground speed, VIO/SLAM and GPS together]]). Not started: waits for the owner's go.
 - **GPS for the boundary only** ([[projects/drone/plan/gps-fence-only-design|the design]]): waits for the owner's decision, after the follow holds with GPS off.
 - **After the building is measured** ([[projects/drone/problems/H8-the-house-is-not-measured-for-the|H8]]): the building in the site world and the remaining scene copies [[projects/drone/problems/S10-three-scenes-have-no-gazebo-copy-and|S10]].
+- **The print look-alike at close range** ([[projects/drone/problems/L13-a-walk-in-takeover-during-the-print|L13]]): **approved by the owner 2026-12-15** as part of version 3.6; it starts by itself when item 25 has trained models. The fix is in its rows 3 and 5; the test is in Gazebo, once its models are trained (item 25): 15 look-alike crossings, no wrong follow over 1 s.
 - **After the follow passes its marks** ([[projects/drone/problems/F1-the-follows-limits-were-set-for-9|F1]]): wind, a running target, uneven ground [[projects/drone/problems/S12-wind-a-running-target-and-uneven-ground|S12]].
-- **A later data version** (left out of 3.5 by the owner, 2026-12-10): [[projects/drone/problems/C10-a-person-crossing-in-front-of-the|C10]]; and [[projects/drone/problems/C23-near-camera-places-are-measured-to-the|C23]] if the version 3.5 pilot's distance report shows too few wearer crops at 2-4 m.
-- **Following from the side** (the owner's go): [[projects/drone/problems/L6-from-straight-behind-the-classifier-cannot-confirm|L6]], [[projects/drone/problems/C8-viewpoints-from-a-confirm-manoeuvre-to-the|C8]].
+- **A later data version:** [[projects/drone/problems/C23-near-camera-places-are-measured-to-the|C23]] if the version 3.5 pilot's distance report shows too few wearer crops at 2-4 m.
 
 ## Waiting for hardware
 
 Software an agent will do, but only after the named hardware item is done. Until then these are not in any plan.
 
-- After the camera is on the bench ([[projects/drone/problems/H5-the-camera-is-not-here-and-its|H5]]): its noise [[projects/drone/problems/S5-the-cameras-noise-is-not-measured|S5]] and [[projects/drone/problems/C12-camera-noise-above-the-renders-range|C12]], its detector's speed [[projects/drone/problems/S6-the-cameras-own-detector-speed-is-not|S6]] and [[projects/drone/problems/D6-the-detector-misses-far-and-half-hidden|D6]].
+- After the camera is on the bench ([[projects/drone/problems/H5-the-camera-is-not-here-and-its|H5]]): camera noise above the renders' range [[projects/drone/problems/C12-camera-noise-above-the-renders-range|C12]], its detector's speed [[projects/drone/problems/S6-the-cameras-own-detector-speed-is-not|S6]] and [[projects/drone/problems/D6-the-detector-misses-far-and-half-hidden|D6]].

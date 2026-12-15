@@ -30,7 +30,7 @@ lifecycle_changed: 2026-12-10
 
 # C3: A validation batch from runs of its own with every pilot and full batch
 
-**Status:** open (in version 3.5, agreed 2026-12-10) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
+**Status:** open (row 4 of version 3.6, approved 2026-12-15) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -44,10 +44,31 @@ Found 2026-12-09 15:20. finding 69: thresholds picked on 25-48 validation target
 
 the `val` size in `batch_sizes.py`
 
+## Plan
+
+Row 4 of version 3.6. **Needs:** rows 2 and 3's options.
+
+**Change:** `sim/shirt_render/batch_sizes.py` (the `val` size's options for this version), `tools/audit/validation_operating_point.py` (only if it cannot take the new batch by name).
+**Leave alone:** `val1` of version 3.5; every test set.
+
+**Steps**
+
+1. Render `val1` of version 3.6 with `--split-all val`, the lead weights of row 3 in equal thirds (wearer, other print, plain cloth) and a near share set from the calibration batch's yield. For scale: version 3.5's `val1` gave 9 firm wearer crops at 2-4 m out of 91 near sightings, under the 80 px rule that row 2 replaces.
+2. Count. *Check:* 60 wearer, 60 other-print and 60 plain-cloth crops, all firm and at 2-4 m, from at least 8 scenes; no scene with more than a fifth of any group.
+3. Pick the cut-off on this batch alone at 2% wrong accepts, as finding 173 did, for each of the five seeds.
+4. Leave one scene out at a time and pick it again. *Check:* no scene moves it by more than 0.05 (one moved it by 0.19 before).
+5. Only then score the two tests once, with the targets found beside the wrong accepts.
+
+**If it fails:** the spread between seeds is over 0.05 although the counts are met: the batch is not the cause. Say so, and report the cut-off as a range.
+
+Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order of version 3.6]].
+
 ## History
 
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: ready).
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
+- 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
+- 2026-12-15: version 3.6 approved by the owner, with this in it.
 
 ## Links
 

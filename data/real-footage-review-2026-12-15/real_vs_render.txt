@@ -1,0 +1,49 @@
+1. HOW LARGE PEOPLE ARE   the side of the square cut round each person, in pixels
+   The follow distance (3.2 m from the mounted camera, 980 px focal length) gives a 1.75 m person about 535 px.
+   real IMG_2642 (park and woods    )   762 people   height 316 (208-502) px
+   real IMG_2643 (playground        )   278 people   height 294 (143-352) px
+   real IMG_2645 (parking lot, dusk )    59 people   height 976 (826-1075) px
+   real IMG_2646 (mall              )  1161 people   height 424 (292-575) px
+   real IMG_2647 (mall              )  1212 people   height 92 (73-121) px
+   real IMG_2648 (mall              )  1223 people   height 118 (83-177) px
+   real, the 69 labelled target                 height 497 (276-963) px;  over 400 px: 59%
+   rendered v3.2 a        4706 people   side 126 (89-191) px;  the wearer 127 (90-192) px;  wearer over 400 px: 3%
+   rendered v3.5 pilot1   1831 people   side 256 (119-449) px;  the wearer 290 (130-504) px;  wearer over 400 px: 37%
+
+2. HOW SHARP   people cut to the same size band (side 150-320 px), shrunk to 160 px; spread of brightness in the cut = contrast
+   real phone video         500 people   sharpness 266 (77-1507)   contrast 16 (12-19)%
+   rendered v3.2 a          429 people   sharpness 230 (97-525)   contrast 11 (7-15)%   (blur drawn 79 (25-141) hundredths of a px, noise 16 (12-28) tenths of a level)
+   rendered v3.5 pilot1     291 people   sharpness 214 (102-431)   contrast 10 (7-14)%   (blur drawn 69 (22-134) hundredths of a px, noise 16 (12-27) tenths of a level)
+
+3. SHAPE AND EDGES   width of the person box over its height; boxes that touch the picture edge
+   real: width/height 0.42 (middle half 0.35-0.56); wider than 0.6 (bent, sitting, cut or partly hidden): 21%; touching an edge: 7%
+      IMG_2642 (park and woods): wider than 0.6: 20%; touching an edge: 6%
+      IMG_2643 (playground): wider than 0.6: 40%; touching an edge: 3%
+      IMG_2645 (parking lot, dusk): wider than 0.6: 14%; touching an edge: 12%
+      IMG_2646 (mall): wider than 0.6: 19%; touching an edge: 13%
+      IMG_2647 (mall): wider than 0.6: 19%; touching an edge: 3%
+      IMG_2648 (mall): wider than 0.6: 23%; touching an edge: 7%
+   rendered v3.2 a: width/height 0.47 (0.39-0.57); wider than 0.6: 21%; touching an edge: 0%
+   rendered v3.5 pilot1: width/height 0.48 (0.41-0.68); wider than 0.6: 31%; touching an edge: 10%
+
+4. HOW MANY PEOPLE IN A PICTURE
+   real IMG_2642 (park and woods): 1 (1-2) a frame, most 5; frames with nobody found 22%
+   real IMG_2643 (playground): 1 (1-2) a frame, most 3; frames with nobody found 20%
+   real IMG_2645 (parking lot, dusk): 1 (1-1) a frame, most 2; frames with nobody found 19%
+   real IMG_2646 (mall): 9 (5-13) a frame, most 29; frames with nobody found 1%
+   real IMG_2647 (mall): 13 (8-16) a frame, most 24; frames with nobody found 1%
+   real IMG_2648 (mall): 20 (17-25) a frame, most 30; frames with nobody found 5%
+   rendered v3.2 a: 3 (2-5) a still, most 6
+   rendered v3.5 pilot1: 3 (2-5) a still, most 6
+
+5. WHAT OTHER PEOPLE WEAR ON TOP   the main colour of the upper body
+   real, people in the mall (900 of 3580):   {'grey or white': 13, 'dark': 47, 'another colour': 33, 'blue': 6}
+   real, the 80 labelled not target:        {'dark': 30, 'another colour': 55, 'blue': 5, 'grey or white': 10}
+   rendered v3.2 a, not target (900):   {'dark': 24, 'another colour': 19, 'grey or white': 25, 'blue': 32}
+   rendered v3.5 pilot1, not target (578):   {'blue': 29, 'another colour': 18, 'dark': 28, 'grey or white': 25}
+
+6. WHAT IS LABELLED
+   frames sampled 1215 (one a second); with at least one person found 973; people found 4695
+   labelled by eye: 202 ({'target': 69, 'not_target': 80, 'cant_tell': 53}) = 4.3% of the people found; one reviewer, who could see the model's answer
+   not labelled: 4493; of them with a mainly blue top 455, with some blue (over 15% of the upper body) 829; the rest wear {'dark': 41, 'blue': 12, 'another colour': 36, 'grey or white': 11}
+   not labelled, by clip: {'IMG_2642': 719, 'IMG_2643': 246, 'IMG_2645': 31, 'IMG_2646': 1120, 'IMG_2647': 1182, 'IMG_2648': 1195}
