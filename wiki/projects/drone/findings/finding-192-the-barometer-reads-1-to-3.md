@@ -62,3 +62,5 @@ lifecycle_changed: 2026-12-15
 ## Leads to
 
 [[projects/drone/problems/S27-the-simulated-barometer-has-none-of-the|S27]]. [[projects/drone/problems/H9-the-autopilots-height-settings-are-not-set|H9]]: the two settings named there can now be tried in simulation against this error; putting them on the Pixhawk stays the owner's step.
+
+The error in the air from nine flights, not two: [[projects/drone/findings/finding-201-against-the-videos-the-autopilots-height|finding 201]]. The ten-second limit seen at work: [[projects/drone/findings/finding-202-flight-34-climbed-when-px4s-ten|finding 202]].

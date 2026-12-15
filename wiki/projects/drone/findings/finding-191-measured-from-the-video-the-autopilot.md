@@ -72,3 +72,5 @@ The phone stood still on the floor in both videos, so the drone can be followed 
 ## Leads to
 
 [[projects/drone/problems/S27-the-simulated-barometer-has-none-of-the|S27]]: put this error into the simulated barometer. [[projects/drone/problems/H9-the-autopilots-height-settings-are-not-set|H9]]: the autopilot's height settings. [[projects/drone/plan/one-button-takeoff|the one-button take-off plan]].
+
+All nine Altitude-mode flights measured the same way: [[projects/drone/findings/finding-201-against-the-videos-the-autopilots-height|finding 201]]. Why flight 34 climbed: [[projects/drone/findings/finding-202-flight-34-climbed-when-px4s-ten|finding 202]].
