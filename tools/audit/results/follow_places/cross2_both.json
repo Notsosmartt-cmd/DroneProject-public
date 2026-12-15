@@ -1,0 +1,18 @@
+[
+ {
+  "name": "cross2_both",
+  "started": "2026-12-12 18:07",
+  "places": "200x250",
+  "modes": "gps",
+  "reps": 3,
+  "tilt_down_deg": 22.0,
+  "node_args": "detector_model=/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_640_ncnn_model detector_size=640 detector_resize=squeeze vision_min_period_s=0.07 vision_extra_delay_s=0.15 gf_min_period_s=0.066 camera_roll_deg=90 camera_sim_roll=true max_brake_accel_m_s2=4 brake_filter_tau_s=0 follow_brake_closing=true max_backward_m_s=2 follow_closing_to_m_s=0.8 escape_near_m=0.7 escape_lead_s=0.6 escape_speed_m_s=3",
+  "world": "shirt_course_cross",
+  "secs": 60,
+  "build": "/home/user/build/shirt_node_places14",
+  "node_md5": "2c5eb51572ec",
+  "leg_sha1": "f1bd9ea04a07",
+  "sim_conf_sha1": "bafb86610ee8",
+  "commit": "15647ac with uncommitted changes"
+ }
+]

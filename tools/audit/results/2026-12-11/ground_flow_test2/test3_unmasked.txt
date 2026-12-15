@@ -1,0 +1,6 @@
+-- follow, chained, gap 0.3, people NOT masked (test 3):
+1244 frame pairs about 0.3 s apart, 1240 with an estimate (100%)
+true speed 0-0.1 m/s: 493 pairs, error mean 0.006 median 0.000 p90 0.001 m/s
+true speed 0.1-0.6 m/s: 124 pairs, error mean 0.097 median 0.002 p90 0.003 m/s
+true speed 0.6-9 m/s: 623 pairs, error mean 0.037 median 0.005 p90 0.009 m/s
+all: error mean 0.031, median 0.003, p90 0.007 m/s; points kept median 269

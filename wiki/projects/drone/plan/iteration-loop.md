@@ -54,12 +54,12 @@ A round that changes no data starts at station 4 with the last round's models.
 |---|---|---|---|---|
 | 0 | Pick and write the round | from the Ready section of [[projects/drone/plan/work-order-software|the software work order]] (never a hardware or waiting item) |the work order]] and [[projects/drone/problems/problems|the problems index]] | `tools/wiki_nodes.py new round` | yes |
 | 1 | Check the instruments | the flight profile agrees everywhere; the node's unit tests pass and the build is newer than its sources; the pools list; no other simulation runs; a stamp of the simulator is written into the round's folder | `tools/chain_gates.sh` | yes, except the Gazebo figure test ([[projects/drone/problems/S2-the-classifier-reads-the-gazebo-figure-differently|S2]]) |
-| 2 | Data (data rounds only) | smoke test, calibration batch, pilot and its validation batch at the standard sizes; label audit, near-copy check, coverage of the flown viewpoints | `sim/shirt_render/batch_sizes.py`, `docs/DATA_POOLS.md` | yes |
+| 2 | Data (data rounds only) | smoke test, calibration batch, pilot and its validation batch at the standard sizes; label audit, near-copy check, coverage of the flown viewpoints; after the first stills and their crops, the dry run of the whole chain before the long steps | `sim/shirt_render/batch_sizes.py`, `docs/DATA_POOLS.md`, `tools/chain_dry_run.sh` | yes |
 | 3 | Train | five seeds; the chosen seed exported for the Pi | `tools/audit/scoreboard.py` | yes |
 | 4 | Score without flying | still crops at matched thresholds, split by view angle, size and look-down angle; the video test; the replays | `tools/audit/operating_point.py`, `tools/audit/view_angle_scores.py` | yes |
 | 5 | Fly the Gazebo sets | hover and turn, the look-alike, crossings, camera noise, the follow at the profile's distance, at the PC's speed and the Pi's, with the Pi's own models | `tools/chain_gazebo_leg.sh` | yes |
 | 6 | Read the results | one table per set on the same marks every round; a timeline of every lock drop; the flown viewpoints; the difference from the last round and the baseline | `tools/chain_gazebo_score.sh`, `tools/audit/lock_drop_timeline.py`, `tools/audit/ladder_report.py`, `tools/flown_viewpoints.py` | the difference from the last round is not built |
-| 7 | Feed back | each failure becomes a problem page (or a line in an existing one) with its finding; the round's page gets its results and its call; the indexes are rebuilt | `tools/wiki_nodes.py new problem`, `set`, `index` | yes |
+| 7 | Feed back | each failure becomes a problem page (or a line in an existing one) with its finding; the round's page gets its results and its call; at the end of a chain the problems found on the way (status `found`) are evaluated and moved into the work order (`wiki/AGENTS.md`, "Issues found while working"); the indexes are rebuilt | `tools/wiki_nodes.py new problem --found-in`, `set`, `index` | yes |
 
 ## What a round leaves
 

@@ -1,0 +1,18 @@
+[
+ {
+  "name": "norm5",
+  "started": "2026-12-12 20:07",
+  "places": "200x250",
+  "modes": "gps,nogps",
+  "reps": 1,
+  "tilt_down_deg": 22.0,
+  "node_args": "detector_model=/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_640_ncnn_model detector_size=640 detector_resize=squeeze vision_min_period_s=0.07 vision_extra_delay_s=0.15 gf_min_period_s=0.066 camera_roll_deg=90 camera_sim_roll=true",
+  "world": "shirt_follow_mpfb_textured",
+  "secs": 100,
+  "build": "/home/user/build/shirt_node_places16",
+  "node_md5": "1d246ccaa252",
+  "leg_sha1": "f1bd9ea04a07",
+  "sim_conf_sha1": "0850b91861d9",
+  "commit": "15647ac with uncommitted changes"
+ }
+]

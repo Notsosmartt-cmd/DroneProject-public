@@ -1,0 +1,6 @@
+start 19:46:33
+yolo11n none exit 0 19:48:38
+yolo11n cw exit 0 19:50:38
+det_v32 none exit 0 19:52:26
+det_v32 cw exit 0 19:54:25
+all done 19:54:25

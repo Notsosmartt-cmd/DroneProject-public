@@ -148,7 +148,7 @@ def main():
                 print(f"{time.strftime('%H:%M')} under {opts['--min-free-gb']} GB of memory free: stopped {len(running)} process(es), "
                       f"{len(queue)} run(s) not started", flush=True)
                 print("STOPPED LOW MEMORY", flush=True)
-                return
+                sys.exit(3)   # not 0: the batch is not finished (problem P5; until 2026-12-11 this ended as if done)
         for p, job in running[:]:
             log_path = batch / "logs" / f"{job[0]}_{job[1]:04d}.txt"
             if p.poll() is None and time.time() - log_path.stat().st_mtime > opts["--stall"] * 60:

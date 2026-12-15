@@ -14,11 +14,11 @@ relationships:
   - target: "[[projects/drone/findings/finding-059-at-192-px-version-3-2-is]]"
     type: derived_from
 track: software
-blocked_by: "D1"
+blocked_by: ""
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T05:48:01Z
+updated: 2026-12-10T08:01:13Z
 summary: >-
   The same cloth without the print accepted too often (12.2% against version 3.1's 5.1%; 11.2% at 192 px with a seed spread of 0.8-17.9%)
 provenance:
@@ -32,7 +32,7 @@ lifecycle_changed: 2026-12-10
 
 # C15: The same cloth without the print is accepted too often
 
-**Status:** open (idea) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version, after candidate 3 · **Who:** software (an agent can close it); waits for D1
+**Status:** open (in version 3.5, agreed 2026-12-10) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version, after candidate 3 · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -50,6 +50,7 @@ not yet: after a validation batch exists, count these look-alikes by view and di
 
 - 2026-12-10: where it is accepted, measured (`tools/audit/slice_scores.py`, top answer): side views under 120 px 14.9% (39 crops); side views of 120 px and more 3.7%; fronts and backs 0-2.4%. So the candidate is small side views of the same cloth without the print.
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: idea).
+- 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
 
 ## Links
 

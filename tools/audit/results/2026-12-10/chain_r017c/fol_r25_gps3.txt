@@ -1,0 +1,50 @@
+set fol_r25_gps3, 08:14:41-08:24:51 (610 s wall), done; logs /home/user/node_logs/follow_mpfb_20261210_0814
+
+== /home/user/node_logs/follow_mpfb_20261210_0814: 1 runs, 4 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 3 | 100% | 30% | 0.0% | 70% | 0 / 0 / 100%
+12-15 m | 3 | 100% | 30% | 0.0% | 70% | 0 / 0 / 100%
+back | 3 | 100% | 30% | 0.0% | 70% | 0 / 0 / 100%
+events: drop track lost 0, drop not target 0, lock 0, doubt 9, wrong stretches >1 s 0, crossings 0, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261210_0814
+run_20261210_081516  on target   16.1 s  wrong   0.0 s  unmatched   8.4 s  end: stopped (target lost for 3.000000 s)
+    41.9 s lock 7
+    43.7 s drop 7 track lost
+    70.9 s lock 11
+    81.3 s doubt 11 and lift 10 crossing
+    89.5 s doubt 11 range jump
+    89.5 s doubt 11 range jump
+    89.5 s doubt 11 range jump
+    89.6 s doubt 11 range jump
+    89.7 s doubt 11 range jump
+    89.7 s doubt 11 range jump
+    89.9 s doubt 11 range jump
+    89.9 s doubt 11 range jump
+    90.0 s doubt 11 range jump
+    93.5 s drop 11 track lost
+run_20261210_081705  on target   20.0 s  wrong   0.0 s  unmatched   3.1 s  end: 
+    37.6 s lock 40
+    60.8 s drop 40 track lost
+run_20261210_082015  on target   32.4 s  wrong   0.0 s  unmatched   9.4 s  end: 
+    11.1 s lock 3
+    14.4 s drop 3 track lost
+    23.8 s lock 13
+    34.4 s doubt 13 and lift 14 crossing
+    46.5 s doubt 13 and lift 14 crossing
+    53.9 s drop 13 track lost
+    73.7 s lock 17
+    80.0 s lock 21 (replaces empty 17)
+    81.9 s doubt 21 crossing
+    82.0 s lock 17 (replaces empty 21)
+    82.2 s drop 17 track lost
+
+follow at 2.5 m: in band = 1.8-3.2 m, never nearer than 1 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261210_081516.csv | only 4 s, stopped, flew 3 m, in band 0% | 4 | 3 | nan | nan/nan/nan | 0% | nan | 0% | 0.02 | 0 | 0/0
+run_20261210_081705.csv | never in Offboard
+run_20261210_082015.csv | never in Offboard
+passed 0 of 3
+
+hover: 1 runs, 1 s with the target in view; distance p5/p50/p95 12.04/12.4/12.79 m; camera height p5/p50/p95 1.07/2.81/3.73 m; views {'back': 1.0}; motion {'away': 1.0}
+wrote tools/audit/results/2026-12-10/chain_r017c/fol_r25_gps3_flown.json

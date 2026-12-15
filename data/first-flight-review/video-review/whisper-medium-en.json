@@ -1,0 +1,69 @@
+{
+  "text": " There's no way. There's no way.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 1.4600000000000006,
+      "end": 29.92,
+      "text": " There's no way. There's no way.",
+      "tokens": [
+        50363,
+        1318,
+        338,
+        645,
+        835,
+        13,
+        1318,
+        338,
+        645,
+        835,
+        13,
+        50563
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.6371734325702374,
+      "compression_ratio": 1.1481481481481481,
+      "no_speech_prob": 0.20956739783287048,
+      "words": [
+        {
+          "word": " There's",
+          "start": 1.4600000000000006,
+          "end": 1.68,
+          "probability": 0.5684471651911736
+        },
+        {
+          "word": " no",
+          "start": 1.68,
+          "end": 1.86,
+          "probability": 0.816842794418335
+        },
+        {
+          "word": " way.",
+          "start": 1.86,
+          "end": 2.46,
+          "probability": 0.8006566762924194
+        },
+        {
+          "word": " There's",
+          "start": 29.84,
+          "end": 29.88,
+          "probability": 0.8934656977653503
+        },
+        {
+          "word": " no",
+          "start": 29.88,
+          "end": 29.9,
+          "probability": 0.9866852760314941
+        },
+        {
+          "word": " way.",
+          "start": 29.9,
+          "end": 29.92,
+          "probability": 0.9894186854362488
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

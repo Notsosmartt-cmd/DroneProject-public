@@ -1,0 +1,48 @@
+== --blur 1.5
+622 frame pairs about 0.3 s apart, 617 with an estimate (99%)
+true speed 0-0.1 m/s: 246 pairs, error mean 0.000 median 0.000 p90 0.000 m/s
+true speed 0.1-0.6 m/s: 62 pairs, error mean 0.002 median 0.002 p90 0.003 m/s
+true speed 0.6-9 m/s: 309 pairs, error mean 0.006 median 0.006 p90 0.008 m/s
+all: error mean 0.003, median 0.003, p90 0.007 m/s; points kept median 310
+== --blur 3
+622 frame pairs about 0.3 s apart, 619 with an estimate (100%)
+true speed 0-0.1 m/s: 246 pairs, error mean 0.000 median 0.000 p90 0.000 m/s
+true speed 0.1-0.6 m/s: 62 pairs, error mean 0.002 median 0.002 p90 0.003 m/s
+true speed 0.6-9 m/s: 311 pairs, error mean 0.006 median 0.006 p90 0.009 m/s
+all: error mean 0.003, median 0.003, p90 0.007 m/s; points kept median 301
+== --noise 4
+622 frame pairs about 0.3 s apart, 614 with an estimate (99%)
+true speed 0-0.1 m/s: 246 pairs, error mean 0.000 median 0.000 p90 0.001 m/s
+true speed 0.1-0.6 m/s: 62 pairs, error mean 0.002 median 0.002 p90 0.003 m/s
+true speed 0.6-9 m/s: 306 pairs, error mean 0.006 median 0.005 p90 0.008 m/s
+all: error mean 0.003, median 0.003, p90 0.006 m/s; points kept median 322
+== --noise 10
+622 frame pairs about 0.3 s apart, 615 with an estimate (99%)
+true speed 0-0.1 m/s: 246 pairs, error mean 0.000 median 0.000 p90 0.001 m/s
+true speed 0.1-0.6 m/s: 62 pairs, error mean 0.002 median 0.002 p90 0.003 m/s
+true speed 0.6-9 m/s: 307 pairs, error mean 0.006 median 0.005 p90 0.008 m/s
+all: error mean 0.003, median 0.003, p90 0.007 m/s; points kept median 319
+== --jpeg 50
+622 frame pairs about 0.3 s apart, 613 with an estimate (99%)
+true speed 0-0.1 m/s: 246 pairs, error mean 0.001 median 0.001 p90 0.002 m/s
+true speed 0.1-0.6 m/s: 62 pairs, error mean 0.002 median 0.002 p90 0.003 m/s
+true speed 0.6-9 m/s: 305 pairs, error mean 0.006 median 0.005 p90 0.008 m/s
+all: error mean 0.004, median 0.003, p90 0.006 m/s; points kept median 320
+== --drop 0.2
+496 frame pairs about 0.3 s apart, 469 with an estimate (95%)
+true speed 0-0.1 m/s: 198 pairs, error mean 0.000 median 0.000 p90 0.001 m/s
+true speed 0.1-0.6 m/s: 49 pairs, error mean 0.002 median 0.002 p90 0.003 m/s
+true speed 0.6-9 m/s: 222 pairs, error mean 0.006 median 0.005 p90 0.007 m/s
+all: error mean 0.003, median 0.002, p90 0.006 m/s; points kept median 333
+== --time-offset 0.005
+622 frame pairs about 0.3 s apart, 615 with an estimate (99%)
+true speed 0-0.1 m/s: 246 pairs, error mean 0.001 median 0.000 p90 0.001 m/s
+true speed 0.1-0.6 m/s: 62 pairs, error mean 0.006 median 0.004 p90 0.013 m/s
+true speed 0.6-9 m/s: 307 pairs, error mean 0.007 median 0.006 p90 0.011 m/s
+all: error mean 0.004, median 0.004, p90 0.010 m/s; points kept median 320
+== --time-offset 0.02
+622 frame pairs about 0.3 s apart, 615 with an estimate (99%)
+true speed 0-0.1 m/s: 246 pairs, error mean 0.002 median 0.001 p90 0.002 m/s
+true speed 0.1-0.6 m/s: 62 pairs, error mean 0.023 median 0.015 p90 0.052 m/s
+true speed 0.6-9 m/s: 307 pairs, error mean 0.015 median 0.010 p90 0.029 m/s
+all: error mean 0.011, median 0.005, p90 0.024 m/s; points kept median 320

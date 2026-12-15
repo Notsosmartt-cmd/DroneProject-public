@@ -1,0 +1,122 @@
+[6:33:47.428916026] [56976] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:330 [0mlibcamera v0.5.2+99-bfd68f78
+[6:33:47.455727063] [56983] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx500.json
+[6:33:47.460696766] [56983] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:220 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx500@1a' for pipeline handler rpi/vc4
+[6:33:47.460770081] [56983] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:440 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx500@1a to Unicam device /dev/media2 and ISP device /dev/media1
+[6:33:47.460807729] [56983] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1107 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[6:33:47.468140026] [56976] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1280x960-YUV420/Rec709 (1) 2028x1520-SRGGB10_CSI2P/RAW
+[6:33:47.468606470] [56983] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:615 [0mSensor: /base/soc/i2c0mux/i2c@1/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected unicam format: 2028x1520-pRAA/RAW
+{"time": "2026-12-12 01:39:55", "exposure_ms": 33.04, "gain": 5.99, "lux": 2.3, "frame_ms_median": 33.32, "frame_ms_max": 33.32, "frames_late": 0, "brightness": 19.2, "moving_share": 0.0, "noise_sd_16_40": 1.55, "noise_sd_40_80": "", "noise_sd_80_130": "", "noise_sd_130_200": "", "sharpness": 5.4}
+[8:03:20.724897490] [250282] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:330 [0mlibcamera v0.5.2+99-bfd68f78
+[8:03:20.752183915] [250285] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx500.json
+[8:03:20.757260378] [250285] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:220 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx500@1a' for pipeline handler rpi/vc4
+[8:03:20.757335082] [250285] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:440 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx500@1a to Unicam device /dev/media2 and ISP device /dev/media1
+[8:03:20.757377304] [250285] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1107 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[8:03:20.764759397] [250282] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1280x960-YUV420/Rec709 (1) 2028x1520-SRGGB10_CSI2P/RAW
+[8:03:20.765208082] [250285] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:615 [0mSensor: /base/soc/i2c0mux/i2c@1/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected unicam format: 2028x1520-pRAA/RAW
+[8:03:20.836081619] [250285] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 0: Invalid argument
+[8:03:20.836192156] [250285] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[8:03:20.840168452] [250285] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 1: Invalid argument
+[8:03:20.840225767] [250285] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[8:03:20.843416008] [250285] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 2: Invalid argument
+[8:03:20.843456286] [250285] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[8:03:20.846645286] [250285] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 3: Invalid argument
+[8:03:20.846689730] [250285] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[8:03:20.849863860] [250285] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 4: Invalid argument
+[8:03:20.849905508] [250285] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[8:03:20.852526638] [250285] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 5: Invalid argument
+[8:03:20.852598897] [250285] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[8:33:53.476522786] [311128] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:330 [0mlibcamera v0.5.2+99-bfd68f78
+[8:33:53.503756693] [311138] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx500.json
+[8:33:53.508823953] [311138] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:220 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx500@1a' for pipeline handler rpi/vc4
+[8:33:53.508901916] [311138] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:440 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx500@1a to Unicam device /dev/media2 and ISP device /dev/media1
+[8:33:53.508942934] [311138] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1107 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[8:33:53.516333842] [311128] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1280x960-YUV420/Rec709 (1) 2028x1520-SRGGB10_CSI2P/RAW
+[8:33:53.516784527] [311138] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:615 [0mSensor: /base/soc/i2c0mux/i2c@1/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected unicam format: 2028x1520-pRAA/RAW
+[8:33:53.576083619] [311138] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 0: Invalid argument
+[8:33:53.576178601] [311138] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[8:33:53.579414990] [311138] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 1: Invalid argument
+[8:33:53.579458879] [311138] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[8:33:53.582712230] [311138] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 2: Invalid argument
+[8:33:53.582764842] [311138] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[8:33:53.585958545] [311138] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 3: Invalid argument
+[8:33:53.586004434] [311138] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[8:33:53.588525749] [311138] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 4: Invalid argument
+[8:33:53.588566971] [311138] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[8:33:53.591745767] [311138] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 5: Invalid argument
+[8:33:53.591782712] [311138] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[9:04:26.708257379] [371920] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:330 [0mlibcamera v0.5.2+99-bfd68f78
+[9:04:26.735347953] [371926] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx500.json
+[9:04:26.740369193] [371926] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:220 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx500@1a' for pipeline handler rpi/vc4
+[9:04:26.740443267] [371926] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:440 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx500@1a to Unicam device /dev/media2 and ISP device /dev/media1
+[9:04:26.740483045] [371926] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1107 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[9:04:26.747777879] [371920] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1280x960-YUV420/Rec709 (1) 2028x1520-SRGGB10_CSI2P/RAW
+[9:04:26.748289786] [371926] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:615 [0mSensor: /base/soc/i2c0mux/i2c@1/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected unicam format: 2028x1520-pRAA/RAW
+[9:04:26.816038804] [371926] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 0: Invalid argument
+[9:04:26.816137156] [371926] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[9:04:26.819395082] [371926] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 1: Invalid argument
+[9:04:26.819432804] [371926] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[9:04:26.822623823] [371926] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 2: Invalid argument
+[9:04:26.822676656] [371926] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[9:04:26.825872564] [371926] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 3: Invalid argument
+[9:04:26.825916323] [371926] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[9:04:26.828528434] [371926] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 4: Invalid argument
+[9:04:26.828568101] [371926] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[9:04:26.831745045] [371926] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 5: Invalid argument
+[9:04:26.831774119] [371926] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[9:34:59.459624342] [432690] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:330 [0mlibcamera v0.5.2+99-bfd68f78
+[9:34:59.494339768] [432693] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx500.json
+[9:34:59.499332434] [432693] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:220 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx500@1a' for pipeline handler rpi/vc4
+[9:34:59.499407082] [432693] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:440 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx500@1a to Unicam device /dev/media2 and ISP device /dev/media1
+[9:34:59.499447342] [432693] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1107 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[9:34:59.506850675] [432690] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1280x960-YUV420/Rec709 (1) 2028x1520-SRGGB10_CSI2P/RAW
+[9:34:59.507308934] [432693] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:615 [0mSensor: /base/soc/i2c0mux/i2c@1/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected unicam format: 2028x1520-pRAA/RAW
+[9:34:59.567968064] [432693] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 0: Invalid argument
+[9:34:59.568084249] [432693] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[9:34:59.571346045] [432693] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 1: Invalid argument
+[9:34:59.571395249] [432693] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[9:34:59.574580193] [432693] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 2: Invalid argument
+[9:34:59.574624675] [432693] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[9:34:59.578547675] [432693] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 3: Invalid argument
+[9:34:59.578616805] [432693] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[9:34:59.581800730] [432693] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 4: Invalid argument
+[9:34:59.581847768] [432693] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[9:34:59.584522379] [432693] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 5: Invalid argument
+[9:34:59.584561971] [432693] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[10:05:32.657222953] [493547] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:330 [0mlibcamera v0.5.2+99-bfd68f78
+[10:05:32.687958212] [493554] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx500.json
+[10:05:32.693324101] [493554] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:220 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx500@1a' for pipeline handler rpi/vc4
+[10:05:32.693400193] [493554] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:440 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx500@1a to Unicam device /dev/media2 and ISP device /dev/media1
+[10:05:32.693440897] [493554] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1107 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[10:05:32.700890490] [493547] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1280x960-YUV420/Rec709 (1) 2028x1520-SRGGB10_CSI2P/RAW
+[10:05:32.701349156] [493554] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:615 [0mSensor: /base/soc/i2c0mux/i2c@1/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected unicam format: 2028x1520-pRAA/RAW
+[10:05:32.760277286] [493554] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 0: Invalid argument
+[10:05:32.760369175] [493554] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[10:05:32.763619304] [493554] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 1: Invalid argument
+[10:05:32.763660342] [493554] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[10:05:32.766848601] [493554] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 2: Invalid argument
+[10:05:32.766903212] [493554] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[10:05:32.770113156] [493554] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 3: Invalid argument
+[10:05:32.770162860] [493554] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[10:05:32.772603342] [493554] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 4: Invalid argument
+[10:05:32.772649175] [493554] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[10:05:32.775831249] [493554] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 5: Invalid argument
+[10:05:32.775863304] [493554] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[10:36:05.281537564] [554310] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:330 [0mlibcamera v0.5.2+99-bfd68f78
+[10:36:05.319477397] [554317] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx500.json
+[10:36:05.324832360] [554317] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:220 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx500@1a' for pipeline handler rpi/vc4
+[10:36:05.324938731] [554317] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:440 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx500@1a to Unicam device /dev/media2 and ISP device /dev/media1
+[10:36:05.324977694] [554317] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1107 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[10:36:05.332234416] [554310] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1280x960-YUV420/Rec709 (1) 2028x1520-SRGGB10_CSI2P/RAW
+[10:36:05.332680323] [554317] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:615 [0mSensor: /base/soc/i2c0mux/i2c@1/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected unicam format: 2028x1520-pRAA/RAW
+[10:36:05.391985138] [554317] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 0: Invalid argument
+[10:36:05.392099027] [554317] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[10:36:05.395568545] [554317] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 1: Invalid argument
+[10:36:05.395623620] [554317] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[10:36:05.398874434] [554317] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 2: Invalid argument
+[10:36:05.398934490] [554317] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[10:36:05.402131268] [554317] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 3: Invalid argument
+[10:36:05.402177231] [554317] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[10:36:05.404534286] [554317] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 4: Invalid argument
+[10:36:05.404579971] [554317] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image
+[10:36:05.407795638] [554317] [1;31mERROR [1;37mV4L2 [1;34mv4l2_videodevice.cpp:1825 [0;32m/dev/video0[12:cap]: [0mFailed to queue buffer 5: Invalid argument
+[10:36:05.407824379] [554317] [1;31mERROR [1;37mRPISTREAM [1;34mrpi_stream.cpp:276 [0mFailed to queue buffer for Unicam Image

@@ -1,0 +1,31 @@
+set gfn_camoff_b, 20:09:31-20:13:43 (252 s wall), done; logs /home/user/node_logs/follow_mpfb_20261211_2009
+
+== /home/user/node_logs/follow_mpfb_20261211_2009: 1 runs, 100 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 98 | 98% | 98% | 0.0% | 2% | 48 / 1 / 51%
+0-6 m | 97 | 98% | 98% | 0.0% | 2% | 49 / 1 / 50%
+6-8 m | 1 | 100% | 100% | 0.0% | 0% | 0 / 0 / 100%
+8-10 m | 1 | 100% | 100% | 0.0% | 0% | 0 / 0 / 100%
+side | 1 | 64% | 64% | 0.0% | 36% | 59 / 41 / 0%
+back | 97 | 99% | 99% | 0.0% | 1% | 48 / 0 / 52%
+events: drop track lost 0, drop not target 0, lock 0, doubt 0, wrong stretches >1 s 0, crossings 2, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261211_2009
+run_20261211_201006  on target  125.8 s  wrong   0.0 s  unmatched   7.1 s  end: tracking
+    32.0 s lock 5
+    52.2 s drop 5 track lost
+    66.7 s lock 6
+
+Traceback (most recent call last):
+  File "/mnt/g/DroneProject/tools/score_vision.py", line 277, in <module>
+    main()
+  File "/mnt/g/DroneProject/tools/score_vision.py", line 257, in main
+    res = [score_run(p, a.target, a.lock_band, a.band, a.min_s) for p in a.csv]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/g/DroneProject/tools/score_vision.py", line 114, in score_run
+    frames = load_vision(vis_csv)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/g/DroneProject/tools/score_vision.py", line 61, in load_vision
+    with open(path, newline="") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/node_logs/follow_mpfb_20261211_2009/run_20261211_201006_gf_vision.csv'

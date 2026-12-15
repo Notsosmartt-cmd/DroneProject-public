@@ -1,0 +1,29 @@
+{
+  "model": "lingbot-map v1",
+  "tag": "v1-balanced-courthouse",
+  "checkpoint": "lingbot-map.pt",
+  "images": "/home/user/lingbot/lingbot-map/example/courthouse",
+  "attention": "flashinfer",
+  "num_scale_frames": 8,
+  "window": 64,
+  "camera_iterations": 4,
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "torch": "2.8.0+cu128",
+  "flashinfer": "0.7.7",
+  "frames": 286,
+  "input_wh": [
+    518,
+    294
+  ],
+  "load_s": 9.4,
+  "weights_gb_on_gpu": 3.34,
+  "warmup_s": 9.7,
+  "warmup_frames": 24,
+  "keyframe_interval": 1,
+  "infer_s": 66.6,
+  "fps_mean": 4.29,
+  "peak_alloc_gb": 13.74,
+  "peak_reserved_gb": 14.08,
+  "path_length_model_units": 27.949,
+  "ply_points": 167388
+}

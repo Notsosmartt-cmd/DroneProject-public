@@ -1,0 +1,101 @@
+{
+ "/home/user/node_logs/follow_mpfb_20261212_1201": {
+  "runs": 5,
+  "tracking_s": 499.8,
+  "events": {
+   "drop track lost": 0,
+   "drop not target": 1,
+   "lock": 1,
+   "doubt": 4,
+   "wrong stretches >1 s": 1,
+   "runs": 5,
+   "tracking s": 499.7999,
+   "crossings": 7,
+   "crossings with no lock at the start": 0,
+   "crossings with a not-target drop": 0,
+   "crossings with a takeover": 0
+  },
+  "split": {
+   "all": {
+    "t": 491.2,
+    "seen": 0.977,
+    "on": 0.973,
+    "wrong": 0.002,
+    "none": 0.025,
+    "cls_t": 0.481,
+    "cls_n": 0.004,
+    "cls_c": 0.515
+   },
+   "0-6 m": {
+    "t": 477.8,
+    "seen": 0.976,
+    "on": 0.972,
+    "wrong": 0.002,
+    "none": 0.025,
+    "cls_t": 0.486,
+    "cls_n": 0.004,
+    "cls_c": 0.509
+   },
+   "6-8 m": {
+    "t": 4.9,
+    "seen": 1.0,
+    "on": 1.0,
+    "wrong": 0.0,
+    "none": 0.0,
+    "cls_t": 0.08,
+    "cls_n": 0.0,
+    "cls_c": 0.92
+   },
+   "8-10 m": {
+    "t": 7.3,
+    "seen": 1.0,
+    "on": 1.0,
+    "wrong": 0.0,
+    "none": 0.0,
+    "cls_t": 0.472,
+    "cls_n": 0.0,
+    "cls_c": 0.528
+   },
+   "10-12 m": {
+    "t": 1.0,
+    "seen": 1.0,
+    "on": 1.0,
+    "wrong": 0.0,
+    "none": 0.0,
+    "cls_t": 0.0,
+    "cls_n": 0.0,
+    "cls_c": 1.0
+   },
+   "front": {
+    "t": 1.9,
+    "seen": 0.352,
+    "on": 0.352,
+    "wrong": 0.0,
+    "none": 0.648,
+    "cls_t": 0.754,
+    "cls_n": 0.246,
+    "cls_c": 0.0
+   },
+   "side": {
+    "t": 12.8,
+    "seen": 0.859,
+    "on": 0.859,
+    "wrong": 0.0,
+    "none": 0.141,
+    "cls_t": 0.81,
+    "cls_n": 0.126,
+    "cls_c": 0.064
+   },
+   "back": {
+    "t": 476.5,
+    "seen": 0.982,
+    "on": 0.979,
+    "wrong": 0.002,
+    "none": 0.019,
+    "cls_t": 0.473,
+    "cls_n": 0.001,
+    "cls_c": 0.526
+   }
+  }
+ }
+}

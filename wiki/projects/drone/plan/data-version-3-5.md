@@ -9,7 +9,7 @@ status: current
 sources:
   - "local: sim/shirt_render/synthetic_data/v3.5_2026-12-09_near_follow_bundle/MANIFEST.md"
 created: 2026-12-10T04:07:31Z
-updated: 2026-12-10T04:07:31Z
+updated: 2026-12-10T08:01:13Z
 summary: >-
   Data version 3.5 is a proposal: eight changes bundled, each with what it should improve and how it is judged, in the version's MANIFEST. Nothing renders until the owner says yes to that table.
 provenance:
@@ -21,9 +21,9 @@ lifecycle: draft
 lifecycle_changed: 2026-12-10
 ---
 
-# Data version 3.5: proposed, not agreed
+# Data version 3.5: agreed, being built
 
-**Status:** proposed; waits for the owner's yes ([[projects/drone/problems/D1-the-next-data-version-3-5-is-not|D1]]). Nothing is rendered and the pool is not in `data_pools.json`. Back to the [[projects/drone/drone-project-overview|project hub]].
+**Status:** agreed by the owner 2026-12-10, every row except row 6 (C10); being built ([[projects/drone/problems/D1-the-next-data-version-3-5-is-not|D1]]). Nothing is rendered and the pool is not in `data_pools.json`. Back to the [[projects/drone/drone-project-overview|project hub]].
 
 The proposal itself, with the "Proposed improvements" table the data rules ask for, is `sim/shirt_render/synthetic_data/v3.5_2026-12-09_near_follow_bundle/MANIFEST.md` (the rules: `docs/DATA_POOLS.md`).
 
@@ -58,3 +58,4 @@ Separate, and needing no render: a torso crop for the classifier, [[projects/dro
 ## What it does not fix
 
 The lock rule ([[projects/drone/problems/L1-the-lock-drains-on-the-targets-plain|L1]], [[projects/drone/problems/L2-after-a-drop-the-evidence-keeps-sinking|L2]], [[projects/drone/problems/L3-the-node-stops-3-s-after-a|L3]]), the Gazebo figure ([[projects/drone/problems/S2-the-classifier-reads-the-gazebo-figure-differently|S2]]), the shade of blue ([[projects/drone/problems/C14-more-variation-in-the-shade-of-blue|C14]], a training setting), camera noise ([[projects/drone/problems/C12-camera-noise-above-the-renders-range|C12]]), the detector beyond 15 m ([[projects/drone/problems/D6-the-detector-misses-far-and-half-hidden|D6]]).
+- Judged also by the distance report ([[projects/drone/plan/data-camera-distance|camera distance in the training data]]).

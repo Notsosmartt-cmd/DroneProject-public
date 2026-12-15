@@ -6,14 +6,14 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C21
 area: data-candidate
-status: waiting
+status: done
 lane: a training recipe
 track: software
-blocked_by: "the owner's yes (a new pool cut from version 3.2's stills; no render)"
+blocked_by: ""
 sources:
   - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
 created: 2026-12-10T05:48:01Z
-updated: 2026-12-10T06:53:44Z
+updated: 2026-12-10T10:57:13Z
 summary: >-
   The whole-person crop leaves a back view about 25 px of readable print. An upper-body crop gives 5.3 times the pixels when the person is large in the picture: of 68 back views over 200 px, 44 would carry 80 px or more against 1 now. Needs a new pool cut from stills on disk, no render.
 provenance:
@@ -27,7 +27,7 @@ lifecycle_changed: 2026-12-10
 
 # C21: The classifier throws away the close view: a look at the torso at full size
 
-**Status:** waiting · **Who:** software (an agent can close it); waits for the owner's yes (a new pool cut from version 3.2's stills; no render) · **Area:** data candidate · **Proposed for:** a pool cut from existing stills (no render), then the next version
+**Status:** done (adopted, R014) · **Who:** software (an agent can close it); waits for the owner's yes (a new pool cut from version 3.2's stills; no render) · **Area:** data candidate · **Proposed for:** a pool cut from existing stills (no render), then the next version
 
 ## Candidate
 
@@ -59,6 +59,10 @@ Not yet. First step, no render: cut upper-body crops from version 3.2 batch `a`'
 ## History
 
 - Opened 2026-12-10 from the review of the trained classifier's test answers and the simulation rounds (finding 85).
+- 2026-12-10: the owner said yes to the pool, cut from stills already rendered, no render.
+- 2026-12-10: pool `torso1` cut (no render), five seeds trained, scored offline (finding 92: the wearer's back called target 13% -> 55%, wrong accepts 1%); the node can run it (`classifier_torso_model`); Gazebo round R012 queued.
+- 2026-12-10: round R012: as the more certain answer it drained the lock in Gazebo ([[projects/drone/findings/finding-094-in-gazebo-the-torso-crops-more|finding 94]]); the node now uses it only where the whole crop can't tell (R012b).
+- 2026-12-10: round R014 ([[projects/drone/findings/finding-097-used-only-where-the-whole-crop|finding 97]]): adopted with `classifier_torso_mode=when_unsure`; the close follow confirms the wearer from behind 48% of the time.
 
 ## Links
 

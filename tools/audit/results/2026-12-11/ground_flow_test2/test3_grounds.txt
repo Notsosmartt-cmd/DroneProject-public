@@ -1,0 +1,20 @@
+== forest (chained, gap 0.3)
+1298 frame pairs about 0.3 s apart, 1288 with an estimate (99%)
+true speed 0-0.1 m/s: 546 pairs, error mean 0.000 median 0.000 p90 0.001 m/s
+true speed 0.1-0.6 m/s: 111 pairs, error mean 0.002 median 0.002 p90 0.003 m/s
+true speed 0.6-9 m/s: 631 pairs, error mean 0.006 median 0.005 p90 0.008 m/s
+all: error mean 0.003, median 0.003, p90 0.006 m/s; points kept median 346
+== mud (chained, gap 0.3)
+1309 frame pairs about 0.3 s apart, 1294 with an estimate (99%)
+true speed 0-0.1 m/s: 530 pairs, error mean 0.000 median 0.000 p90 0.000 m/s
+true speed 0.1-0.6 m/s: 115 pairs, error mean 0.002 median 0.002 p90 0.003 m/s
+true speed 0.6-9 m/s: 649 pairs, error mean 0.006 median 0.005 p90 0.008 m/s
+all: error mean 0.003, median 0.003, p90 0.006 m/s; points kept median 334
+== sparse (chained, gap 0.3)
+1394 frame pairs about 0.3 s apart, 1379 with an estimate (99%)
+true speed 0-0.1 m/s: 534 pairs, error mean 0.001 median 0.001 p90 0.001 m/s
+true speed 0.1-0.6 m/s: 124 pairs, error mean 0.002 median 0.002 p90 0.003 m/s
+true speed 0.6-9 m/s: 721 pairs, error mean 0.006 median 0.005 p90 0.008 m/s
+all: error mean 0.003, median 0.004, p90 0.007 m/s; points kept median 285
+== snow (chained, gap 0.3)
+1458 frame pairs about 0.3 s apart, 0 with an estimate (0%)

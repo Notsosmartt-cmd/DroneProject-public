@@ -49,6 +49,18 @@ def letterbox(img, s):
     return out, r, left, top
 
 
+def turn_view(img, people, rot):
+    """The picture and every person's visible box turned by 90 degrees (cw: the top edge goes to the right)."""
+    h, w = img.shape[:2]
+    out = []
+    for p in people:
+        x1, y1, x2, y2 = p["box_visible"]
+        box = [h - y2, x1, h - y1, x2] if rot == "cw" else [y1, w - x2, y2, w - x1]
+        out.append(dict(p, box_visible=box))
+    code = cv2.ROTATE_90_CLOCKWISE if rot == "cw" else cv2.ROTATE_90_COUNTERCLOCKWISE
+    return cv2.rotate(img, code), out
+
+
 def detect(model, img, size, squeeze):
     """Person boxes in img's pixels."""
     h, w = img.shape[:2]
@@ -76,6 +88,13 @@ def main():
     ap.add_argument("--modes", default="lb320,sq640,imx")
     ap.add_argument("--stride", type=int, default=1)
     ap.add_argument("--clips")
+    ap.add_argument("--vset", default=str(VSET),
+                    help="video test set folder (default set 1; set 2, videotest_v2_2026-12-10_goal_follow, is the "
+                         "close follow at 2.5 m; its frames are already 4:3)")
+    ap.add_argument("--rot", choices=["none", "cw", "ccw"], default="none",
+                    help="turn the camera's 4:3 view by 90 degrees before the detector sees it, and the truth boxes "
+                         "with it. cw = a camera rolled 90 degrees to the left (the world's up is at the picture's "
+                         "right, the owner's mount of 2026-12-11); default none leaves every earlier result as it was")
     o = ap.parse_args()
     from ultralytics import YOLO
 
@@ -92,7 +111,7 @@ def main():
     seen = {m: defaultdict(int) for m in modes}
     hit = {m: defaultdict(int) for m in modes}
     secs = defaultdict(float)
-    clips = sorted(p for p in (VSET / "clips").iterdir() if (p / "truth.json").exists())
+    clips = sorted(p for p in (Path(o.vset) / "clips").iterdir() if (p / "truth.json").exists())
     if o.clips:
         clips = [c for c in clips if c.name in o.clips.split(",")]
     for clip in clips:
@@ -116,6 +135,8 @@ def main():
             people = [dict(p, box_visible=[p["box_visible"][0] - x0, p["box_visible"][1], p["box_visible"][2] - x0,
                                            p["box_visible"][3]]) for p in rec["people"] if "box_visible" in p]
             keys = [band(tgt["distance_m"])] + (["fog"] if fog else [])
+            if o.rot != "none":
+                cut, people = turn_view(cut, people, o.rot)
             for m in modes:
                 t0 = time.perf_counter()
                 if m == "imx":

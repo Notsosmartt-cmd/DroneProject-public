@@ -1,0 +1,272 @@
+{
+  "baseline_530": {
+    "window_s_from_log_start": [
+      27.688,
+      28.388
+    ],
+    "nav_states_seen": [
+      15
+    ],
+    "input_yaw_median": 0.45000001788139343,
+    "target_yaw_deg_s": 28.500945066737508,
+    "gyro_yaw_deg_s": 29.53191772572133,
+    "groundtruth_height_m_median": 4.530538558959961,
+    "groundtruth_height_m_max": 5.520421504974365,
+    "groundtruth_horizontal_speed_m_s_median": 0.24309705197811127,
+    "groundtruth_pitch_deg_median": -0.012880249275407542,
+    "motor_medians": [
+      0.6522309184074402,
+      0.6090161204338074,
+      0.6569183468818665,
+      0.5778346657752991
+    ],
+    "allocator_torque_not_achieved_fraction": 0.0,
+    "allocator_rotor_axes": [
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    ]
+  },
+  "forward10_vertical_allocator": {
+    "window_s_from_log_start": [
+      27.016,
+      27.716
+    ],
+    "nav_states_seen": [
+      15
+    ],
+    "input_yaw_median": 0.45000001788139343,
+    "target_yaw_deg_s": 28.73298708341035,
+    "gyro_yaw_deg_s": 13.294862474139562,
+    "groundtruth_height_m_median": 0.0005751028656959534,
+    "groundtruth_height_m_max": 0.003604089841246605,
+    "groundtruth_horizontal_speed_m_s_median": 3.640979290008545,
+    "groundtruth_pitch_deg_median": -0.2993664104886273,
+    "motor_medians": [
+      0.6728036403656006,
+      0.644537091255188,
+      0.5179938077926636,
+      0.48146533966064453
+    ],
+    "allocator_torque_not_achieved_fraction": 0.0,
+    "allocator_rotor_axes": [
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    ]
+  },
+  "forward10_vertical_high": {
+    "window_s_from_log_start": [
+      27.628,
+      28.328
+    ],
+    "nav_states_seen": [
+      15
+    ],
+    "input_yaw_median": 0.45000001788139343,
+    "target_yaw_deg_s": 28.344526904555046,
+    "gyro_yaw_deg_s": 30.127158466604183,
+    "groundtruth_height_m_median": 13.633401870727539,
+    "groundtruth_height_m_max": 16.515575408935547,
+    "groundtruth_horizontal_speed_m_s_median": 6.353995323181152,
+    "groundtruth_pitch_deg_median": 0.18950445803134783,
+    "motor_medians": [
+      0.6942468881607056,
+      0.6541578769683838,
+      0.7088538408279419,
+      0.6231248378753662
+    ],
+    "allocator_torque_not_achieved_fraction": 0.0,
+    "allocator_rotor_axes": [
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    ]
+  },
+  "forward10_tilt_high": {
+    "window_s_from_log_start": [
+      27.424,
+      28.124
+    ],
+    "nav_states_seen": [
+      15
+    ],
+    "input_yaw_median": 0.45000001788139343,
+    "target_yaw_deg_s": 28.655491757087386,
+    "gyro_yaw_deg_s": 29.270731291860038,
+    "groundtruth_height_m_median": 13.573257446289062,
+    "groundtruth_height_m_max": 16.53795051574707,
+    "groundtruth_horizontal_speed_m_s_median": 6.36362886428833,
+    "groundtruth_pitch_deg_median": 0.1301127540713887,
+    "motor_medians": [
+      0.6972951889038086,
+      0.6571425199508667,
+      0.7051217555999756,
+      0.6185746788978577
+    ],
+    "allocator_torque_not_achieved_fraction": 0.0,
+    "allocator_rotor_axes": [
+      [
+        0.1736481785774231,
+        0.0,
+        -0.9848077297210693
+      ],
+      [
+        0.1736481785774231,
+        0.0,
+        -0.9848077297210693
+      ],
+      [
+        0.1736481785774231,
+        0.0,
+        -0.9848077297210693
+      ],
+      [
+        0.1736481785774231,
+        0.0,
+        -0.9848077297210693
+      ]
+    ]
+  },
+  "forward10_vertical_530": {
+    "window_s_from_log_start": [
+      27.712,
+      28.412
+    ],
+    "nav_states_seen": [
+      15
+    ],
+    "input_yaw_median": 0.45000001788139343,
+    "target_yaw_deg_s": 28.51639836973466,
+    "gyro_yaw_deg_s": 29.74305936353393,
+    "groundtruth_height_m_median": 3.763988733291626,
+    "groundtruth_height_m_max": 4.597938060760498,
+    "groundtruth_horizontal_speed_m_s_median": 5.352535247802734,
+    "groundtruth_pitch_deg_median": 0.1828566991615494,
+    "motor_medians": [
+      0.6487258672714233,
+      0.6078454256057739,
+      0.6635933518409729,
+      0.5758354067802429
+    ],
+    "allocator_torque_not_achieved_fraction": 0.0,
+    "allocator_rotor_axes": [
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    ]
+  },
+  "forward10_tilt_530": {
+    "window_s_from_log_start": [
+      27.352,
+      28.052
+    ],
+    "nav_states_seen": [
+      15
+    ],
+    "input_yaw_median": 0.45000001788139343,
+    "target_yaw_deg_s": 28.051904525038776,
+    "gyro_yaw_deg_s": 25.97935533838469,
+    "groundtruth_height_m_median": 3.5240211486816406,
+    "groundtruth_height_m_max": 4.329655170440674,
+    "groundtruth_horizontal_speed_m_s_median": 5.224931240081787,
+    "groundtruth_pitch_deg_median": 0.18876691295021397,
+    "motor_medians": [
+      0.6557604074478149,
+      0.6173434853553772,
+      0.6553875803947449,
+      0.5675088167190552
+    ],
+    "allocator_torque_not_achieved_fraction": 0.0,
+    "allocator_rotor_axes": [
+      [
+        0.1736481785774231,
+        0.0,
+        -0.9848077297210693
+      ],
+      [
+        0.1736481785774231,
+        0.0,
+        -0.9848077297210693
+      ],
+      [
+        0.1736481785774231,
+        0.0,
+        -0.9848077297210693
+      ],
+      [
+        0.1736481785774231,
+        0.0,
+        -0.9848077297210693
+      ]
+    ]
+  }
+}

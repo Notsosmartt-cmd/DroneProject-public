@@ -20,6 +20,7 @@
 
 struct Frame {
     cv::Mat bgr;
+    cv::Mat gray;           // the brightness alone, as the camera delivers it; only from latest_gray()
     long seq = -1;          // increases by one per frame received
     double stamp_s = 0.0;   // capture time on the source's clock (Gazebo: simulation time; video: frame / fps)
     double rx_s = 0.0;      // when the node received it, node clock
@@ -35,6 +36,10 @@ public:
     virtual bool start() = 0;
     // Copy the newest frame into out if it is newer than after_seq. Returns false if there is none.
     bool latest(Frame& out, long after_seq);
+    // The same without making a colour picture where the source delivers its brightness separately (the Pi's camera): gray
+    // is set and bgr left empty. Other sources give bgr as latest() does. For the ground speed, which needs brightness
+    // only, at every frame: turning each one into colour and back cost the Pi about 10 ms (2026-12-12).
+    bool latest_gray(Frame& out, long after_seq);
     virtual std::string describe() const = 0;
     virtual bool finished() const { return false; }  // a video that has ended
     long received() const;

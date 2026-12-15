@@ -1,0 +1,40 @@
+{
+ "turned_8bit": {
+  "model": "sources/downloads/yolo/yolo11n_turned_imx_model",
+  "picture": "sideways, camera look at gain 1",
+  "frames": 160,
+  "found": 100.0,
+  "found_at_01": 100.0,
+  "false_per_100": 2.5,
+  "nobody_in": 0,
+  "clips": {
+   "back_hold_25": 100,
+   "cross_close_25": 100,
+   "cross_print_25": 100,
+   "group_25": 100,
+   "stop_go_25": 100,
+   "trees_snow_25": 100,
+   "turn_back_25": 100,
+   "walk_away_9": 100
+  }
+ },
+ "stock_8bit_upright": {
+  "model": "sources/downloads/yolo/yolo11n_imx_model",
+  "picture": "upright, camera look at gain 1",
+  "frames": 160,
+  "found": 100.0,
+  "found_at_01": 100.0,
+  "false_per_100": 7.5,
+  "nobody_in": 0,
+  "clips": {
+   "back_hold_25": 100,
+   "cross_close_25": 100,
+   "cross_print_25": 100,
+   "group_25": 100,
+   "stop_go_25": 100,
+   "trees_snow_25": 100,
+   "turn_back_25": 100,
+   "walk_away_9": 100
+  }
+ }
+}

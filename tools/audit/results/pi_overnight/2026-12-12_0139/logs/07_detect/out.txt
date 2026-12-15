@@ -1,0 +1,2 @@
+vision: video /home/drone/bench/night_load.avi; detector yolo /home/drone/bench/models/yolo11n_320_ncnn_model at 320 letterbox; identity classifier; log /home/drone/pi_overnight/2026-12-12_0139/logs/07_detect/run_20261212_054539_vision.csv
+done in 52.2 s

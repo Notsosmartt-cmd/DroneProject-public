@@ -15,6 +15,7 @@ struct Pose {
     double down_m = 0.0;
     double yaw_deg = 0.0;    // heading, clockwise from north seen from above; unwrapped (may pass +-180)
     double pitch_deg = 0.0;  // nose up positive
+    double roll_deg = 0.0;   // right wing down positive (ground-flow velocity)
 };
 
 class PoseHistory {

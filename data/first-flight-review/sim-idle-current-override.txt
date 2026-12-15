@@ -1,0 +1,55 @@
+Initial simulator setting:
+Symbols: x = used, + = saved, * = unsaved, l = locked
+x     BAT1_I_OVERWRITE [3,39] : 0.0000
+
+ 1099/2048 parameters used.
+Initial simulated battery sample:
+
+TOPIC: battery_status
+ battery_status
+    timestamp: 10988000 (0.000000 seconds ago)
+    voltage_v: 16.20000
+    current_a: -1.00000
+    current_average_a: 15.00000
+    discharged_mah: 0.00000
+    remaining: 0.98900
+    scale: 1.00122
+    time_remaining_s: nan
+    temperature: nan
+    voltage_cell_v: [0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000]
+    max_cell_voltage_delta: 0.00000
+    full_charge_capacity_wh: 0.00000
+    remaining_capacity_wh: nan
+    nominal_voltage: nan
+    internal_resistance_estimate: 0.00500
+    ocv_estimate: 16.18000
+    ocv_estimate_filtered: 16.18000
+Setting 0.20 A in simulation only:
+  BAT1_I_OVERWRITE: curr: 0.0000 -> new: 0.2000
+Simulated battery sample with override:
+
+TOPIC: battery_status
+ battery_status
+    timestamp: 14008000 (0.000000 seconds ago)
+    voltage_v: 16.20000
+    current_a: 0.20000
+    current_average_a: 15.00000
+    discharged_mah: 0.16733
+    remaining: 1.00000
+    scale: 1.00000
+    time_remaining_s: nan
+    temperature: nan
+    voltage_cell_v: [0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000, 0.00000]
+    max_cell_voltage_delta: 0.00000
+    full_charge_capacity_wh: 0.00000
+    remaining_capacity_wh: nan
+    nominal_voltage: nan
+    internal_resistance_estimate: 0.00499
+    ocv_estimate: 16.20399
+    ocv_estimate_filtered: 16.20400
++ BAT1_I_OVERWRITE: curr: 0.2000 -> new: 0.0000
+SITL parameter after restoration:
+Symbols: x = used, + = saved, * = unsaved, l = locked
+x     BAT1_I_OVERWRITE [3,39] : 0.0000
+
+ 1099/2048 parameters used.

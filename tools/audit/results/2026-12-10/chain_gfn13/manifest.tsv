@@ -1,0 +1,17 @@
+set	start	end	seconds	status	logs
+gfn_camoff_a	19:10:24	19:14:33	249	done	/home/user/node_logs/follow_mpfb_20261211_1910
+gfn_camon_a	19:14:38	19:15:45	67	done	/home/user/node_logs/follow_mpfb_20261211_1914
+gps_camoff_a	19:15:50	19:17:04	74	done	/home/user/node_logs/follow_mpfb_20261211_1915
+gps_camon_a	19:17:09	19:21:25	256	done	/home/user/node_logs/follow_mpfb_20261211_1917
+gfn_camoff_b	19:21:30	19:22:36	66	done	/home/user/node_logs/follow_mpfb_20261211_1921
+gfn_camon_b	19:22:39	19:26:51	252	done	/home/user/node_logs/follow_mpfb_20261211_1922
+gps_camoff_b	19:26:56	19:31:12	256	done	/home/user/node_logs/follow_mpfb_20261211_1926
+gps_camon_b	19:31:17	19:32:28	71	done	/home/user/node_logs/follow_mpfb_20261211_1931
+gfn_camoff_c	19:32:38	19:36:45	247	done	/home/user/node_logs/follow_mpfb_20261211_1932
+gfn_camon_c	19:36:50	19:38:01	71	done	/home/user/node_logs/follow_mpfb_20261211_1936
+gps_camoff_c	19:38:06	19:42:19	253	done	/home/user/node_logs/follow_mpfb_20261211_1938
+gps_camon_c	19:42:27	19:46:41	254	done	/home/user/node_logs/follow_mpfb_20261211_1942
+gfn_camoff_d	19:46:49	19:50:57	248	done	/home/user/node_logs/follow_mpfb_20261211_1946
+gfn_camon_d	19:51:02	19:54:33	211	done	/home/user/node_logs/follow_mpfb_20261211_1951
+gps_camoff_d	19:54:38	19:58:55	257	done	/home/user/node_logs/follow_mpfb_20261211_1954
+gps_camon_d	19:59:00	20:03:17	257	done	/home/user/node_logs/follow_mpfb_20261211_1959

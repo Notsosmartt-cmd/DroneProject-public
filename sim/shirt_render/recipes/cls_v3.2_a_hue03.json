@@ -1,0 +1,36 @@
+{
+ "name": "cls_v3.2_a_hue03",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Version 3.2 batch a with the hue jitter widened from 0.008 to 0.03 of the colour circle (candidate C14, problem D4); otherwise as cls_v3.2_a.",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.2",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "train_overrides": {
+  "hsv_h": 0.03
+ }
+}

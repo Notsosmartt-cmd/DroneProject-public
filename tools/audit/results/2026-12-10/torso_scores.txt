@@ -1,0 +1,18 @@
+Torso crop cls_torso1_128 against whole-person crop cls_v3.2_a_128, 5 seeds each, 215 test people at least 200 px tall
+rows: who | view | people | called target / not target / can't tell: whole-person crop | torso crop | combined, more certain | combined, torso adds only target | torso only when the whole crop can't tell
+the wearer | front | 17 | 94% / 6% / 0% | 95% / 4% / 1% | 95% / 5% / 0% | 98% / 2% / 0% | 94% / 6% / 0%
+the wearer | side | 14 | 97% / 3% / 0% | 97% / 3% / 0% | 97% / 3% / 0% | 99% / 1% / 0% | 97% / 3% / 0%
+the wearer | back | 17 | 13% / 6% / 81% | 54% / 24% / 22% | 55% / 24% / 21% | 56% / 4% / 40% | 54% / 6% / 40%
+the wearer | all | 48 | 66% / 5% / 29% | 81% / 10% / 8% | 82% / 11% / 8% | 83% / 2% / 14% | 81% / 5% / 14%
+anyone else | front | 36 | 0% / 97% / 3% | 1% / 97% / 3% | 0% / 100% / 0% | 1% / 97% / 3% | 0% / 97% / 3%
+anyone else | side | 38 | 4% / 91% / 5% | 11% / 88% / 2% | 4% / 96% / 0% | 13% / 82% / 5% | 4% / 91% / 5%
+anyone else | back | 93 | 0% / 43% / 57% | 0% / 77% / 22% | 1% / 81% / 18% | 1% / 43% / 56% | 1% / 43% / 56%
+anyone else | all | 167 | 1% / 66% / 33% | 3% / 84% / 13% | 1% / 88% / 10% | 3% / 63% / 33% | 1% / 66% / 33%
+  same cloth, no print | front | 11 | 0% / 100% / 0% | 0% / 95% / 5% | 0% / 100% / 0% | 0% / 100% / 0% | 0% / 100% / 0%
+  same cloth, no print | side | 9 | 4% / 93% / 2% | 11% / 87% / 2% | 2% / 98% / 0% | 13% / 84% / 2% | 4% / 93% / 2%
+  same cloth, no print | back | 26 | 1% / 36% / 63% | 0% / 78% / 22% | 1% / 82% / 18% | 1% / 36% / 63% | 1% / 36% / 63%
+  same cloth, no print | all | 46 | 1% / 63% / 36% | 2% / 83% / 14% | 1% / 89% / 10% | 3% / 61% / 36% | 1% / 63% / 36%
+  another print | front | 2 | 0% / 100% / 0% | 0% / 100% / 0% | 0% / 100% / 0% | 0% / 100% / 0% | 0% / 100% / 0%
+  another print | side | 6 | 0% / 100% / 0% | 37% / 63% / 0% | 10% / 90% / 0% | 37% / 63% / 0% | 0% / 100% / 0%
+  another print | back | 7 | 0% / 0% / 100% | 3% / 71% / 26% | 3% / 71% / 26% | 3% / 0% / 97% | 3% / 0% / 97%
+  another print | all | 15 | 0% / 53% / 47% | 16% / 72% / 12% | 5% / 83% / 12% | 16% / 39% / 45% | 1% / 53% / 45%

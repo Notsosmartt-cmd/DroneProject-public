@@ -11,6 +11,20 @@
   "tilt_down_deg": 25.0,
   "tilt_source": "chosen 2026-12-09 for the follow goal below: at 2 m behind and 2 m up the person spans about 15 to 48 degrees below the horizon and the lens sees 52 degrees top to bottom, so a tilt of 19 to 34 degrees keeps head and feet in the picture; 25 leaves the horizon at the top edge. The real mount is not built: an estimate to be set on the frame, then measured."
  },
+ "camera_as_built": {
+  "about": "The camera as it is mounted on the drone since 2026-12-11, its picture already turned upright (wiki: references/drone-camera-mount-as-built, problem S15): rolled 90 degrees, so the long side is up and down; tilted down as below. DRONE_CAM=asbuilt and run_sim.sh --camera asbuilt use it; since 2026-12-12 the drone's config file (node/config/bench.conf) takes this camera; the simulator's (sim.conf) keeps the one above, which the older sets were flown with. Its small turn to the left is not measured and not in here (F14).",
+  "name": "the AI Camera as mounted, turned upright",
+  "hfov_deg": 52.2,
+  "hfov_source": "the short side of the 66.3 degree, 4:3 lens; not measured",
+  "image": [
+   960,
+   1280
+  ],
+  "roll_deg": 90,
+  "roll_source": "how far the camera is rolled to the left, seen from behind it (wiki finding 148 and references/drone-camera-mount-as-built). The node turns boxes and cut-outs by it (camera_roll_deg); image above is the upright picture.",
+  "tilt_down_deg": 22.0,
+  "tilt_source": "the owner's card-and-string reading of 2026-12-12: 22 degrees down, give or take 2 (wiki finding 148). Before: level until the evening of 2026-12-11, then flown at 16 for 4 flights. ASBUILT_TILT in the environment overrides it for a test."
+ },
  "target": {
   "height_m": 1.8,
   "height_source": "the wearer's height: the owner's answer of 2026-12-09, 1.75 to 1.85 m; the exact figure goes here before any flight",
@@ -85,11 +99,18 @@
    }
   },
   "near_limits": {
-   "about": "The goal's limits: the node's settings for the close follow. tools/flight_profile.py --sync writes them into node/config/sim.conf and bench.conf, so the node alone flies the goal as tested; --node-args follow --limits near passes them too. Rounds R004 (the fade), R005 (dead band, slow correction, short fit, feet offset, speed for catching up), R006 (the fade starting 0.3 m inside the set distance, braking room) and R007 (the height from the picture).",
+   "about": "The goal's limits: the node's settings for the close follow. tools/flight_profile.py --sync writes them into node/config/sim.conf and bench.conf, so the node alone flies the goal as tested; --node-args follow --limits near passes them too. Rounds R004 (the fade), R005 (dead band, slow correction, short fit, feet offset, speed for catching up), R006 (the fade starting 0.3 m inside the set distance, braking room) and R007 (the height from the picture). Rounds R016 and R018 (2026-12-10): the lens tilt in the yaw loop and the turn feed-forward (band 75% -> 80%, worst offset 0.77 -> 0.50), and engaging only on a person within 10 m (F8). 2026-12-12 (F17): braking harder and without smoothing, the wearer's speed no longer matched once the measured distance shrinks, and a climb of 1.5 m when they come at the drone; it needs free air above, not for flight under trees.",
    "max_yaw_rate_deg_s": 60,
    "max_forward_m_s": 2.5,
-   "max_backward_m_s": 1.5,
+   "max_backward_m_s": 2.0,
    "max_forward_accel_m_s2": 2.0,
+   "max_brake_accel_m_s2": 4.0,
+   "brake_filter_tau_s": 0,
+   "follow_brake_closing": true,
+   "follow_closing_to_m_s": 0.8,
+   "escape_near_m": 0.7,
+   "escape_lead_s": 0.6,
+   "escape_speed_m_s": 3.0,
    "follow_deadband_m": 0.05,
    "follow_gain": 0.8,
    "follow_ff_fade_m": 0.5,
@@ -98,7 +119,10 @@
    "follow_integral_gain": 0.3,
    "follow_fast_window_s": 0.5,
    "range_feet_offset_m": 0.15,
-   "visual_height": true
+   "visual_height": true,
+   "yaw_tilt": true,
+   "yaw_ff_gain": 1.0,
+   "follow_engage_max_m": 10
   },
   "far_limits": {
    "about": "The limits the config files held until 2026-12-10, set for 9 m behind (SIM_PLAN phases 4 and 8A). Passed by --node-args follow --limits far (the default of the follow test without NEAR=1), so the baseline rung and the comparison sets fly as they did.",
@@ -106,6 +130,13 @@
    "max_forward_m_s": 1.5,
    "max_backward_m_s": 0.5,
    "max_forward_accel_m_s2": 0.5,
+   "max_brake_accel_m_s2": 0,
+   "brake_filter_tau_s": -1,
+   "follow_brake_closing": false,
+   "follow_closing_to_m_s": 0,
+   "escape_near_m": 0,
+   "escape_lead_s": 0.4,
+   "escape_speed_m_s": 1.5,
    "follow_deadband_m": 0.5,
    "follow_gain": 0.4,
    "follow_ff_fade_m": 0,
@@ -114,7 +145,10 @@
    "follow_integral_gain": 0,
    "follow_fast_window_s": 0,
    "range_feet_offset_m": 0,
-   "visual_height": false
+   "visual_height": false,
+   "yaw_tilt": false,
+   "yaw_ff_gain": 0,
+   "follow_engage_max_m": 0
   }
  },
  "renders": {

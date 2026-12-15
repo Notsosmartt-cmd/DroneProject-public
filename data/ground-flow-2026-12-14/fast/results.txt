@@ -1,0 +1,12 @@
+base input 410 accepted 407 fraction 0.993 error median/p90 [0.006 0.012] max 0.023 max gap 0.068
+109 inputs 21 outputs 21 median_error 0.003
+110 inputs 20 outputs 20 median_error 0.002
+111 inputs 20 outputs 20 median_error 0.005
+delay input 410 accepted 407 fraction 0.993 error median/p90 [0.018 0.048] max 0.084 max gap 0.068
+109 inputs 21 outputs 21 median_error 0.005
+110 inputs 20 outputs 20 median_error 0.027
+111 inputs 20 outputs 20 median_error 0.055
+drop input 312 accepted 309 fraction 0.99 error median/p90 [0.006 0.011] max 0.035 max gap 1.032
+109 inputs 17 outputs 17 median_error 0.003
+110 inputs 0 outputs 0 median_error -
+111 inputs 16 outputs 15 median_error 0.006

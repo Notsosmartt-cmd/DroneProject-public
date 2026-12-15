@@ -28,3 +28,53 @@ class Grid:
         """The cell for still number i (and for retries, i + k * len(CELLS) walks on to other cells)."""
         d, h, a = self.order[i % len(self.order)]
         return {"index": CELLS.index((d, h, a)), "distance_m": DISTANCE_M[d], "height_m": HEIGHT_M[h], "heading_deg": HEADING_DEG[a]}
+
+
+# ---- version 3.5 (agreed 2026-12-10): the near band (row 1, C13) and camera places from what was flown (row 2, C5) ----
+# The close follow flies 2.5 m behind the wearer at 2 m up: 3.2 m from the camera, which the grid above (from 4 m)
+# never draws. The near band adds 1.5-4 m from the group, paired only with the two lowest height bands (a camera 9 m up
+# and 2 m out looks straight down, which nothing flies).
+NEAR_DISTANCE_M = (1.5, 4.0)
+NEAR_CELLS = [("near", h, a) for h in (0, 1) for a in range(len(HEADING_DEG))]
+
+
+class GridV35(Grid):
+    """The version 3.2 grid plus the near band: 192 + 24 cells, walked the same way."""
+
+    def __init__(self, seed):
+        self.order = CELLS[:] + NEAR_CELLS
+        random.Random(seed).shuffle(self.order)
+
+    def cell(self, i):
+        d, h, a = self.order[i % len(self.order)]
+        index = (CELLS + NEAR_CELLS).index((d, h, a))
+        return {"index": index, "distance_m": NEAR_DISTANCE_M if d == "near" else DISTANCE_M[d], "height_m": HEIGHT_M[h],
+                "heading_deg": HEADING_DEG[a], "near": d == "near"}
+
+
+class Flown:
+    """Camera places drawn from the joint table of what the drone flew in Gazebo (tools/flown_viewpoints.py, merged by
+    flown_table.py into flown_v35.json): a (distance, camera height, facing) cell by its share of flight time, then a
+    point inside it. Facing is folded (0 faces the camera, 180 back to it); the side is drawn at random."""
+
+    def __init__(self, path, seed):
+        import json
+        table = json.loads(open(path, encoding="utf-8").read())
+        self.rows = [r for r in table["joint"] if r["share"] > 0]
+        self.rng = random.Random(seed + 7)
+
+    @staticmethod
+    def _range(text):
+        lo, hi = (float(v) for v in text.split("-"))
+        return lo, hi
+
+    def cell(self, i):
+        r = self.rng.choices(self.rows, [x["share"] for x in self.rows])[0]
+        d_lo, d_hi = self._range(r["distance_m"])
+        h_lo, h_hi = self._range(r["camera_height_m"])
+        f_lo, f_hi = self._range(r["facing_deg"])
+        f_hi = min(f_hi, 180.0)
+        sign = -1 if self.rng.random() < 0.5 else 1
+        heading = (sign * f_lo, sign * f_hi) if sign > 0 else (sign * f_hi, sign * f_lo)
+        return {"index": f"flown {r['distance_m']}/{r['camera_height_m']}/{r['facing_deg']}", "distance_m": (max(1.5, d_lo), max(1.6, d_hi)),
+                "height_m": (max(1.5, h_lo), max(1.6, h_hi)), "heading_deg": heading, "flown": True}

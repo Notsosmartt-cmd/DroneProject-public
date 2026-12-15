@@ -1,0 +1,26 @@
+set fol_r25_nogps_one_a, 18:08:54-18:13:09 (255 s wall), done; logs /home/user/node_logs/follow_mpfb_20261210_1808
+
+== /home/user/node_logs/follow_mpfb_20261210_1808: 1 runs, 100 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 99 | 98% | 98% | 0.0% | 2% | 47 / 0 / 52%
+0-6 m | 97 | 98% | 98% | 0.0% | 2% | 47 / 0 / 52%
+6-8 m | 1 | 100% | 100% | 0.0% | 0% | 0 / 0 / 100%
+8-10 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+side | 2 | 71% | 71% | 0.0% | 29% | 70 / 9 / 22%
+back | 97 | 99% | 99% | 0.0% | 1% | 47 / 0 / 53%
+events: drop track lost 0, drop not target 0, lock 0, doubt 1, wrong stretches >1 s 0, crossings 1, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261210_1808
+run_20261210_180930  on target  123.8 s  wrong   0.0 s  unmatched   6.7 s  end: tracking
+    31.4 s lock 2
+    51.4 s drop 2 track lost
+    66.1 s lock 3
+    95.8 s doubt 3 crossing
+
+follow at 2.5 m: in band = 1.8-3.2 m, never nearer than 1 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261210_180930.csv | worst 0.52, in band 82% | 100 | 101 | 11 | 2.7/1.1/4.6 | 82% | 0.19 | 100% | 0.52 | 0 | 6/6
+passed 0 of 1
+
+follow: 1 runs, 99 s with the target in view; distance p5/p50/p95 1.56/2.73/4.09 m; camera height p5/p50/p95 1.7/2.25/2.45 m; views {'back': 0.9763, 'side': 0.0237}; motion {'across': 0.1716, 'away': 0.8183, 'toward': 0.0101}
+wrote tools/audit/results/2026-12-10/chain_r022/fol_r25_nogps_one_a_flown.json

@@ -1,0 +1,57 @@
+set ev_follow5_fast, 11:52:59-12:10:30 (1051 s wall), done; logs /home/user/node_logs/follow_mpfb_20261211_1152
+
+== /home/user/node_logs/follow_mpfb_20261211_1152: 5 runs, 500 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 482 | 98% | 98% | 0.0% | 2% | 51 / 0 / 48%
+0-6 m | 471 | 98% | 98% | 0.0% | 2% | 52 / 0 / 48%
+6-8 m | 4 | 100% | 100% | 0.0% | 0% | 5 / 0 / 95%
+8-10 m | 5 | 100% | 100% | 0.0% | 0% | 32 / 0 / 68%
+10-12 m | 2 | 100% | 100% | 0.0% | 0% | 0 / 0 / 100%
+12-15 m | 0 | 100% | 100% | 0.0% | 0% | 0 / 0 / 100%
+front | 1 | 30% | 30% | 0.0% | 70% | 33 / 67 / 0%
+side | 10 | 69% | 69% | 0.0% | 31% | 76 / 11 / 13%
+back | 471 | 99% | 99% | 0.0% | 1% | 51 / 0 / 49%
+events: drop track lost 0, drop not target 0, lock 0, doubt 3, wrong stretches >1 s 0, crossings 8, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261211_1152
+run_20261211_115333  on target  131.3 s  wrong   0.0 s  unmatched   8.7 s  end: tracking
+    23.4 s lock 2
+    27.9 s drop 2 not target
+    32.3 s lock 2
+    54.6 s drop 2 track lost
+    65.4 s lock 4
+run_20261211_115650  on target  144.6 s  wrong   1.1 s  unmatched   9.4 s  end: tracking
+    wrong follow: 19.2-19.2 s on crosser_green; 19.4-20.4 s on crosser_green
+    1.2 s lock 1
+    19.9 s doubt 1 and lift 2 crossing
+    20.4 s drop 1 not target
+    59.4 s lock 2
+    81.5 s drop 2 track lost
+    92.1 s lock 3
+    125.3 s doubt 3 and lift 7 crossing
+run_20261211_120037  on target  177.1 s  wrong   0.0 s  unmatched  10.7 s  end: tracking
+    0.9 s lock 1
+    23.8 s doubt 1 and lift 2 crossing
+    35.3 s doubt 1 and lift 2 crossing
+    49.6 s doubt 1 range jump
+    52.1 s lift 2 crossing
+    52.8 s drop 1 not target
+    59.0 s lock 1
+    81.3 s drop 1 track lost
+    91.4 s lock 3
+run_20261211_120424  on target  104.1 s  wrong   0.0 s  unmatched   5.5 s  end: tracking
+    1.3 s lock 1
+    16.8 s doubt 1 and lift 3 crossing
+run_20261211_120628  on target  129.9 s  wrong   0.0 s  unmatched   8.0 s  end: tracking
+    50.4 s lock 2
+    72.8 s drop 2 track lost
+    82.4 s lock 4
+    115.6 s doubt 4 and lift 6 crossing
+
+run | result | s | lock s | worst | mean | wrong | switch | cross kept | backs held | gaps <3 s | longest | box err | lat ms 50/95 | det ms
+run_20261211_115333.csv | only 100 s, worst 0.50 | 100 | 0.0 | 0.50 | 0.06 | 0 | 0 | 1/1 | 2/4 | 6/6 | 0.9 | 36 | 67/99 | 31.7
+run_20261211_115650.csv | only 100 s, worst 0.47 | 100 | 0.0 | 0.47 | 0.05 | 0 | 0 | 1/1 | 1/3 | 7/7 | 1.0 | 36 | 64/92 | 30.7
+run_20261211_120037.csv | only 100 s, worst 0.47 | 100 | 0.0 | 0.47 | 0.04 | 0 | 0 | 2/2 | 1/4 | 6/6 | 1.3 | 34 | 68/87 | 30.8
+run_20261211_120424.csv | only 99 s, worst 0.49 | 99 | 0.0 | 0.49 | 0.05 | 0 | 0 | 1/1 | 2/4 | 7/7 | 1.0 | 36 | 68/88 | 30.5
+run_20261211_120628.csv | only 100 s, worst 0.46 | 100 | 0.0 | 0.46 | 0.04 | 0 | 0 | 1/1 | 2/4 | 6/6 | 1.0 | 35 | 70/88 | 30.8
+passed 0 of 5; crossings kept 6/6; backs held 8/19; gaps re-seen within 3 s 32/32; switches 0

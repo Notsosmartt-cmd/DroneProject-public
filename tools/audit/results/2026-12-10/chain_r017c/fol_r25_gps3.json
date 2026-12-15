@@ -1,0 +1,51 @@
+{
+ "/home/user/node_logs/follow_mpfb_20261210_0814": {
+  "runs": 1,
+  "tracking_s": 4.2,
+  "events": {
+   "drop track lost": 0,
+   "drop not target": 0,
+   "lock": 0,
+   "doubt": 9,
+   "wrong stretches >1 s": 0,
+   "runs": 1,
+   "tracking s": 4.25,
+   "crossings": 0,
+   "crossings with no lock at the start": 0,
+   "crossings with a not-target drop": 0,
+   "crossings with a takeover": 0
+  },
+  "split": {
+   "all": {
+    "t": 3.2,
+    "seen": 1.0,
+    "on": 0.303,
+    "wrong": 0.0,
+    "none": 0.697,
+    "cls_t": 0.0,
+    "cls_n": 0.0,
+    "cls_c": 1.0
+   },
+   "12-15 m": {
+    "t": 3.2,
+    "seen": 1.0,
+    "on": 0.303,
+    "wrong": 0.0,
+    "none": 0.697,
+    "cls_t": 0.0,
+    "cls_n": 0.0,
+    "cls_c": 1.0
+   },
+   "back": {
+    "t": 3.2,
+    "seen": 1.0,
+    "on": 0.303,
+    "wrong": 0.0,
+    "none": 0.697,
+    "cls_t": 0.0,
+    "cls_n": 0.0,
+    "cls_c": 1.0
+   }
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "clip": "turn_back_25",
+ "scene": "desert_highway",
+ "weather": "clear",
+ "frames_scored": 195,
+ "has_target": true,
+ "wrong_lock_events": 0,
+ "wrong_lock_s": 0.0,
+ "unmatched_target_box_s": 0.0,
+ "any_lock": true,
+ "target_visible_s": 26.0,
+ "locked_on_target_share": 0.585,
+ "first_clear_view_s": 0.267,
+ "first_lock_on_target_s": 10.8,
+ "time_to_lock_s": 10.53,
+ "locked_share_after_first_lock": 1.0,
+ "back_view_s": 0.0,
+ "locked_share_back_view": null,
+ "detector_recall_target": 1.0,
+ "target_track_switches": 0,
+ "after_hidden": [],
+ "classifier_vs_truth": {
+  "cant_tell": {
+   "cant_tell": 9
+  },
+  "target": {
+   "cant_tell": 71,
+   "target": 115
+  }
+ }
+}

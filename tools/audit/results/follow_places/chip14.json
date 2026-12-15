@@ -1,0 +1,30 @@
+[
+ {
+  "name": "chip14",
+  "started": "2026-12-12 11:08",
+  "places": "200x250",
+  "modes": "gps,nogps",
+  "reps": 4,
+  "tilt_down_deg": 22.0,
+  "node_args": "detector_model=/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_640_ncnn_model detector_size=640 detector_resize=squeeze vision_min_period_s=0.07 vision_extra_delay_s=0.15 gf_min_period_s=0.066 tracker_cut_regain=true",
+  "build": "/home/user/build/shirt_node_places9",
+  "node_md5": "6fe192c22da4",
+  "leg_sha1": "0910f26c28f3",
+  "sim_conf_sha1": "15564eebf9b1",
+  "commit": "15647ac with uncommitted changes"
+ },
+ {
+  "name": "chip14",
+  "started": "2026-12-12 11:45",
+  "places": "200x250",
+  "modes": "gps,nogps",
+  "reps": 4,
+  "tilt_down_deg": 22.0,
+  "node_args": "detector_model=/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_640_ncnn_model detector_size=640 detector_resize=squeeze vision_min_period_s=0.07 vision_extra_delay_s=0.15 gf_min_period_s=0.066 tracker_cut_regain=true",
+  "build": "/home/user/build/shirt_node_places9",
+  "node_md5": "6fe192c22da4",
+  "leg_sha1": "0910f26c28f3",
+  "sim_conf_sha1": "15564eebf9b1",
+  "commit": "15647ac with uncommitted changes"
+ }
+]

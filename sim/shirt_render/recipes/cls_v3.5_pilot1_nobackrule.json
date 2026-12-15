@@ -1,0 +1,51 @@
+{
+ "name": "cls_v3.5_pilot1_nobackrule",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Problem D9, ablation: version 3.5's pilot back-view rule off (row 3); validation and test as cls_v3.5_pilot1.",
+ "train": [
+  {
+   "pool": "v3.5",
+   "split": "train",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.5",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.5",
+   "split": "test",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.5",
+   "from": "cant_tell",
+   "to": "target",
+   "where": {
+    "role": [
+     "target"
+    ],
+    "abs_heading_min": 120,
+    "readable_128_min": 30.0
+   },
+   "why": "D9 (c): row 3 off: target backs with 30 px of readable print at 128 px labelled target again, as version 3.3 labelled them",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

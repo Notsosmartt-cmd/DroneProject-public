@@ -38,3 +38,16 @@ struct ColourIdParams {
 };
 
 IdScores colour_identity(const ColourStats& s, const ColourIdParams& p);
+
+// The torso crop (candidate C21, 2026-12-10): when a person is large in the picture the shirt classifier is also given
+// the upper body alone (the box's width, rows top to bottom of its height: shoulders to hips), padded to a square as
+// every classifier crop is, so the sleeve lettering keeps about five times the pixels. The torso classifier is trained
+// on the same cut (sim/shirt_render/torso_cut.py).
+Box torso_box(const Box& b, double top = 0.10, double bottom = 0.58);
+// Of the whole-person answer and the torso answer, the one that can tell: the lower "can't tell" share wins, so the
+// torso crop speaks when it reads the print and the whole person speaks otherwise. An invalid answer never wins.
+IdScores more_certain(const IdScores& whole, const IdScores& torso);
+// The torso answer only where the whole-person crop cannot read the person (its top label is "can't tell") and the
+// torso crop reads "target": it settles back views at close range and never overrides a clear answer. In Gazebo
+// (round R012) more_certain let the torso crop's "not target" on the wearer's back drain the lock (finding 94).
+IdScores torso_when_unsure(const IdScores& whole, const IdScores& torso);

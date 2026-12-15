@@ -1,0 +1,4 @@
+set	start	end	seconds	status	logs
+gt5_print_wait	05:05:17	05:14:44	567	done	/home/user/node_logs/phase6_grass_trees_20261211_0505
+gt5_print_wait2	05:14:49	05:27:52	783	done	/home/user/node_logs/phase6_grass_trees_20261211_0514
+gt5_wait	05:27:57	05:42:39	882	done	/home/user/node_logs/phase6_grass_trees_20261211_0527

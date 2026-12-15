@@ -1,0 +1,68 @@
+{
+ "pt": "sim/shirt_render/runs/det_v3.2_a/det_416_1cls_s1/weights/best.pt",
+ "imx": null,
+ "stride": 5,
+ "imx_size": 640,
+ "modes": {
+  "sq640": {
+   "bands": {
+    "8-10 m": {
+     "seen": 276,
+     "found": 273,
+     "recall": 0.989
+    },
+    "10-12 m": {
+     "seen": 478,
+     "found": 476,
+     "recall": 0.996
+    },
+    "12-15 m": {
+     "seen": 41,
+     "found": 40,
+     "recall": 0.976
+    },
+    "15-30 m": {
+     "seen": 4,
+     "found": 4,
+     "recall": 1.0
+    },
+    "fog": {
+     "seen": 75,
+     "found": 73,
+     "recall": 0.973
+    }
+   },
+   "seconds_per_frame": 0.0371
+  },
+  "lb320": {
+   "bands": {
+    "8-10 m": {
+     "seen": 276,
+     "found": 274,
+     "recall": 0.993
+    },
+    "10-12 m": {
+     "seen": 478,
+     "found": 475,
+     "recall": 0.994
+    },
+    "12-15 m": {
+     "seen": 41,
+     "found": 41,
+     "recall": 1.0
+    },
+    "15-30 m": {
+     "seen": 4,
+     "found": 4,
+     "recall": 1.0
+    },
+    "fog": {
+     "seen": 75,
+     "found": 74,
+     "recall": 0.987
+    }
+   },
+   "seconds_per_frame": 0.0149
+  }
+ }
+}

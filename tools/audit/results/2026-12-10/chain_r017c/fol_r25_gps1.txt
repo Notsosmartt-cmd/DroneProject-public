@@ -1,0 +1,42 @@
+set fol_r25_gps1, 08:08:50-08:14:36 (346 s wall), done; logs /home/user/node_logs/follow_mpfb_20261210_0808
+
+== /home/user/node_logs/follow_mpfb_20261210_0808: 1 runs, 8 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 5 | 95% | 95% | 0.0% | 5% | 91 / 1 / 8%
+0-6 m | 2 | 89% | 89% | 0.0% | 11% | 81 / 2 / 17%
+6-8 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+8-10 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+front | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+side | 3 | 99% | 99% | 0.0% | 1% | 88 / 1 / 11%
+back | 0 | 0% | 0% | 0.0% | 100% | 0 / 0 / 0%
+events: drop track lost 0, drop not target 0, lock 0, doubt 0, wrong stretches >1 s 0, crossings 0, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261210_0808
+run_20261210_080925  on target   19.4 s  wrong   0.0 s  unmatched  19.4 s  end: 
+    31.5 s lock 1
+    51.7 s drop 1 track lost
+    65.0 s lock 3
+    75.3 s drop 3 not target
+    135.5 s lock 3
+    139.9 s drop 3 track lost
+    141.9 s lock 5
+    145.8 s drop 5 track lost
+run_20261210_081224  on target    9.8 s  wrong   0.0 s  unmatched   3.7 s  end: stopped (target lost for 3.000000 s)
+    6.9 s lock 2
+    20.4 s drop 2 track lost
+run_20261210_081253  on target   19.6 s  wrong   1.1 s  unmatched   0.3 s  end: 
+    wrong follow: 8.9-10.0 s on crosser_green
+    1.1 s lock 1
+    9.4 s doubt 1 and lift 4 crossing
+    10.0 s drop 1 not target
+    48.9 s lock 4
+
+follow at 2.5 m: in band = 1.8-3.2 m, never nearer than 1 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261210_080925.csv | never in Offboard
+run_20261210_081224.csv | only 8 s, stopped, flew 6 m, in band 0% | 8 | 6 | nan | nan/nan/nan | 0% | nan | 0% | 0.24 | 0 | 0/0
+run_20261210_081253.csv | never in Offboard
+passed 0 of 3
+
+hover: 1 runs, 5 s with the target in view; distance p5/p50/p95 1.82/6.06/8.76 m; camera height p5/p50/p95 1.81/2.92/3.7 m; views {'back': 0.0435, 'front': 0.2609, 'side': 0.6957}; motion {'across': 0.6522, 'toward': 0.3478}
+wrote tools/audit/results/2026-12-10/chain_r017c/fol_r25_gps1_flown.json

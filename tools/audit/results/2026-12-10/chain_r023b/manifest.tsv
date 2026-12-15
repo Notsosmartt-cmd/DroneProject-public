@@ -1,0 +1,3 @@
+set	start	end	seconds	status	logs
+fol_r25_depart	19:08:08	19:17:53	585	done	/home/user/node_logs/follow_mpfb_20261210_1908
+fol_r25_depart_pi	19:18:01	19:25:57	476	done	/home/user/node_logs/follow_mpfb_20261210_1918

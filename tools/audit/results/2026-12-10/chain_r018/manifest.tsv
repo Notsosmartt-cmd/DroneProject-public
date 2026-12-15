@@ -1,0 +1,3 @@
+set	start	end	seconds	status	logs
+fol_r25_skip_ps_cd	04:56:02	05:04:01	479	done	/home/user/node_logs/follow_mpfb_20261210_0456
+gt5_skip_cd	05:04:06	05:18:50	884	done	/home/user/node_logs/phase6_grass_trees_20261210_0504

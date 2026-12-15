@@ -12,7 +12,7 @@ sources:
   - "local: wiki/synthesis/drone-audit-2026-12-08.md (split 2026-12-09)"
   - "local: tools/audit/results/"
 created: 2026-12-10T04:11:15Z
-updated: 2026-12-10T04:11:15Z
+updated: 2026-12-10T08:26:30Z
 summary: >-
   The render work and the simulator work collide on shared resources and learn each other's fixes late; they should share interfaces, not merge
 provenance:
@@ -27,6 +27,8 @@ lifecycle_changed: 2026-12-10
 # Finding 76: The render work and the simulator work collide on shared resources and learn each other's fixes late; they should share interfaces, not merge
 
 *Section of the audit: I. Lock rule, render speed and the Pi (added 22:10 the same day).*
+
+*Times corrected 2026-12-10 (problem P2): an evaluation with no output file of its own, so its time cannot be checked against one; the findings it draws on (68, 75) carry checked times.*
 
 ## What was found
 

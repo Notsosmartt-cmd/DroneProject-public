@@ -8,6 +8,7 @@
 
 #include <mavsdk/mavsdk.hpp>
 #include <mavsdk/plugins/action/action.hpp>
+#include <mavsdk/plugins/mocap/mocap.hpp>
 #include <mavsdk/plugins/offboard/offboard.hpp>
 #include <mavsdk/plugins/telemetry/telemetry.hpp>
 
@@ -23,7 +24,11 @@ public:
     double relative_alt_m() const;
     std::string flight_mode() const;
     // Latest local position (NED, m), heading and pitch (deg). False until PX4 has sent both.
-    bool pose(double& north_m, double& east_m, double& down_m, double& yaw_deg, double& pitch_deg) const;
+    bool pose(double& north_m, double& east_m, double& down_m, double& yaw_deg, double& pitch_deg,
+              double* roll_deg = nullptr) const;
+    // Ground-flow velocity to PX4 as MAVLink ODOMETRY (velocity only, body forward-right-down, m/s; problem F9). PX4
+    // fuses it with EKF2_EV_CTRL bit 2.
+    bool send_vision_velocity(double forward_m_s, double right_m_s, double down_m_s, double variance);
 
     bool wait_ready(double timeout_s);     // PX4 health checks pass (position estimate and so on)
     bool arm_and_takeoff(double alt_m, double timeout_s);  // simulation only (config auto_takeoff)
@@ -49,4 +54,5 @@ private:
     std::unique_ptr<mavsdk::Action> action_;
     std::unique_ptr<mavsdk::Offboard> offboard_;
     std::unique_ptr<mavsdk::Telemetry> telemetry_;
+    std::unique_ptr<mavsdk::Mocap> mocap_;
 };

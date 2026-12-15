@@ -1,0 +1,52 @@
+set gt5_look_torso_ps_cd, 04:45:26-04:50:32 (306 s wall), done; logs /home/user/node_logs/phase6_grass_trees_20261210_0445
+
+== /home/user/node_logs/phase6_grass_trees_20261210_0445: 5 runs, 138 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 131 | 100% | 89% | 0.0% | 11% | 65 / 16 / 20%
+6-8 m | 46 | 100% | 100% | 0.0% | 0% | 76 / 12 / 12%
+8-10 m | 84 | 100% | 83% | 0.0% | 17% | 58 / 18 / 24%
+front | 40 | 100% | 100% | 0.0% | 0% | 99 / 0 / 0%
+side | 43 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+back | 47 | 100% | 70% | 0.0% | 30% | 3 / 43 / 54%
+events: drop track lost 0, drop not target 5, lock 0, doubt 12, wrong stretches >1 s 0, crossings 13, crossings with no lock at the start 1, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/phase6_grass_trees_20261210_0445
+run_20261210_044603  on target   25.9 s  wrong   0.0 s  unmatched   3.3 s  end: stopped (target lost for 3.000000 s)
+    8.8 s lock 3
+    18.3 s drop 3 track lost
+    37.3 s lock 7
+    41.7 s doubt 7 and lift 8 crossing
+    56.3 s doubt 7 and lift 10 crossing
+    57.0 s drop 7 not target
+run_20261210_044717  on target   29.0 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    2.1 s lock 1
+    11.0 s doubt 1 and lift 2 crossing
+    26.4 s doubt 1 and lift 3 crossing
+    29.2 s drop 1 not target
+    33.4 s lock 1
+    35.0 s doubt 1 and lift 3 crossing
+run_20261210_044757  on target   16.2 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    3.6 s lock 1
+    7.9 s doubt 1 and lift 2 crossing
+    19.9 s drop 1 not target
+run_20261210_044828  on target   50.5 s  wrong   0.0 s  unmatched   0.3 s  end: stopped (target lost for 3.000000 s)
+    0.6 s lock 2
+    8.0 s doubt 2 and lift 1 crossing
+    15.6 s doubt 2 and lift 1 crossing
+    30.9 s doubt 2 and lift 5 crossing
+    43.8 s doubt 2 and lift 6 crossing
+    50.7 s doubt 2 and lift 6 crossing
+    51.4 s drop 2 not target
+run_20261210_044930  on target   23.9 s  wrong   0.0 s  unmatched   0.0 s  end: stopped (target lost for 3.000000 s)
+    0.6 s lock 1
+    5.7 s doubt 1 and lift 2 crossing
+    20.2 s doubt 1 and lift 3 crossing
+    24.5 s drop 1 not target
+
+run | result | s | lock s | worst | mean | wrong | switch | cross kept | backs held | gaps <3 s | longest | box err | lat ms 50/95 | det ms
+run_20261210_044603.csv | only 19 s, stopped | 19 | 0.2 | 0.22 | 0.08 | 0 | 0 | 2/3 | 0/1 | 1/1 | 0.3 | 13 | 60/94 | 29.3
+run_20261210_044717.csv | only 27 s, stopped | 27 | 0.0 | 0.24 | 0.08 | 0 | 0 | 2/3 | 0/1 | 3/4 | 4.2 | 10 | 59/87 | 29.4
+run_20261210_044757.csv | only 17 s, stopped | 17 | 0.0 | 0.25 | 0.03 | 0 | 0 | 1/2 | 0/1 | 1/1 | 0.3 | 11 | 56/92 | 29.2
+run_20261210_044828.csv | only 51 s, stopped | 51 | 0.0 | 0.23 | 0.08 | 0 | 0 | 5/5 | 1/2 | 5/5 | 0.4 | 10 | 61/91 | 29.3
+run_20261210_044930.csv | only 24 s, stopped | 24 | 0.0 | 0.24 | 0.09 | 0 | 0 | 2/3 | 0/1 | 2/2 | 0.3 | 12 | 59/91 | 29.5
+passed 0 of 5; crossings kept 12/16; backs held 1/6; gaps re-seen within 3 s 12/13; switches 0

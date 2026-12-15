@@ -1,0 +1,16 @@
+camera: 1280 x 960, f 979.9 px, tilt 25.0 deg; 2.0 m up; frames 1/15 s apart; 300 ground points 1-25 m ahead; error = |estimated - true| velocity, m/s (mean of 20 trials)
+
+case | hover | forward 0.5 | forward 1.5 | sideways 1.0 | climb 0.5 | forward 1.0 turning 60 deg/s
+no error | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000
+pixel noise 0.5 px | 0.010 | 0.011 | 0.011 | 0.013 | 0.012 | 0.011
+pixel noise 1.5 px | 0.029 | 0.030 | 0.044 | 0.031 | 0.032 | 0.047
+height 10% high | 0.000 | 0.050 | 0.150 | 0.100 | 0.050 | 0.100
+height 25% high (0.5 m at 2 m) | 0.000 | 0.125 | 0.375 | 0.250 | 0.125 | 0.250
+tilt 1 deg off | 0.000 | 0.030 | 0.092 | 0.089 | 0.056 | 0.071
+leftover turn 0.1 deg | 0.331 | 0.333 | 0.342 | 0.331 | 0.340 | 0.337
+time offset 20 ms | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 3.879
+time offset 50 ms | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 9.727
+ground sloping 5 deg | 0.000 | 0.148 | 0.398 | 0.385 | 0.336 | 0.313
+ground sloping 10 deg | 0.000 | 0.211 | 0.557 | 0.527 | 0.450 | 0.427
+
+no error: worst 1.38e-14 m/s (exact)

@@ -52,7 +52,7 @@ from people import TEXTURES, Person  # noqa: E402
 from sky_common import Sky, kind_of, pool  # noqa: E402
 from render_speed import cull, expose_and_save, thin_grass  # noqa: E402
 import camera_model  # noqa: E402
-from viewpoints import Grid  # noqa: E402
+from viewpoints import Flown, Grid, GridV35  # noqa: E402
 
 args = argparse.ArgumentParser()
 args.add_argument("--batch", required=True, help="batch folder of a version pool, e.g. synthetic_data/v3_.../batches/a")
@@ -88,6 +88,17 @@ args.add_argument("--scene", default="", help="a composed place (env_scenes.py e
 args.add_argument("--v33", action="store_true", help="every version 3.2 option plus --states 0.25 --wear 0.35 --bodies and the "
                   "people.py sleeve fixes (texture rows seam to cuff, fitted widening)")
 args.add_argument("--v34", action="store_true", help="every version 3.3 option plus the level head (people.HEAD_LEVEL)")
+args.add_argument("--v35", action="store_true", help="every version 3.4 option plus version 3.5's (agreed 2026-12-10, rows 1-5 and 7-14 "
+                  "of its MANIFEST): --near --flown 0.5 --cutoff 0.15 --sun-weight 0.5 --snow 0.16 --states 0.35 --target-states 0.3 "
+                  "--roles v35 --prints 4")
+args.add_argument("--near", action="store_true", help="the viewpoint grid with the near band, 1.5-4 m (viewpoints.GridV35; C13)")
+args.add_argument("--flown", type=float, default=0.0, help="share of stills whose camera place comes from flown_v35.json (C5)")
+args.add_argument("--cutoff", type=float, default=0.0, help="share of stills aimed so the lead person is cut by the picture's edge (C19)")
+args.add_argument("--sun-weight", type=float, default=0.0, help="weight of direct sun among the lights (0: version 3.2's 0.35; C16)")
+args.add_argument("--snow", type=float, default=0.0, help="weight of snow in --weather mix (0: weather.KINDS's 0.07; C18)")
+args.add_argument("--target-states", type=float, default=0.0, help="share of targets posed crouched, bending, sitting or kneeling (C20); "
+                  "others keep --states")
+args.add_argument("--prints", type=int, default=1, help="how many other prints the print look-alike draws from (make_other_print.py; C22)")
 args.add_argument("--states", type=float, default=0.0, help="share of people posed crouched, bending, sitting or kneeling (poses.py)")
 args.add_argument("--wear", type=float, default=0.0, help="share of people wearing a cap or beanie and/or carrying a bag (accessories.py)")
 args.add_argument("--bodies", action="store_true", help="draw the cast's height, weight, age, muscle, proportions and mix per process")
@@ -95,6 +106,15 @@ args.add_argument("--val-every", type=int, default=10, help="in training scenes 
 args.add_argument("--split-all", default="", help="val: every still of a training scene is val (a validation batch of its own)")
 args.add_argument("--static-casts", action="store_true", help="the camera-spot search casts against one BVH built per process (raycast_bvh.py)")
 args = args.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+if args.v35:
+    args.v34, args.near = True, True
+    args.flown = args.flown or 0.5
+    args.cutoff = args.cutoff or 0.15
+    args.sun_weight = args.sun_weight or 0.5
+    args.snow = args.snow or 0.16
+    args.states = args.states or 0.35
+    args.target_states = args.target_states or 0.3
+    args.prints = 4 if args.prints == 1 else args.prints
 grass_range = [float(v) for v in str(args.grass).split(",")]
 args.grass = random.Random(args.seed + args.start + 15485863).uniform(*grass_range) if len(grass_range) == 2 else grass_range[0]
 if args.v34:
@@ -105,7 +125,7 @@ if args.v33:
     args.wear = args.wear or 0.35
 if args.v32:
     args.grid = args.camera_model = args.wouldbe = args.expose_once = args.static_casts = True
-    args.roles, args.backlight, args.expose_range, args.fog_colour, args.res = "v32", 0.2, "0.32,0.48", "above_trees", "1344x1008"
+    args.roles, args.backlight, args.expose_range, args.fog_colour, args.res = ("v35" if args.v35 else "v32"), 0.2, "0.32,0.48", "above_trees", "1344x1008"
     if args.grass == 1.0:
         args.grass = random.Random(args.seed + args.start + 15485863).uniform(0.3, 0.6)
     args.cull = 0.1 if args.cull == 0.0 else args.cull
@@ -114,6 +134,10 @@ import people as _people_module  # noqa: E402
 import raycast_bvh as _raycast_module  # noqa: E402
 _raycast_module.REPEAT_SHAPE = "stack" if args.v33 else "box"
 _people_module.HEAD_LEVEL = bool(args.v34)
+_people_module.OTHER_PRINT_VARIANTS = max(1, args.prints)
+if args.snow:
+    import weather as _weather_module
+    _weather_module.KINDS["snow"] = args.snow
 import env_compose_v32 as _compose32_module  # noqa: E402
 _compose32_module.WOODLAND_FIT = bool(args.v33)
 if not args.v33:
@@ -213,7 +237,9 @@ if args.weather != "none" or args.camera or args.camera_model:
     Weather.fog_colour_mode = args.fog_colour
     weather = Weather(scene, cam, sky, W, H)
 crng = random.Random(args.seed + args.start + 104729)    # the camera model's own stream (lens, exposure, effects)
-grid = Grid(args.seed) if args.grid else None
+grid = (GridV35(args.seed) if args.near else Grid(args.seed)) if args.grid else None
+flown = Flown(HERE / "flown_v35.json", args.seed + args.start) if args.flown else None
+vrng = random.Random(args.seed + args.start + 2750159)   # version 3.5's own stream: flown places, cut-offs, prints, target states
 expose_range = [float(v) for v in args.expose_range.split(",")] if args.expose_range else None
 
 
@@ -408,8 +434,9 @@ for i in range(args.start, args.start + args.stills):
         cam.data.angle = math.radians(hfov)
     if grid:
         view = None
+        use_flown = flown is not None and vrng.random() < args.flown
         for k in range(6):          # a cell whose camera place cannot be found here gives way to the next cell
-            cell = grid.cell(i + k * 7919)
+            cell = flown.cell(i + k * 7919) if use_flown and k < 4 else grid.cell(i + k * 7919)
             view = find_view(cell["distance_m"], cell["height_m"], tries=200)
             if view is not None:
                 break
@@ -445,6 +472,8 @@ for i in range(args.start, args.start + args.stills):
         if name == target_body:
             role = "target"
             person.restyle("target", shirt=(rng.uniform(0.9, 1.2), rng.uniform(0.85, 1.0), 0.5), **colours)
+        elif CAST[name][3] == "long" and args.roles == "v35":    # C15 and C22: more of the plain cloth and of other prints
+            role = rng.choices(["blue_long_exact", "blue_long", "navy_long", "print_long", "color"], [0.28, 0.14, 0.16, 0.18, 0.24])[0]
         elif CAST[name][3] == "long" and args.roles == "v32":
             role = rng.choices(["blue_long_exact", "blue_long", "navy_long", "print_long", "color"], [0.24, 0.16, 0.18, 0.12, 0.30])[0]
         elif CAST[name][3] == "long":
@@ -453,7 +482,8 @@ for i in range(args.start, args.start + args.stills):
             role = rng.choices(["blue_short", "color"], [0.40, 0.60])[0]
         person.wouldbe = args.wouldbe and role in WOULDBE_ROLES
         if role == "print_long":
-            person.restyle("print_long", shirt=(rng.uniform(0.9, 1.2), rng.uniform(0.85, 1.0), 0.5), **colours)
+            person.restyle("print_long", shirt=(rng.uniform(0.9, 1.2), rng.uniform(0.85, 1.0), 0.5),
+                           print_variant=vrng.randint(1, args.prints) if args.prints > 1 else 1, **colours)
         elif role == "blue_long_exact":
             person.restyle("blue_long_exact", shirt=(rng.uniform(0.9, 1.2), rng.uniform(0.85, 1.0), 0.5), **colours)
         elif role in ("blue_long", "blue_short"):
@@ -473,7 +503,8 @@ for i in range(args.start, args.start + args.stills):
         chosen = rng.choice(by_kind[kind])
         srng = random.Random(args.seed + args.start + 7919 * i + 104729 * CODE[name] + 17)
         worn = []
-        if args.states and srng.random() < args.states:
+        state_share = args.target_states if (args.target_states and name == target_body) else args.states
+        if state_share and srng.random() < state_share:
             kind = srng.choice(body_states.STATES)
             base = srng.choice(STAND_POSES)
             person.mocap(body_states.make(kind, srng, base["p"], library["joints"]), library["joints"])
@@ -494,9 +525,27 @@ for i in range(args.start, args.start + args.stills):
         person.stand_on_ground((x, y), toward_cam + turn)
         person.rig.location.z += z
     aim(cam, eye, target_pt)
+    cutoff = None
+    if args.cutoff and group[0] in spots and vrng.random() < args.cutoff:
+        # C19: aim so the lead person is cut by the picture's edge (left, right or bottom), as the close follow sees them
+        lx, ly, lz = spots[group[0]]
+        lead = Vector((lx, ly, lz + 0.9))
+        to_lead = lead - eye
+        side = Vector((-to_lead.y, to_lead.x, 0)).normalized()
+        edge = vrng.choice(["left", "right", "bottom"])
+        half_h = math.tan(cam.data.angle / 2) * to_lead.length
+        half_v = half_h * H / W
+        if edge == "bottom":
+            shifted = lead + Vector((0, 0, 1)) * half_v * vrng.uniform(0.5, 0.9)     # the feet, then the legs off the bottom
+        else:
+            shifted = lead + side * (1 if edge == "left" else -1) * half_h * vrng.uniform(0.75, 1.05)   # a third to a whole side off
+        if good_frame(eye, shifted):
+            target_pt, cutoff = shifted, edge
+        aim(cam, eye, target_pt)
     bpy.context.view_layer.update()
     wkind = (weather.pick(wrng, args.weather) if args.weather != "none" else "clear") if weather else None
-    sky_kind = rng.choices(args.lights.split(","), [0.35, 0.35, 0.30][:len(args.lights.split(","))])[0]
+    light_w = [args.sun_weight, (1 - args.sun_weight) * 0.5, (1 - args.sun_weight) * 0.5] if args.sun_weight else [0.35, 0.35, 0.30]
+    sky_kind = rng.choices(args.lights.split(","), light_w[:len(args.lights.split(","))])[0]
     sky_name = rng.choice(pool(sky_kind, "testing" if split == "test" else "training"))
     if wkind in (OVERCAST_ONLY if weather else ()):         # from the weather's own stream, so the scene stream is untouched
         sky_kind = "overcast"
@@ -559,7 +608,7 @@ for i in range(args.start, args.start + args.stills):
                  "camera_height_m": round(eye.z - focus.z, 2), "people": people_meta, "search_attempts": attempts,
                  "search_seconds": search, "seconds": seconds, "id_seconds": id_seconds, **({"weather": wmeta} if wmeta else {}),
                  **({"camera_model": cmeta} if cmeta else {}), **({"cell": cell} if cell else {}),
-                 "backlit": backlit, "expose_target": round(target_brightness, 3), "fov_deg": round(math.degrees(cam.data.angle), 2)})
+                 "backlit": backlit, **({"cutoff": cutoff} if args.cutoff else {}), "expose_target": round(target_brightness, 3), "fov_deg": round(math.degrees(cam.data.angle), 2)})
     print("V3", NAME, stem, split, len(spots), "people", "target" if target_body else "no target", sky_name, seconds, id_seconds, flush=True)
     run = {"start": args.start, "stills": args.stills, "seed": args.seed, "rng_seed": args.seed + args.start, "pid": os.getpid(),
            "device": bpy.context.scene.get("render_device", "")}
@@ -575,6 +624,8 @@ for i in range(args.start, args.start + args.stills):
                               "sleeve_cuff_in": _people_module.SLEEVE_CUFF_IN, "val_every": args.val_every, "split_all": args.split_all,
                               "repeat_shape": _raycast_module.REPEAT_SHAPE, "woodland_fit": _compose32_module.WOODLAND_FIT,
                               "v34": args.v34, "head_level": _people_module.HEAD_LEVEL},
+                      "v35": {"on": args.v35, "near": args.near, "flown": args.flown, "cutoff": args.cutoff, "sun_weight": args.sun_weight,
+                              "snow": args.snow, "target_states": args.target_states, "prints": args.prints},
                       "v32": {"grid": args.grid, "camera_model": args.camera_model, "wouldbe": args.wouldbe, "roles": args.roles,
                               "backlight": args.backlight, "expose_range": args.expose_range, "fog_colour": args.fog_colour, "res": args.res},
                       "speed": {"grass": args.grass, "cull": args.cull, "cull_keep_m": args.cull_keep, "expose_once": args.expose_once,

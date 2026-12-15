@@ -6,13 +6,13 @@ tags: [drone, problem, lock]
 node: problem
 id: L10
 area: lock
-status: open
+status: done
 lane: Gazebo
 track: software
 sources:
   - "local: tools/audit/results/2026-12-10/chain_r009/"
 created: 2026-12-10T06:06:33Z
-updated: 2026-12-10T06:06:33Z
+updated: 2026-12-10T07:21:06Z
 summary: >-
   A person crossing in front covers the target for under a second; the tracker's track for the target breaks and a new one starts with no evidence, so the lock is lost and the node stops. It ended 2 of 5 runs in round R009.
 provenance:
@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-10
 
 # L10: A person crossing in front breaks the target's track, and the lock does not pass to the new track
 
-**Status:** open (not built) · **Area:** lock · **Tested first in:** Gazebo · **Who:** software (an agent can close it)
+**Status:** done (the tracker's cover guard, round R010) · **Area:** lock · **Tested first in:** Gazebo · **Who:** software (an agent can close it)
 
 ## Problem and evidence
 
@@ -43,6 +43,7 @@ Gazebo, the hover-and-turn set of [[projects/drone/rounds/R009-the-matched-crop-
 ## History
 
 - Opened 2026-12-10 from round R009 (finding 88).
+- 2026-12-10: closed by round R010 ([[projects/drone/findings/finding-089-with-the-tracker-waiting-through-a|finding 89]]). With the cover guard in the tracker no run ended at a crossing (0 of 42; 2 of 28 before), and the hover set passes 4 of 5. The lock-side handover written under Fix was not needed and is not built. The follow course's second run still ends at 45 s, but on the dead stop at 1.1 m (F2, F3), not on a broken track.
 
 ## Links
 

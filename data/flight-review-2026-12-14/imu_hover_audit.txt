@@ -1,0 +1,17 @@
+18 no hover estimator logged
+19 no hover estimator logged
+20 no hover estimator logged
+21 no hover estimator logged
+22 no hover estimator logged
+23 hover valid None est None ekf 0 vz mean -0.098; ekf 1 vz mean 0.015; 
+24 no hover estimator logged
+25 no hover estimator logged
+26 no hover estimator logged
+27 no hover estimator logged
+28 hover valid 0.0 est None ekf 0 vz mean -0.148; ekf 1 vz mean -0.194; 
+29 hover valid None est None ekf 0 vz mean -0.134; ekf 1 vz mean -0.195; 
+30 hover valid 0.44 est 0.504 ekf 0 vz mean -0.312; ekf 1 vz mean -0.255; 
+31 no hover estimator logged
+32 no hover estimator logged
+33 no hover estimator logged
+34 hover valid 0.67 est 0.591 ekf 0 vz mean 0.09; ekf 1 vz mean 0.239; 

@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "status": "observed positive-yaw input",
+    "input_window_s": [
+      27.676,
+      49.476
+    ],
+    "manual_yaw": {
+      "n": 110,
+      "median": 0.45000001788139343
+    },
+    "requested_yaw_deg_s": {
+      "n": 1090,
+      "median": 28.86705003643936
+    },
+    "measured_yaw_deg_s": {
+      "n": 2180,
+      "median": 28.79572407848421
+    },
+    "motor_command_medians": [
+      0.6407625675201416,
+      0.6146422624588013,
+      0.5520823001861572,
+      0.5099327564239502
+    ],
+    "torque_unachieved_fraction": 0.0
+  },
+  "weak_m2": {
+    "status": "observed positive-yaw input",
+    "input_window_s": [
+      27.428,
+      49.228
+    ],
+    "manual_yaw": {
+      "n": 110,
+      "median": 0.45000001788139343
+    },
+    "requested_yaw_deg_s": {
+      "n": 1091,
+      "median": 28.984580516582355
+    },
+    "measured_yaw_deg_s": {
+      "n": 2180,
+      "median": 28.624419519005706
+    },
+    "motor_command_medians": [
+      0.7690449953079224,
+      0.883046567440033,
+      0.37403377890586853,
+      0.29106417298316956
+    ],
+    "torque_unachieved_fraction": 0.0
+  },
+  "uniform_forward5": {
+    "status": "observed positive-yaw input",
+    "input_window_s": [
+      27.572,
+      49.376
+    ],
+    "manual_yaw": {
+      "n": 110,
+      "median": 0.45000001788139343
+    },
+    "requested_yaw_deg_s": {
+      "n": 1090,
+      "median": 27.88492262153124
+    },
+    "measured_yaw_deg_s": {
+      "n": 2181,
+      "median": 30.75681994580932
+    },
+    "motor_command_medians": [
+      0.621685266494751,
+      0.5780816078186035,
+      0.5821894407272339,
+      0.5342874526977539
+    ],
+    "torque_unachieved_fraction": 0.0
+  }
+}

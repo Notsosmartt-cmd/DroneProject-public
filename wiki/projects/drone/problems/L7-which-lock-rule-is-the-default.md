@@ -6,13 +6,13 @@ tags: [drone, problem, lock]
 node: problem
 id: L7
 area: lock
-status: open
+status: done
 lane: Gazebo
 track: software
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T06:06:33Z
+updated: 2026-12-10T09:52:04Z
 summary: >-
   Which lock rule is the default, per frame or per second
 provenance:
@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-10
 
 # L7: Which lock rule is the default
 
-**Status:** open (open) · **Area:** lock · **Tested first in:** Gazebo · **Who:** software (an agent can close it)
+**Status:** done (per second with crossing doubt, R011) · **Area:** lock · **Tested first in:** Gazebo · **Who:** software (an agent can close it)
 
 ## Problem and evidence
 
@@ -46,6 +46,8 @@ The rule that passes the hover sets and the follow rungs with no wrong follow
 
 - Entered 2026-12-09 from the roadmap's register (state then: open).
 - 2026-12-10: not decided. The per-second rule is the candidate; it cannot be the default until a tracker swap no longer gives a wrong follow over 1 s (L9, L10).
+- 2026-12-10: round R010: the per-second rule with the matched crop and the cover guard passes 4 of 5 hover runs; one wrong follow of 4.0 s (L9) still stands against making it the default.
+- 2026-12-10: decided in round R011 ([[projects/drone/findings/finding-093-with-the-per-second-lock-rule|finding 93]]): the per-second rule with crossing doubt, now the default in both config files.
 
 ## Links
 

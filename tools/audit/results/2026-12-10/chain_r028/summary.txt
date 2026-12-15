@@ -1,0 +1,3 @@
+gt5_print_regain (780 s, done):  503 | 100% | 100% | 0.3% | 0% 
+gt5_regain (882 s, done):  593 | 100% | 100% | 0.0% | 0% 
+fol_r25_regain (592 s, done):  296 | 98% | 97% | 0.3% | 3% 

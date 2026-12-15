@@ -83,13 +83,24 @@ def check(recipe):
 
 
 def rule_matches(row, where):
-    """where: index column -> allowed values, plus abs_heading_min / abs_heading_max in degrees on heading_to_camera_deg."""
+    """where: index column -> allowed values; abs_heading_min / abs_heading_max in degrees on heading_to_camera_deg;
+    <column>_min / <column>_max on a number; <column>_prefix on the start of a text."""
     for key, want in where.items():
         if key in ("abs_heading_min", "abs_heading_max"):
             if row.get("heading_to_camera_deg") in (None, ""):
                 return False
             h = abs(float(row["heading_to_camera_deg"]))
             if (key == "abs_heading_min" and h < want) or (key == "abs_heading_max" and h >= want):
+                return False
+        elif key.endswith(("_min", "_max")) and key[:-4] in row:
+            # <column>_min / <column>_max: a number at least / under the value (added 2026-12-11 for problem D9)
+            v = row.get(key[:-4])
+            if v in (None, ""):
+                return False
+            if (key.endswith("_min") and float(v) < want) or (key.endswith("_max") and float(v) >= want):
+                return False
+        elif key.endswith("_prefix") and key[:-7] in row:
+            if not str(row.get(key[:-7], "")).startswith(want):
                 return False
         elif row.get(key) not in want:
             return False

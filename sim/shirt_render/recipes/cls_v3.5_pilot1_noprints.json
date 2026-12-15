@@ -1,0 +1,77 @@
+{
+ "name": "cls_v3.5_pilot1_noprints",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Problem D9, ablation: version 3.5's pilot without the other-print look-alikes (row 14); validation and test as cls_v3.5_pilot1.",
+ "train": [
+  {
+   "pool": "v3.5",
+   "split": "train",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.5",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.5",
+   "split": "test",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.5",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "role": [
+     "print_long"
+    ]
+   },
+   "why": "D9 (e): without the wearers of other prints (row 14)",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.5",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "role": [
+     "print_long"
+    ]
+   },
+   "why": "D9 (e): without the wearers of other prints (row 14)",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.5",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "role": [
+     "print_long"
+    ]
+   },
+   "why": "D9 (e): without the wearers of other prints (row 14)",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

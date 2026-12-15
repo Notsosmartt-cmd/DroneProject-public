@@ -40,7 +40,7 @@ lifecycle_changed: 2026-12-10
 
 ## Where it stands
 
-- The working distance in the profile is **2.5 m behind at 2 m up** (the owner's try). At 2 m up the feet stay in the picture there even when the drone brakes; at 2 m behind they do not.
+- The working distance in the profile is **2.5 m behind at 2 m up** (the owner's try). At 2 m up the feet stay in the picture there even when the drone brakes; at 2 m behind they do not. **That holds for the assumed tilted camera only; the one on the drone is level and cuts the feet off at 2.5 m** ([[projects/drone/problems/F13-the-level-camera-cuts-off-the-feet|F13]], 2026-12-11).
 - [[projects/drone/rounds/R003-follow-distances-from-9-m-to-2|R003]]: with the follow as it was, 6 m behind passes, 4 m nearly, 3 m and 2 m fail because nothing protects the gap when the person stops.
 - [[projects/drone/rounds/R004-close-follow-at-2-5-m-behind-and|R004]]: with the gap protected, at 2.5 m behind the drone stays 1.3-1.5 m away at the nearest (0.5 m before) and the runs last; the distance is in its band 65% of the time against a mark of 90%. At 2 m behind the nearest approach is still 0.9-1.0 m.
 
@@ -57,3 +57,4 @@ lifecycle_changed: 2026-12-10
 ## Background
 
 - How others hold distance and height, with sources: [[references/drone-close-follow-height-and-distance-research|the close-follow research page]].
+- Camera distance in the training data, tracked for every data version: [[projects/drone/plan/data-camera-distance|the page]].

@@ -9,6 +9,12 @@
 //      only (ByteTrack's second pass, extended to recently lost tracks);
 //   4. live tracks left without a box become lost; lost tracks older than keep_lost_s are removed;
 //   5. confident detections left over start new tracks.
+// Cover guard (2026-12-10, problem L10): while a nearer person's box (feet lower in the picture) lies over a track's
+// box, a box much shorter than the track was before the cover is the part of the person still showing, not the
+// person. Such a box is not matched and starts no track: the track waits where it was, at its full size, and takes
+// the whole box back when the other person has passed. Without it the track followed the shrinking part, drifted off
+// with the speed that gave it, and could not take the full box back (too tall for it), so the person came out of a
+// crossing under a new number.
 // Pure C++ (no OpenCV), unit-tested in tests/test_main.cpp.
 #pragma once
 
@@ -26,8 +32,23 @@ struct TrackerParams {
     double keep_lost_s = 3.0;     // the node's lost_stop_s: a hidden person keeps their track this long
     double regain_gate_h = 0.6;   // lost-track gate, in predicted box heights ...
     double regain_gate_h_per_s = 0.6;  // ... plus this per second lost
+    // A track that finds no overlapping box this frame may take the one free box this near it (in predicted box heights)
+    // and of about its height, before that box starts a track of its own. Without it one sideways jump of a narrow box,
+    // or a wrong turn correction when PX4's heading jumps, gave the wearer a new number at the start of a follow and the
+    // lock stayed on the empty one (finding 145). 0 = off.
+    double first_miss_gate_h = 0.0;
+    double first_miss_height_ratio = 1.35;
+    // The picture's height, px; 0 = off. A person cut by its top or bottom edge has no height to compare: a lost track that
+    // was last seen cut is matched by its last whole height and by the edge that was still in the picture. The nose dips as
+    // the drone sets off, half of a far person leaves the top, and the whole one coming back was twice the height of the
+    // remembered half and got a new number (rounds turnreg and turnreg2, 2026-12-12).
+    double image_h = 0.0;
     double max_height_ratio = 1.6;     // regain only a box of similar height (ratio and its inverse)
     double frame_rate_hz = 30.0;  // scales the filter's process noise
+    // Cover guard: a track is covered while a nearer track's box overlaps at least cover_share of its own box.
+    double cover_share = 0.2;
+    double cover_min_height = 0.85;  // while covered, a box under this share of the track's height before the cover is a part
+    double cover_guard_s = 2.0;      // the guard holds this long from the start of a cover (0: off); a crossing takes about 1 s
 };
 
 struct Kalman1D {
@@ -53,6 +74,11 @@ struct Track {
     double first_t = 0, last_seen_t = 0;
     double score = 0;             // detector confidence of the last box
     Box last_box;                 // the last detection matched to it
+    bool covered = false;         // a nearer track's box lies over this one's (cover guard)
+    double cover_t0 = -1;         // when the cover began
+    double full_h = 0;            // the track's height when last uncovered
+    double whole_h = 0.0;       // height of the last box not cut by the top or bottom of the picture
+    bool cut_top = false, cut_bottom = false;  // the last box was
     Kalman1D kx, ky, kw, kh;
     Box predicted() const { return Box::from_centre(kx.x, ky.x, kw.x, kh.x); }
 };
@@ -75,6 +101,9 @@ public:
 private:
     void start_track(const Detection& d, double t);
     void correct(Track& tr, const Detection& d, double t);
+    void note_cut(Track& tr, const Box& b) const;
+    // The track was last seen cut by the top (or bottom) of the picture and so is this box, of about the same width.
+    bool cut_alike(const Track& tr, const Box& b) const;
 
     TrackerParams p_;
     std::vector<Track> tracks_;

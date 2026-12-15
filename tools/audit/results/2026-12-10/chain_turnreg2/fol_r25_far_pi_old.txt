@@ -1,0 +1,57 @@
+set fol_r25_far_pi_old, 09:24:45-09:40:19 (934 s wall), done; logs /home/user/node_logs/follow_mpfb_20261212_0924
+
+== /home/user/node_logs/follow_mpfb_20261212_0924: 5 runs, 500 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 491 | 98% | 97% | 0.2% | 2% | 48 / 0 / 52%
+0-6 m | 478 | 98% | 97% | 0.2% | 2% | 48 / 0 / 52%
+6-8 m | 5 | 100% | 100% | 0.0% | 0% | 8 / 0 / 92%
+8-10 m | 7 | 100% | 100% | 0.0% | 0% | 46 / 0 / 54%
+10-12 m | 1 | 100% | 100% | 0.0% | 0% | 0 / 0 / 100%
+front | 1 | 30% | 30% | 0.0% | 70% | 100 / 0 / 0%
+side | 13 | 87% | 87% | 0.0% | 13% | 82 / 15 / 3%
+back | 477 | 98% | 98% | 0.2% | 2% | 47 / 0 / 53%
+events: drop track lost 0, drop not target 1, lock 1, doubt 2, wrong stretches >1 s 1, crossings 8, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261212_0924
+run_20261212_092521  on target  130.0 s  wrong   0.0 s  unmatched   6.8 s  end: tracking
+    14.5 s lock 4
+    14.7 s lock 3 (replaces empty 4)
+    14.9 s lock 4 (replaces empty 3)
+    15.6 s doubt 4 crossing
+    18.8 s drop 4 not target
+    31.5 s lock 4
+    52.6 s drop 4 track lost
+    65.2 s lock 5
+run_20261212_092834  on target  100.6 s  wrong   1.1 s  unmatched   5.1 s  end: tracking
+    wrong follow: 20.4-21.5 s on crosser_green
+    2.5 s lock 1
+    20.9 s doubt 1 and lift 8 crossing
+    21.5 s drop 1 not target
+    22.2 s lock 8
+run_20261212_093038  on target  118.8 s  wrong   0.0 s  unmatched  10.6 s  end: tracking
+    0.9 s lock 1
+    6.4 s drop 1 track lost
+    52.0 s lock 2
+    67.9 s drop 2 track lost
+    89.0 s lock 8
+run_20261212_093414  on target  104.2 s  wrong   0.0 s  unmatched   3.9 s  end: tracking
+    2.7 s lock 1
+    12.8 s doubt 1 and lift 11 crossing
+run_20261212_093616  on target  118.9 s  wrong   0.0 s  unmatched   9.8 s  end: tracking
+    0.8 s lock 1
+    5.7 s drop 1 track lost
+    51.7 s lock 2
+    67.2 s drop 2 track lost
+    88.6 s lock 11
+
+follow at 2.5 m: in band = 1.8-3.2 m, never nearer than 1 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261212_092521.csv | worst 0.73, in band 80% | 100 | 103 | 11 | 2.9/1.1/4.9 | 80% | 0.23 | 100% | 0.73 | 0 | 4/4
+run_20261212_092834.csv | worst 0.91, 1 switches, in band 78% | 100 | 106 | 10 | 2.9/1.1/5.3 | 78% | 0.24 | 99% | 0.91 | 1 | 6/6
+run_20261212_093038.csv | worst 0.75, in band 79% | 100 | 102 | 12 | 2.9/1.1/5.0 | 79% | 0.23 | 100% | 0.75 | 0 | 4/4
+run_20261212_093414.csv | worst 0.71, in band 78% | 100 | 107 | 10 | 2.8/1.1/5.0 | 78% | 0.22 | 100% | 0.71 | 0 | 7/7
+run_20261212_093616.csv | worst 0.71, in band 80% | 100 | 102 | 11 | 2.8/1.1/4.8 | 80% | 0.23 | 100% | 0.71 | 0 | 4/4
+passed 0 of 5
+
+follow: 5 runs, 492 s with the target in view; distance p5/p50/p95 1.6/2.86/4.61 m; camera height p5/p50/p95 1.67/2.29/2.48 m; views {'back': 0.9706, 'front': 0.0026, 'side': 0.0267}; motion {'across': 0.1585, 'away': 0.8362, 'toward': 0.0053}
+wrote tools/audit/results/2026-12-10/chain_turnreg2/fol_r25_far_pi_old_flown.json

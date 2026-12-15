@@ -1,0 +1,1238 @@
+[
+ {
+  "scenario": "again",
+  "armed": true,
+  "highest_m": 3.78,
+  "modes": [
+   [
+    -12.9,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -6.7,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.7,
+    "Hold",
+    1.15
+   ],
+   [
+    13.3,
+    "Position",
+    1.95
+   ],
+   [
+    13.8,
+    "Takeoff",
+    1.8
+   ],
+   [
+    17.2,
+    "Hold",
+    2.92
+   ],
+   [
+    30.3,
+    "Position",
+    3.78
+   ],
+   [
+    39.4,
+    "Position (motors off)",
+    0.0
+   ]
+  ],
+  "motors_off_at_m": 0.0,
+  "motors_off_s": 39.4,
+  "to_1_8m_s": 10.2,
+  "hover": {
+   "secs": 1.6,
+   "height_m": 1.93,
+   "height_min_max": [
+    1.9,
+    1.95
+   ],
+   "moved_sideways_m": 0.02
+  },
+  "pilot": [
+   "0.00 test: radio on",
+   "6.00 pilot: GO (Takeoff and arm on one switch)",
+   "7.50 pilot: GO: the arm press ends",
+   "14.27 test: hovering",
+   "20.27 pilot: GO off (SB Position, throttle at the bottom)",
+   "20.77 pilot: GO (Takeoff and arm on one switch)",
+   "22.28 pilot: GO: the arm press ends",
+   "40.86 pilot: GO off, SB Position, throttle down",
+   "50.88 test: end"
+  ],
+  "fastest_down_m_s": 0.81
+ },
+ {
+  "scenario": "boot_on",
+  "armed": true,
+  "highest_m": 2.05,
+  "modes": [
+   [
+    -8.5,
+    "Hold (motors off)",
+    -0.0
+   ],
+   [
+    -1.8,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.7,
+    "Hold",
+    1.13
+   ]
+  ],
+  "to_1_8m_s": 10.4,
+  "hover": {
+   "secs": 11.6,
+   "height_m": 2.0,
+   "height_min_max": [
+    1.9,
+    2.05
+   ],
+   "moved_sideways_m": 0.06
+  },
+  "pilot": [
+   "0.00 test: radio on",
+   "29.63 test: end"
+  ],
+  "fastest_down_m_s": 0.02
+ },
+ {
+  "scenario": "follow_off",
+  "armed": true,
+  "highest_m": 6.27,
+  "modes": [
+   [
+    -17.3,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -10.7,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.8,
+    "Hold",
+    1.18
+   ],
+   [
+    30.9,
+    "Offboard",
+    1.99
+   ],
+   [
+    61.9,
+    "Takeoff",
+    2.07
+   ],
+   [
+    64.2,
+    "Hold",
+    3.25
+   ],
+   [
+    76.8,
+    "Offboard",
+    4.08
+   ],
+   [
+    86.8,
+    "Takeoff",
+    4.3
+   ],
+   [
+    89.2,
+    "Hold",
+    5.44
+   ],
+   [
+    98.8,
+    "Position",
+    6.27
+   ],
+   [
+    111.4,
+    "Position (motors off)",
+    -0.0
+   ]
+  ],
+  "motors_off_at_m": -0.0,
+  "motors_off_s": 111.4,
+  "to_1_8m_s": 10.9,
+  "hover": {
+   "secs": 19.1,
+   "height_m": 1.97,
+   "height_min_max": [
+    1.85,
+    2.01
+   ],
+   "moved_sideways_m": 0.11
+  },
+  "pilot": [
+   "0.00 test: radio on",
+   "9.99 pilot: GO (Takeoff and arm on one switch)",
+   "11.49 pilot: GO: the arm press ends",
+   "21.42 test: hovering",
+   "45.47 test: person locked",
+   "45.47 pilot: Follow on",
+   "46.42 test: following",
+   "80.01 pilot: Follow off, GO still on",
+   "98.59 pilot: Follow on again",
+   "108.59 pilot: Follow off again, GO still on",
+   "124.19 pilot: Follow off",
+   "124.19 pilot: GO off, SB Position, throttle down",
+   "137.21 test: end"
+  ],
+  "fastest_down_m_s": 1.01
+ },
+ {
+  "scenario": "follow_pi",
+  "armed": true,
+  "highest_m": 2.1,
+  "modes": [
+   [
+    -16.3,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -10.3,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.7,
+    "Hold",
+    1.12
+   ],
+   [
+    33.2,
+    "Offboard",
+    1.98
+   ],
+   [
+    64.8,
+    "Hold",
+    2.09
+   ],
+   [
+    88.8,
+    "Position",
+    2.08
+   ],
+   [
+    95.6,
+    "Position (motors off)",
+    0.0
+   ]
+  ],
+  "motors_off_at_m": 0.0,
+  "motors_off_s": 95.6,
+  "to_1_8m_s": 10.3,
+  "hover": {
+   "secs": 21.5,
+   "height_m": 1.96,
+   "height_min_max": [
+    1.88,
+    1.98
+   ],
+   "moved_sideways_m": 0.1
+  },
+  "pilot": [
+   "0.02 test: radio on",
+   "9.57 pilot: GO (Takeoff and arm on one switch)",
+   "11.07 pilot: GO: the arm press ends",
+   "21.06 test: hovering",
+   "47.33 test: person locked",
+   "47.33 pilot: Follow on",
+   "48.03 test: following",
+   "81.62 test: PI STOPPED",
+   "110.20 pilot: Follow off",
+   "110.21 pilot: GO off, SB Position, throttle down",
+   "117.21 test: end"
+  ],
+  "fastest_down_m_s": 0.8
+ },
+ {
+  "scenario": "follow_pos",
+  "armed": true,
+  "highest_m": 2.06,
+  "modes": [
+   [
+    -17.4,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -10.9,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.8,
+    "Hold",
+    1.16
+   ],
+   [
+    30.7,
+    "Offboard",
+    2.03
+   ],
+   [
+    38.6,
+    "Hold",
+    1.99
+   ],
+   [
+    64.9,
+    "Position",
+    1.99
+   ],
+   [
+    82.5,
+    "Position (motors off)",
+    0.0
+   ]
+  ],
+  "motors_off_at_m": 0.0,
+  "motors_off_s": 82.5,
+  "to_1_8m_s": 10.0,
+  "hover": {
+   "secs": 18.9,
+   "height_m": 2.0,
+   "height_min_max": [
+    1.91,
+    2.04
+   ],
+   "moved_sideways_m": 0.06
+  },
+  "pilot": [
+   "0.00 test: radio on",
+   "10.23 pilot: GO (Takeoff and arm on one switch)",
+   "11.73 pilot: GO: the arm press ends",
+   "18.08 test: hovering",
+   "45.48 test: person locked",
+   "45.48 pilot: Follow on",
+   "45.68 test: following",
+   "79.26 pilot: throttle to the middle, slowly",
+   "83.27 pilot: GO off, SB Position",
+   "84.27 pilot: Follow off",
+   "94.27 pilot: Follow off",
+   "94.27 pilot: GO off, SB Position, throttle down",
+   "104.87 test: end"
+  ],
+  "fastest_down_m_s": 0.79
+ },
+ {
+  "scenario": "follow_radio",
+  "armed": true,
+  "highest_m": 1.99,
+  "modes": [
+   [
+    -17.4,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -11.0,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.7,
+    "Hold",
+    1.11
+   ],
+   [
+    30.7,
+    "Offboard",
+    1.96
+   ],
+   [
+    61.2,
+    "Hold",
+    1.98
+   ],
+   [
+    66.2,
+    "Land",
+    1.96
+   ],
+   [
+    72.8,
+    "Offboard (motors off)",
+    -0.0
+   ]
+  ],
+  "motors_off_at_m": -0.0,
+  "motors_off_s": 72.8,
+  "to_1_8m_s": 10.8,
+  "hover": {
+   "secs": 19.0,
+   "height_m": 1.93,
+   "height_min_max": [
+    1.86,
+    1.98
+   ],
+   "moved_sideways_m": 0.1
+  },
+  "pilot": [
+   "0.03 test: radio on",
+   "13.76 pilot: GO (Takeoff and arm on one switch)",
+   "15.26 pilot: GO: the arm press ends",
+   "21.62 test: hovering",
+   "49.11 test: person locked",
+   "49.11 pilot: Follow on",
+   "49.21 test: following",
+   "82.79 test: RADIO LOST",
+   "126.38 test: end"
+  ],
+  "fastest_down_m_s": 0.71
+ },
+ {
+  "scenario": "follow_stick",
+  "armed": true,
+  "highest_m": 2.05,
+  "modes": [
+   [
+    -18.4,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -11.1,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.8,
+    "Hold",
+    1.14
+   ],
+   [
+    30.4,
+    "Offboard",
+    1.96
+   ],
+   [
+    60.9,
+    "Position",
+    2.05
+   ],
+   [
+    79.7,
+    "Position (motors off)",
+    0.0
+   ]
+  ],
+  "motors_off_at_m": 0.0,
+  "motors_off_s": 79.7,
+  "to_1_8m_s": 10.7,
+  "hover": {
+   "secs": 18.6,
+   "height_m": 1.99,
+   "height_min_max": [
+    1.89,
+    2.01
+   ],
+   "moved_sideways_m": 0.11
+  },
+  "pilot": [
+   "0.00 test: radio on",
+   "10.30 pilot: GO (Takeoff and arm on one switch)",
+   "11.80 pilot: GO: the arm press ends",
+   "18.15 test: hovering",
+   "45.29 test: person locked",
+   "45.29 pilot: Follow on",
+   "45.69 test: following",
+   "79.27 pilot: throttle to the middle, quickly",
+   "91.57 pilot: Follow off",
+   "91.57 pilot: GO off, SB Position, throttle down",
+   "101.87 test: end"
+  ],
+  "fastest_down_m_s": 0.8
+ },
+ {
+  "scenario": "gps_hover",
+  "armed": true,
+  "highest_m": 2.0,
+  "modes": [
+   [
+    -13.8,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -6.8,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.8,
+    "Hold",
+    1.14
+   ],
+   [
+    18.5,
+    "Descend",
+    2.0
+   ],
+   [
+    24.6,
+    "Hold (motors off)",
+    -0.0
+   ]
+  ],
+  "motors_off_at_m": -0.0,
+  "motors_off_s": 24.6,
+  "to_1_8m_s": 10.5,
+  "hover": {
+   "secs": 6.7,
+   "height_m": 1.97,
+   "height_min_max": [
+    1.9,
+    2.0
+   ],
+   "moved_sideways_m": 0.03
+  },
+  "pilot": [
+   "0.03 test: radio on",
+   "6.03 pilot: GO (Takeoff and arm on one switch)",
+   "7.53 pilot: GO: the arm press ends",
+   "18.03 test: hovering",
+   "24.05 test: GPS LOST",
+   "67.62 test: end"
+  ],
+  "fastest_down_m_s": 0.75
+ },
+ {
+  "scenario": "kill",
+  "armed": true,
+  "highest_m": 1.3,
+  "modes": [
+   [
+    -13.6,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -6.7,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.7,
+    "Hold",
+    1.16
+   ],
+   [
+    12.0,
+    "Hold (motors off)",
+    -0.01
+   ]
+  ],
+  "motors_off_at_m": -0.01,
+  "motors_off_s": 12.0,
+  "pilot": [
+   "0.04 test: radio on",
+   "6.05 pilot: GO (Takeoff and arm on one switch)",
+   "7.55 pilot: GO: the arm press ends",
+   "14.05 pilot: KILL (SA)",
+   "25.67 test: end"
+  ],
+  "fastest_down_m_s": 4.24
+ },
+ {
+  "scenario": "nogps",
+  "armed": false,
+  "highest_m": 0.0
+ },
+ {
+  "scenario": "normal_1",
+  "armed": true,
+  "highest_m": 2.01,
+  "modes": [
+   [
+    -13.4,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -6.8,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.7,
+    "Hold",
+    1.18
+   ],
+   [
+    32.7,
+    "Position",
+    1.98
+   ],
+   [
+    39.3,
+    "Position (motors off)",
+    -0.0
+   ]
+  ],
+  "motors_off_at_m": -0.0,
+  "motors_off_s": 39.3,
+  "to_1_8m_s": 9.7,
+  "hover": {
+   "secs": 21.0,
+   "height_m": 2.0,
+   "height_min_max": [
+    1.95,
+    2.01
+   ],
+   "moved_sideways_m": 0.07
+  },
+  "pilot": [
+   "0.00 test: radio on",
+   "6.00 pilot: GO (Takeoff and arm on one switch)",
+   "7.51 pilot: GO: the arm press ends",
+   "14.72 test: hovering",
+   "43.30 pilot: GO off, SB Position, throttle down",
+   "50.30 test: end"
+  ],
+  "fastest_down_m_s": 0.79
+ },
+ {
+  "scenario": "normal_2",
+  "armed": true,
+  "highest_m": 2.04,
+  "modes": [
+   [
+    -13.4,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -6.8,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.8,
+    "Hold",
+    1.16
+   ],
+   [
+    32.8,
+    "Position",
+    1.99
+   ],
+   [
+    39.4,
+    "Position (motors off)",
+    0.0
+   ]
+  ],
+  "motors_off_at_m": 0.0,
+  "motors_off_s": 39.4,
+  "to_1_8m_s": 10.2,
+  "hover": {
+   "secs": 21.0,
+   "height_m": 2.0,
+   "height_min_max": [
+    1.91,
+    2.04
+   ],
+   "moved_sideways_m": 0.09
+  },
+  "pilot": [
+   "0.00 test: radio on",
+   "6.00 pilot: GO (Takeoff and arm on one switch)",
+   "7.50 pilot: GO: the arm press ends",
+   "14.76 test: hovering",
+   "43.34 pilot: GO off, SB Position, throttle down",
+   "50.35 test: end"
+  ],
+  "fastest_down_m_s": 0.8
+ },
+ {
+  "scenario": "normal_3",
+  "armed": true,
+  "highest_m": 2.05,
+  "modes": [
+   [
+    -13.8,
+    "Hold (motors off)",
+    -0.0
+   ],
+   [
+    -6.8,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.7,
+    "Hold",
+    1.14
+   ],
+   [
+    32.5,
+    "Position",
+    1.98
+   ],
+   [
+    39.1,
+    "Position (motors off)",
+    -0.0
+   ]
+  ],
+  "motors_off_at_m": -0.0,
+  "motors_off_s": 39.1,
+  "to_1_8m_s": 10.6,
+  "hover": {
+   "secs": 20.8,
+   "height_m": 2.0,
+   "height_min_max": [
+    1.86,
+    2.05
+   ],
+   "moved_sideways_m": 0.08
+  },
+  "pilot": [
+   "0.01 test: radio on",
+   "6.01 pilot: GO (Takeoff and arm on one switch)",
+   "7.51 pilot: GO: the arm press ends",
+   "14.51 test: hovering",
+   "43.11 pilot: GO off, SB Position, throttle down",
+   "50.12 test: end"
+  ],
+  "fastest_down_m_s": 0.8
+ },
+ {
+  "scenario": "radio_climb",
+  "armed": true,
+  "highest_m": 1.86,
+  "modes": [
+   [
+    -12.9,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -6.9,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.8,
+    "Hold",
+    1.12
+   ],
+   [
+    12.2,
+    "Land",
+    1.86
+   ],
+   [
+    18.7,
+    "Hold (motors off)",
+    -0.0
+   ]
+  ],
+  "motors_off_at_m": -0.0,
+  "motors_off_s": 18.7,
+  "to_1_8m_s": 11.0,
+  "pilot": [
+   "0.00 test: radio on",
+   "6.00 pilot: GO (Takeoff and arm on one switch)",
+   "7.51 pilot: GO: the arm press ends",
+   "13.56 test: RADIO LOST",
+   "57.15 test: end"
+  ],
+  "fastest_down_m_s": 0.72
+ },
+ {
+  "scenario": "radio_hover",
+  "armed": true,
+  "highest_m": 2.0,
+  "modes": [
+   [
+    -13.9,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -6.7,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.8,
+    "Hold",
+    1.15
+   ],
+   [
+    18.7,
+    "Land",
+    2.0
+   ],
+   [
+    25.3,
+    "Hold (motors off)",
+    -0.0
+   ]
+  ],
+  "motors_off_at_m": -0.0,
+  "motors_off_s": 25.3,
+  "to_1_8m_s": 10.3,
+  "hover": {
+   "secs": 6.9,
+   "height_m": 1.98,
+   "height_min_max": [
+    1.92,
+    2.0
+   ],
+   "moved_sideways_m": 0.06
+  },
+  "pilot": [
+   "0.01 test: radio on",
+   "6.01 pilot: GO (Takeoff and arm on one switch)",
+   "11.12 pilot: GO: the arm press ends",
+   "17.93 test: hovering",
+   "23.93 test: RADIO LOST",
+   "67.51 test: end"
+  ],
+  "fastest_down_m_s": 0.71
+ },
+ {
+  "scenario": "sameswitch",
+  "armed": true,
+  "highest_m": 2.01,
+  "modes": [
+   [
+    -12.7,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -5.8,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.8,
+    "Hold",
+    1.19
+   ],
+   [
+    15.6,
+    "Position",
+    2.01
+   ],
+   [
+    22.2,
+    "Position (motors off)",
+    0.0
+   ]
+  ],
+  "motors_off_at_m": 0.0,
+  "motors_off_s": 22.2,
+  "to_1_8m_s": 9.8,
+  "hover": {
+   "secs": 3.8,
+   "height_m": 1.98,
+   "height_min_max": [
+    1.94,
+    2.01
+   ],
+   "moved_sideways_m": 0.02
+  },
+  "pilot": [
+   "0.01 test: radio on",
+   "6.02 pilot: GO (Takeoff and arm on one switch)",
+   "21.63 pilot: GO off, SB Position, throttle down",
+   "28.64 test: end"
+  ],
+  "fastest_down_m_s": 0.8
+ },
+ {
+  "scenario": "stab_button",
+  "armed": true,
+  "highest_m": 2.34,
+  "modes": [
+   [
+    -14.8,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -8.8,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -3.0,
+    "Stabilized (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.8,
+    "Hold",
+    1.17
+   ],
+   [
+    17.4,
+    "Stabilized",
+    2.01
+   ]
+  ],
+  "to_1_8m_s": 10.0,
+  "hover": {
+   "secs": 5.6,
+   "height_m": 1.98,
+   "height_min_max": [
+    1.92,
+    2.01
+   ],
+   "moved_sideways_m": 0.04
+  },
+  "pilot": [
+   "0.01 test: radio on",
+   "9.60 pilot: SB Stabilized",
+   "11.60 pilot: GO (Takeoff and arm on one switch)",
+   "13.10 pilot: GO: the arm press ends",
+   "24.96 pilot: throttle to the middle, slowly",
+   "29.97 pilot: GO off, SB is on Stabilized",
+   "41.55 test: end"
+  ],
+  "fastest_down_m_s": -0.0
+ },
+ {
+  "scenario": "stab_switch",
+  "armed": true,
+  "highest_m": 2.29,
+  "modes": [
+   [
+    -14.2,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -7.8,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -2.0,
+    "Stabilized (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.7,
+    "Hold",
+    1.16
+   ],
+   [
+    17.0,
+    "Stabilized",
+    1.99
+   ]
+  ],
+  "to_1_8m_s": 10.6,
+  "hover": {
+   "secs": 5.3,
+   "height_m": 1.94,
+   "height_min_max": [
+    1.86,
+    1.99
+   ],
+   "moved_sideways_m": 0.04
+  },
+  "pilot": [
+   "0.00 test: radio on",
+   "9.58 pilot: SB Stabilized",
+   "11.58 pilot: GO (Takeoff and arm on one switch)",
+   "23.60 pilot: throttle to the middle, slowly",
+   "28.61 pilot: GO off, SB is on Stabilized",
+   "40.19 test: end"
+  ],
+  "fastest_down_m_s": -0.0
+ },
+ {
+  "scenario": "stick",
+  "armed": true,
+  "highest_m": 1.94,
+  "modes": [
+   [
+    -13.6,
+    "Hold (motors off)",
+    -0.0
+   ],
+   [
+    -6.7,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.8,
+    "Hold",
+    1.13
+   ],
+   [
+    13.8,
+    "Position",
+    1.94
+   ],
+   [
+    35.5,
+    "Position (motors off)",
+    0.0
+   ]
+  ],
+  "motors_off_at_m": 0.0,
+  "motors_off_s": 35.5,
+  "to_1_8m_s": 10.8,
+  "hover": {
+   "secs": 2.0,
+   "height_m": 1.91,
+   "height_min_max": [
+    1.87,
+    1.94
+   ],
+   "moved_sideways_m": 0.06
+  },
+  "pilot": [
+   "0.01 test: radio on",
+   "6.01 pilot: GO (Takeoff and arm on one switch)",
+   "7.51 pilot: GO: the arm press ends",
+   "14.77 test: hovering",
+   "24.35 pilot: throttle to the middle, quickly",
+   "39.65 pilot: GO off, SB Position, throttle down",
+   "46.36 test: end"
+  ],
+  "fastest_down_m_s": 0.79
+ },
+ {
+  "scenario": "sticks_climb",
+  "armed": true,
+  "highest_m": 0.0,
+  "modes": [
+   [
+    -13.4,
+    "Hold (motors off)",
+    -0.0
+   ],
+   [
+    -6.8,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -1.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    1.0,
+    "Position",
+    0.0
+   ],
+   [
+    5.6,
+    "Position (motors off)",
+    0.0
+   ]
+  ],
+  "motors_off_at_m": 0.0,
+  "motors_off_s": 5.6,
+  "pilot": [
+   "0.00 test: radio on",
+   "9.62 pilot: GO (Takeoff and arm on one switch)",
+   "11.12 pilot: GO: the arm press ends",
+   "11.62 pilot: roll stick pushed, climbing",
+   "12.83 pilot: and let go",
+   "23.03 pilot: GO off, SB Position, throttle down",
+   "23.03 test: end"
+  ]
+ }
+]

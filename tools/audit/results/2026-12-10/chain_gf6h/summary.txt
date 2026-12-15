@@ -1,0 +1,2 @@
+ev_follow5_fast (1051 s, done):  482 | 98% | 98% | 0.0% | 2% 
+ev_follow5_fastn (835 s, done):  391 | 98% | 97% | 0.0% | 3% 

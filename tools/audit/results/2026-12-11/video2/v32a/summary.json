@@ -1,0 +1,304 @@
+{
+ "model": "G:/DroneProject/sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_128/seed1/weights/best.pt",
+ "set": "G:\\DroneProject\\sim\\shirt_render\\synthetic_data\\videotest_v2_2026-12-10_goal_follow",
+ "boxes": "detector",
+ "imgsz": 640,
+ "cls_imgsz": 128,
+ "detector": "G:\\DroneProject\\sources\\downloads\\yolo\\yolo11n.pt",
+ "stride": 2,
+ "rule": {
+  "half_life_s": 20.0,
+  "clip": 3.0,
+  "lock_on": 4.0,
+  "rival_max": 2.0,
+  "drop_at": -3.0,
+  "lost_stop_s": 3.0,
+  "min_visible_px": 150,
+  "match_iou": 0.3
+ },
+ "pass_marks": {
+  "no lock in no_target": "no lock at all in no_target",
+  "wrong-lock events over the set": "at most 1",
+  "lock within 3 s of the first clear front view": "every clip with a target",
+  "lock kept through back views": "at least 90% of back-view frames, per clip",
+  "re-lock after a hidden stretch": "within 2 s"
+ },
+ "verdicts": {
+  "no lock in no_target": null,
+  "wrong-lock events over the set": true,
+  "lock within 3 s of the first clear front view": false,
+  "lock kept through back views": true,
+  "re-lock after a hidden stretch": true
+ },
+ "clips": [
+  {
+   "clip": "back_hold_25",
+   "scene": "desert_highway",
+   "weather": "clear",
+   "frames_scored": 195,
+   "has_target": true,
+   "wrong_lock_events": 0,
+   "wrong_lock_s": 0.0,
+   "unmatched_target_box_s": 0.0,
+   "any_lock": false,
+   "target_visible_s": 26.0,
+   "locked_on_target_share": 0.0,
+   "first_clear_view_s": 0.267,
+   "first_lock_on_target_s": null,
+   "time_to_lock_s": null,
+   "locked_share_after_first_lock": null,
+   "back_view_s": 0.0,
+   "locked_share_back_view": null,
+   "detector_recall_target": 1.0,
+   "target_track_switches": 0,
+   "after_hidden": [],
+   "classifier_vs_truth": {
+    "cant_tell": {
+     "cant_tell": 96,
+     "not_target": 1
+    },
+    "target": {
+     "cant_tell": 90,
+     "not_target": 8
+    }
+   }
+  },
+  {
+   "clip": "cross_close_25",
+   "scene": "summer_garden",
+   "weather": "clear",
+   "frames_scored": 195,
+   "has_target": true,
+   "wrong_lock_events": 0,
+   "wrong_lock_s": 0.0,
+   "unmatched_target_box_s": 0.0,
+   "any_lock": false,
+   "target_visible_s": 26.0,
+   "locked_on_target_share": 0.0,
+   "first_clear_view_s": 0.0,
+   "first_lock_on_target_s": null,
+   "time_to_lock_s": null,
+   "locked_share_after_first_lock": null,
+   "back_view_s": 0.0,
+   "locked_share_back_view": null,
+   "detector_recall_target": 1.0,
+   "target_track_switches": 0,
+   "after_hidden": [],
+   "classifier_vs_truth": {
+    "target": {
+     "cant_tell": 158
+    },
+    "not_target": {
+     "target": 1,
+     "not_target": 2
+    },
+    "cant_tell": {
+     "not_target": 1,
+     "cant_tell": 37
+    }
+   }
+  },
+  {
+   "clip": "cross_print_25",
+   "scene": "summer_garden",
+   "weather": "clear",
+   "frames_scored": 195,
+   "has_target": true,
+   "wrong_lock_events": 0,
+   "wrong_lock_s": 0.0,
+   "unmatched_target_box_s": 0.0,
+   "any_lock": false,
+   "target_visible_s": 26.0,
+   "locked_on_target_share": 0.0,
+   "first_clear_view_s": 0.0,
+   "first_lock_on_target_s": null,
+   "time_to_lock_s": null,
+   "locked_share_after_first_lock": null,
+   "back_view_s": 0.0,
+   "locked_share_back_view": null,
+   "detector_recall_target": 0.995,
+   "target_track_switches": 0,
+   "after_hidden": [],
+   "classifier_vs_truth": {
+    "target": {
+     "cant_tell": 119,
+     "not_target": 7,
+     "target": 2
+    },
+    "cant_tell": {
+     "cant_tell": 66
+    },
+    "not_target": {
+     "not_target": 11,
+     "target": 9
+    }
+   }
+  },
+  {
+   "clip": "group_25",
+   "scene": "summer_garden",
+   "weather": "clear",
+   "frames_scored": 195,
+   "has_target": true,
+   "wrong_lock_events": 0,
+   "wrong_lock_s": 0.0,
+   "unmatched_target_box_s": 0.0,
+   "any_lock": false,
+   "target_visible_s": 26.0,
+   "locked_on_target_share": 0.0,
+   "first_clear_view_s": 0.267,
+   "first_lock_on_target_s": null,
+   "time_to_lock_s": null,
+   "locked_share_after_first_lock": null,
+   "back_view_s": 0.0,
+   "locked_share_back_view": null,
+   "detector_recall_target": 1.0,
+   "target_track_switches": 0,
+   "after_hidden": [],
+   "classifier_vs_truth": {
+    "cant_tell": {
+     "cant_tell": 38
+    },
+    "not_target": {
+     "not_target": 129,
+     "cant_tell": 253
+    },
+    "target": {
+     "cant_tell": 153,
+     "not_target": 8,
+     "target": 4
+    }
+   }
+  },
+  {
+   "clip": "stop_go_25",
+   "scene": "summer_garden",
+   "weather": "clear",
+   "frames_scored": 195,
+   "has_target": true,
+   "wrong_lock_events": 0,
+   "wrong_lock_s": 0.0,
+   "unmatched_target_box_s": 0.0,
+   "any_lock": true,
+   "target_visible_s": 26.0,
+   "locked_on_target_share": 0.764,
+   "first_clear_view_s": 0.0,
+   "first_lock_on_target_s": 6.133,
+   "time_to_lock_s": 6.13,
+   "locked_share_after_first_lock": 1.0,
+   "back_view_s": 4.13,
+   "locked_share_back_view": 1.0,
+   "detector_recall_target": 1.0,
+   "target_track_switches": 0,
+   "after_hidden": [],
+   "classifier_vs_truth": {
+    "target": {
+     "cant_tell": 116,
+     "target": 30,
+     "not_target": 4
+    },
+    "cant_tell": {
+     "cant_tell": 40,
+     "target": 5
+    }
+   }
+  },
+  {
+   "clip": "trees_snow_25",
+   "scene": "winter_forest",
+   "weather": "snow",
+   "frames_scored": 195,
+   "has_target": true,
+   "wrong_lock_events": 0,
+   "wrong_lock_s": 0.0,
+   "unmatched_target_box_s": 0.0,
+   "any_lock": true,
+   "target_visible_s": 26.0,
+   "locked_on_target_share": 0.179,
+   "first_clear_view_s": 0.267,
+   "first_lock_on_target_s": 21.333,
+   "time_to_lock_s": 21.07,
+   "locked_share_after_first_lock": 1.0,
+   "back_view_s": 1.87,
+   "locked_share_back_view": 1.0,
+   "detector_recall_target": 1.0,
+   "target_track_switches": 0,
+   "after_hidden": [],
+   "classifier_vs_truth": {
+    "cant_tell": {
+     "cant_tell": 65,
+     "not_target": 1,
+     "target": 2
+    },
+    "target": {
+     "cant_tell": 124,
+     "target": 3
+    }
+   }
+  },
+  {
+   "clip": "turn_back_25",
+   "scene": "desert_highway",
+   "weather": "clear",
+   "frames_scored": 195,
+   "has_target": true,
+   "wrong_lock_events": 0,
+   "wrong_lock_s": 0.0,
+   "unmatched_target_box_s": 0.0,
+   "any_lock": true,
+   "target_visible_s": 26.0,
+   "locked_on_target_share": 0.949,
+   "first_clear_view_s": 0.267,
+   "first_lock_on_target_s": 1.333,
+   "time_to_lock_s": 1.07,
+   "locked_share_after_first_lock": 1.0,
+   "back_view_s": 0.93,
+   "locked_share_back_view": 1.0,
+   "detector_recall_target": 1.0,
+   "target_track_switches": 0,
+   "after_hidden": [],
+   "classifier_vs_truth": {
+    "cant_tell": {
+     "cant_tell": 9
+    },
+    "target": {
+     "cant_tell": 53,
+     "not_target": 3,
+     "target": 130
+    }
+   }
+  },
+  {
+   "clip": "walk_away_9",
+   "scene": "desert_highway",
+   "weather": "clear",
+   "frames_scored": 195,
+   "has_target": true,
+   "wrong_lock_events": 0,
+   "wrong_lock_s": 0.0,
+   "unmatched_target_box_s": 0.0,
+   "any_lock": true,
+   "target_visible_s": 26.0,
+   "locked_on_target_share": 0.995,
+   "first_clear_view_s": 0.0,
+   "first_lock_on_target_s": 0.133,
+   "time_to_lock_s": 0.13,
+   "locked_share_after_first_lock": 1.0,
+   "back_view_s": 8.93,
+   "locked_share_back_view": 1.0,
+   "detector_recall_target": 0.969,
+   "target_track_switches": 4,
+   "after_hidden": [],
+   "classifier_vs_truth": {
+    "target": {
+     "target": 106,
+     "cant_tell": 20,
+     "not_target": 1
+    },
+    "cant_tell": {
+     "cant_tell": 62
+    }
+   }
+  }
+ ]
+}

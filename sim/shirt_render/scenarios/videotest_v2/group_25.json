@@ -1,0 +1,93 @@
+{
+ "name": "group_25",
+ "version": "videotest_v2",
+ "scene": "summer_garden",
+ "fps": 15,
+ "seconds": 26,
+ "seed": 2208,
+ "weather": "clear",
+ "camera": {
+  "mode": "follow",
+  "distance_m": 2.5,
+  "height_m": 2.0,
+  "bearing_deg": 0,
+  "lag_s": 0.5,
+  "max_speed": 2.5,
+  "max_acc": 2.0,
+  "wobble_m": 0.05
+ },
+ "people": [
+  {
+   "id": "target",
+   "role": "target",
+   "body": "b03",
+   "start": [
+    0,
+    0
+   ],
+   "face": "away",
+   "plan": [
+    {
+     "stand": 2,
+     "face": "away"
+    },
+    {
+     "walk_to": [
+      0,
+      14
+     ]
+    },
+    {
+     "stand": 2,
+     "face": "away"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "role": "blue_long",
+   "body": "b05",
+   "start": [
+    1.5,
+    3
+   ],
+   "face": "away",
+   "plan": [
+    {
+     "stand": 2,
+     "face": "away"
+    },
+    {
+     "walk_to": [
+      1.5,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "role": "navy_long",
+   "body": "b04",
+   "start": [
+    -1.5,
+    1
+   ],
+   "face": "away",
+   "plan": [
+    {
+     "stand": 2,
+     "face": "away"
+    },
+    {
+     "walk_to": [
+      -2,
+      15
+     ]
+    }
+   ]
+  }
+ ],
+ "props": [],
+ "tests": "walking with two people in blue tops beside the target at the goal distance"
+}

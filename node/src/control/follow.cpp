@@ -8,6 +8,16 @@ constexpr double kPi = 3.14159265358979323846;
 double rad(double d) { return d * kPi / 180.0; }
 } // namespace
 
+void Follow::maybe_nearer(double t_capture, double range_m, double bearing_deg, const Pose& at)
+{
+    if (!(range_m > 0.0)) {
+        return;
+    }
+    near_t_ = t_capture;
+    near_north_ = at.north_m + range_m * std::cos(rad(at.yaw_deg + bearing_deg));
+    near_east_ = at.east_m + range_m * std::sin(rad(at.yaw_deg + bearing_deg));
+}
+
 bool Follow::measure(double t_capture, double range_m, double bearing_deg, const Pose& at)
 {
     if (range_m <= 0.0) {
@@ -116,11 +126,12 @@ bool Follow::target_at(double t, double& north, double& east, double& v_north, d
     return true;
 }
 
-FollowOut Follow::command(double t, const Pose& now, double error_x) const
+FollowOut Follow::command(double t, const Pose& now, double error_x, double closing_m_s) const
 {
     FollowOut o;
     if (pts_.empty() || t - pts_.back().t > p_.max_age_s) {
         integral_ = 0.0;
+        along_hist_.clear();
         last_cmd_t_ = -1.0;
         return o;
     }
@@ -134,12 +145,23 @@ FollowOut Follow::command(double t, const Pose& now, double error_x) const
     double err = o.range_now_m - p_.standoff_m;
     err = std::fabs(err) <= p_.deadband_m ? 0.0 : (err > 0 ? err - p_.deadband_m : err + p_.deadband_m);
     double ff = p_.feedforward * o.target_along_m_s;
-    if (p_.ff_fade_m > 0.0 && ff > 0.0) {
+    bool rising = false;
+    if (p_.ff_rise_m_s > 0.0) {
+        along_hist_.emplace_back(t, o.target_along_m_s);
+        while (along_hist_.size() > 1 && t - along_hist_.front().first > p_.ff_rise_window_s) {
+            along_hist_.pop_front();
+        }
+        rising = o.target_along_m_s - along_hist_.front().second > p_.ff_rise_m_s;
+    }
+    if (p_.ff_fade_m > 0.0 && ff > 0.0 && !rising) {
         // The nearer of the predicted distance and the last measured one (the fit runs on after a stop).
         const Point& last = pts_.back();
         const double measured = (last.north - now.north_m) * fn + (last.east - now.east_m) * fe;
         const double nearest = std::min(o.range_now_m, measured);
         ff *= std::clamp((nearest - (p_.standoff_m - p_.ff_fade_start_m - p_.ff_fade_m)) / p_.ff_fade_m, 0.0, 1.0);
+    }
+    if (p_.closing_to_m_s > 0.0 && ff > 0.0 && o.range_now_m < p_.standoff_m + 0.7) {
+        ff *= std::clamp((p_.closing_to_m_s - closing_m_s) / std::max(0.01, p_.closing_to_m_s - p_.closing_from_m_s), 0.0, 1.0);
     }
     double v = ff + p_.gain * err;
     if (p_.integral_gain > 0.0) {
@@ -165,9 +187,17 @@ FollowOut Follow::command(double t, const Pose& now, double error_x) const
         // No faster than can still stop brake_floor_m short of a person who stops dead now.
         const Point& last = pts_.back();
         const double measured = (last.north - now.north_m) * fn + (last.east - now.east_m) * fe;
-        const double room = std::min(o.range_now_m, measured) - p_.brake_floor_m;
-        const double cap = (room > 0.0 ? std::sqrt(2.0 * p_.brake_accel_m_s2 * room) : 0.0) - p_.brake_accel_m_s2 * p_.brake_react_s;
+        double nearest = std::min(o.range_now_m, measured);
+        if (near_t_ >= 0.0 && t >= near_t_ && t - near_t_ <= 0.5) {
+            nearest = std::min(nearest, (near_north_ - now.north_m) * fn + (near_east_ - now.east_m) * fe);
+        }
+        const double room = nearest - p_.brake_floor_m;
+        const double cap = (room > 0.0 ? std::sqrt(2.0 * p_.brake_accel_m_s2 * room) : 0.0) - p_.brake_accel_m_s2 * p_.brake_react_s
+                         - (p_.brake_closing ? std::max(0.0, -o.target_along_m_s) : 0.0);
         v = std::min(v, cap);
+    }
+    if (p_.depart_hold_m_s > 0.0 && o.target_along_m_s >= p_.depart_hold_m_s && o.range_now_m >= p_.depart_hold_min_m) {
+        v = std::max(v, 0.0);
     }
     o.forward_m_s = std::clamp(v, -p_.max_backward_m_s, p_.max_forward_m_s);
     return o;

@@ -1,0 +1,7 @@
+set	start	end	seconds	status	logs
+gfn_cambrake_a	20:23:15	20:27:11	236	done	/home/user/node_logs/follow_mpfb_20261211_2023
+gps_cambrake_a	20:27:14	20:31:36	262	done	/home/user/node_logs/follow_mpfb_20261211_2027
+gfn_cambrake_b	20:31:41	20:34:11	150	done	/home/user/node_logs/follow_mpfb_20261211_2031
+gps_cambrake_b	20:34:16	20:38:35	259	done	/home/user/node_logs/follow_mpfb_20261211_2034
+gfn_cambrake_c	20:38:40	20:42:48	248	done	/home/user/node_logs/follow_mpfb_20261211_2038
+gps_cambrake_c	20:42:53	20:47:08	255	done	/home/user/node_logs/follow_mpfb_20261211_2042

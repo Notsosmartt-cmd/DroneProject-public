@@ -28,6 +28,7 @@ public:
     // squeeze: stretch the whole picture into the square without padding, as the AI Camera does with its whole sensor as
     // the inference window (imx500_roi = full); default false: letterbox as Ultralytics does. Config detector_resize.
     void set_squeeze(bool squeeze) { squeeze_ = squeeze; }
+    bool squeezed() const { return squeeze_; }
 
 private:
     std::unique_ptr<ncnn::Net> net_;
@@ -50,6 +51,7 @@ public:
     // the middle kept, which showed it only the middle third of a standing person (the node's cut until 2026-12-10;
     // kept for comparison: on the same Gazebo frames it turned 96% "can't tell" back views into 50% "not target").
     void set_centre_crop(bool on) { centre_crop_ = on; }
+    void set_size_for_tests(int size) { size_ = size; }   // crop_check: the input size without a model
     // The picture the classifier is given for a box (exposed for the unit tests): size x size, BGR.
     cv::Mat cut(const cv::Mat& bgr, const Box& b) const;
 

@@ -14,11 +14,11 @@ relationships:
   - target: "[[projects/drone/findings/finding-079-in-closed-loop-with-the-people]]"
     type: derived_from
 track: software
-blocked_by: "D1"
+blocked_by: ""
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T04:41:12Z
+updated: 2026-12-10T08:01:13Z
 summary: >-
   Viewpoints weighted toward the flown follow geometry (7-12 m, camera about 5 m up, the person walking away; finding 75 said 2-4 m, corrected by finding 79)
 provenance:
@@ -32,7 +32,7 @@ lifecycle_changed: 2026-12-10
 
 # C5: Camera places weighted toward the flown follow geometry
 
-**Status:** open (export ready; no generator reads it yet) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
+**Status:** open (in version 3.5, agreed 2026-12-10) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -49,6 +49,7 @@ export written and run (`tools/flown_viewpoints.py`, finding 79): on the 17 earl
 ## History
 
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: export ready; no generator reads it yet).
+- 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
 
 ## Links
 

@@ -1,0 +1,17 @@
+set fol_r25_gps3_one_a, 18:17:31-18:22:21 (290 s wall), done; logs /home/user/node_logs/follow_mpfb_20261210_1817
+
+== /home/user/node_logs/follow_mpfb_20261210_1817: 0 runs, 0 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+events: drop track lost 0, drop not target 0, lock 0, doubt 0, wrong stretches >1 s 0, crossings 0, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261210_1817
+run_20261210_181804  on target    0.5 s  wrong   0.0 s  unmatched   3.0 s  end: 
+    32.1 s lock 6
+    35.7 s drop 6 track lost
+
+follow at 2.5 m: in band = 1.8-3.2 m, never nearer than 1 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261210_181804.csv | never in Offboard
+passed 0 of 1
+
+wrote tools/audit/results/2026-12-10/chain_r022/fol_r25_gps3_one_a_flown.json

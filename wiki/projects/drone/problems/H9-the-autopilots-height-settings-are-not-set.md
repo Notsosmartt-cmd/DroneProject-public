@@ -45,6 +45,8 @@ A second hover log at 2 m: the height the autopilot reports stays within 0.3 m o
 
 - Split out of F4 when the work order was divided into software and hardware: F4 keeps the software part (height from the picture).
 
+- 2026-12-15: the flight logs now show what the barometer does at take-off ([[projects/drone/findings/finding-192-the-barometer-reads-1-to-3|finding 192]], [[projects/drone/findings/finding-191-measured-from-the-video-the-autopilot|finding 191]]). The two values can be tried in simulation first ([[projects/drone/problems/S27-the-simulated-barometer-has-none-of-the|S27]]); setting them on the Pixhawk stays the owner's step.
+
 ## Links
 
 - Index: [[projects/drone/problems/problems|all problems]] · [[projects/drone/plan/work-order-hardware|the hardware work order]]

@@ -1,0 +1,4 @@
+set	start	end	seconds	status	logs
+gt5_print_regain	04:23:54	04:36:54	780	done	/home/user/node_logs/phase6_grass_trees_20261211_0423
+gt5_regain	04:36:59	04:51:41	882	done	/home/user/node_logs/phase6_grass_trees_20261211_0436
+fol_r25_regain	04:51:49	05:01:41	592	done	/home/user/node_logs/follow_mpfb_20261211_0451

@@ -47,6 +47,7 @@ not yet
 ## History
 
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: waits on the camera).
+- 2026-12-12 11:40 ([[projects/drone/findings/finding-156-the-real-cameras-look-measured-and|finding 156]]): the real camera's noise is 0.6-2.2 levels, inside the renders' range, not above it.
 
 ## Links
 

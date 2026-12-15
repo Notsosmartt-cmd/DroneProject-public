@@ -9,16 +9,26 @@ double rad(double d) { return d * kPi / 180.0; }
 double deg(double r) { return r * 180.0 / kPi; }
 } // namespace
 
-double bearing_deg(double error_x, const CameraModel& cam)
+double tilt_forward(const CameraModel& cam, double v_px, double pitch_deg)
 {
-    const double half_w = cam.width / 2.0;
-    return deg(std::atan(error_x * half_w / cam.fx));
+    if (v_px < 0.0) {
+        return 1.0;
+    }
+    const double down = rad(-(cam.mount_pitch_deg + pitch_deg));   // the lens's tilt below the horizon
+    const double y = (v_px - cam.cy) / cam.fy;
+    return std::max(0.05, std::cos(down) - y * std::sin(down));
 }
 
-double turn_corrected_error_x(double error_x, double turned_deg, const CameraModel& cam)
+double bearing_deg(double error_x, const CameraModel& cam, double v_px, double pitch_deg)
 {
-    const double a = std::clamp(bearing_deg(error_x, cam) - turned_deg, -89.0, 89.0);
-    return std::tan(rad(a)) * cam.fx / (cam.width / 2.0);
+    const double half_w = cam.width / 2.0;
+    return deg(std::atan2(error_x * half_w / cam.fx, tilt_forward(cam, v_px, pitch_deg)));
+}
+
+double turn_corrected_error_x(double error_x, double turned_deg, const CameraModel& cam, double v_px, double pitch_deg)
+{
+    const double a = std::clamp(bearing_deg(error_x, cam, v_px, pitch_deg) - turned_deg, -89.0, 89.0);
+    return std::tan(rad(a)) * tilt_forward(cam, v_px, pitch_deg) * cam.fx / (cam.width / 2.0);
 }
 
 double ground_range_m(double feet_v_px, double cam_height_m, double pitch_deg, const CameraModel& cam,
@@ -126,10 +136,21 @@ RangeEstimate estimate_range(double x1, double y1, double x2, double y2, double 
                 r.range_m = head;
                 r.source = "head";
             }
-        } else if (!side_cut && p.person_width_m > 0.0) {
-            // No usable head row either (cut off, or the lens is about level with the head): the width still shows.
-            const double wide = width_range_m(x2 - x1, p.person_width_m, cam_height_m, pitch_deg, cam,
-                                              p.body_mid_frac * p.person_height_m);
+        }
+        // No usable head row either (cut off, or the lens is about level with the head): the width still shows. With
+        // cut_nearest the width is asked every time the feet are cut: the head's row over-read a near person by 0.8 m
+        // and the cut box's height by up to 2 m with the lens level (finding 143, problem F13). A box cut at the side
+        // too is narrower than the person, so it can only read long: still worth the nearer of.
+        const bool head_used = !head_cut && above_head >= p.head_above_min_m;
+        if ((p.cut_nearest || (!head_used && !side_cut)) && p.person_width_m > 0.0) {
+            double wide = width_range_m(x2 - x1, p.person_width_m, cam_height_m, pitch_deg, cam, p.body_mid_frac * p.person_height_m);
+            if (p.cut_nearest && p.cut_width_frac < 1.0 && wide > 0 && bottom > 0) {
+                // how high on the person the picture's bottom edge is, at that range
+                const double edge = cam_height_m * (1.0 - wide / bottom) / p.person_height_m;
+                const double hidden = std::clamp((edge - 0.2) / 0.25, 0.0, 1.0);
+                wide = width_range_m(x2 - x1, p.person_width_m * (1.0 - (1.0 - p.cut_width_frac) * hidden), cam_height_m, pitch_deg, cam,
+                                     p.body_mid_frac * p.person_height_m);
+            }
             if (wide > 0 && (r.range_m < 0 || wide < r.range_m)) {
                 r.range_m = wide;
                 r.source = "width";
@@ -153,5 +174,21 @@ RangeEstimate estimate_range(double x1, double y1, double x2, double y2, double 
         return r;
     }
     r.source = "none";
+    return r;
+}
+
+double CutRangeLimit::limit(double t, double range_m, bool feet_cut, double bearing_deg, double north_m, double east_m)
+{
+    if (!(range_m > 0.0)) {
+        return range_m;
+    }
+    double r = range_m;
+    if (feet_cut && rate_ > 0.0 && have_ && t >= t_ && t - t_ <= max_age_s_) {
+        r = std::min(r, std::hypot(north_ - north_m, east_ - east_m) + rate_ * (t - t_));
+    }
+    have_ = true;
+    t_ = t;
+    north_ = north_m + r * std::cos(rad(bearing_deg));
+    east_ = east_m + r * std::sin(rad(bearing_deg));
     return r;
 }

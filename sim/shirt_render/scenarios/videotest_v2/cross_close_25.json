@@ -1,0 +1,73 @@
+{
+ "name": "cross_close_25",
+ "version": "videotest_v2",
+ "scene": "summer_garden",
+ "fps": 15,
+ "seconds": 26,
+ "seed": 2204,
+ "weather": "clear",
+ "camera": {
+  "mode": "follow",
+  "distance_m": 2.5,
+  "height_m": 2.0,
+  "bearing_deg": 0,
+  "lag_s": 0.5,
+  "max_speed": 2.5,
+  "max_acc": 2.0,
+  "wobble_m": 0.05
+ },
+ "people": [
+  {
+   "id": "target",
+   "role": "target",
+   "body": "b03",
+   "start": [
+    0,
+    0
+   ],
+   "face": "away",
+   "plan": [
+    {
+     "stand": 2,
+     "face": "away"
+    },
+    {
+     "walk_to": [
+      0,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crosser",
+   "role": "blue_long_exact",
+   "body": "b06",
+   "start": [
+    -6,
+    4
+   ],
+   "face": 90,
+   "plan": [
+    {
+     "stand": 3,
+     "face": 90
+    },
+    {
+     "walk_to": [
+      6,
+      4
+     ]
+    },
+    {
+     "walk_to": [
+      8,
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "props": [],
+ "tests": "the same cloth without the print crosses between the drone and the target at close range"
+}

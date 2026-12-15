@@ -19,7 +19,7 @@ track: software
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T04:41:12Z
+updated: 2026-12-10T09:52:04Z
 summary: >-
   Far views in the follow: front views over 15 m called "not target"
 provenance:
@@ -50,6 +50,7 @@ not yet: fly the follow again with the profile camera (synced 2026-12-09) before
 ## History
 
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: waits on the synced runs).
+- 2026-12-10: the follow sets of R011 start near the person (under 6 m 98% of the time), so far fronts were not seen; far views remain the version 3.5 pilot's and the video test's to judge.
 
 ## Links
 

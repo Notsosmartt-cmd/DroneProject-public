@@ -46,10 +46,18 @@ A data version is a larger bundle of improvements, agreed by the owner before an
 
 The folder `v3.4_2026-12-09_level_head_back_rule` was started before this rule and is on hold: 179 pilot stills, nothing trained from it.
 
-**Version 3.5 is proposed, not agreed.** Its "Proposed improvements" table is in `sim/shirt_render/synthetic_data/v3.5_2026-12-09_near_follow_bundle/MANIFEST.md` (candidates C1, C2, C3, C5, C6, C10, C13 and C15; wiki page `wiki/projects/drone/plan/data-version-3-5.md`). Nothing is rendered and the pool is not registered; each step (smoke test, calibration batch, pilot) waits for the owner's yes on that table.
+**Version 3.5 was agreed by the owner on 2026-12-10, every row but row 6.** Its "Proposed improvements" table is in `sim/shirt_render/synthetic_data/v3.5_2026-12-09_near_follow_bundle/MANIFEST.md` (candidates C1, C2, C3, C5, C6, C10, C13 and C15; wiki page `wiki/projects/drone/plan/data-version-3-5.md`). Nothing is rendered and the pool is not registered; each step (smoke test, calibration batch, pilot) waits for the owner's yes on that table.
 
 ## Before a new version: write what it is expected to improve (the owner's rule, 2026-12-09)
 Before anything of a new version is rendered beyond its smoke test, its `MANIFEST.md` gets a section "Proposed improvements over version <previous>": one row per change with what it is expected to improve, the evidence behind that (a measured fault with its audit finding, a plan step, or "assumption"), and how it will be judged (which test, against which numbers of the previous version). It also lists every known problem the version does not address, each with where it will be fixed (the next version, a roadmap step, a change outside the data such as the model's input size) or what stands in the way; a known problem is never listed without one of the two. After the pilot or batch is scored, a "Result" column is filled in beside each row, so each version shows what was expected and what happened.
+
+## Camera distance against the follow (the owner's rule, 2026-12-10)
+Every data version keeps a range of camera distances, weighted toward the follow's own geometry (2.5 m behind at 2 m up:
+3.2 m from the camera), and reports how its stills sit against it. For each pilot, full and validation batch, run
+`python -I tools/audit/distance_report.py OUT.txt <pool>/<batch> --model <scoreboard name> <size>` and put the table in
+the version's `MANIFEST.md` results: the wearer's crops by distance from the camera beside the follow's time there, the
+camera heights, the wearer's back views by distance, and each model's answers by distance on the test split. The
+reasons and where it stands: wiki page `wiki/projects/drone/plan/data-camera-distance.md`.
 
 ## Render sizes (the standard, set by the owner 2026-12-09)
 Every render uses one of these sizes; nothing is rendered at an ad hoc size. Choose it with `sim/shirt_render/batch_sizes.py VERSION SIZE BATCH` (it prints, or with `--run` runs, the
@@ -74,3 +82,7 @@ Every render uses one of these sizes; nothing is rendered at an ad hoc size. Cho
   re-cut under a new label rule need the frames. Removing a frozen version's frames is the owner's decision.
 
 Render into a new batch folder (or a new version folder if the generator changed), register it, record the settings in `batch.json`, keep test-only scenes and held-out skies out of training splits, and train from a recipe. Render version 3 batches with `sim/shirt_render/render_queue.py` (several Blender processes at once, 15-20 stills each; each process keeps its own `meta_part_<start>.json` and rewrites the scene's `meta.json` as the union), not one long Blender process per scene: each still is mostly single-core work, and a long process grows in memory until Blender crashes. Never point a training run at a raw folder, never merge folders "for convenience", and never overwrite an existing batch.
+
+## Upright pictures, a turned detector (the owner's standard, 2026-12-12)
+
+The camera is mounted on its side. Render, store, label and train upright as always; never make a sideways pool or a sideways recipe for it. The finished detector is turned instead, as the last step before the camera (`tools/imx500/turn_model.py`; `wiki/projects/drone/plan/turned-detector.md`).

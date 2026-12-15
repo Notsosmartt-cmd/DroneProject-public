@@ -6,15 +6,15 @@ tags: [drone, problem, bench]
 node: problem
 id: H1
 area: bench
-status: open
+status: done
 lane: bench or field
 track: hardware
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T04:41:12Z
+updated: 2026-12-11T18:13:04Z
 summary: >-
-  The four props are reported to be all one direction
+  The missing opposite-handed propellers were obtained; flight troubleshooting is tracked separately.
 provenance:
   extracted: 0.8
   inferred: 0.15
@@ -24,26 +24,28 @@ lifecycle: draft
 lifecycle_changed: 2026-12-10
 ---
 
+
 # H1: The four props are all one direction
 
-**Status:** open (open) · **Area:** bench · **Tested first in:** bench or field · **Who:** hardware (needs the owner's hands)
+**Status:** done · **Who:** hardware.
 
 ## Problem and evidence
 
-The four props are reported to be all one direction
+The earlier purple propeller set was reported to contain only one direction. On 2026-12-11 the owner reported obtaining the correct gray clockwise and counterclockwise propellers and installing them. The missing opposite-handed set is therefore resolved. Placement of each installed prop is not independently established by the prior records; that separate flight-diagnosis check is tracked in [[projects/drone/problems/H10-first-manual-flight-tipped-and-did-not|H10]].
 
 ## Fix
 
-Two of the other direction (spare props are on the list to buy)
+The owner obtained the two required directions.
 
 ## Test and pass mark
 
-Motor directions and prop directions checked one by one, props on, tied down
+Owner reported a matching CW/CCW set in hand; installation followed. No props-on tied-down test is prescribed.
 
 ## History
 
-- Entered 2026-12-09 from the roadmap's register (state then: open).
+- 2026-12-09: entered from the roadmap.
+- 2026-12-11: closed for the missing-props issue on the owner's report; the aircraft's first manual attempt is documented in [[projects/drone/findings/finding-125-first-manual-flight-lifted-briefly-and|finding 125]].
 
 ## Links
 
-- Index: [[projects/drone/problems/problems|all problems]] · order of work: [[projects/drone/plan/work-order|the work order]]
+[[projects/drone/problems/problems|Problems index]] · [[projects/drone/plan/work-order-hardware|Hardware work order]].

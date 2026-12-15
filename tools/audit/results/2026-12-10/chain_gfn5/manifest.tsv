@@ -1,0 +1,7 @@
+set	start	end	seconds	status	logs
+gfn_check_half	13:37:11	13:41:28	257	done	/home/user/node_logs/follow_mpfb_20261211_1337
+gfn_pi_a	13:41:33	13:45:43	250	done	/home/user/node_logs/follow_mpfb_20261211_1341
+gfn_pi_b	13:45:48	13:48:15	147	done	/home/user/node_logs/follow_mpfb_20261211_1345
+gfn_pi_c	13:48:22	13:52:29	247	done	/home/user/node_logs/follow_mpfb_20261211_1348
+gfn_pi_d	13:52:34	13:55:05	151	done	/home/user/node_logs/follow_mpfb_20261211_1352
+gfn_pi_e	13:55:10	13:59:21	251	done	/home/user/node_logs/follow_mpfb_20261211_1355

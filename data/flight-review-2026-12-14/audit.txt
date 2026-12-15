@@ -1,0 +1,21 @@
+18 clip 0 - 4 [22.4 22.4] xy 0.0 shock 22 bat 11.03 bar 0.02 warn 0.0 mode [1.] fs 0.0
+19 clip 0 - 0 - xy 0.0 shock 68 bat 11.02 bar 0.03 warn 0.0 mode [1.] fs 0.0
+20 clip 0 - 0 - xy 0.0 shock 18 bat 11.06 bar 0.02 warn 0.0 mode [1.] fs 0.0
+21 clip 0 - 0 - xy 0.0 shock 13 bat 11.22 bar 0.0 warn 0.0 mode [1.] fs 0.0
+22 clip 0 - 0 - xy 0.0 shock 32 bat 11.14 bar 0.02 warn 0.0 mode [1.] fs 0.0
+23 clip 0 - 0 - xy 0.0 shock 69 bat 10.64 bar 0.05 warn 0.0 mode [1.] fs 0.0
+24 clip 0 - 0 - xy 0.0 shock 78 bat 11.61 bar 0.04 warn 0.0 mode [1.] fs 0.0
+25 clip 0 - 0 - xy 0.0 shock 34 bat 11.9 bar 0.01 warn 0.0 mode [1.] fs 0.0
+26 clip 1 [124. 124.] 7 [124. 124.] xy 0.0 shock 26 bat 11.76 bar 0.01 warn 0.0 mode [1.] fs 0.0
+27 clip 0 - 0 - xy 0.0 shock 77 bat 11.46 bar 0.01 warn 0.0 mode [1.] fs 0.0
+28 clip 0 - 0 - xy 0.0 shock 56 bat 11.47 bar 0.03 warn 0.0 mode [1.] fs 0.0
+29 clip 0 - 0 - xy 0.0 shock 78 bat 11.36 bar 0.02 warn 0.0 mode [1.] fs 0.0
+30 clip 0 - 0 - xy 0.0 shock 111 bat 11.15 bar 0.02 warn 0.0 mode [1.] fs 0.0
+31 clip 0 - 0 - xy 0.0 shock 107 bat 10.3 bar 0.02 warn 3.0 mode [1.] fs 0.0
+32 clip 0 - 0 - xy 0.0 shock 46 bat 10.22 bar 0.02 warn 0.0 mode [1.] fs 0.0
+33 clip 0 - 0 - xy 0.0 shock 59 bat 10.12 bar 0.03 warn 0.0 mode [1.] fs 0.0
+34 clip 2 [130.1 130.1] 62 [130.1 130.1] xy 0.0 shock 113 bat 10.02 bar 0.02 warn 1.0 mode [1.] fs 0.0
+[('cs_gnss_vel', array([0.])), ('cs_baro_fault', array([0.])), ('cs_baro_hgt', array([1.]))]
+['input_rc']
+100 0.86 -0.04 / 104 3.14 -0.02 / 108 2.97 0.09 / 112 3.07 0.15 / 116 3.08 0.12 / 120 3.17 0.17 / 124 3.02 0.11 / 128 3.08 0.13 / 132 6.79 0.58 / 
+100 1.22 -0.06 / 104 3.62 0.01 / 108 3.17 0.27 / 112 3.31 0.39 / 116 3.27 0.36 / 120 3.37 0.4 / 124 3.34 0.31 / 128 3.18 0.21 / 132 6.44 1.93 / 

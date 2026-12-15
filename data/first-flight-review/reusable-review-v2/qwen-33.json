@@ -1,0 +1,50 @@
+{
+  "video": "G:\\DroneProject\\FirstManualFlight.MOV",
+  "requested_times": [
+    33.2,
+    33.5,
+    33.7,
+    33.9,
+    34.1
+  ],
+  "crop": [
+    60,
+    1350,
+    450,
+    450
+  ],
+  "image_size": 480,
+  "reasoning_effort": "none",
+  "model": "qwen/qwen4-35b-a3b",
+  "prompt": "These are consecutive video frames at the labeled times of the same small quadcopter. Describe only visible changes in its body pose and visible contact with the ground. State which exact parts cannot be reliably resolved. Do not assume any part touches or a propeller stopped. Describe image-left/image-right, not aircraft-relative motor numbers.",
+  "response": {
+    "id": "chatcmpl-hke74yfr34iwv5czxuewm",
+    "object": "chat.completion",
+    "created": 1797045649,
+    "model": "qwen/qwen4-35b-a3b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Based on the provided frames, here is a description of the visible changes in the quadcopter's pose and ground contact, along with the limitations of the visual data:\n\n**Body Pose Changes**\n*   **33.20s:** The quadcopter sits relatively level on the ground, oriented with its front facing slightly toward the bottom-left of the frame.\n*   **33.50s:** The aircraft tips significantly to its left (image-left), causing a noticeable roll. The left-side landing gear lifts off the ground while the right-side gear remains planted.\n*   **33.70s:** The aircraft maintains a tilted pose, leaning heavily on its left side. The left-side motors and arms are elevated higher off the ground than in the previous frame.\n*   **33.90s:** The quadcopter remains in a similar tilted state, resting on its left side with the left-side landing gear elevated.\n*   **34.10s:** The aircraft returns to a level, upright pose, with all four landing gear legs resting flat against the ground.\n\n**Visible Contact with the Ground**\n*   **33.20s:** All four landing gear legs appear to be in contact with the ground.\n*   **33.50s \u2013 33.90s:** The quadcopter is visibly tilted. Only the right-side landing gear legs (image-right) appear to maintain contact with the ground, while the left-side legs are elevated in the air.\n*   **34.10s:** The aircraft is level again, and all four landing gear legs appear to be in contact with the ground.\n\n**Parts That Cannot Be Reliably Resolved**\n*   **Propellers:** Due to motion blur in all frames, the individual propeller blades cannot be resolved to determine if they are spinning, stopped, or their exact speed.\n*   **Landing Gear Contact Points:** The exact tips of the landing gear legs are obscured by shadows and the textured ground, making it impossible to confirm if they are firmly planted or slightly hovering.\n*   **Motors:** The motors are partially obscured by the propeller blur and the aircraft's frame, making it difficult to resolve their exact shape or any vibration artifacts.",
+          "reasoning_content": "",
+          "tool_calls": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1277,
+      "completion_tokens": 480,
+      "total_tokens": 1757,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "stats": {},
+    "system_fingerprint": "qwen/qwen4-35b-a3b"
+  },
+  "limits": "Requested frame timestamps are approximate; outputs are model hypotheses, not contact or RPM measurements."
+}

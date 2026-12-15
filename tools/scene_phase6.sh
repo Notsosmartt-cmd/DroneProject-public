@@ -21,7 +21,7 @@ shift; shift 2>/dev/null; shift 2>/dev/null
 WORLD=scene_${SCENE}_figures${LOOK:+_$LOOK}   # LOOK=light: the copy with brighter trunks and crowns (make_world.py --look light)
 # PEOPLE=mpfb | mpfb_lookalike | mpfb_blue: MPFB people instead of the stock figures (make_world.py --people; SIM_SETUP.md,
 # "Phase 10 step 7"); the world name gets _$PEOPLE
-WORLD=$WORLD${PEOPLE:+_$PEOPLE}
+WORLD=$WORLD${PEOPLE:+_$PEOPLE}${TURN:+_turn$TURN}   # TURN=90: figures turn on the spot at most 90 deg/s (S4)
 BUILD=${BUILD:-$HOME/build/shirt_node_routes}
 BIN=${PX4_DIR:-$HOME/PX4-Autopilot}/build/px4_sitl_default/bin
 OUT=$HOME/node_logs/phase6_${SCENE}${DRONE:+_$DRONE}_$(date +%Y%m%d_%H%M)
@@ -39,7 +39,7 @@ if pgrep -x px4 > /dev/null || gz topic -l 2>/dev/null | grep -q "^/world/.*/clo
   echo "a simulation is already running on partition $GZ_PARTITION; not starting another" >&2
   exit 1
 fi
-[ -f "$REPO/sim/gazebo/worlds/$WORLD.sdf" ] || python3 -I "$REPO/sim/gazebo/make_world.py" --layout "$SCENE" --figure-paths standable ${LOOK:+--look $LOOK} ${PEOPLE:+--people $PEOPLE}
+[ -f "$REPO/sim/gazebo/worlds/$WORLD.sdf" ] || python3 -I "$REPO/sim/gazebo/make_world.py" --layout "$SCENE" --figure-paths standable ${LOOK:+--look $LOOK} ${PEOPLE:+--people $PEOPLE} ${TURN:+--turn-rate $TURN}
 HEADING=$(python3 -I -c "import json,sys; print(json.load(open(sys.argv[1]))['figure_paths']['drone_start_heading_deg_px4'])" \
   "$REPO/sim/gazebo/worlds/$WORLD.json")
 
@@ -57,7 +57,7 @@ BRIDGE=$!
 if [ -n "${FLIGHT_LOG:-}" ]; then
   # FLIGHT_LOG=path.json: log the flight frame by frame (drone pose, figure positions) for playback in Blender
   # (tools/flight_log.py; sim/shirt_render/env_video.py --flight), from take-off until the runs end
-  python3 -I "$REPO/tools/flight_log.py" "$WORLD" "$FLIGHT_LOG" --fps 15 --drone "$DRONE_NAME" > "$OUT/flight_log.txt" 2>&1 &
+  python3 -I "$REPO/tools/flight_log.py" "$WORLD" "$FLIGHT_LOG" --fps "${FLIGHT_FPS:-15}" --drone "$DRONE_NAME" > "$OUT/flight_log.txt" 2>&1 &
   FLOG=$!
 fi
 sleep 2
@@ -65,7 +65,9 @@ python3 -I "$REPO/tools/gz_rate.py" "$WORLD" 10 "$DRONE_NAME" | tee "$OUT/summar
 # the shared flight profile (sim/flight_profile.json): its camera and hover height; with MPFB people, the figure's height
 # shellcheck disable=SC2207
 PROFILE_ARGS=($(python3 -I "$REPO/tools/flight_profile.py" --node-args track ${PEOPLE:+--figure mpfb}))
-COMMON=(identity=colour world="$WORLD" start_at_home=true start_yaw_deg="$HEADING" "${PROFILE_ARGS[@]}" "${NODE_CAM[@]}")
+# no identity here: the node's config file holds the adopted stack (problem P6, 2026-12-11); a set that wants the colour
+# check passes identity=colour
+COMMON=(world="$WORLD" start_at_home=true start_yaw_deg="$HEADING" "${PROFILE_ARGS[@]}" "${NODE_CAM[@]}")
 if [ "${VIDEO_RUN1:-0}" = 1 ]; then
   # VIDEO_RUN1=1: run 1 records the frames the detector gets (record_video, for tools/overlay_run.py); then the rest,
   # and one score table over all of them

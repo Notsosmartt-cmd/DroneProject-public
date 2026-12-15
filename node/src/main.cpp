@@ -18,6 +18,7 @@
 #include <deque>
 #include <algorithm>
 #include <atomic>
+#include <fstream>
 #include <chrono>
 #include <cmath>
 #include <csignal>
@@ -29,8 +30,11 @@
 #include "config.hpp"
 #include "control/altitude_hold.hpp"
 #include "control/controller.hpp"
+#include "control/escape_climb.hpp"
 #include "control/follow.hpp"
+#include "control/lost_turn.hpp"
 #include "control/pose_history.hpp"
+#include "control/ground_flow_geom.hpp"
 #include "control/route.hpp"
 #include "control/target_geometry.hpp"
 #include "link/px4_link.hpp"
@@ -91,6 +95,8 @@ int main(int argc, char** argv)
     cp.filter_tau_s = cfg.num("filter_tau_s", cp.filter_tau_s);
     cp.forward_enabled = cfg.flag("forward_enabled", cp.forward_enabled);
     cp.max_forward_accel_m_s2 = cfg.num("max_forward_accel_m_s2", cp.max_forward_accel_m_s2);
+    cp.brake_filter_tau_s = cfg.num("brake_filter_tau_s", cp.brake_filter_tau_s);
+    cp.max_brake_accel_m_s2 = cfg.num("max_brake_accel_m_s2", cp.max_brake_accel_m_s2);
     SafetyParams sp;
     sp.lost_coast_s = cfg.num("lost_coast_s", sp.lost_coast_s);
     sp.lost_stop_s = cfg.num("lost_stop_s", sp.lost_stop_s);
@@ -108,8 +114,18 @@ int main(int argc, char** argv)
     cam.cy = cfg.num("camera_cy", cam.height / 2.0);
     cam.mount_pitch_deg = cfg.num("camera_pitch_deg", cam.mount_pitch_deg);
     cam.above_body_m = cfg.num("camera_above_body_m", cam.above_body_m);
+    cam.ahead_of_body_m = cfg.num("camera_ahead_of_body_m", cam.ahead_of_body_m);
     const double camera_delay_s = cfg.num("camera_delay_s", 0.0);
     const bool turn_correction = cfg.flag("turn_correction", true);
+    // L8 (2026-12-10): the lens's tilt in the turn correction and the follow's bearing (false: the level-lens form)
+    const bool yaw_tilt = cfg.flag("yaw_tilt", false);
+    // F3 (2026-12-10): the target's own turn rate fed forward into the yaw rate: yaw_ff_gain x the rate of the
+    // target's bearing in the world (the drone's yaw at the frame + the bearing in the picture), fitted over
+    // yaw_ff_window_s; 0 turns it off
+    const double yaw_ff_gain = cfg.num("yaw_ff_gain", 0.0);
+    const double yaw_ff_window_s = cfg.num("yaw_ff_window_s", 0.5);
+    std::deque<std::pair<double, double>> world_bearings;
+    double yaw_ff = 0.0;
     const std::string forward_mode = cfg.str("forward_mode", "range");  // range | box
     if (forward_mode != "range" && forward_mode != "box") {
         std::cerr << "unknown forward_mode " << forward_mode << " (range | box)\n";
@@ -120,6 +136,14 @@ int main(int argc, char** argv)
     rp.max_disagree = cfg.num("range_max_disagree", rp.max_disagree);
     rp.feet_offset_m = cfg.num("range_feet_offset_m", rp.feet_offset_m);
     rp.head_above_min_m = cfg.num("range_head_above_min_m", rp.head_above_min_m);
+    rp.cut_nearest = cfg.flag("range_cut_nearest", rp.cut_nearest);
+    rp.cut_width_frac = cfg.num("range_cut_width_frac", rp.cut_width_frac);
+    CutRangeLimit cut_limit(cfg.num("range_cut_rate_m_s", 0.0));  // 0 = off
+    // The cut-off-feet rules only brake: the follow keeps the plain reading, and when the corrected one is this much nearer
+    // the forward speed is kept to what stops short of that (0 = the rules' distance is the follow's own, as in round grid2)
+    const double cut_brake_gap = cfg.num("range_cut_brake_gap_m", 0.0);
+    RangeParams rp_plain = rp;
+    rp_plain.cut_nearest = false;
     const bool learn_width = cfg.flag("range_learn_width", true);
     FollowParams fp;
     fp.standoff_m = cfg.num("follow_standoff_m", fp.standoff_m);
@@ -127,11 +151,24 @@ int main(int argc, char** argv)
     fp.deadband_m = cfg.num("follow_deadband_m", fp.deadband_m);
     fp.feedforward = cfg.num("follow_feedforward", fp.feedforward);
     fp.window_s = cfg.num("follow_window_s", fp.window_s);
+    LostTurnParams ltp;
+    ltp.rate_deg_s = cfg.num("lost_turn_deg_s", ltp.rate_deg_s);
+    ltp.max_turn_deg = cfg.num("lost_turn_max_deg", ltp.max_turn_deg);
+    ltp.min_error = cfg.num("lost_turn_min_error", ltp.min_error);
+    LostTurn lost_turn(ltp);
+    fp.max_age_s = cfg.num("follow_max_age_s", fp.max_age_s);      // must be longer than a picture's delay plus its period
+    fp.gate_reset_s = cfg.num("follow_gate_reset_s", fp.gate_reset_s);
     fp.ff_fade_m = cfg.num("follow_ff_fade_m", fp.ff_fade_m);
     fp.ff_fade_start_m = cfg.num("follow_ff_fade_start_m", fp.ff_fade_start_m);
     fp.brake_floor_m = cfg.num("follow_brake_floor_m", fp.brake_floor_m);
     fp.brake_accel_m_s2 = cfg.num("follow_brake_accel_m_s2", fp.brake_accel_m_s2);
     fp.brake_react_s = cfg.num("follow_brake_react_s", fp.brake_react_s);
+    fp.brake_closing = cfg.flag("follow_brake_closing", fp.brake_closing);
+    fp.closing_to_m_s = cfg.num("follow_closing_to_m_s", fp.closing_to_m_s);
+    fp.depart_hold_m_s = cfg.num("follow_depart_hold_m_s", fp.depart_hold_m_s);
+    fp.depart_hold_min_m = cfg.num("follow_depart_hold_min_m", fp.depart_hold_min_m);
+    fp.ff_rise_m_s = cfg.num("follow_ff_rise_m_s", fp.ff_rise_m_s);
+    fp.ff_rise_window_s = cfg.num("follow_ff_rise_window_s", fp.ff_rise_window_s);
     fp.integral_gain = cfg.num("follow_integral_gain", fp.integral_gain);
     fp.integral_max_m_s = cfg.num("follow_integral_max_m_s", fp.integral_max_m_s);
     fp.fast_window_s = cfg.num("follow_fast_window_s", fp.fast_window_s);
@@ -140,6 +177,14 @@ int main(int argc, char** argv)
     fp.max_backward_m_s = cp.max_backward_m_s;
     Follow follow(fp);
     PoseHistory poses;
+    std::atomic<double> gf_alt{-1.0};   // the node's corrected height, for ground-flow velocity (problem F9)
+    std::atomic<double> gf_alt_tracking{-1.0}, gf_alt_tracking_t{-1.0};   // set by the follow loop while it runs
+    std::atomic<bool> gf_stop{false};
+    double gf_sent_t = -1.0;
+    const bool gf_send = cfg.flag("gf_send_odometry", false);   // ODOMETRY to PX4 (fused with EKF2_EV_CTRL bit 2)
+    const double gf_var = std::pow(cfg.num("gf_velocity_sd", 0.05), 2);
+    std::ofstream gf_log;
+    std::thread gf_thread;
     StateMachine safety(sp);
     SweepSource sweep(cfg.num("sweep_period_s", 12.0), cfg.num("sweep_amplitude", 0.4), cfg.str("dropouts", ""));
     const std::string source_kind = cfg.str("source", "sweep");
@@ -189,6 +234,13 @@ int main(int argc, char** argv)
     // drone is on the ground. Off by default, so the node never offers Offboard on the ground in flight setups.
     const bool bench_allow_ground = cfg.flag("bench_allow_ground", false);
     AltitudeParams ap;
+    EscapeClimbParams ep;   // up, when the wearer comes at the drone (0 = off)
+    ep.near_m = cfg.num("escape_near_m", ep.near_m);
+    ep.lead_s = cfg.num("escape_lead_s", ep.lead_s);
+    ep.climb_m = cfg.num("escape_climb_m", ep.climb_m);
+    ep.speed_m_s = cfg.num("escape_speed_m_s", ep.speed_m_s);
+    ep.clear_m = cfg.num("escape_clear_m", ep.clear_m);
+    EscapeClimb escape(ep);
     ap.target_m = cfg.num("hold_alt_m", cfg.num("takeoff_alt_m", ap.target_m));
     ap.gain = cfg.num("alt_gain", ap.gain);
     ap.max_speed = cfg.num("max_vertical_m_s", ap.max_speed);
@@ -205,6 +257,7 @@ int main(int argc, char** argv)
     const double sim_alt_drift_m_s = cfg.num("sim_alt_drift_m_s", 0.0);
     const double sim_alt_err_max_m = cfg.num("sim_alt_err_max_m", 1.0);
     double alt_err = 0.0;            // what the node's height reads over PX4's
+    std::atomic<double> alt_err_shared{0.0};   // alt_err for the ground-flow thread
     double cam_height_pic = -1.0;    // the camera's height over the feet from the last whole box
     std::deque<double> widths;       // the person's width from frames with a good feet-row range
     if (route_mode) {
@@ -237,6 +290,23 @@ int main(int argc, char** argv)
             pitch = p.pitch_deg;
             return true;
         });
+        if (vision.ground_flow_enabled()) {
+            // Ground-flow velocity (problem F9): the attitude at the frame's time and the camera's height above the
+            // ground, the node's corrected height (alt_used) plus the camera's mounting height (finding 123)
+            const double mount = cfg.num("gf_height_offset_m", 0.24);
+            gf_log.open(log.path().substr(0, log.path().size() - 4) + "_gf.csv");
+            gf_log << "t_s,vn,ve,vd,span_s,points,rms_px,sent,height_m,px4_rel_alt_m\n";
+            vision.set_ground_flow_source([&poses, &gf_alt, mount](double t, GfAttitude& att, double& h) {
+                Pose p;
+                const double alt = gf_alt.load();
+                if (!poses.at(t, p) || !std::isfinite(alt) || alt <= 0.0) {  // NaN until PX4 has a home position
+                    return false;
+                }
+                att = GfAttitude{p.yaw_deg, p.pitch_deg, p.roll_deg};
+                h = alt + mount;
+                return true;
+            });
+        }
         vision.start();
         say(seconds_since(t0), "vision: " + vision.describe());
     }
@@ -251,11 +321,62 @@ int main(int argc, char** argv)
     auto sample_pose = [&](double t) {
         Pose p;
         p.t = t;
-        if (px4.pose(p.north_m, p.east_m, p.down_m, p.yaw_deg, p.pitch_deg)) {
+        if (px4.pose(p.north_m, p.east_m, p.down_m, p.yaw_deg, p.pitch_deg, &p.roll_deg)) {
             p.down_m -= alt_err;  // a simulated height error reaches everything that uses the pose's height
             poses.add(p);
         }
     };
+#ifdef HAVE_VISION
+    struct GfJoin {
+        std::atomic<bool>& stop;
+        std::thread& th;
+        ~GfJoin()
+        {
+            stop = true;
+            if (th.joinable()) {
+                th.join();
+            }
+        }
+    } gf_join{gf_stop, gf_thread};
+    if (source_kind == "vision") {
+        if (vision.ground_flow_enabled()) {
+            // Ground-flow velocity from take-off on, whatever the node's state (problem F9: with GPS fusion off PX4 needs it
+            // before the follow starts): the height is the follow loop's corrected one while it runs, else PX4's
+            // relative altitude; each new estimate goes to PX4 and to <run>_gf.csv.
+            gf_thread = std::thread([&] {
+                while (!gf_stop) {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+                    const double now = seconds_since(t0);
+                    {   // keep the pose history filled during take-off and the blocking moves too, with the same simulated
+                        // height error as sample_pose (a history mixing two heights broke the picture-height correction:
+                        // finding 131's high height came from this, 2026-12-11)
+                        Pose p;
+                        p.t = now;
+                        if (px4.pose(p.north_m, p.east_m, p.down_m, p.yaw_deg, p.pitch_deg, &p.roll_deg)) {
+                            p.down_m -= alt_err_shared.load();
+                            poses.add(p);
+                        }
+                    }
+                    gf_alt = (gf_alt_tracking_t >= 0.0 && now - gf_alt_tracking_t < 0.5) ? gf_alt_tracking.load()
+                                                                                        : px4.relative_alt_m() + alt_err_shared.load();
+                    const GroundFlowOut g = vision.ground_flow_latest();
+                    if (!g.ok || g.t <= gf_sent_t) {
+                        continue;
+                    }
+                    gf_sent_t = g.t;
+                    Pose pg;
+                    if (!poses.at(g.t, pg)) {
+                        continue;
+                    }
+                    const Vec3 vb = gf_ned_to_body(Vec3{g.vn, g.ve, g.vd}, GfAttitude{pg.yaw_deg, pg.pitch_deg, pg.roll_deg});
+                    const bool sent = gf_send && px4.send_vision_velocity(vb[0], vb[1], vb[2], gf_var);
+                    gf_log << g.t << ',' << g.vn << ',' << g.ve << ',' << g.vd << ',' << g.span_s << ',' << g.points << ','
+                           << g.rms_px << ',' << (sent ? 1 : 0) << ',' << g.height_m << ',' << px4.relative_alt_m() << '\n';
+                }
+            });
+        }
+    }
+#endif
 
     // PX4's state arrives a moment after the connection; until then in_air() reads false. Without this wait the
     // simulation node sent arm and take-off to a drone already hovering from the last run (found 2026-12-08: 7 of
@@ -311,9 +432,24 @@ int main(int argc, char** argv)
             // Nor with the person cut off by the top or bottom of the picture (found 2026-12-08 in the follow world:
             // a run began as the target walked past 6 m below the hovering drone, and it left the view in 1 s).
             const double img_h = cfg.num("image_height", 960.0);
+            // F8 (2026-12-10): with forward motion on, engage only with the person inside follow_engage_max_m (0: any
+            // distance). A person 35 m off gives a range that jumps from frame to frame and the lock is doubted away.
+            const double engage_max = cfg.num("follow_engage_max_m", 0.0);
+            auto near_enough = [&](const VisionOut& v) {
+                if (engage_max <= 0.0 || !cp.forward_enabled) {
+                    return true;
+                }
+                Pose p;
+                if (!poses.latest(p)) {
+                    return false;
+                }
+                const RangeEstimate r = estimate_range(v.box.x1, v.box.y1, v.box.x2, v.box.y2, -p.down_m + cam.above_body_m,
+                                                       p.pitch_deg, cam, rp);
+                return r.range_m > 0.0 && r.range_m <= engage_max;
+            };
             auto engage_ok = [&](const VisionOut& v) {
                 return v.locked && v.s.seen && std::fabs(v.s.error_x) <= band && v.box.y1 > 3.0 &&
-                       v.box.y2 < img_h - 3.0;
+                       v.box.y2 < img_h - 3.0 && near_enough(v);
             };
             say(seconds_since(t0), "waiting for the vision lock before requesting Offboard");
             const double w0 = seconds_since(t0);
@@ -434,6 +570,7 @@ int main(int argc, char** argv)
         prev = st;
         if (track_t0 >= 0.0 && (sim_alt_bias_m != 0.0 || sim_alt_drift_m_s != 0.0)) {
             alt_err = std::clamp(sim_alt_bias_m + sim_alt_drift_m_s * (t - track_t0), -sim_alt_err_max_m, sim_alt_err_max_m);
+            alt_err_shared = alt_err;
         }
 
         // Turn correction and slow follow. Vision only: its frames carry their arrival time on the node's clock.
@@ -442,16 +579,18 @@ int main(int argc, char** argv)
         Pose pnow;
         const bool have_now = poses.latest(pnow);
 #ifdef HAVE_VISION
-        if (source_kind == "vision" && vo.s.seen) {
+        if (source_kind == "vision" && vo.s.seen && !vo.held) {
             Pose pcap;
             const double tc = vo.capture_s - camera_delay_s;
             const bool have_cap = have_now && poses.at(tc, pcap);
             if (turn_correction && have_cap) {
                 // Where the target is now in the picture, after the turn the drone made since the frame was taken.
-                ex = turn_corrected_error_x(s.error_x, pnow.yaw_deg - pcap.yaw_deg, cam);
+                ex = yaw_tilt ? turn_corrected_error_x(s.error_x, pnow.yaw_deg - pcap.yaw_deg, cam, vo.box.cy(), pcap.pitch_deg)
+                              : turn_corrected_error_x(s.error_x, pnow.yaw_deg - pcap.yaw_deg, cam);
             }
             if (vo.track_id != last_track) {
                 follow.reset();  // a different track: its positions are not the old one's
+                cut_limit.reset();
                 last_track = vo.track_id;
             }
             if (vo.seq != last_frame && have_cap) {
@@ -487,7 +626,46 @@ int main(int argc, char** argv)
                 }
                 // A position no walking person could reach from the last ones: the track has probably slid onto
                 // someone else. Left out of the follow, and the lock is told to doubt the track.
-                if (!follow.measure(tc, last_range.range_m, bearing_deg(s.error_x, cam), pcap) &&
+                const double brg = yaw_tilt ? bearing_deg(s.error_x, cam, vo.box.cy(), pcap.pitch_deg) : bearing_deg(s.error_x, cam);
+                if (yaw_ff_gain > 0.0) {
+                    world_bearings.emplace_back(tc, pcap.yaw_deg + brg);
+                    while (!world_bearings.empty() && tc - world_bearings.front().first > yaw_ff_window_s) {
+                        world_bearings.pop_front();
+                    }
+                    yaw_ff = 0.0;
+                    if (world_bearings.size() >= 3 && world_bearings.back().first - world_bearings.front().first > 0.6 * yaw_ff_window_s) {
+                        double st = 0, sb = 0, stt = 0, stb = 0;
+                        const double t0w = world_bearings.front().first, b0w = world_bearings.front().second;
+                        for (const auto& [tt, bb] : world_bearings) {
+                            double db = bb - b0w;
+                            while (db > 180.0) db -= 360.0;
+                            while (db < -180.0) db += 360.0;
+                            st += tt - t0w; sb += db; stt += (tt - t0w) * (tt - t0w); stb += (tt - t0w) * db;
+                        }
+                        const double n = static_cast<double>(world_bearings.size());
+                        const double den = n * stt - st * st;
+                        if (den > 1e-9) {
+                            yaw_ff = yaw_ff_gain * (n * stb - st * sb) / den;
+                        }
+                    }
+                }
+                if (last_range.range_m > 0.0) {
+                    const bool feet_cut = vo.box.y2 >= cam.height - rp.edge_px;
+                    const double careful = cut_limit.limit(tc, last_range.range_m, feet_cut, pcap.yaw_deg + brg, pcap.north_m, pcap.east_m);
+                    if (cut_brake_gap <= 0.0) {
+                        last_range.range_m = careful;
+                    } else if (feet_cut) {
+                        rp_plain.person_width_m = rp.person_width_m;
+                        last_range = estimate_range(vo.box.x1, vo.box.y1, vo.box.x2, vo.box.y2, cam_h, pcap.pitch_deg, cam, rp_plain);
+                        if (last_range.range_m - careful > cut_brake_gap) {
+                            follow.maybe_nearer(tc, careful + cam.ahead_of_body_m, brg, pcap);
+                        }
+                    }
+                }
+                // The follow works from PX4's position; the range was measured from the lens, ahead of it.
+                const double range_body = last_range.range_m > 0.0 ? last_range.range_m + cam.ahead_of_body_m : last_range.range_m;
+                escape.measure(tc, range_body);
+                if (!follow.measure(tc, range_body, brg, pcap) &&
                     last_range.source == "ground") {
                     vision.doubt_lock(vo.track_id);
                     last_range.source = "jump";
@@ -495,20 +673,52 @@ int main(int argc, char** argv)
             }
         }
 #endif
-        if (cp.forward_enabled && forward_mode == "range" && have_now) {
-            fo = follow.command(t, pnow, ex);  // no recent range: 0
+        if (cp.forward_enabled && forward_mode == "range" && have_now && !vo.held) {
+            fo = follow.command(t, pnow, ex, escape.closing());  // no recent range: 0; held (L3): turn only
         }
 
+        auto search_turn = [&]() {
+#ifdef HAVE_VISION
+            if (source_kind == "vision" && vo.maybe) {
+                return lost_turn.towards(vo.maybe_x);
+            }
+#endif
+            return lost_turn.rate(dt, escape.active());
+        };
         Command cmd;
         if (st == State::Tracking) {
             const double fwd = fo.forward_m_s;
             cmd = controller.update(ex, s.error_h, dt, forward_mode == "range" ? &fwd : nullptr);
+            lost_turn.seen(ex);
+            if (yaw_ff_gain > 0.0) {
+                cmd.yaw_rate_deg_s = std::clamp(cmd.yaw_rate_deg_s + yaw_ff, -cp.max_yaw_rate_deg_s, cp.max_yaw_rate_deg_s);
+            }
         } else if (st == State::Lost) {
+#ifdef HAVE_VISION
+            // The lock was given up (the person turned out not to be the wearer): the side they were on is the wrong side to
+            // turn to. Once this turned the drone away from the wearer, round cutreg, 2026-12-12.
+            if (source_kind == "vision" && !vo.locked) {
+                lost_turn.reset();
+            }
+#endif
             const double k = safety.coast_scale(t);
             cmd.yaw_rate_deg_s = controller.last().yaw_rate_deg_s * k;
             cmd.forward_m_s = controller.last().forward_m_s * k;
+            if (const double turn = search_turn(); turn != 0.0) {
+                cmd.yaw_rate_deg_s = std::clamp(turn, -cp.max_yaw_rate_deg_s, cp.max_yaw_rate_deg_s);
+            }
         } else {
             controller.reset();
+#ifdef HAVE_VISION
+            if (source_kind == "vision" && !vo.locked) {
+                lost_turn.reset();
+            }
+#endif
+            if (st == State::Holding) {
+                cmd.yaw_rate_deg_s = std::clamp(search_turn(), -cp.max_yaw_rate_deg_s, cp.max_yaw_rate_deg_s);
+            } else {
+                lost_turn.reset();
+            }
         }
 
         LogRow row;
@@ -544,9 +754,22 @@ int main(int argc, char** argv)
             }
         }
         const double alt_used = px4.relative_alt_m() + alt_err - (visual_height ? seen_height.bias_m() : 0.0);
-        const double down = hold_alt ? altitude.down_speed(alt_used) : 0.0;
+        double down = hold_alt ? altitude.down_speed(alt_used) : 0.0;
+        if (ep.near_m > 0.0) {
+            const bool was = escape.active();
+            if (st != State::Tracking && st != State::Lost && st != State::Holding) {
+                escape.reset();
+            } else if (escape.update(t, st == State::Tracking)) {
+                down = escape.down_speed(alt_used, altitude.target());
+            }
+            if (escape.active() != was) {
+                say(t, was ? "the wearer is clear: back down" : "the wearer is coming at the drone: up");
+            }
+        }
         row.alt_m = px4.relative_alt_m();
         row.alt_seen_m = alt_used;
+        gf_alt_tracking = alt_used;
+        gf_alt_tracking_t = seconds_since(t0);
         row.alt_bias_est_m = seen_height.bias_m();
         row.cam_height_pic_m = cam_height_pic;
         row.person_width_m = rp.person_width_m > 0.0 ? rp.person_width_m : -1.0;

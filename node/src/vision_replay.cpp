@@ -37,7 +37,9 @@ int main(int argc, char** argv)
         std::cerr << e.what() << "\n";
         return 2;
     }
-    const bool camera = cfg.str("frame_source", "") == "camera";
+    // live_gazebo=true: the running simulator's camera instead of a clip (the config file's own frame_source is not enough:
+    // the clips are replayed with sim.conf, which names the simulator)
+    const bool camera = cfg.str("frame_source", "") == "camera" || cfg.flag("live_gazebo", false);
     if (!camera) {
         cfg.set("frame_source", "video");
     }
@@ -61,12 +63,28 @@ int main(int argc, char** argv)
     }
     std::printf("vision: %s\n", vision.describe().c_str());
     vision.set_track_start(0.0);
+    if (vision.ground_flow_enabled()) {
+        // Ground-flow on a recording (problem F9, test 7: its cost on the Pi): no autopilot here, so a level camera at a
+        // fixed height (gf_replay_height_m) stands in for the attitude and height; the velocities are not meaningful.
+        const double h = cfg.num("gf_replay_height_m", 2.3);
+        vision.set_ground_flow_source([h](double, GfAttitude& att, double& height) {
+            att = GfAttitude{};
+            height = h;
+            return true;
+        });
+    }
     vision.start();
     const double duration = cfg.num("duration_s", 30.0);
     while (camera ? now() < duration : !vision.finished()) {
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
     }
+    const double ran = now();
     vision.stop();
+    if (vision.ground_flow_enabled()) {
+        const auto c = vision.ground_flow_cost();
+        std::printf("ground-flow: %ld frames in %.1f s (%.1f a second), %ld estimates, %.1f ms a frame, longest %.1f ms\n", c.frames, ran,
+                    c.frames / std::max(0.1, ran), c.ok, c.ms / std::max(1L, c.frames), c.ms_max);
+    }
     std::printf("done in %.1f s\n", now());
     return 0;
 }

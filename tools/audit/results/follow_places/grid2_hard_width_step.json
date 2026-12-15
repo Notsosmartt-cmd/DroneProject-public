@@ -1,0 +1,15 @@
+[
+ {
+  "name": "grid2",
+  "started": "2026-12-11 23:20",
+  "places": "180x300,180x350,160x300,200x350,160x250,200x300,180x275,160x350,200x400,140x250,220x350,220x400,200x250",
+  "modes": "gps,nogps",
+  "reps": 2,
+  "node_args": "range_cut_nearest=true range_cut_width_frac=0.9 range_cut_rate_m_s=1.0 tracker_first_miss_gate_h=0.4",
+  "build": "/home/user/build/shirt_node_places2",
+  "node_md5": "24a6825a5f1e",
+  "leg_sha1": "7c17345f7292",
+  "sim_conf_sha1": "eb44e9960658",
+  "commit": "15647ac with uncommitted changes"
+ }
+]

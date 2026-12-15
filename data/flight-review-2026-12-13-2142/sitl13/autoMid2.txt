@@ -1,0 +1,37 @@
+0 STATUSTEXT {severity : 2, text : Manual speed has been constrained by max speed	, id : 0, chunk_seq : 0}
+0 STATUSTEXT {severity : 6, text : [logger] ./log/2026-12-14/03_27_25.ulg	, id : 1, chunk_seq : 0}
+11.276 COMMAND_ACK {command : 211, result : 0, progress : 0, result_param2 : 0, target_system : 0, target_component : 0}
+11.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 0, mavlink_version : 3}
+12.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 0, mavlink_version : 3}
+13.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 3, mavlink_version : 3}
+14.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 3, mavlink_version : 3}
+15.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 3, mavlink_version : 3}
+16.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 3, mavlink_version : 3}
+17.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 3, mavlink_version : 3}
+18.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 3, mavlink_version : 3}
+START 18.696
+18.696 COMMAND_ACK {command : 176, result : 0, progress : 0, result_param2 : 0, target_system : 255, target_component : 190}
+18.696 STATUSTEXT {severity : 6, text : Armed by external command	, id : 2, chunk_seq : 0}
+18.696 COMMAND_ACK {command : 400, result : 0, progress : 0, result_param2 : 0, target_system : 255, target_component : 190}
+19.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 458752, system_status : 4, mavlink_version : 3}
+19.916 COMMAND_ACK {command : 22, result : 0, progress : 0, result_param2 : 0, target_system : 255, target_component : 190}
+19.916 STATUSTEXT {severity : 6, text : Takeoff detected	, id : 3, chunk_seq : 0}
+19.976 STATUSTEXT {severity : 6, text : Using default takeoff altitude: 2.5 m	, id : 4, chunk_seq : 0}
+20.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 33816576, system_status : 4, mavlink_version : 3}
+21.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 33816576, system_status : 4, mavlink_version : 3}
+22.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 33816576, system_status : 4, mavlink_version : 3}
+23.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+24.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+25.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+26.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+27.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+28.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+29.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+30.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+31.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+32.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+33.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+34.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+35.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+36.316 HEARTBEAT {type : 2, autopilot : 12, base_mode : 157, custom_mode : 50593792, system_status : 4, mavlink_version : 3}
+END 18.02

@@ -1,0 +1,51 @@
+{
+ "float": {
+  "found_01": 99.7,
+  "found_025": 99.5,
+  "found_05": 98.7,
+  "false_per_100": 0.5,
+  "frames": 624
+ },
+ "8 bit": {
+  "found_01": 99.7,
+  "found_025": 99.5,
+  "found_05": 98.9,
+  "false_per_100": 0.6,
+  "frames": 624
+ },
+ "6 bit": {
+  "found_01": 99.7,
+  "found_025": 99.2,
+  "found_05": 97.3,
+  "false_per_100": 0.5,
+  "frames": 624
+ },
+ "4 bit, first and last layers 8": {
+  "found_01": 77.1,
+  "found_025": 37.2,
+  "found_05": 3.0,
+  "false_per_100": 0.0,
+  "frames": 624
+ },
+ "4 bit": {
+  "found_01": 45.8,
+  "found_025": 11.9,
+  "found_05": 0.0,
+  "false_per_100": 1.9,
+  "frames": 624
+ },
+ "3 bit, first and last layers 8": {
+  "found_01": 0.0,
+  "found_025": 0.0,
+  "found_05": 0.0,
+  "false_per_100": 0.0,
+  "frames": 624
+ },
+ "2 bit, first and last layers 8": {
+  "found_01": 0.0,
+  "found_025": 0.0,
+  "found_05": 0.0,
+  "false_per_100": 0.0,
+  "frames": 624
+ }
+}

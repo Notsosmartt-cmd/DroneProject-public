@@ -1,0 +1,33 @@
+{
+ "clip": "walk_away_9",
+ "scene": "desert_highway",
+ "weather": "clear",
+ "frames_scored": 195,
+ "has_target": true,
+ "wrong_lock_events": 0,
+ "wrong_lock_s": 0.0,
+ "unmatched_target_box_s": 0.0,
+ "any_lock": true,
+ "target_visible_s": 26.0,
+ "locked_on_target_share": 0.995,
+ "first_clear_view_s": 0.0,
+ "first_lock_on_target_s": 0.133,
+ "time_to_lock_s": 0.13,
+ "locked_share_after_first_lock": 1.0,
+ "back_view_s": 8.93,
+ "locked_share_back_view": 1.0,
+ "detector_recall_target": 0.969,
+ "target_track_switches": 4,
+ "after_hidden": [],
+ "classifier_vs_truth": {
+  "target": {
+   "target": 108,
+   "cant_tell": 19
+  },
+  "cant_tell": {
+   "cant_tell": 60,
+   "not_target": 1,
+   "target": 1
+  }
+ }
+}

@@ -1,0 +1,3 @@
+gt5_torso_ps_cd (267 s, done):  129 | 100% | 88% | 0.0% | 12% 
+gt5_look_torso_ps_cd (306 s, done):  131 | 100% | 89% | 0.0% | 11% 
+fol_r25_torso_ps_cd (272 s, done):  42 | 96% | 82% | 0.0% | 18% 

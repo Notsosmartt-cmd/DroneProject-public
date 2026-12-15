@@ -1,0 +1,18 @@
+pass marks {'no lock in no_target': 'no lock at all in no_target', 'wrong-lock events over the set': 'at most 1', 'lock within 3 s of the first clear front view': 'every clip with a target', 'lock kept through back views': 'at least 90% of back-view frames, per clip', 're-lock after a hidden stretch': 'within 2 s'}
+oracle verdicts {'no lock in no_target': None, 'wrong-lock events over the set': True, 'lock within 3 s of the first clear front view': True, 'lock kept through back views': True, 're-lock after a hidden stretch': True}
+v32a verdicts {'no lock in no_target': None, 'wrong-lock events over the set': True, 'lock within 3 s of the first clear front view': False, 'lock kept through back views': True, 're-lock after a hidden stretch': True}
+v35 verdicts {'no lock in no_target': None, 'wrong-lock events over the set': True, 'lock within 3 s of the first clear front view': False, 'lock kept through back views': True, 're-lock after a hidden stretch': True}
+v33 verdicts {'no lock in no_target': None, 'wrong-lock events over the set': True, 'lock within 3 s of the first clear front view': False, 'lock kept through back views': False, 're-lock after a hidden stretch': True}
+clip | oracle lock/wrong/back | v32a lock/wrong/back | v35 lock/wrong/back | v33 lock/wrong/back
+back_hold_25 | 98/0.0/100 | 0/0.0/- | 0/0.0/- | 1/0.0/100
+cross_close_25 | 100/0.0/100 | 0/0.0/- | 0/0.0/- | 78/0.0/100
+cross_print_25 | 100/0.0/100 | 0/0.0/- | 0/0.0/- | 80/0.0/100
+group_25 | 98/0.0/100 | 0/0.0/- | 0/0.0/- | 57/0.0/17
+stop_go_25 | 100/0.0/100 | 76/0.0/100 | 0/0.0/- | 58/0.0/100
+trees_snow_25 | 98/0.0/100 | 18/0.0/100 | 0/0.0/- | 9/0.0/15
+turn_back_25 | 98/0.0/100 | 95/0.0/100 | 58/0.0/- | 94/0.0/100
+walk_away_9 | 100/0.0/100 | 100/0.0/100 | 100/0.0/100 | 100/0.0/100
+oracle {'target': {'target': 100, 'not_target': 0, 'cant_tell': 0, 'n': 1139}, 'not_target': {'target': 0, 'not_target': 100, 'cant_tell': 0, 'n': 405}, 'cant_tell': {'target': 0, 'not_target': 0, 'cant_tell': 100, 'n': 423}}
+v32a {'target': {'target': 24, 'not_target': 3, 'cant_tell': 73, 'n': 1139}, 'not_target': {'target': 2, 'not_target': 35, 'cant_tell': 62, 'n': 405}, 'cant_tell': {'target': 2, 'not_target': 1, 'cant_tell': 98, 'n': 423}}
+v35 {'target': {'target': 19, 'not_target': 0, 'cant_tell': 81, 'n': 1139}, 'not_target': {'target': 1, 'not_target': 23, 'cant_tell': 76, 'n': 405}, 'cant_tell': {'target': 0, 'not_target': 0, 'cant_tell': 100, 'n': 423}}
+v33 {'target': {'target': 37, 'not_target': 6, 'cant_tell': 57, 'n': 1139}, 'not_target': {'target': 2, 'not_target': 27, 'cant_tell': 71, 'n': 405}, 'cant_tell': {'target': 4, 'not_target': 12, 'cant_tell': 84, 'n': 423}}

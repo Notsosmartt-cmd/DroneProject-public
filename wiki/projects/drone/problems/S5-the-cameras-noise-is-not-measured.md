@@ -6,14 +6,14 @@ tags: [drone, problem, simulator]
 node: problem
 id: S5
 area: simulator
-status: waiting
+status: in-progress
 lane: bench or field, then Gazebo
 track: software
 blocked_by: "H5"
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T04:41:12Z
+updated: 2026-12-12T16:38:19Z
 summary: >-
   Camera noise: Gazebo's own did not take; the node adds an estimated amount (sim_noise_sd)
 provenance:
@@ -44,6 +44,7 @@ The node's noise at mid-grey within 20% of the measured figure
 ## History
 
 - Entered 2026-12-09 from the roadmap's register (state then: waits on the camera (candidate 12)).
+- 2026-12-12 11:40 ([[projects/drone/findings/finding-156-the-real-cameras-look-measured-and|finding 156]]): measured: 0.6 to 2.2 levels of 255 at mid-grey, gain 1 to 16. Left: use it in the simulator (`sim_noise_sd`, about 1 by day, 2 in dim light).
 
 ## Links
 

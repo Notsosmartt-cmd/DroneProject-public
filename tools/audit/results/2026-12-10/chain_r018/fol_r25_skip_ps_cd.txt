@@ -1,0 +1,75 @@
+set fol_r25_skip_ps_cd, 04:56:02-05:04:01 (479 s wall), done; logs /home/user/node_logs/follow_mpfb_20261210_0456
+
+== /home/user/node_logs/follow_mpfb_20261210_0456: 3 runs, 208 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 203 | 97% | 96% | 0.1% | 4% | 7 / 2 / 92%
+0-6 m | 194 | 98% | 98% | 0.0% | 2% | 5 / 0 / 95%
+6-8 m | 2 | 100% | 100% | 0.0% | 0% | 49 / 0 / 51%
+8-10 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+10-12 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+>15 m | 6 | 77% | 21% | 1.9% | 77% | 23 / 77 / 0%
+front | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+side | 11 | 73% | 46% | 0.9% | 53% | 40 / 48 / 12%
+back | 190 | 99% | 99% | 0.0% | 1% | 5 / 0 / 95%
+events: drop track lost 0, drop not target 1, lock 1, doubt 4, wrong stretches >1 s 0, crossings 4, crossings with no lock at the start 0, crossings with a not-target drop 1, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261210_0456
+run_20261210_045637  on target  120.3 s  wrong   0.0 s  unmatched   6.5 s  end: tracking
+    31.7 s lock 1
+    51.1 s drop 1 track lost
+    67.9 s lock 4
+    96.5 s doubt 4 crossing
+run_20261210_045950  on target    2.3 s  wrong   0.1 s  unmatched   3.5 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 55.4-55.5 s on crosser_green
+    49.6 s lock 2
+    50.8 s doubt 2 range jump
+    54.8 s lock 3 (replaces empty 2)
+    55.4 s doubt 3 range jump
+    55.5 s lift 1 crossing
+    55.6 s drop 3 not target
+run_20261210_050100  on target  112.1 s  wrong   0.0 s  unmatched  10.0 s  end: tracking
+    0.5 s lock 2
+    2.1 s lock 3 (replaces empty 2)
+    2.2 s lock 2 (replaces empty 3)
+    2.2 s lock 3 (replaces empty 2)
+    2.3 s lock 2 (replaces empty 3)
+    2.3 s lock 3 (replaces empty 2)
+    2.3 s lock 2 (replaces empty 3)
+    2.4 s lock 3 (replaces empty 2)
+    2.4 s lock 2 (replaces empty 3)
+    2.4 s lock 3 (replaces empty 2)
+    2.5 s lock 2 (replaces empty 3)
+    2.5 s lock 3 (replaces empty 2)
+    2.5 s lock 2 (replaces empty 3)
+    2.6 s lock 3 (replaces empty 2)
+    2.6 s lock 2 (replaces empty 3)
+    2.6 s lock 3 (replaces empty 2)
+    2.7 s lock 2 (replaces empty 3)
+    2.7 s lock 3 (replaces empty 2)
+    2.7 s lock 2 (replaces empty 3)
+    2.8 s lock 3 (replaces empty 2)
+    2.8 s lock 2 (replaces empty 3)
+    2.8 s lock 3 (replaces empty 2)
+    2.9 s lock 2 (replaces empty 3)
+    2.9 s lock 3 (replaces empty 2)
+    2.9 s lock 2 (replaces empty 3)
+    3.0 s lock 3 (replaces empty 2)
+    3.0 s lock 2 (replaces empty 3)
+    3.0 s lock 3 (replaces empty 2)
+    3.1 s lock 2 (replaces empty 3)
+    3.1 s lock 3 (replaces empty 2)
+    4.8 s lock 6 (replaces empty 3)
+    15.7 s drop 6 track lost
+    38.0 s lock 7
+    66.3 s doubt 7 crossing
+
+follow at 2.5 m: in band = 1.8-3.2 m, never nearer than 1 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261210_045637.csv | worst 0.77, in band 74% | 100 | 99 | 10 | 2.8/1.1/4.6 | 74% | 0.21 | 100% | 0.77 | 0 | 10/10
+run_20261210_045950.csv | only 8 s, stopped, flew 1 m, in band 0% | 8 | 1 | nan | nan/nan/nan | 0% | nan | 0% | 0.23 | 0 | 3/3
+run_20261210_050100.csv | worst 0.78, in band 78% | 100 | 103 | 11 | 2.8/1.1/4.6 | 78% | 0.22 | 100% | 0.78 | 0 | 7/7
+passed 0 of 3
+
+follow: 2 runs, 197 s with the target in view; distance p5/p50/p95 1.62/2.77/4.06 m; camera height p5/p50/p95 1.72/2.25/2.41 m; views {'back': 0.9643, 'front': 0.0058, 'side': 0.0299}; motion {'across': 0.2001, 'away': 0.7946, 'toward': 0.0053}
+hover: 1 runs, 2 s with the target in view; distance p5/p50/p95 39.74/39.87/40.1 m; camera height p5/p50/p95 0.61/2.18/2.19 m; views {'side': 1.0}; motion {'across': 0.8, 'away': 0.2}
+wrote tools/audit/results/2026-12-10/chain_r018/fol_r25_skip_ps_cd_flown.json

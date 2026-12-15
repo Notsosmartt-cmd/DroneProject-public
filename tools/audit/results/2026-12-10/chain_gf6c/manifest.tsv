@@ -1,0 +1,3 @@
+set	start	end	seconds	status	logs
+ev_follow	11:02:12	11:08:20	368	done	/home/user/node_logs/follow_mpfb_20261211_1102
+ev_follow_bad	11:08:25	11:14:37	372	done	/home/user/node_logs/follow_mpfb_20261211_1108

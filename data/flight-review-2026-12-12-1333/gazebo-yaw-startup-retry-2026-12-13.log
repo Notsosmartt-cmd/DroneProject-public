@@ -1,0 +1,2 @@
+Drone camera: PX4's own mono_cam (99.7 degrees, level); set DRONE_CAM=stock for the truth tools and camera_fx=539.94 camera_pitch_deg=0 for the node
+mkdir: cannot create directory ‘/tmp/px4-yaw-audit-20261213-0’: File exists

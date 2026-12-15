@@ -1,0 +1,77 @@
+{
+  "text": " Yeah, there's no lead. There's no lead.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.9400000000000004,
+      "end": 3.28,
+      "text": " Yeah, there's no lead. There's no lead.",
+      "tokens": [
+        50364,
+        865,
+        11,
+        456,
+        311,
+        572,
+        1477,
+        13,
+        821,
+        311,
+        572,
+        1477,
+        13,
+        50564
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.5895233154296875,
+      "compression_ratio": 1.1470588235294117,
+      "no_speech_prob": 0.2197016030550003,
+      "words": [
+        {
+          "word": " Yeah,",
+          "start": 0.9400000000000004,
+          "end": 1.46,
+          "probability": 0.1542145311832428
+        },
+        {
+          "word": " there's",
+          "start": 1.46,
+          "end": 1.7,
+          "probability": 0.9712848961353302
+        },
+        {
+          "word": " no",
+          "start": 1.7,
+          "end": 1.88,
+          "probability": 0.9862089157104492
+        },
+        {
+          "word": " lead.",
+          "start": 1.88,
+          "end": 2.14,
+          "probability": 0.29428625106811523
+        },
+        {
+          "word": " There's",
+          "start": 2.74,
+          "end": 3.0,
+          "probability": 0.9726231098175049
+        },
+        {
+          "word": " no",
+          "start": 3.0,
+          "end": 3.14,
+          "probability": 0.9975621700286865
+        },
+        {
+          "word": " lead.",
+          "start": 3.14,
+          "end": 3.28,
+          "probability": 0.9787702560424805
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

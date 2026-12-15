@@ -41,7 +41,10 @@ SIZES = {
 # 32 runs on the afternoon of 2026-12-09 with Cycles' persistent data on (same images without it; the flight-playback
 # renders crashed the same way until it was turned off)
 GEN = {"v3.2": "--v32 --weather mix --no-target 0.25", "v3.3": "--v33 --weather mix --no-target 0.25 --no-persistent",
-       "v3.4": "--v34 --weather mix --no-target 0.25 --no-persistent"}
+       "v3.4": "--v34 --weather mix --no-target 0.25 --no-persistent",
+       "v3.5": "--v35 --weather mix --no-target 0.25 --no-persistent"}
+# version 3.5 (row 10, C17): the woodland, where the later checkpoints fly, gets a double share as well
+HEAVY_BY_VERSION = {"v3.5": {"woodland": 2.0}}
 
 
 def plan(version, size, batch, seed, hip=0):
@@ -51,7 +54,7 @@ def plan(version, size, batch, seed, hip=0):
     per_train, per_test, chunk, extra = SIZES[size]
     jobs, k = [], 0
     for name in scenes["train_and_val"]:
-        n = int(round(per_train * TRAIN_HEAVY.get(name, 1.0)))
+        n = int(round(per_train * {**TRAIN_HEAVY, **HEAVY_BY_VERSION.get(version, {})}.get(name, 1.0)))
         jobs.append(f"{name}:{n}:{seed + k}")
         k += 1
     for name in scenes["test_only"] if per_test else []:

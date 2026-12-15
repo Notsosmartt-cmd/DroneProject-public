@@ -28,7 +28,7 @@ lifecycle_changed: 2026-12-10
 
 # LingBot-Map v2 and the MI300X speed-up, compared with phone scanning apps
 
-> Researched 2026-12-09 and 2026-12-10 after the owner shared a LinkedIn post and a GitHub pull request. The PR text, file list, the repository README, the PR's reproduction and validation notes and two source files were read in full through the GitHub API. **Polycam was checked only through two search summaries**, not by reading its pages, and its internals are not public. Nothing was run here. Related: [[references/drone-gps-free-sensing-explained]] (sensors and GPS-free methods), [[references/drone-vision-tracking-landscape]].
+> Researched 2026-12-09 and 2026-12-10 after the owner shared a LinkedIn post and a GitHub pull request. The PR text, file list, the repository README, the PR's reproduction and validation notes and two source files were read in full through the GitHub API. **Polycam was checked only through two search summaries**, not by reading its pages, and its internals are not public. Nothing was run here. Related: [[references/drone-gps-free-sensing-explained]] (sensors and GPS-free methods), [[references/drone-vision-tracking-landscape]]; requirements, memory and Pi fit: [[references/drone-lingbot-map-requirements-memory-and-pi-fit]]; how it is trained: [[concepts/drone-3d-reconstruction-model-training-explained]].
 
 ## What He Y.'s work is
 

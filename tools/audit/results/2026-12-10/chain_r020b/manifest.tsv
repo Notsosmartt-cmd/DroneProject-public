@@ -1,0 +1,3 @@
+set	start	end	seconds	status	logs
+fol_r25_pi_adopt	11:03:43	11:13:51	608	done	/home/user/node_logs/follow_mpfb_20261210_1103
+fol_r25_tilt_ff	11:13:56	11:24:04	608	done	/home/user/node_logs/follow_mpfb_20261210_1113

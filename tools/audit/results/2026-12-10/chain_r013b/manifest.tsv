@@ -1,0 +1,7 @@
+set	start	end	seconds	status	logs
+gt5_floor_ps_cd	08:25:52	08:25:52	0	skipped: PX4 already running	-
+gt5_hold2_ps_cd	08:25:52	08:25:52	0	skipped: PX4 already running	-
+fol_r25_hold2_ps_cd	08:25:52	08:25:52	0	skipped: PX4 already running	-
+gt5_floor_ps_cd	08:24:59	08:39:58	899	done	/home/user/node_logs/phase6_grass_trees_20261210_0824
+gt5_hold2_ps_cd	08:40:07	08:55:05	898	done	/home/user/node_logs/phase6_grass_trees_20261210_0840
+fol_r25_hold2_ps_cd	08:55:10	09:03:33	503	done	/home/user/node_logs/follow_mpfb_20261210_0855

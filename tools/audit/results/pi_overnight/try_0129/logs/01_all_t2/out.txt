@@ -1,0 +1,3 @@
+vision: video /home/drone/bench/night_load.avi; detector yolo /home/drone/bench/models/yolo11n_320_ncnn_model at 320 letterbox; identity classifier; log try/logs/01_all_t2/run_20261212_013249_vision.csv
+ground-flow: 810 frames in 52.2 s (15.5 a second), 804 estimates, 64.1 ms a frame, longest 181.4 ms
+done in 52.3 s

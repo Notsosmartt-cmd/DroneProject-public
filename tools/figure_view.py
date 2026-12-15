@@ -21,6 +21,7 @@ import subprocess
 import threading
 import sys
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -36,7 +37,11 @@ ap.add_argument("--start", type=float, default=0.0)
 ap.add_argument("--seconds", type=float, default=20.0)
 ap.add_argument("--fps", type=float, default=5.0)
 ap.add_argument("--out", default=None)
+ap.add_argument("--segmentation", action="store_true", help="save synchronized Gazebo semantic label frames")
+ap.add_argument("--label", action="append", default=[], metavar="ENTITY", help="label this actor or model")
 args = ap.parse_args()
+if args.label and not args.segmentation:
+    ap.error("--label requires --segmentation")
 src = Path(args.world).resolve()
 name = src.stem
 record = src.with_suffix(".json")
@@ -46,24 +51,39 @@ if args.pose is None and record.exists():
     yaw = math.radians(90 - fp.get("drone_start_heading_deg_px4", 90))       # PX4 heading (from north) to Gazebo yaw
 pose = args.pose or f"0 0 {TRACK_H + 0.242:.3f} 0 {math.radians(CAMERA['tilt_down_deg']):.4f} {yaw:.4f}"
 out = Path(args.out) if args.out else REPO / "sim" / "environments" / "figure_view" / name
-out.mkdir(parents=True, exist_ok=True)
-for old in out.glob("*.ppm"):
-    old.unlink()
 
 view_name = f"{name}_view"
 text = src.read_text(encoding="utf-8")
+if args.label:
+    tree = ET.fromstring(text)
+    entities = {node.get("name"): node for node in tree.find("world") if node.tag in ("actor", "model")}
+    if len(args.label) != len(set(args.label)) or set(args.label).difference(entities):
+        ap.error("labels must name distinct actors or models in this world")
+    for label, entity in enumerate(args.label, start=1):
+        plugin = ET.SubElement(entities[entity], "plugin", filename="gz-sim-label-system",
+                               name="gz::sim::systems::Label")
+        ET.SubElement(plugin, "label").text = str(label)
+    text = ET.tostring(tree, encoding="unicode")
 text = re.sub(r'<world name="[^"]+">', f'<world name="{view_name}">', text, count=1)
+camera = (f"<horizontal_fov>{CAMERA['hfov_rad']:.4f}</horizontal_fov>"
+          f"<image><width>{CAMERA['width']}</width><height>{CAMERA['height']}</height></image>"
+          "<clip><near>0.1</near><far>300</far></clip>")
+timing = f"<always_on>1</always_on><update_rate>{max(args.fps, 1.0):.1f}</update_rate>"
+segmentation = (f'<sensor name="labels" type="segmentation"><topic>figure_view/labels</topic>'
+                f'<camera><segmentation_type>semantic</segmentation_type>{camera}</camera>{timing}</sensor>'
+                if args.segmentation else "")
 cam = f"""    <model name="figure_view_cam"><static>true</static><pose>{pose}</pose><link name="link">
       <sensor name="camera" type="camera"><topic>figure_view/camera</topic>
-        <camera><horizontal_fov>{CAMERA['hfov_rad']:.4f}</horizontal_fov><image><width>{CAMERA['width']}</width><height>{CAMERA['height']}</height></image>
-          <clip><near>0.1</near><far>300</far></clip></camera>
-        <always_on>1</always_on><update_rate>{max(args.fps, 1.0):.1f}</update_rate></sensor></link></model>
+        <camera>{camera}</camera>{timing}</sensor>{segmentation}</link></model>
 """
 if "gz-sim-sensors-system" not in text:
     cam = ('    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>\n'
            + cam)
 text = text.replace("</world>", cam + "  </world>", 1)
 world = src.parent / f"{view_name}.sdf"
+out.mkdir(parents=True, exist_ok=True)
+for old in out.glob("*.ppm"):
+    old.unlink()
 world.write_text(text, encoding="utf-8", newline="\n")
 
 env = dict(os.environ, GZ_PARTITION="figureview",
@@ -77,18 +97,24 @@ from gz.msgs10.world_stats_pb2 import WorldStatistics  # noqa: E402
 from gz.transport13 import Node  # noqa: E402
 
 lock = threading.Lock()
-state = {"last_saved": -1e9, "saved": 0, "frames": 0, "rtf": [], "sim": 0.0}
+state = {"last_saved": {"f": -1e9, "label": -1e9}, "saved": {"f": 0, "label": 0},
+         "frames": 0, "rtf": [], "sim": 0.0}
 
 
-def on_image(msg):
+def save_image(msg, prefix):
     t = msg.header.stamp.sec + msg.header.stamp.nsec * 1e-9
     with lock:
-        state["frames"] += 1
-        if t < args.start or t > args.start + args.seconds or t - state["last_saved"] < 1.0 / args.fps - 1e-3:
+        if prefix == "f":
+            state["frames"] += 1
+        if t < args.start or t > args.start + args.seconds:
             return
-        state["last_saved"] = t
-        state["saved"] += 1
-    with open(out / f"f{int(round(t * 1000)):07d}.ppm", "wb") as f:
+        # Gazebo already throttles the camera to the requested rate above 1 Hz.
+        # Quantized physics timestamps can alternate around the nominal interval.
+        if args.fps < 1 and t - state["last_saved"][prefix] < 1.0 / args.fps - 1e-3:
+            return
+        state["last_saved"][prefix] = t
+        state["saved"][prefix] += 1
+    with open(out / f"{prefix}{int(round(t * 1000)):07d}.ppm", "wb") as f:
         f.write(b"P6\n%d %d\n255\n" % (msg.width, msg.height))
         f.write(msg.data)
 
@@ -104,13 +130,18 @@ def on_stats(msg):
 server = subprocess.Popen(["gz", "sim", "-s", "-r", str(world)], env=env, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, text=True)
 node = Node()
-node.subscribe(Image, "/figure_view/camera", on_image)
+node.subscribe(Image, "/figure_view/camera", lambda msg: save_image(msg, "f"))
+if args.segmentation:
+    node.subscribe(Image, "/figure_view/labels/labels_map", lambda msg: save_image(msg, "label"))
 node.subscribe(WorldStatistics, f"/world/{view_name}/stats", on_stats)
 try:
     t0 = time.monotonic()
     while time.monotonic() - t0 < 240:
         with lock:
-            if state["sim"] > args.start + args.seconds + 0.5 or (state["frames"] and state["last_saved"] > args.start + args.seconds - 1.0 / args.fps):
+            last_saved = state["last_saved"]["f"]
+            if args.segmentation:
+                last_saved = min(last_saved, state["last_saved"]["label"])
+            if state["sim"] > args.start + args.seconds + 0.5 or last_saved > args.start + args.seconds - 1.0 / args.fps:
                 break
         time.sleep(0.5)
     try:                                               # what the server was really started with (ps shows no environment)
@@ -129,7 +160,9 @@ finally:
 (out / "server.log").write_text(log)
 rtfs = [r for t, r in state["rtf"] if t > 3]
 notes = [line for line in log.splitlines() if re.search(r"rror|arn", line)][:15]
-print(f"{name}: camera at {pose}; {state['frames']} frames, saved {state['saved']} to {out}; real-time factor after 3 s "
+print(f"{name}: camera at {pose}; {state['frames']} frames, saved {state['saved']['f']} to {out}; real-time factor after 3 s "
       f"mean {sum(rtfs) / max(1, len(rtfs)):.3f}, lowest {min(rtfs) if rtfs else float('nan'):.3f}; server GALLIUM_DRIVER={drawn_with}")
+if args.segmentation:
+    print(f"Segmentation saved {state['saved']['label']} frames; classes: {args.label}")
 for line in notes:
     print("  server: " + line)

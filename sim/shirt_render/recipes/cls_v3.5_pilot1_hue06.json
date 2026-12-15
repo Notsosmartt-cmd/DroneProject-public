@@ -1,0 +1,36 @@
+{
+ "name": "cls_v3.5_pilot1_hue06",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Version 3.5's pilot (agreed 2026-12-10): training stills of pilot1, validation from the val1 batch of its own (row 5, C3), test split of pilot1. Hue jitter 0.06 (finding 95).",
+ "train": [
+  {
+   "pool": "v3.5",
+   "split": "train",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.5",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.5",
+   "split": "test",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "train_overrides": {
+  "hsv_h": 0.06
+ }
+}

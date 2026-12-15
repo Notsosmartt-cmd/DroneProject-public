@@ -1,0 +1,42 @@
+set fol_r25_yaw120, 06:37:08-06:45:35 (507 s wall), done; logs /home/user/node_logs/follow_mpfb_20261210_0637
+
+== /home/user/node_logs/follow_mpfb_20261210_0637: 3 runs, 300 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 292 | 98% | 98% | 0.0% | 2% | 49 / 0 / 50%
+0-6 m | 281 | 98% | 98% | 0.0% | 2% | 50 / 0 / 49%
+6-8 m | 3 | 100% | 100% | 0.0% | 0% | 31 / 0 / 69%
+8-10 m | 4 | 100% | 100% | 0.0% | 0% | 26 / 0 / 74%
+10-12 m | 1 | 100% | 100% | 0.0% | 0% | 0 / 0 / 100%
+12-15 m | 1 | 100% | 100% | 0.0% | 0% | 0 / 8 / 92%
+>15 m | 3 | 100% | 100% | 0.0% | 0% | 0 / 0 / 100%
+front | 3 | 72% | 72% | 0.0% | 28% | 94 / 6 / 0%
+side | 14 | 78% | 78% | 0.0% | 22% | 91 / 6 / 2%
+back | 276 | 99% | 99% | 0.0% | 1% | 47 / 0 / 53%
+events: drop track lost 0, drop not target 0, lock 0, doubt 4, wrong stretches >1 s 0, crossings 4, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261210_0637
+run_20261210_063743  on target  120.9 s  wrong   0.0 s  unmatched   7.4 s  end: tracking
+    31.5 s lock 1
+    51.1 s drop 1 track lost
+    66.6 s lock 3
+    96.0 s doubt 3 crossing
+run_20261210_064102  on target  101.2 s  wrong   0.1 s  unmatched   4.7 s  end: tracking
+    wrong follow: 21.9-22.0 s on crosser_green
+    5.0 s lock 1
+    10.6 s doubt 1 and lift 2 crossing
+    22.4 s doubt 1 and lift 3 crossing
+run_20261210_064305  on target  103.9 s  wrong   0.0 s  unmatched   5.7 s  end: tracking
+    wrong follow: 15.1-15.1 s on crosser_green
+    0.6 s lock 1
+    11.5 s doubt 1 range jump
+    15.4 s lift 3 crossing
+
+follow at 2.5 m: in band = 1.8-3.2 m, never nearer than 1 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261210_063743.csv | worst 0.77, in band 74% | 100 | 101 | 10 | 2.8/1.1/4.7 | 74% | 0.24 | 100% | 0.77 | 0 | 5/5
+run_20261210_064102.csv | worst 0.79, in band 75% | 100 | 106 | 10 | 2.8/1.1/4.6 | 75% | 0.25 | 100% | 0.79 | 0 | 7/7
+run_20261210_064305.csv | worst 0.79, in band 75% | 100 | 108 | 10 | 2.8/1.1/4.4 | 75% | 0.24 | 100% | 0.79 | 0 | 8/8
+passed 0 of 3
+
+follow: 3 runs, 293 s with the target in view; distance p5/p50/p95 1.73/2.79/4.66 m; camera height p5/p50/p95 1.77/2.37/2.53 m; views {'back': 0.9437, 'front': 0.0089, 'side': 0.0474}; motion {'across': 0.1759, 'away': 0.8123, 'toward': 0.0118}
+wrote tools/audit/results/2026-12-10/chain_r019b/fol_r25_yaw120_flown.json

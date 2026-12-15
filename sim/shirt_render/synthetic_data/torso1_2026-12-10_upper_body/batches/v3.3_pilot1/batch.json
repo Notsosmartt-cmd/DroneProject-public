@@ -1,0 +1,48 @@
+{
+ "source": "v3.3/pilot1",
+ "min_height_px": 200,
+ "torso_rows": [
+  0.1,
+  0.58
+ ],
+ "rule": {
+  "min_area_128": 300,
+  "min_print_128": 30,
+  "margin_128": [
+   24,
+   36
+  ],
+  "effective_print": true,
+  "blur_scale_px": 8,
+  "max_overlap": 0.2,
+  "wouldbe_roles": [
+   "blue_long_exact",
+   "blue_long",
+   "navy_long",
+   "blue_short",
+   "print_long"
+  ],
+  "min_area_colour_128": 120,
+  "meaning": "Counts are visible pixels inside the detector box, scaled to the 128 px classifier crop. Readable print = print_128 x fog transmittance x (1 - the camera model's contrast loss) / (1 + motion blur px / blur_scale_px). The target, and the blue and navy look-alikes in wouldbe_roles (whose identification pass draws where the shirt's print would be): print-bearing area under min_area_128 -> cant_tell; readable print at least margin_128[1] -> target (the target) or not_target (a look-alike: a print would be readable and it is absent or another); under margin_128[0] -> cant_tell; between -> kept out of training and validation, labelled at min_print_128 in the test split. People in other colours: not_target from min_area_colour_128 of print-bearing area, else cant_tell. Others filling more than max_overlap of the box: dropped.",
+  "back_min_print_128": 80,
+  "back_from_deg": 120
+ },
+ "by split and label": {
+  "train": {
+   "target": 33,
+   "not_target": 122,
+   "cant_tell": 10,
+   "two people in the crop": 4
+  },
+  "val": {
+   "target": 6,
+   "not_target": 6
+  },
+  "test": {
+   "not_target": 39,
+   "cant_tell": 5,
+   "target": 11,
+   "two people in the crop": 1
+  }
+ }
+}

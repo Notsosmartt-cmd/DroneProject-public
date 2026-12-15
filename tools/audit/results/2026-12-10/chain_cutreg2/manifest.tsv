@@ -1,0 +1,4 @@
+set	start	end	seconds	status	logs
+fol_r25_far_pi_cuta	11:45:19	12:01:14	955	done	/home/user/node_logs/follow_mpfb_20261212_1145
+fol_r25_far_pi_cutb	12:01:19	12:17:14	955	done	/home/user/node_logs/follow_mpfb_20261212_1201
+gt5_print_cut	12:17:19	12:30:36	797	done	/home/user/node_logs/phase6_grass_trees_20261212_1217

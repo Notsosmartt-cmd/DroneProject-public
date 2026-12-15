@@ -1,0 +1,65 @@
+Fri 11 Dec 20:27:20 EST 2026
+# one core (OMP_NUM_THREADS=1 taskset -c 2), Pi 4, temp=37.9'C, throttled=0x0
+picture 1280x960, I420 1843200 bytes, BGR 3686400 bytes
+
+already done: copy Y,U,V rows out of the camera buffer (memcpy) median   0.690 ms   p95   0.978 ms   min   0.626 ms
+already done: cvtColor I420 -> BGR (1280x960)                  median   7.187 ms   p95   7.325 ms   min   7.069 ms
+
+-- turning the whole picture --
+cv::rotate BGR 1280x960 (what a first version would do)        median  11.589 ms   p95  12.806 ms   min  10.387 ms
+cv::rotate Y plane only (gray, for the ground-flow tracker)    median   3.867 ms   p95   4.227 ms   min   3.664 ms
+cv::rotate Y, U and V planes (turn the I420, convert after)    median   5.464 ms   p95   5.986 ms   min   5.219 ms
+own tiled one-pass turn, Y, U and V planes (replaces the memcpy) median   2.853 ms   p95   3.336 ms   min   2.765 ms
+   own tiled turn equals cv::rotate on the Y plane: yes
+NEON 16x16 register-transpose turn, Y, U and V planes          median   2.244 ms   p95   2.792 ms   min   2.132 ms
+   NEON turn equals cv::rotate on the Y plane: yes
+NEON turn, Y plane only                                        median   1.497 ms   p95   1.862 ms   min   1.414 ms
+
+-- turning after shrinking (the Pi's own detector looks at 320x240 anyway) --
+cv::resize BGR 1280x960 -> 320x240 (needed with or without a turn) median   2.412 ms   p95   2.510 ms   min   2.368 ms
+  then cv::rotate 320x240 BGR                                  median   0.185 ms   p95   0.204 ms   min   0.184 ms
+  or ncnn::kanna_rotate_c3 (NEON) on 320x240 BGR               median   0.119 ms   p95   0.133 ms   min   0.117 ms
+   ncnn rotate type 8 equals cv::rotate anticlockwise
+
+-- turning only what is needed (a crop) --
+crop 128x128 out of the full picture, then cv::rotate          median   0.050 ms   p95   0.051 ms   min   0.050 ms
+crop 200x400 out of the full picture, then cv::rotate          median   0.327 ms   p95   0.412 ms   min   0.305 ms
+crop 400x200 out of the full picture, then cv::rotate          median   0.286 ms   p95   0.343 ms   min   0.284 ms
+
+-- turning only the coordinates --
+map one box from the sensor picture to the upright picture     median   0.002 ms   p95   0.002 ms   min   0.002 ms
+   (the figure above is for 1000 boxes: divide by 1000)
+
+# all four cores
+picture 1280x960, I420 1843200 bytes, BGR 3686400 bytes
+
+already done: copy Y,U,V rows out of the camera buffer (memcpy) median   0.674 ms   p95   0.965 ms   min   0.619 ms
+already done: cvtColor I420 -> BGR (1280x960)                  median   3.847 ms   p95   7.035 ms   min   3.109 ms
+
+-- turning the whole picture --
+cv::rotate BGR 1280x960 (what a first version would do)        median  11.689 ms   p95  13.054 ms   min  10.506 ms
+cv::rotate Y plane only (gray, for the ground-flow tracker)    median   3.848 ms   p95   4.236 ms   min   3.660 ms
+cv::rotate Y, U and V planes (turn the I420, convert after)    median   5.447 ms   p95   6.013 ms   min   5.196 ms
+own tiled one-pass turn, Y, U and V planes (replaces the memcpy) median   2.844 ms   p95   3.291 ms   min   2.735 ms
+   own tiled turn equals cv::rotate on the Y plane: yes
+NEON 16x16 register-transpose turn, Y, U and V planes          median   2.245 ms   p95   2.789 ms   min   2.148 ms
+   NEON turn equals cv::rotate on the Y plane: yes
+NEON turn, Y plane only                                        median   1.493 ms   p95   1.898 ms   min   1.415 ms
+
+-- turning after shrinking (the Pi's own detector looks at 320x240 anyway) --
+cv::resize BGR 1280x960 -> 320x240 (needed with or without a turn) median   2.451 ms   p95   2.553 ms   min   2.405 ms
+  then cv::rotate 320x240 BGR                                  median   0.186 ms   p95   0.211 ms   min   0.185 ms
+  or ncnn::kanna_rotate_c3 (NEON) on 320x240 BGR               median   0.117 ms   p95   0.126 ms   min   0.117 ms
+   ncnn rotate type 8 equals cv::rotate anticlockwise
+
+-- turning only what is needed (a crop) --
+crop 128x128 out of the full picture, then cv::rotate          median   0.054 ms   p95   0.058 ms   min   0.053 ms
+crop 200x400 out of the full picture, then cv::rotate          median   0.332 ms   p95   0.417 ms   min   0.317 ms
+crop 400x200 out of the full picture, then cv::rotate          median   0.282 ms   p95   0.326 ms   min   0.278 ms
+
+-- turning only the coordinates --
+map one box from the sensor picture to the upright picture     median   0.002 ms   p95   0.002 ms   min   0.002 ms
+   (the figure above is for 1000 boxes: divide by 1000)
+
+temp=41.3'C
+throttled=0x0

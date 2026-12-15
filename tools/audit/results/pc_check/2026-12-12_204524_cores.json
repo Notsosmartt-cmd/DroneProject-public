@@ -1,0 +1,234 @@
+{
+ "what": "cores",
+ "started": "2026-12-12 20:45:24",
+ "logical_processors": 32,
+ "finished": "2026-12-12 20:46:36",
+ "cores": [
+  {
+   "cpu": 0,
+   "rounds": 18,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 18
+   }
+  },
+  {
+   "cpu": 1,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 2,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 3,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 4,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 5,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 6,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 7,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 8,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 9,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 10,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 11,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 12,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 13,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 14,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 15,
+   "rounds": 19,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 19
+   }
+  },
+  {
+   "cpu": 16,
+   "rounds": 7,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 7
+   }
+  },
+  {
+   "cpu": 17,
+   "rounds": 6,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 6
+   }
+  },
+  {
+   "cpu": 18,
+   "rounds": 5,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 5
+   }
+  },
+  {
+   "cpu": 19,
+   "rounds": 5,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 5
+   }
+  },
+  {
+   "cpu": 20,
+   "rounds": 7,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 7
+   }
+  },
+  {
+   "cpu": 21,
+   "rounds": 6,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 6
+   }
+  },
+  {
+   "cpu": 22,
+   "rounds": 5,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 5
+   }
+  },
+  {
+   "cpu": 23,
+   "rounds": 5,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 5
+   }
+  },
+  {
+   "cpu": 24,
+   "rounds": 9,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 9
+   }
+  },
+  {
+   "cpu": 25,
+   "rounds": 8,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 8
+   }
+  },
+  {
+   "cpu": 26,
+   "rounds": 8,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 8
+   }
+  },
+  {
+   "cpu": 27,
+   "rounds": 9,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 9
+   }
+  },
+  {
+   "cpu": 28,
+   "rounds": 8,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 8
+   }
+  },
+  {
+   "cpu": 29,
+   "rounds": 8,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 8
+   }
+  },
+  {
+   "cpu": 30,
+   "rounds": 8,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 8
+   }
+  },
+  {
+   "cpu": 31,
+   "rounds": 8,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 8
+   }
+  }
+ ],
+ "rounds": 415,
+ "wrong": {}
+}

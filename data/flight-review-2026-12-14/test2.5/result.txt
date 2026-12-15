@@ -1,0 +1,4 @@
+auto25 max h, dist, speed, last p, h, dist, speed, mode [ 2.451  1.396  1.39  10.068  2.436  0.055  0.043] [ 4. 15. 17.] 0.0
+{'MIS_TAKEOFF_ALT': 2.5, 'EKF2_HGT_REF': 0, 'CA_ROTOR0_AX': 0.1736481785774231, 'MPC_THR_HOVER': 0.5}
+last 2s height mean min max, dist mean, speed, pitch, motor [2.44  2.436 2.446 0.065 0.036 9.976 0.475]
+groundtruth span 27.24

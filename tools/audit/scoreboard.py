@@ -59,15 +59,21 @@ def train(recipe_path, seeds, imgsz):
     view = build(recipe_path)
     counts = balance(view / "train")
     name = f"{recipe['name']}_{imgsz}"
+    if os.environ.get("SCOREBOARD_DRY_RUN"):      # tools/chain_dry_run.sh: one short epoch under a name of its own
+        name += "_dryrun"
     out = OUT / name
     out.mkdir(parents=True, exist_ok=True)
     val_pool = recipe["val"][0]
     reg = json.loads((SR / "data_pools.json").read_text())
     val_crops = SR / reg["pools"][val_pool["pool"]]["path"] / "batches" / val_pool["batches"][0] / "crops"
     (out / "entry.json").write_text(json.dumps({"recipe": recipe["name"], "imgsz": imgsz, "seeds": seeds, "after balancing": counts,
-                                                "val_crops": str(val_crops)}, indent=1))
+                                                "val_crops": str(val_crops),
+                                                "train_overrides": recipe.get("train_overrides", {})}, indent=1))
     for s in seeds:
-        YOLO(str(BASE)).train(data=str(view), imgsz=imgsz, project=str(out), name=f"seed{s}", exist_ok=True, seed=s, **TRAIN)
+        # a recipe may change training settings by name ("train_overrides", e.g. {"hsv_h": 0.03} for candidate C14)
+        YOLO(str(BASE)).train(data=str(view), imgsz=imgsz, project=str(out), name=f"seed{s}", exist_ok=True, seed=s,
+                              **{**TRAIN, **recipe.get("train_overrides", {}),
+                                 **({"epochs": 1} if os.environ.get("SCOREBOARD_DRY_RUN") else {})})
         print("TRAINED", name, s, flush=True)
 
 

@@ -1,0 +1,16 @@
+[
+ {
+  "name": "rolled",
+  "started": "2026-12-12 14:59",
+  "places": "200x250",
+  "modes": "gps,nogps",
+  "reps": 3,
+  "tilt_down_deg": 22.0,
+  "node_args": "detector_model=/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_640_ncnn_model detector_size=640 detector_resize=squeeze vision_min_period_s=0.07 vision_extra_delay_s=0.15 gf_min_period_s=0.066 tracker_cut_regain=true camera_roll_deg=90 camera_sim_roll=true",
+  "build": "/home/user/build/shirt_node_places10",
+  "node_md5": "6a22c4011044",
+  "leg_sha1": "9e551303713c",
+  "sim_conf_sha1": "15564eebf9b1",
+  "commit": "15647ac with uncommitted changes"
+ }
+]

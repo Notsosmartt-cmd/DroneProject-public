@@ -18,6 +18,9 @@ OUT = Path(__file__).resolve().parent / "out"
 TEXTURES = Path(os.environ.get("SHIRT_TEXTURES", OUT / "real" if (OUT / "real" / "torso_front.png").exists() else OUT))
 BLANK = TEXTURES / "blank" if (TEXTURES / "blank").is_dir() else OUT / "blank"
 OTHER_PRINT = TEXTURES / "other_print"                    # make_other_print.py (version 3.2 look-alike)
+# version 3.5 (C22): the look-alike's print is drawn per person from these (make_other_print.py --variants); with
+# OTHER_PRINT_VARIANTS = 1 (the default) only other_print is used, as in versions 3.2 to 3.4
+OTHER_PRINT_VARIANTS = 1
 # Shirt cut. Fitted 2026-12-03 to the flat-lay photos with shirt_profile.py + shirt_outline.py (flat-outline overlap,
 # torso 0.909 -> 0.939, sleeves 0.744 -> 0.880); before that: 0.215 / 0.150 hem, 0.91 sleeve end, 0.020 taper from 0.35,
 # chest 1.0 from 0.17 to 0.34.
@@ -546,7 +549,7 @@ class Person:
                               "printed": printed, "own_print": printed.image, "slot": slot})
         return mat
 
-    def restyle(self, role=None, shirt=(1.0, 1.0, 0.5), top=None, grain=1.0, **colours):
+    def restyle(self, role=None, shirt=(1.0, 1.0, 0.5), top=None, grain=1.0, print_variant=1, **colours):
         """New look for this scene.
 
         role "target": the printed shirt. role "blue_long_exact": the very same cloth and shade
@@ -560,7 +563,8 @@ class Person:
         same_cloth = role in ("target", "blue_long_exact", "print_long")
         for c in self.controls:
             # print_long (version 3.2): the same cloth with another white print (make_other_print.py)
-            other = OTHER_PRINT / f"{c['slot']}.png"
+            folder = OTHER_PRINT if print_variant <= 1 else OTHER_PRINT.with_name(f"other_print_{print_variant}")
+            other = folder / f"{c['slot']}.png"
             if role == "print_long" and other.exists():
                 c["printed"].image = bpy.data.images.load(str(other), check_existing=True)
             elif c["printed"].image != c["own_print"]:

@@ -1,0 +1,59 @@
+{
+ "name": "turn_back_25",
+ "version": "videotest_v2",
+ "scene": "desert_highway",
+ "fps": 15,
+ "seconds": 26,
+ "seed": 2203,
+ "weather": "clear",
+ "camera": {
+  "mode": "follow",
+  "distance_m": 2.5,
+  "height_m": 2.0,
+  "bearing_deg": 0,
+  "lag_s": 0.5,
+  "max_speed": 2.5,
+  "max_acc": 2.0,
+  "wobble_m": 0.05
+ },
+ "people": [
+  {
+   "id": "target",
+   "role": "target",
+   "body": "b03",
+   "start": [
+    0,
+    0
+   ],
+   "face": "away",
+   "plan": [
+    {
+     "stand": 2,
+     "face": "away"
+    },
+    {
+     "walk_to": [
+      0,
+      12
+     ]
+    },
+    {
+     "stand": 2,
+     "face": "camera"
+    },
+    {
+     "walk_to": [
+      1.5,
+      2
+     ]
+    },
+    {
+     "stand": 2,
+     "face": "camera"
+    }
+   ]
+  }
+ ],
+ "props": [],
+ "tests": "the person turns back and walks past the drone at the goal distance: front at close range, fast across the picture"
+}

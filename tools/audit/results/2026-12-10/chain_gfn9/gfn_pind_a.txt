@@ -1,0 +1,33 @@
+set gfn_pind_a, 14:24:17-14:26:46 (149 s wall), done; logs /home/user/node_logs/follow_mpfb_20261211_1424
+
+== /home/user/node_logs/follow_mpfb_20261211_1424: 1 runs, 6 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 5 | 100% | 43% | 0.0% | 57% | 35 / 0 / 65%
+0-6 m | 3 | 100% | 12% | 0.0% | 88% | 0 / 0 / 100%
+6-8 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+8-10 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+front | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+side | 1 | 100% | 100% | 0.0% | 0% | 81 / 0 / 19%
+back | 3 | 100% | 6% | 0.0% | 94% | 0 / 0 / 100%
+events: drop track lost 0, drop not target 0, lock 0, doubt 0, wrong stretches >1 s 0, crossings 0, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261211_1424
+run_20261211_142455  on target   30.0 s  wrong   0.0 s  unmatched   7.4 s  end: stopped (target lost for 3.000000 s)
+    32.3 s lock 1
+    53.8 s drop 1 track lost
+    65.6 s lock 3
+    81.6 s drop 3 track lost
+
+Traceback (most recent call last):
+  File "/mnt/g/DroneProject/tools/score_vision.py", line 277, in <module>
+    main()
+  File "/mnt/g/DroneProject/tools/score_vision.py", line 257, in main
+    res = [score_run(p, a.target, a.lock_band, a.band, a.min_s) for p in a.csv]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/g/DroneProject/tools/score_vision.py", line 114, in score_run
+    frames = load_vision(vis_csv)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/g/DroneProject/tools/score_vision.py", line 61, in load_vision
+    with open(path, newline="") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/node_logs/follow_mpfb_20261211_1424/run_20261211_142455_gf_vision.csv'

@@ -1,0 +1,35 @@
+{
+  "model": "static illustrative calculation; no time integration, contact dynamics, inertia, PX4 controller, measured thrust, or ESC model",
+  "case_values_arbitrary_normalized": {
+    "equal_upright": {
+      "reaction": 0.0,
+      "tilt_lever": 0.0,
+      "total": 0.0
+    },
+    "equal_all_forward_5deg": {
+      "reaction": 0.0,
+      "tilt_lever": 0.0,
+      "total": 0.0
+    },
+    "equal_one_forward_5deg": {
+      "reaction": 0.0,
+      "tilt_lever": -0.004357787137382908,
+      "total": -0.004357787137382908
+    },
+    "motor2_half_thrust": {
+      "reaction": -0.00375,
+      "tilt_lever": 0.0,
+      "total": -0.00375
+    },
+    "logged_medians_idealized": {
+      "reaction": 0.021319499999999998,
+      "tilt_lever": 0.0,
+      "total": 0.021319499999999998
+    },
+    "logged_medians_all_forward_5deg": {
+      "reaction": 0.021319499999999998,
+      "tilt_lever": 0.0050437028328069785,
+      "total": 0.02636320283280698
+    }
+  }
+}

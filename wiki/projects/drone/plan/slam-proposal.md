@@ -30,7 +30,7 @@ lifecycle_changed: 2026-12-10
 
 ## What it is for
 
-- **Gives:** a position and velocity for PX4's control loop that does not come from GPS, so GPS could be kept for the boundary check only. The follow itself does not need it; flight among trees (checkpoints 5 to 7) and the boundary-only idea do.
+- **Gives:** a position and velocity for PX4's control loop that does not come from GPS, so GPS could be kept for the boundary check only. The basic follow does not need it, though it could help there too ([[projects/drone/plan/position-and-speed-sources|ground speed, VIO/SLAM and GPS together]]); flight among trees (checkpoints 5 to 7) and the boundary-only idea do.
 - **Does not give:** an obstacle sensor (option E in [[references/drone-monocular-obstacle-avoidance-for-this-build]] is a by-product, not a goal), or a replacement for GPS until it has passed.
 - **Fixed:** one camera, the Pi 4, the Pixhawk's own IMU, PX4 v1.18, the MAVSDK node. Lidar, a rangefinder, UWB and Wi-Fi sensing are out ([[references/drone-wifi-sensing-for-floor-distance]]).
 
@@ -75,7 +75,7 @@ On adoption these become H pages on the hardware work order; nothing in the soft
 
 ## Why VIO first, not full SLAM
 
-The reports that ran on a Pi 4 were light VIO systems or ORB-SLAM3 at about 10 Hz. A map with loop closure helps after tracking is lost, but a few minutes in a small forest area gives few loops, and stored-map relocalisation matched poorly under trees in the one study read. If step 1 shows headroom, the full-SLAM candidate is already in the table.
+The reports that ran on a Pi 4 were light VIO systems or ORB-SLAM3 at about 10 Hz. A map with loop closure helps after tracking is lost, but a few minutes in a small forest area gives few loops, and stored-map relocalisation matched poorly under trees in the one study read. If step 1 shows headroom, the full-SLAM candidate is already in the table. Every one-camera and camera-plus-IMU system considered: [[concepts/drone-slam-camera-only-and-camera-imu-map]].
 
 ## Needs the owner's decision
 
@@ -85,3 +85,4 @@ The reports that ran on a Pi 4 were light VIO systems or ORB-SLAM3 at about 10 H
 ## History
 
 - 2026-12-10: written on the owner's request as a proposal; not adopted.
+- 2026-12-10, later: three points changed by the PX4 source and further reading ([[references/drone-vio-with-the-ai-camera-shutter-imu-rate-and-px4-limits]]). (1) The IMU rate (hardware item 2) is a link-mode setting to measure, not a known limit. (2) PX4 fuses vision input down to 5 Hz, so the 30 Hz output mark is the recommendation, not the floor. (3) The camera has a rolling shutter, so step 1 should lead with VINS-Mono (the only candidate with a rolling-shutter model) and use a rolling-shutter dataset. The wider design this proposal now sits inside, which fuses velocity first and does not depend on a full position: [[projects/drone/plan/gps-fence-only-design]].

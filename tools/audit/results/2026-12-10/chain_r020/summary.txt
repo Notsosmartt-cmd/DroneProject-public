@@ -1,0 +1,2 @@
+fol_r25_pi_adopt: skipped: PX4 already running (no logs)
+fol_r25_pi_adopt (390 s, done):  51 | 100% | 93% | 2.8% | 4% 

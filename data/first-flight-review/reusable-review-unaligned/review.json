@@ -1,0 +1,135 @@
+{
+  "video": "G:\\DroneProject\\FirstManualFlight.MOV",
+  "video_sha256": "eec62d9aa0438dc1f3fa8f47f16805ce52e4bc83b3878804f234c48c909c6e09",
+  "ulog": "G:\\DroneProject\\data\\first-flight-review\\log_7_2026-12-11-12-46-18.ulg",
+  "ulog_sha256": "78c7c3da36c0b55213290390a005e26159a76e5782f0689a6515444d489f6442",
+  "video_metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "audio",
+        "r_frame_rate": "0/0"
+      },
+      {
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "60000/1001",
+        "side_data_list": [
+          {},
+          {}
+        ]
+      },
+      {
+        "codec_type": "data",
+        "r_frame_rate": "0/0"
+      },
+      {
+        "codec_type": "data",
+        "r_frame_rate": "0/0"
+      },
+      {
+        "codec_type": "data",
+        "r_frame_rate": "0/0"
+      },
+      {
+        "codec_type": "data",
+        "r_frame_rate": "0/0"
+      },
+      {
+        "codec_type": "data",
+        "r_frame_rate": "0/0"
+      },
+      {
+        "codec_type": "data",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "47.460000"
+    }
+  },
+  "log_start_boot_us": 77560848,
+  "log_duration_s": 42.601074,
+  "video_minus_log_offset_s": null,
+  "offset_sensitivity_s": null,
+  "audio_error": null,
+  "clipper_motion_module": "G:\\OpenClawStreamClipper\\scripts\\lib\\visual_sense.py",
+  "qav250_corner_model_enabled": false,
+  "motion_events": [
+    {
+      "t": 19.639,
+      "kind": "motion",
+      "energy": 1.41,
+      "rel": 2.72
+    },
+    {
+      "t": 19.989,
+      "kind": "motion",
+      "energy": 1.23,
+      "rel": 2.37
+    },
+    {
+      "t": 20.574,
+      "kind": "motion",
+      "energy": 1.14,
+      "rel": 2.19
+    },
+    {
+      "t": 21.041,
+      "kind": "motion",
+      "energy": 1.24,
+      "rel": 2.39
+    },
+    {
+      "t": 33.666,
+      "kind": "motion",
+      "energy": 1.27,
+      "rel": 2.44
+    },
+    {
+      "t": 40.096,
+      "kind": "motion",
+      "energy": 1.24,
+      "rel": 2.38
+    },
+    {
+      "t": 41.148,
+      "kind": "motion",
+      "energy": 1.25,
+      "rel": 2.4
+    }
+  ],
+  "log_events": [
+    {
+      "log_s": 21.301,
+      "kind": "mode",
+      "value": "Altitude"
+    },
+    {
+      "log_s": 36.585,
+      "kind": "kill",
+      "value": 1
+    },
+    {
+      "log_s": 41.603,
+      "kind": "armed",
+      "value": 0
+    }
+  ],
+  "event_sheets": [
+    {
+      "video_s": 33.7,
+      "sheet": "frames\\event_001_33.70s.jpg"
+    }
+  ],
+  "comparisons": [],
+  "limits": [
+    "Motion and sound peaks are proposals, not proof of impact.",
+    "Motor commands and PWM outputs are not measured RPM or thrust.",
+    "Corner heights assume ideal equal-arm geometry, correct attitude/mapping and level ground; they do not prove blade contact.",
+    "Alignment offset is supplied, not automatically verified; sensitivity samples are not probabilities.",
+    "Requested frame times may differ from decoded timestamps."
+  ]
+}

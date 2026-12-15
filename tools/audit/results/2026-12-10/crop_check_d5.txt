@@ -1,0 +1,5 @@
+Problem D5: the node's classifier crop against the training side's, 100 detector boxes on version 3.2 batch a test stills, 128 px
+against the training square scaled with area averaging (as the node scales): mean difference 0.345 levels of 255 (largest per crop 1.869); largest single pixel 47
+against the training square scaled bilinearly (the classifier's loader): mean difference 0.059 levels
+the padding (grey 114) in the same pixels: 99.72% of pixels on average, worst crop 97.66%
+boxes 34-263 px on their long side

@@ -1,0 +1,78 @@
+estimator_aid_src_baro_hgt 0 21
+observation [-0.78 -0.33 -1.56 -2.2  -3.29 -2.86 -3.7 ]
+innovation [ 0.02 -0.39 -0.04  0.17  0.49 -0.44 -0.77]
+test_ratio [0. 0. 0. 0. 0. 0. 0.]
+innovation_rejected [(0.46, 0)]
+fused [(0.46, 1)]
+estimator_aid_src_baro_hgt 1 21
+observation [-0.98 -0.5  -1.99 -2.6  -3.42 -3.04 -3.79]
+innovation [ 0.03 -0.39 -0.15 -0.02  0.12 -0.37 -0.56]
+test_ratio [0. 0. 0. 0. 0. 0. 0.]
+innovation_rejected [(0.43, 0)]
+fused [(0.43, 1)]
+estimator_aid_src_gnss_hgt 0 16
+observation [-3.27 -3.27 -3.27 -3.31 -3.43 -3.81 -5.2 ]
+innovation [0.   0.   0.   0.93 0.91 0.53 0.76]
+test_ratio [0.   0.   0.   0.01 0.01 0.   0.01]
+innovation_rejected [(3.7, 0)]
+fused [(3.7, 1)]
+estimator_aid_src_gnss_hgt 1 15
+observation [-3.33 -3.33 -3.33 -3.34 -3.48 -3.81 -5.22]
+innovation [0.   0.   0.   0.04 0.25 0.41 0.87]
+test_ratio [0.   0.   0.   0.   0.   0.   0.01]
+innovation_rejected [(3.78, 0)]
+fused [(3.78, 1)]
+estimator_event_flags 0 13
+information_event_changes [(-0.94, 9), (3.7, 10)]
+gps_checks_passed [(-0.94, 0), (3.7, 1)]
+reset_vel_to_zero [(-0.94, 1), (3.7, 0)]
+reset_pos_to_last_known [(-0.94, 1), (3.7, 0)]
+reset_pos_to_gps [(-0.94, 0), (3.7, 1)]
+starting_gps_fusion [(-0.94, 0), (3.7, 1)]
+reset_hgt_to_gps [(-0.94, 0), (3.7, 1)]
+estimator_event_flags 1 12
+information_event_changes [(-0.96, 9), (3.78, 10)]
+gps_checks_passed [(-0.96, 0), (3.78, 1)]
+reset_vel_to_zero [(-0.96, 1), (3.78, 0)]
+reset_pos_to_last_known [(-0.96, 1), (3.78, 0)]
+reset_pos_to_gps [(-0.96, 0), (3.78, 1)]
+starting_gps_fusion [(-0.96, 0), (3.78, 1)]
+reset_hgt_to_gps [(-0.96, 0), (3.78, 1)]
+estimator_local_position 0 21
+z [-0.76 -0.55 -0.19 -0.1  -0.09 -0.25 -1.75]
+delta_z [(0.35, 0.0), (3.85, -2.858795404434204)]
+epv [0.28 0.31 0.91 1.08 0.99 0.46 0.29]
+z_reset_counter [(0.35, 1), (3.85, 2)]
+estimator_local_position 1 21
+z [-0.95 -0.75 -0.68 -0.67 -0.66 -0.47 -1.7 ]
+delta_z [(0.35, 0.0), (3.85, -2.776529312133789)]
+epv [0.28 0.31 1.31 1.59 1.41 0.48 0.3 ]
+z_reset_counter [(0.35, 1), (3.85, 2)]
+estimator_selector_status 0 12
+primary_instance [(-0.79, 0)]
+instances_available [(-0.79, 2)]
+estimator_status_flags 0 26
+cs_gnss_pos [(-0.94, 0), (3.7, 1)]
+cs_baro_hgt [(-0.94, 1)]
+cs_gps_hgt [(-0.94, 0), (3.7, 1)]
+cs_baro_fault [(-0.94, 0)]
+estimator_status_flags 1 31
+cs_gnss_pos [(-0.96, 0), (3.78, 1)]
+cs_baro_hgt [(-0.96, 1)]
+cs_gps_hgt [(-0.96, 0), (3.78, 1)]
+cs_baro_fault [(-0.96, 0)]
+sensor_baro 0 11
+pressure [102777.   102780.33 102782.74 102783.23 102784.03 102784.88 102775.16]
+error_count [(0.74, 0)]
+vehicle_air_data 0 55
+baro_alt_meter [-167.69 -168.53 -168.44 -167.88 -167.75 -167.82 -167.45]
+calibration_count [(0.01, 1)]
+vehicle_gps_position 0 87
+altitude_msl_m [3.2  3.29 3.32 3.4  3.55 3.8  5.22]
+epv [2.13 2.02 1.99 1.99 1.99 1.95 1.94]
+fix_type [(-0.04, 3)]
+vehicle_local_position 0 109
+z [-0.76 -0.56 -0.42 -0.2   0.02 -0.24 -1.7 ]
+delta_z [(0.04, 0.0), (3.74, -2.858795404434204)]
+epv [0.28 0.31 1.13 1.41 0.89 0.46 0.29]
+z_reset_counter [(0.04, 1), (3.74, 2)]

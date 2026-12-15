@@ -1,0 +1,42 @@
+set fol_r25_torso2_ps_cd, 05:46:24-05:56:16 (592 s wall), done; logs /home/user/node_logs/follow_mpfb_20261210_0546
+
+== /home/user/node_logs/follow_mpfb_20261210_0546: 3 runs, 300 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 296 | 98% | 97% | 0.4% | 2% | 48 / 0 / 51%
+0-6 m | 290 | 98% | 97% | 0.4% | 2% | 48 / 0 / 51%
+6-8 m | 3 | 100% | 100% | 0.0% | 0% | 28 / 1 / 71%
+8-10 m | 2 | 100% | 100% | 0.0% | 0% | 57 / 0 / 43%
+10-12 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+front | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+side | 7 | 68% | 68% | 0.0% | 32% | 70 / 14 / 16%
+back | 288 | 99% | 98% | 0.4% | 2% | 48 / 0 / 52%
+events: drop track lost 0, drop not target 1, lock 1, doubt 2, wrong stretches >1 s 1, crossings 5, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261210_0546
+run_20261210_054659  on target  120.3 s  wrong   0.0 s  unmatched   6.6 s  end: tracking
+    32.1 s lock 1
+    51.1 s drop 1 track lost
+    67.9 s lock 4
+    97.0 s doubt 4 crossing
+run_20261210_055014  on target  100.2 s  wrong   1.1 s  unmatched   2.4 s  end: tracking
+    wrong follow: 22.8-23.9 s on crosser_green
+    5.1 s lock 1
+    23.3 s doubt 1 and lift 3 crossing
+    23.9 s drop 1 not target
+    25.6 s lock 3
+run_20261210_055215  on target  117.8 s  wrong   0.0 s  unmatched  10.3 s  end: tracking
+    0.6 s lock 1
+    5.6 s drop 1 track lost
+    54.4 s lock 2
+    69.6 s drop 2 track lost
+    91.3 s lock 4
+
+follow at 2.5 m: in band = 1.8-3.2 m, never nearer than 1 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261210_054659.csv | worst 0.77, in band 76% | 100 | 100 | 10 | 2.8/1.1/4.6 | 76% | 0.22 | 100% | 0.77 | 0 | 7/7
+run_20261210_055014.csv | worst 0.79, 1 switches, in band 77% | 100 | 104 | 10 | 2.8/1.1/4.9 | 77% | 0.21 | 100% | 0.79 | 1 | 4/4
+run_20261210_055215.csv | worst 0.78, in band 78% | 100 | 102 | 11 | 2.8/1.1/4.7 | 78% | 0.22 | 100% | 0.78 | 0 | 5/5
+passed 0 of 3
+
+follow: 3 runs, 295 s with the target in view; distance p5/p50/p95 1.69/2.78/4.22 m; camera height p5/p50/p95 1.73/2.26/2.43 m; views {'back': 0.9718, 'front': 0.0041, 'side': 0.0241}; motion {'across': 0.1778, 'away': 0.8159, 'toward': 0.0063}
+wrote tools/audit/results/2026-12-10/chain_r012b/fol_r25_torso2_ps_cd_flown.json

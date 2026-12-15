@@ -15,7 +15,7 @@ track: software
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T04:41:12Z
+updated: 2026-12-10T09:59:14Z
 summary: >-
   The classifier may be reading the exact shade of blue (finding 80, not measured)
 provenance:
@@ -45,7 +45,11 @@ The Gazebo figure test and the test split, five seeds
 
 ## History
 
+- 2026-12-12 — [[projects/drone/findings/finding-170-wide-hue-jitter-did-not-improve|170]] added a paired five-seed comparison on the new reference subset. Better mean ranking at matched false acceptance did not translate to higher target acceptance at the saved validation thresholds.
+
 - Entered 2026-12-09 from the roadmap's register (state then: idea).
+- 2026-12-10: [[projects/drone/findings/finding-095-wider-hue-jitter-in-training-gives|finding 95]]: the reference clips' backs accepted 45% -> 64% with a wider hue jitter, the renders' tests 2-4 points; the classifier is somewhat sensitive to the exact shade.
+- 2026-12-15: measured on the real reviewed crops: the cloth's hue matches the renders within 4 degrees, but the rendered cloth is a third darker and flatter ([[projects/drone/findings/finding-200-in-the-real-crops-the-shirts|finding 200]]).
 
 ## Links
 

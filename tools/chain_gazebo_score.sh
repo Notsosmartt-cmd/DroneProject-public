@@ -27,10 +27,10 @@ tail -n +2 "$CH/manifest.tsv" | while IFS=$'\t' read -r set start end secs statu
     echo
     mapfile -t runs < <(find "$logs" -name 'run_*.csv' ! -name '*_vision.csv' | sort)
     case "$set" in
-      follow_*|lad_*)
+      follow_*|lad_*|fol_*)
         # the rung the set flew (sim/flight_profile.json): its distance, band and floor are the marks
         rung=r9; mins=170
-        case "$set" in lad_r[0-9]*) rung=${set#lad_}; rung=${rung%%_*}; mins=90 ;; esac
+        case "$set" in lad_r[0-9]*) rung=${set#lad_}; rung=${rung%%_*}; mins=90 ;; fol_r[0-9]*) rung=${set#fol_}; rung=${rung%%_*}; mins=90 ;; esac
         [ -n "${RUNG:-}" ] && rung=$RUNG
         pf() { python3 -I "$REPO/tools/flight_profile.py" --rung-field "$rung" "$1"; }
         read -r lo hi <<< "$(pf band_m)"

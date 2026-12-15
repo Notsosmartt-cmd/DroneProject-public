@@ -71,7 +71,7 @@
    "path": "synthetic_data/v3_2026-12-04_evidence_labels",
    "kind": "synthetic",
    "scheme": "evidence3",
-   "status": "deprecated 2026-12-04: every batch rendered with the identification-pass material fault (wiki references/drone-render-idpass-material-bug); superseded by v3.1",
+   "status": "deleted 2026-12-10 (the owner, to save space): the stills, crops, detector sets and previews (4.2 GB) are gone; kept: MANIFEST.md, pool.json, each batch's batch.json and logs, and 21 example stills with their meta in examples/. Deprecated 2026-12-04 for the identification-pass material fault; superseded by v3.1",
    "crops": "batches/{batch}/crops/{split}/{class}",
    "frames": "batches/{batch}/frames/{scene}",
    "splits": [
@@ -89,7 +89,8 @@
     "calib": "rendered with the identification-pass material fault (found 2026-12-04): after a person's first identification pass every face of the shirt used the front panel, so the heart print showed on backs and sleeves, trousers rendered wrong, and the pass itself counted print on backs; the label rule set from it is suspect",
     "a": "rendered with the same identification-pass material fault (found 2026-12-04): target backs show the front heart print, trousers wrong, back-view labels wrong; do not train or test on it"
    },
-   "deprecated": true
+   "deprecated": true,
+   "deleted": "2026-12-10"
   },
   "real_2026-12-03": {
    "path": "../../sources/downloads/target_shirt_2026-12-03",
@@ -220,7 +221,7 @@
    "path": "synthetic_data/v3.4_2026-12-09_level_head_back_rule",
    "kind": "synthetic",
    "scheme": "evidence3",
-   "status": "on hold (owner, 2026-12-09: no new version for small updates); 179 pilot stills rendered, nothing trained from it",
+   "status": "on hold, never trained from: its two changes (the level head, the back-view rule) ride in version 3.5 (problem D7, 2026-12-10)",
    "crops": "batches/{batch}/crops/{split}/{class}",
    "frames": "batches/{batch}/frames/{scene}",
    "det": "batches/{batch}/det/{split}/images",
@@ -233,7 +234,49 @@
    "test_only_batches": [
     "calib"
    ],
-   "note": "Version 3.3 plus the level head under motion-capture poses and a higher print threshold for back views (env_render.py --v34). Test split = test-only scenes and held-out skies, as version 3.3."
+   "note": "Version 3.3 plus the level head under motion-capture poses and a higher print threshold for back views (env_render.py --v34). Test split = test-only scenes and held-out skies, as version 3.3.",
+   "deprecated": true
+  },
+  "torso1": {
+   "path": "synthetic_data/torso1_2026-12-10_upper_body",
+   "kind": "synthetic",
+   "scheme": "evidence3",
+   "status": "in progress",
+   "crops": "batches/{batch}/crops/{split}/{class}",
+   "splits": [
+    "train",
+    "val",
+    "test"
+   ],
+   "allowed": [
+    "train",
+    "val",
+    "test"
+   ],
+   "note": "Upper-body crops (shoulders to hips of the detector box, padded to a square) of people at least 200 px tall, cut by torso_cut.py from stills already rendered; candidate C21, agreed by the owner 2026-12-10. One batch per source batch (v3.2_a, v3.3_pilot1); the split is the source still's, so test-only scenes and held-out skies stay test. Labels: the source pool's rule measured inside the torso box, plus 80 px of readable print for a firm label on back views."
+  },
+  "v3.5": {
+   "path": "synthetic_data/v3.5_2026-12-09_near_follow_bundle",
+   "kind": "synthetic",
+   "scheme": "evidence3",
+   "status": "in progress",
+   "crops": "batches/{batch}/crops/{split}/{class}",
+   "frames": "batches/{batch}/frames/{scene}",
+   "det": "batches/{batch}/det/{split}/images",
+   "splits": [
+    "train",
+    "val",
+    "test"
+   ],
+   "allowed": [
+    "train",
+    "val",
+    "test"
+   ],
+   "test_only_batches": [
+    "calib"
+   ],
+   "note": "Version 3.4 plus the near band, camera places from the flown follow, cut-off people, more sun, snow, body states, the plain cloth and four other prints, woodland doubled (env_render.py --v35); agreed by the owner 2026-12-10 (every MANIFEST row except row 6). Test split = test-only scenes and held-out skies; batch calib is not for training."
   }
  }
 }

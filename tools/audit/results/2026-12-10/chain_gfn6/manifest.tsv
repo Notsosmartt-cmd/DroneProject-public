@@ -1,0 +1,4 @@
+set	start	end	seconds	status	logs
+gfn_pim_a	14:02:46	14:06:58	252	done	/home/user/node_logs/follow_mpfb_20261211_1402
+gfn_pim_b	14:07:03	14:11:10	247	done	/home/user/node_logs/follow_mpfb_20261211_1407
+gfn_pim_c	14:11:18	14:13:46	148	done	/home/user/node_logs/follow_mpfb_20261211_1411

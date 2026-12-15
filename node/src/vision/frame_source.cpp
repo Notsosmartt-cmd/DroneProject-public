@@ -31,6 +31,20 @@ bool FrameSource::latest(Frame& out, long after_seq)
     return true;
 }
 
+bool FrameSource::latest_gray(Frame& out, long after_seq)
+{
+    std::lock_guard<std::mutex> lk(m_);
+    if (newest_.seq <= after_seq || (newest_.bgr.empty() && newest_i420_.empty())) {
+        return false;
+    }
+    out = newest_;
+    if (!newest_i420_.empty()) {
+        out.gray = newest_i420_.rowRange(0, newest_i420_.rows * 2 / 3);   // the first plane; shares the pixels
+        out.bgr = cv::Mat();
+    }
+    return true;
+}
+
 long FrameSource::received() const
 {
     std::lock_guard<std::mutex> lk(m_);

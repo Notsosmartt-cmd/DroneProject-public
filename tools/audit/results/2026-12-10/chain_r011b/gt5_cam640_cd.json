@@ -1,0 +1,81 @@
+{
+ "/home/user/node_logs/phase6_grass_trees_20261210_0339": {
+  "runs": 5,
+  "tracking_s": 511.8,
+  "events": {
+   "drop track lost": 0,
+   "drop not target": 6,
+   "lock": 4,
+   "doubt": 39,
+   "wrong stretches >1 s": 0,
+   "runs": 5,
+   "tracking s": 511.79990000000004,
+   "crossings": 46,
+   "crossings with no lock at the start": 0,
+   "crossings with a not-target drop": 6,
+   "crossings with a takeover": 0
+  },
+  "split": {
+   "all": {
+    "t": 483.6,
+    "seen": 0.999,
+    "on": 0.987,
+    "wrong": 0.0,
+    "none": 0.013,
+    "cls_t": 0.633,
+    "cls_n": 0.001,
+    "cls_c": 0.366
+   },
+   "6-8 m": {
+    "t": 131.4,
+    "seen": 1.0,
+    "on": 0.994,
+    "wrong": 0.0,
+    "none": 0.006,
+    "cls_t": 0.733,
+    "cls_n": 0.001,
+    "cls_c": 0.265
+   },
+   "8-10 m": {
+    "t": 352.3,
+    "seen": 0.999,
+    "on": 0.984,
+    "wrong": 0.0,
+    "none": 0.016,
+    "cls_t": 0.595,
+    "cls_n": 0.001,
+    "cls_c": 0.404
+   },
+   "front": {
+    "t": 115.6,
+    "seen": 1.0,
+    "on": 1.0,
+    "wrong": 0.0,
+    "none": 0.0,
+    "cls_t": 0.985,
+    "cls_n": 0.0,
+    "cls_c": 0.015
+   },
+   "side": {
+    "t": 189.5,
+    "seen": 0.998,
+    "on": 1.0,
+    "wrong": 0.0,
+    "none": 0.0,
+    "cls_t": 0.999,
+    "cls_n": 0.001,
+    "cls_c": 0.0
+   },
+   "back": {
+    "t": 178.6,
+    "seen": 1.0,
+    "on": 0.964,
+    "wrong": 0.0,
+    "none": 0.036,
+    "cls_t": 0.017,
+    "cls_n": 0.002,
+    "cls_c": 0.981
+   }
+  }
+ }
+}

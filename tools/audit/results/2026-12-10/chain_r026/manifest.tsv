@@ -1,0 +1,4 @@
+set	start	end	seconds	status	logs
+fol_r25_base_pi	02:36:05	02:48:07	722	done	/home/user/node_logs/follow_mpfb_20261211_0236
+fol_r25_far_pi	02:48:12	03:04:06	954	done	/home/user/node_logs/follow_mpfb_20261211_0248
+gt5_far	03:04:11	03:19:46	935	done	/home/user/node_logs/phase6_grass_trees_20261211_0304

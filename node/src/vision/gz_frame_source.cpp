@@ -5,13 +5,34 @@
 #include <gz/msgs/image.pb.h>
 #include <gz/transport/Node.hh>
 
+#include <memory>
+#include <mutex>
+
 #include <opencv2/imgproc.hpp>
 
 namespace {
 class GzFrameSource : public FrameSource {
 public:
     GzFrameSource(std::string topic, NowFn now) : topic_(std::move(topic)), now_(std::move(now)) {}
-    bool start() override { return node_.Subscribe(topic_, &GzFrameSource::on_image, this); }
+    // Pictures come on the library's own threads, and unsubscribing does not wait for one that is being handled: without the
+    // gate a picture that came as the node closed was turned into colour in freed memory (problem F16).
+    ~GzFrameSource() override
+    {
+        {
+            std::lock_guard<std::mutex> lk(gate_->m);
+            gate_->open = false;
+        }
+        node_.Unsubscribe(topic_);
+    }
+    bool start() override
+    {
+        return node_.Subscribe<gz::msgs::Image>(topic_, [this, gate = gate_](const gz::msgs::Image& msg) {
+            std::lock_guard<std::mutex> lk(gate->m);
+            if (gate->open) {
+                on_image(msg);
+            }
+        });
+    }
     std::string describe() const override { return "gazebo " + topic_; }
 
 private:
@@ -39,6 +60,11 @@ private:
         publish(std::move(bgr), stamp, rx);
     }
 
+    struct Gate {
+        std::mutex m;
+        bool open = true;
+    };
+    std::shared_ptr<Gate> gate_ = std::make_shared<Gate>();
     std::string topic_;
     NowFn now_;
     gz::transport::Node node_;

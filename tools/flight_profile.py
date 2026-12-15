@@ -5,6 +5,9 @@ the truth tools and the render defaults (sim/flight_profile.json; written 2026-1
     python3 -I tools/flight_profile.py --show                 the profile with the figures worked out from it
     python3 -I tools/flight_profile.py --sync                 write the Gazebo camera model and the node config values
     python3 -I tools/flight_profile.py --check                compare every place that must agree; exit 1 on a mismatch
+    python3 -I tools/flight_profile.py --check-pi             the same for the Pi's own copy of the node (~/node_src, over
+                                                              ssh): its two config files and its source; skipped when
+                                                              the Pi does not answer. tools/pi_node_sync.sh brings it in step
     python3 -I tools/flight_profile.py --node-args track      key=value settings for the node (hover and turn)
     python3 -I tools/flight_profile.py --node-args follow [--rung r2] [--limits near|far|config] [--figure mpfb]
     python3 -I tools/flight_profile.py --rung-field r2 band_m  one value of a follow rung (for shell scripts)
@@ -32,6 +35,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 PROFILE = REPO / "sim" / "flight_profile.json"
 CAMERA_MODELS = REPO / "sim" / "gazebo" / "camera_models"
+CAMERA_MODELS_AS_BUILT = REPO / "sim" / "gazebo" / "camera_models_asbuilt"
 STOCK = {"name": "PX4 mono_cam (x500_mono_cam)", "hfov_rad": 1.74, "image": [1280, 960], "tilt_down_deg": 0.0, "fx": 539.94}
 NODE_CONFIGS = ("node/config/sim.conf", "node/config/bench.conf")
 
@@ -42,20 +46,21 @@ def load():
 
 def camera(which=None):
     """Pinhole model of the drone camera: width, height, hfov_rad, fx, fy, cx, cy, tilt_down_deg.
-    which: "profile" (default), or "stock" for PX4's mono_cam; the DRONE_CAM environment variable sets the default."""
+    which: "profile" (default), "asbuilt" for the camera as it is mounted on the drone, its picture turned upright
+    (problem S15), or "stock" for PX4's mono_cam; the DRONE_CAM environment variable sets the default."""
     which = which or os.environ.get("DRONE_CAM", "profile")
     if which == "stock":
         w, h = STOCK["image"]
         return {"which": "stock", "name": STOCK["name"], "width": w, "height": h, "hfov_rad": STOCK["hfov_rad"], "fx": STOCK["fx"],
                 "fy": STOCK["fx"], "cx": w / 2.0, "cy": h / 2.0, "tilt_down_deg": 0.0}
-    if which != "profile":
-        raise ValueError(f"DRONE_CAM / camera(): {which!r} is not profile or stock")
-    c = load()["camera"]
+    if which not in ("profile", "asbuilt"):
+        raise ValueError(f"DRONE_CAM / camera(): {which!r} is not profile, asbuilt or stock")
+    c = load()["camera" if which == "profile" else "camera_as_built"]
     w, h = c["image"]
     hfov = math.radians(c["hfov_deg"])
     fx = (w / 2.0) / math.tan(hfov / 2.0)
-    return {"which": "profile", "name": c["name"], "width": w, "height": h, "hfov_rad": hfov, "fx": fx, "fy": fx, "cx": w / 2.0,
-            "cy": h / 2.0, "tilt_down_deg": float(c["tilt_down_deg"])}
+    return {"which": which, "name": c["name"], "width": w, "height": h, "hfov_rad": hfov, "fx": fx, "fy": fx, "cx": w / 2.0,
+            "cy": h / 2.0, "tilt_down_deg": float(os.environ.get("ASBUILT_TILT") or c["tilt_down_deg"] if which == "asbuilt" else c["tilt_down_deg"])}
 
 
 def vfov_deg(cam):
@@ -156,13 +161,16 @@ CAMERA_CONFIG = """<?xml version="1.0"?>
 """
 
 
-def conf_values():
-    """The node config lines that must match the profile: key -> text of the value."""
-    p, cam = load(), camera("profile")
+def conf_values(rel=NODE_CONFIGS[0]):
+    """The node config lines that must match the profile: key -> text of the value. The drone's file (bench.conf) takes the
+    camera as it is mounted, with its roll; the simulator's takes the profile's upright one (problem F10, 2026-12-12)."""
+    drone = rel.endswith("bench.conf")
+    p, cam = load(), camera("asbuilt" if drone else "profile")
     _n, goal = rung("goal")
     out = {"camera_fx": f"{cam['fx']:.2f}", "camera_pitch_deg": f"{-cam['tilt_down_deg']:g}", "image_width": str(cam["width"]),
            "image_height": str(cam["height"]), "takeoff_alt_m": f"{p['track']['height_m']:g}", "hold_alt_m": f"{p['track']['height_m']:g}",
            "follow_standoff_m": f"{goal['standoff_m']:g}"}
+    out["camera_roll_deg"] = str(p["camera_as_built"]["roll_deg"]) if drone else "0"
     # the goal's limits go with the goal's distance: the distance alone with the 9 m limits is the case that came within
     # 0.5 m of the person (round R004)
     out.update({k: limit_text(v) for k, v in p["follow"]["near_limits"].items() if k != "about"})
@@ -186,17 +194,17 @@ def conf_read(path):
 
 
 def sync():
-    cam = camera("profile")
-    d = CAMERA_MODELS / "mono_cam"
-    d.mkdir(parents=True, exist_ok=True)
     changed = []
-    for name, text in (("model.sdf", camera_sdf(cam)), ("model.config", CAMERA_CONFIG)):
-        f = d / name
-        if not f.exists() or f.read_text(encoding="utf-8") != text:
-            f.write_text(text, encoding="utf-8", newline="\n")
-            changed.append(str(f.relative_to(REPO)))
-    want = conf_values()
+    for folder, cam in ((CAMERA_MODELS, camera("profile")), (CAMERA_MODELS_AS_BUILT, camera("asbuilt"))):
+        d = folder / "mono_cam"
+        d.mkdir(parents=True, exist_ok=True)
+        for name, text in (("model.sdf", camera_sdf(cam)), ("model.config", CAMERA_CONFIG)):
+            f = d / name
+            if not f.exists() or f.read_text(encoding="utf-8") != text:
+                f.write_text(text, encoding="utf-8", newline="\n")
+                changed.append(str(f.relative_to(REPO)))
     for rel in NODE_CONFIGS:
+        want = conf_values(rel)
         path = REPO / rel
         text = path.read_text(encoding="utf-8")
         new = text
@@ -224,11 +232,13 @@ def check():
     sdf = CAMERA_MODELS / "mono_cam" / "model.sdf"
     need(sdf.exists() and sdf.read_text(encoding="utf-8") == camera_sdf(cam),
          f"Gazebo camera model {sdf.relative_to(REPO)}: {math.degrees(cam['hfov_rad']):.1f} degrees, {cam['width']} x {cam['height']}, tilt {cam['tilt_down_deg']:g} down")
+    ab = CAMERA_MODELS_AS_BUILT / "mono_cam" / "model.sdf"
+    need(ab.exists() and ab.read_text(encoding="utf-8") == camera_sdf(camera("asbuilt")), f"Gazebo camera model {ab.relative_to(REPO)} (as built)")
     run_sim = (REPO / "sim/gazebo/run_sim.sh").read_text(encoding="utf-8")
     need("camera_models" in run_sim, "sim/gazebo/run_sim.sh puts sim/gazebo/camera_models first on the model path")
     # 2. the node's config files
-    want = conf_values()
     for rel in NODE_CONFIGS:
+        want = conf_values(rel)
         got = conf_read(REPO / rel)
         for key, value in want.items():
             same = key in got and same_value(got[key], value)
@@ -273,6 +283,78 @@ def check():
     return 1 if bad else 0
 
 
+PI = ("drone@192.168.50.2", "~/.ssh/drone_pi", "node_src")
+
+
+def pi_run(command):
+    """Run a command on the Pi; None when it does not answer."""
+    import subprocess
+    host, key, _src = PI
+    try:
+        r = subprocess.run(["ssh", "-i", os.path.expanduser(key), "-o", "BatchMode=yes", "-o", "ConnectTimeout=6", host, command],
+                           capture_output=True, text=True, timeout=40)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return r.stdout if r.returncode == 0 else None
+
+
+def source_digest(files):
+    """One digest of the node's source and config files, line endings left out: [(relative name, bytes)] -> hex."""
+    import hashlib
+    h = hashlib.md5()
+    for name, data in sorted(files):
+        h.update(name.encode() + b"=" + hashlib.md5(data.replace(bytes([13]), b"")).hexdigest().encode() + b";")
+    return h.hexdigest()
+
+
+def node_files_here():
+    out = []
+    for sub in ("src", "config"):
+        for f in sorted((REPO / "node" / sub).rglob("*")):
+            if f.is_file() and f.suffix in (".cpp", ".hpp", ".conf"):
+                out.append((f.relative_to(REPO / "node").as_posix(), f.read_bytes()))
+    return out
+
+
+def check_pi():
+    """The Pi's own copy of the node: the config values the profile sets, and the whole source against this repo's."""
+    src = PI[2]
+    if pi_run("true") is None:
+        print("skipped: the Pi does not answer on " + PI[0])
+        return 0
+    bad = []
+    for rel in NODE_CONFIGS:
+        want = conf_values(rel)
+        text = pi_run(f"cat {src}/{rel}")
+        if text is None:
+            bad.append(f"DIFF the Pi has no {src}/{rel}")
+            continue
+        got = {}
+        for line in text.splitlines():
+            m = re.match(r"\s*([A-Za-z_0-9]+)\s*=\s*([^#]*)", line)
+            if m:
+                got[m.group(1)] = m.group(2).strip()
+        wrong = [f"{k} = {got.get(k, 'missing')} (profile: {v})" for k, v in want.items() if k not in got or not same_value(got[k], v)]
+        print(("ok   " if not wrong else "DIFF ") + f"the Pi's {rel}: " + ("the profile's values" if not wrong else "; ".join(wrong)))
+        bad += wrong
+    listing = pi_run(f"cd {src}/node && for f in $(find src config -type f | sort); do case $f in *.cpp|*.hpp|*.conf) "
+                     "printf '%s=%s;' \"$f\" \"$(tr -d '\r' < $f | md5sum | cut -c1-32)\";; esac; done")
+    import hashlib
+    here = "".join(f"{n}={hashlib.md5(d.replace(bytes([13]), b'')).hexdigest()};" for n, d in node_files_here())
+    if listing is None:
+        bad.append("the Pi's source could not be read")
+        print("DIFF the Pi's node source could not be read")
+    else:
+        a = dict(x.split("=") for x in listing.strip(";").split(";") if "=" in x)
+        b = dict(x.split("=") for x in here.strip(";").split(";") if "=" in x)
+        differ = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+        print(("ok   " if not differ else "DIFF ") + f"the Pi's node source and configs ({len(a)} files): "
+              + ("the same as this repo's" if not differ else f"{len(differ)} differ: " + ", ".join(differ[:8])))
+        bad += differ
+    print("the Pi is in step" if not bad else f"{len(bad)} difference(s) on the Pi: bash tools/pi_node_sync.sh copies the node there and builds it")
+    return 1 if bad else 0
+
+
 def show():
     p, cam = load(), camera("profile")
     v = vfov_deg(cam)
@@ -301,6 +383,7 @@ def main():
     ap.add_argument("--show", action="store_true")
     ap.add_argument("--sync", action="store_true")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--check-pi", action="store_true", help="compare the Pi's own copy of the node over ssh")
     ap.add_argument("--node-args", metavar="MODE")
     ap.add_argument("--rung", default=None)
     ap.add_argument("--near", action="store_true", help="the same as --limits near")
@@ -323,6 +406,10 @@ def main():
         print(" ".join(f"{x:g}" for x in v) if isinstance(v, list) else f"{v:g}" if isinstance(v, (int, float)) else v)
     if a.rungs:
         print(" ".join(load()["follow"]["rungs"]))
+    if a.check_pi:
+        code = check_pi()
+        if not a.check:
+            sys.exit(code)
     if a.check:
         sys.exit(check())
 

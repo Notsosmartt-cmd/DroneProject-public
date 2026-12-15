@@ -1,0 +1,39 @@
+set gt5_cam640_ps, 02:01:08-02:12:54 (706 s wall), done; logs /home/user/node_logs/phase6_grass_trees_20261210_0201
+
+== /home/user/node_logs/phase6_grass_trees_20261210_0201: 5 runs, 504 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 475 | 100% | 100% | 0.1% | 0% | 64 / 0 / 36%
+0-6 m | 1 | 100% | 0% | 100.0% | 0% | 25 / 0 / 75%
+6-8 m | 123 | 100% | 100% | 0.0% | 0% | 74 / 0 / 26%
+8-10 m | 352 | 100% | 100% | 0.0% | 0% | 60 / 0 / 40%
+front | 109 | 100% | 100% | 0.2% | 0% | 98 / 0 / 2%
+side | 193 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+back | 174 | 100% | 100% | 0.2% | 0% | 2 / 0 / 98%
+events: drop track lost 1, drop not target 1, lock 1, doubt 0, wrong stretches >1 s 1, crossings 42, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/phase6_grass_trees_20261210_0201
+run_20261210_020142  on target  130.8 s  wrong   0.0 s  unmatched   0.3 s  end: tracking
+    9.3 s lock 2
+run_20261210_020415  on target  131.4 s  wrong   0.0 s  unmatched   3.0 s  end: tracking
+    0.5 s lock 1
+    5.5 s drop 1 track lost
+    18.6 s lock 4
+run_20261210_020657  on target    5.7 s  wrong   4.0 s  unmatched   2.5 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 6.2-10.2 s on crosser_green
+    0.5 s lock 1
+    10.2 s drop 1 not target; lock 2
+    12.7 s drop 2 track lost
+run_20261210_020718  on target  129.2 s  wrong   0.1 s  unmatched   0.4 s  end: tracking
+    wrong follow: 23.3-23.4 s on crosser_green
+    2.8 s lock 2
+run_20261210_020943  on target  128.9 s  wrong   0.1 s  unmatched   0.0 s  end: tracking
+    wrong follow: 70.4-70.5 s on crosser_green
+    23.1 s lock 4
+
+run | result | s | lock s | worst | mean | wrong | switch | cross kept | backs held | gaps <3 s | longest | box err | lat ms 50/95 | det ms
+run_20261210_020142.csv | pass | 124 | 0.0 | 0.25 | 0.08 | 0 | 0 | 11/11 | 4/4 | 12/12 | 0.4 | 10 | 57/89 | 30.2
+run_20261210_020415.csv | pass | 125 | 0.0 | 0.24 | 0.08 | 0 | 0 | 10/11 | 4/4 | 11/11 | 0.3 | 10 | 60/74 | 30.0
+run_20261210_020657.csv | only 4 s, stopped, worst 0.45, 1 switches | 4 | nan | 0.45 | 0.37 | 41 | 1 | 0/0 | 0/0 | 0/0 | 0.0 | nan | 56/56 | 28.1
+run_20261210_020718.csv | pass | 125 | 0.0 | 0.22 | 0.09 | 0 | 0 | 10/11 | 4/4 | 12/12 | 0.4 | 10 | 51/69 | 28.6
+run_20261210_020943.csv | pass | 125 | 0.0 | 0.24 | 0.08 | 0 | 0 | 11/11 | 4/4 | 11/11 | 0.3 | 10 | 51/70 | 28.6
+passed 4 of 5; crossings kept 42/44; backs held 16/16; gaps re-seen within 3 s 46/46; switches 1

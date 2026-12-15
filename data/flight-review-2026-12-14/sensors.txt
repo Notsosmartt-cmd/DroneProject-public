@@ -1,0 +1,36 @@
+23 est [0.] clip 0 baro test max 0.046 xy [0.] mah 47.21959 78.39758 kill [(183.59, 'Kill enga')]
+26 est [0.] clip 9 baro test max 0.011 xy [0.] mah 25.84686 43.80603 kill [(124.03, 'Kill enga')]
+27 est [0.] clip 0 baro test max 0.01 xy [0.] mah 44.73493 64.61697 kill [(158.03, 'Kill enga')]
+28 est [0.] clip 77 baro test max 0.034 xy [0.] mah 65.72393 78.36905 kill [(183.09, 'Kill enga'), (183.15, 'Kill dise'), (183.56, 'Kill enga'), (187.01, 'Kill dise'), (187.29, 'Kill enga')]
+30 est [0.] clip 0 baro test max 0.022 xy [0.] mah 98.78258 124.20633 kill [(238.99, 'Kill enga')]
+31 est [0.] clip 45 baro test max 0.021 xy [0.] mah 1.66019 20.45998 kill [(24.24, 'Kill enga')]
+32 est [0.] clip 80 baro test max 0.019 xy [0.] mah 21.03648 48.85073 kill [(53.73, 'Kill enga')]
+33 est [0.] clip 46 baro test max 0.026 xy [0.] mah 50.12036 64.81923 kill [(82.28, 'Kill enga')]
+34 est [0.] clip 84 baro test max 0.017 xy [0.] mah 65.70496 177.09113 kill [(132.23, 'Kill enga'), (132.29, 'Kill dise'), (133.9, 'Kill enga')]
+110 120 thr med max 39.40001 60.0 Delta baro h integral up cmd, % sp climb -0.422 -0.392 -1.269 -0.717 0.06
+111 124 thr med max 39.40001 47.80001 Delta baro h integral up cmd, % sp climb 1.234 0.258 -1.813 -1.201 0.015
+120 132 thr med max 43.80001 60.5 Delta baro h integral up cmd, % sp climb 2.765 2.516 -1.6 -0.687 0.1
+t pwm roll acc thr kill
+132.01 1514 0 7 17 0
+132.11 1569 1 7 32 0
+132.21 1585 1 8 32 0
+132.31 1716 0 7 57 0
+132.41 1159 -4 10 57 0
+132.51 1590 9 8 57 0
+132.61 1538 4 12 57 0
+132.71 1681 -7 7 57 0
+132.81 1687 -60 10 0 0
+132.91 1535 -157 14 0 0
+133.01 1708 88 16 0 0
+133.11 1570 -42 16 0 0
+133.21 1272 45 3 0 0
+133.31 1342 78 4 19 0
+133.41 1427 107 6 19 0
+133.51 1520 137 98 59 0
+133.61 1289 125 14 59 0
+133.71 1266 136 16 59 0
+133.81 1225 143 7 56 0
+133.91 1025 149 8 56 1
+134.01 1000 155 8 56 1
+134.11 1000 159 10 56 1
+['cs_gnss_pos', 'cs_baro_hgt', 'cs_gnss_yaw', 'cs_gnss_yaw_fault', 'cs_baro_fault', 'cs_gnss_vel', 'cs_gnss_fault', 'cs_gnss_hgt_fault']

@@ -1,5 +1,7 @@
 #include "vision/pipeline.hpp"
 
+#include <opencv2/imgproc.hpp>
+
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -54,10 +56,41 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
     img_w_ = cfg.num("image_width", img_w_);
     img_h_ = cfg.num("image_height", img_h_);
     box_frac_ = cfg.num("box_height_target", box_frac_);
+    // The camera's roll (camera_roll.hpp). image_width and image_height are always the upright picture's.
+    roll_.deg = static_cast<int>(cfg.num("camera_roll_deg", 0));
+    if (roll_.deg != 0 && roll_.deg != 90 && roll_.deg != 180 && roll_.deg != 270) {
+        return "camera_roll_deg is 0, 90, 180 or 270";
+    }
+    const bool on_side = roll_.deg == 90 || roll_.deg == 270;
+    roll_.raw_w = static_cast<int>(on_side ? img_h_ : img_w_);
+    roll_.raw_h = static_cast<int>(on_side ? img_w_ : img_h_);
+    sim_roll_ = cfg.flag("camera_sim_roll", false);
+    detector_size_ = static_cast<int>(cfg.num("detector_size", 320));
     motion_comp_ = cfg.flag("motion_comp", true);
     cam_fx_ = cfg.num("camera_fx", cam_fx_);
     cam_fy_ = cfg.num("camera_fy", cam_fx_);
+    // L8: a lens tilted down moves the centre row sideways by cos(tilt) of a level lens's shift when the drone turns
+    hold_after_drop_s_ = cfg.num("hold_after_drop_s", 0.0);
+    {
+        RejoinParams rj;
+        rj.window_s = cfg.num("lock_rejoin_s", rj.window_s);
+        rejoin_ = Rejoin(rj);
+    }
+    skip_cut_ = cfg.flag("identity_skip_cut", false);
+    skip_covered_ = cfg.flag("identity_skip_covered", false);
+    skip_edge_px_ = cfg.num("identity_skip_edge_px", 4.0);
+    shift_tilt_cos_ = cfg.flag("yaw_tilt", false) ? std::cos(-cfg.num("camera_pitch_deg", 0.0) * 3.14159265358979323846 / 180.0) : 1.0;
     cam_delay_s_ = cfg.num("camera_delay_s", 0.0);
+    if (cfg.flag("ground_flow", false)) {
+        gf_params_.span_s = cfg.num("gf_span_s", gf_params_.span_s);
+        gf_min_period_s_ = cfg.num("gf_min_period_s", 0.0);   // simulation: the ground speed at a slower camera's rate
+        gf_params_.max_points = static_cast<int>(cfg.num("gf_max_points", gf_params_.max_points));
+        gf_scale_ = cfg.num("gf_scale", 1.0);   // track on the frame shrunk by this (0.5: a quarter of the pixels)
+        gf_own_thread_ = cfg.flag("gf_own_thread", true);
+        gf_params_.box_margin_px = cfg.num("gf_box_margin_px", gf_params_.box_margin_px);
+        gf_pitch_deg_ = -cfg.num("camera_pitch_deg", -25.0);   // the config counts down as negative
+        gf_ = std::make_unique<GroundFlow>(gf_params_, GfCamera{});   // the camera's centre is set from the first frame
+    }
 
     // Frames
     const std::string fs = cfg.str("frame_source", "gazebo");
@@ -168,6 +201,23 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
                                split(cfg.str("classifier_classes", "cant_tell,not_target,target"), ','))) {
             return "cannot load the classifier from " + model;
         }
+        const std::string torso_model = cfg.str("classifier_torso_model", "");
+        if (!torso_model.empty()) {
+            torso_classifier_ = std::make_unique<ShirtClassifier>();
+            if (!torso_classifier_->load(torso_model, static_cast<int>(cfg.num("classifier_torso_size", 128)),
+                                         static_cast<int>(cfg.num("classifier_threads", 2)),
+                                         split(cfg.str("classifier_classes", "cant_tell,not_target,target"), ','))) {
+                return "cannot load the torso classifier from " + torso_model;
+            }
+            torso_min_h_ = cfg.num("classifier_torso_min_h", torso_min_h_);
+            const std::string tm = cfg.str("classifier_torso_mode", "when_unsure");
+            if (tm != "when_unsure" && tm != "more_certain") {
+                return "unknown classifier_torso_mode " + tm + " (when_unsure | more_certain)";
+            }
+            torso_when_unsure_ = tm == "when_unsure";
+            torso_top_ = cfg.num("classifier_torso_top", torso_top_);
+            torso_bottom_ = cfg.num("classifier_torso_bottom", torso_bottom_);
+        }
 #else
         return "this build has no NCNN (identity = classifier)";
 #endif
@@ -180,9 +230,18 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
     tp.high_score = cfg.num("tracker_high_score", tp.high_score);
     tp.low_score = cfg.num("tracker_low_score", tp.low_score);
     tp.new_track_score = cfg.num("tracker_new_score", tp.new_track_score);
+    tp.cover_share = cfg.num("tracker_cover_share", tp.cover_share);
+    tp.cover_min_height = cfg.num("tracker_cover_min_height", tp.cover_min_height);
+    tp.cover_guard_s = cfg.num("tracker_cover_guard_s", tp.cover_guard_s);
+    tp.first_miss_gate_h = cfg.num("tracker_first_miss_gate_h", tp.first_miss_gate_h);
+    tp.image_h = cfg.flag("tracker_cut_regain", false) ? cfg.num("image_height", 960.0) : 0.0;
     tp.frame_rate_hz = cfg.num("camera_hz", 30.0);
     tracker_ = Tracker(tp);
     LockParams lp;
+    lp.drop_floor = cfg.flag("evidence_drop_floor", false);
+    lp.takeover_min_empty_s = cfg.num("takeover_min_empty_s", lp.takeover_min_empty_s);
+    lp.doubt_clip_pos = cfg.num("doubt_clip_pos", lp.doubt_clip_pos);
+    lp.doubt_window_s = cfg.num("doubt_window_s", lp.doubt_window_s);
     lp.lock_on = cfg.num("lock_on", lp.lock_on);
     lp.rival_max = cfg.num("lock_rival_max", lp.rival_max);
     lp.drop_at = cfg.num("lock_drop_at", lp.drop_at);
@@ -202,6 +261,8 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
     crossing_doubt_ = cfg.flag("crossing_doubt", false);
     crossing_on_iou_ = cfg.num("crossing_on_iou", crossing_on_iou_);
     crossing_off_iou_ = cfg.num("crossing_off_iou", crossing_off_iou_);
+    crossing_min_height_ratio_ = cfg.num("crossing_min_height_ratio", crossing_min_height_ratio_);
+    regain_doubt_s_ = cfg.num("regain_doubt_s", regain_doubt_s_);
 
     min_period_s_ = cfg.num("vision_min_period_s", 0.0);
     extra_delay_s_ = cfg.num("vision_extra_delay_s", 0.0);
@@ -243,6 +304,35 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
 void VisionPipeline::start()
 {
     th_ = std::thread([this] { run(); });
+    if (gf_ && gf_own_thread_) {
+        // Ground-flow at the camera's rate on its own core (finding 126): every frame the source delivers, not only the
+        // ones the detector has time for; people's boxes come from the vision thread's latest tracks.
+        gf_th_ = std::thread([this] {
+            long seq = -1;
+            while (!stop_) {
+                Frame f;
+                if (!source_->latest_gray(f, seq)) {
+                    if (source_->finished()) {
+                        break;
+                    }
+                    std::this_thread::sleep_for(std::chrono::milliseconds(2));
+                    continue;
+                }
+                seq = f.seq;
+                if (gf_min_period_s_ > 0.0 && f.rx_s - gf_last_rx_ < gf_min_period_s_) {
+                    continue;
+                }
+                gf_last_rx_ = f.rx_s;
+                as_the_sensor(f);
+                std::vector<Box> people;
+                {
+                    std::lock_guard<std::mutex> lk(gf_m_);
+                    people = gf_people_;
+                }
+                run_ground_flow(f, people);
+            }
+        });
+    }
 }
 
 void VisionPipeline::stop()
@@ -250,6 +340,9 @@ void VisionPipeline::stop()
     stop_ = true;
     if (th_.joinable()) {
         th_.join();
+    }
+    if (gf_th_.joinable()) {
+        gf_th_.join();
     }
     if (writer_) {
         writer_->release();
@@ -293,6 +386,70 @@ std::vector<Detection> VisionPipeline::truth_detections(const std::vector<TruthF
     return out;
 }
 
+namespace {
+// OpenCV's code for turning the sensor's picture upright, by the camera's roll; -1 for none.
+int upright_code(int roll_deg)
+{
+    return roll_deg == 90 ? cv::ROTATE_90_COUNTERCLOCKWISE : roll_deg == 180 ? cv::ROTATE_180 : roll_deg == 270 ? cv::ROTATE_90_CLOCKWISE : -1;
+}
+} // namespace
+
+void VisionPipeline::as_the_sensor(Frame& f) const
+{
+    if (sim_roll_ && roll_.on() && !f.bgr.empty()) {
+        cv::Mat turned;
+        cv::rotate(f.bgr, turned, roll_.deg == 90 ? cv::ROTATE_90_CLOCKWISE : roll_.deg == 180 ? cv::ROTATE_180 : cv::ROTATE_90_COUNTERCLOCKWISE);
+        f.bgr = turned;
+    }
+}
+
+cv::Mat VisionPipeline::upright_piece(const cv::Mat& raw, Box& box) const
+{
+    // whole pixels, a little more than the box, so that what is cut from the piece is what would be cut from the picture
+    Box u{std::floor(box.x1) - 0.1 * box.w() - 2, std::floor(box.y1) - 0.1 * box.h() - 2, box.x2 + 0.1 * box.w() + 2, box.y2 + 0.1 * box.h() + 2};
+    u.x1 = std::clamp(std::floor(u.x1), 0.0, double(roll_.up_w()));
+    u.y1 = std::clamp(std::floor(u.y1), 0.0, double(roll_.up_h()));
+    u.x2 = std::clamp(std::ceil(u.x2), 0.0, double(roll_.up_w()));
+    u.y2 = std::clamp(std::ceil(u.y2), 0.0, double(roll_.up_h()));
+    if (u.x2 - u.x1 < 1 || u.y2 - u.y1 < 1) {
+        box = Box{0, 0, 0, 0};
+        return cv::Mat(1, 1, CV_8UC3, cv::Scalar(114, 114, 114));
+    }
+    const Box r = roll_.to_raw(u);
+    cv::Mat piece;
+    cv::rotate(raw(cv::Rect(int(r.x1), int(r.y1), int(r.x2 - r.x1), int(r.y2 - r.y1))), piece, upright_code(roll_.deg));
+    box.x1 -= u.x1;
+    box.x2 -= u.x1;
+    box.y1 -= u.y1;
+    box.y2 -= u.y1;
+    return piece;
+}
+
+std::vector<Detection> VisionPipeline::detect_on_pi(const cv::Mat& raw)
+{
+#ifdef HAVE_NCNN
+    if (!roll_.on()) {
+        return detector_->detect(raw, min_score_);
+    }
+    // Shrunk to the detector's size first, then turned: 0.1 ms instead of 11 for the whole picture.
+    const double k = double(detector_size_) / std::max(raw.cols, raw.rows);
+    const bool sq = detector_->squeezed();
+    cv::Mat small, up;
+    cv::resize(raw, small, sq ? cv::Size(detector_size_, detector_size_) : cv::Size(int(raw.cols * k + 0.5), int(raw.rows * k + 0.5)), 0, 0,
+               cv::INTER_LINEAR);
+    cv::rotate(small, up, upright_code(roll_.deg));
+    auto dets = detector_->detect(up, min_score_);
+    const double sx = double(roll_.up_w()) / up.cols, sy = double(roll_.up_h()) / up.rows;
+    for (auto& d : dets) {
+        d.box = Box{d.box.x1 * sx, d.box.y1 * sy, d.box.x2 * sx, d.box.y2 * sy};
+    }
+    return dets;
+#else
+    (void)raw;
+    return {};
+#endif
+}
+
 IdScores VisionPipeline::identify(const cv::Mat& bgr, const Track& tr, const std::vector<TruthFigure>& figs)
 {
     if (identity_ == "truth") {
@@ -300,11 +457,20 @@ IdScores VisionPipeline::identify(const cv::Mat& bgr, const Track& tr, const std
         return f ? truth_identity(*f, truth_id_, &rng_) : IdScores{};
     }
     if (identity_ == "colour") {
-        return colour_identity(torso_colour(bgr, tr.last_box, hue_deg_, hue_tol_deg_), colour_id_);
+        Box b = tr.last_box;
+        const cv::Mat pic = roll_.on() ? upright_piece(bgr, b) : bgr;
+        return colour_identity(torso_colour(pic, b, hue_deg_, hue_tol_deg_), colour_id_);
     }
 #ifdef HAVE_NCNN
     if (classifier_) {
-        return classifier_->classify(bgr, tr.last_box);
+        Box b = tr.last_box;
+        const cv::Mat pic = roll_.on() ? upright_piece(bgr, b) : bgr;
+        const IdScores whole = classifier_->classify(pic, b);
+        if (torso_classifier_ && tr.last_box.h() >= torso_min_h_) {
+            const IdScores torso = torso_classifier_->classify(pic, torso_box(b, torso_top_, torso_bottom_));
+            return torso_when_unsure_ ? torso_when_unsure(whole, torso) : more_certain(whole, torso);
+        }
+        return whole;
     }
 #endif
     return IdScores{};
@@ -332,7 +498,11 @@ void VisionPipeline::check_crossing(const std::vector<Track>& tracks)
         if (tr.id == lid) {
             continue;
         }
-        const double o = iou(me->last_box, tr.matched ? tr.last_box : tr.predicted());
+        const Box ob = tr.matched ? tr.last_box : tr.predicted();
+        if (crossing_min_height_ratio_ > 0.0 && ob.h() < crossing_min_height_ratio_ * me->last_box.h()) {
+            continue;  // far behind the locked person: passing behind, not crossing in front
+        }
+        const double o = iou(me->last_box, ob);
         if (o > most) {
             most = o;
             other = tr.id;
@@ -342,6 +512,7 @@ void VisionPipeline::check_crossing(const std::vector<Track>& tracks)
         crossing_partner_ = other;
     } else if (crossing_partner_ >= 0 && most <= crossing_off_iou_) {
         lock_.crossing(lid, crossing_partner_);
+        last_crossing_t_ = now_();
         crossing_partner_ = -1;
     }
 }
@@ -371,6 +542,7 @@ void VisionPipeline::run()
             continue;  // emulate a slower computer: this frame is never processed
         }
         last_processed_rx = f.rx_s;
+        as_the_sensor(f);
         if (noise_.active() && !f.bgr.empty()) {
             cv::Mat noisy = f.bgr.clone();  // the source may still hold the frame's buffer
             noise_.apply(noisy.data, noisy.total() * noisy.elemSize());
@@ -396,11 +568,14 @@ void VisionPipeline::run()
             if (detector_kind_ == "truth") {
                 dets = truth_detections(figs);
             } else if (detector_kind_ == "camera") {
-                dets = f.dets;
+                dets = f.dets;      // on the sensor's picture
+                for (auto& d : dets) {
+                    d.box = roll_.to_upright(d.box);
+                }
             }
 #ifdef HAVE_NCNN
             else if (detector_) {
-                dets = detector_->detect(f.bgr, min_score_);
+                dets = detect_on_pi(f.bgr);
             }
 #endif
         }
@@ -411,7 +586,7 @@ void VisionPipeline::run()
                 if (have_prev_att_) {
                     constexpr double k = 3.14159265358979323846 / 180.0;
                     // Turning right moves the scene left; nose up moves it down.
-                    tracker_.shift(-cam_fx_ * std::tan((yaw - prev_yaw_) * k), cam_fy_ * std::tan((pitch - prev_pitch_) * k));
+                    tracker_.shift(-cam_fx_ * shift_tilt_cos_ * std::tan((yaw - prev_yaw_) * k), cam_fy_ * std::tan((pitch - prev_pitch_) * k));
                 }
                 prev_yaw_ = yaw;
                 prev_pitch_ = pitch;
@@ -421,6 +596,18 @@ void VisionPipeline::run()
             }
         }
         const auto& tracks = tracker_.update(dets, f.stamp_s);
+        if (gf_ && gf_source_ && !f.bgr.empty()) {
+            std::vector<Box> people;
+            for (const auto& tr : tracks) {
+                people.push_back(tr.matched ? tr.last_box : tr.predicted());
+            }
+            if (gf_own_thread_) {
+                std::lock_guard<std::mutex> lk(gf_m_);
+                gf_people_ = std::move(people);   // the ground-flow thread keeps corners off these
+            } else {
+                run_ground_flow(f, people);
+            }
+        }
         lock_.tracks_removed(tracker_.removed(), f.stamp_s);
         std::vector<int> alive, matched_ids;
         std::ostringstream tr_log;
@@ -430,7 +617,13 @@ void VisionPipeline::run()
                 matched_ids.push_back(tr.id);
             }
             IdScores s;
-            if (tr.matched) {
+            // identity_skip_cut (F2): no answer for a box cut by the picture's edge (the close follow's dead stop leaves
+            // only head and shoulders at the bottom edge, which the identity check misreads); identity_skip_covered
+            // (L5): no answer while a nearer person's box lies over this one (the crop shows the other person)
+            const bool cut = skip_cut_ && (tr.last_box.x1 <= skip_edge_px_ || tr.last_box.y1 <= skip_edge_px_ ||
+                                           tr.last_box.x2 >= img_w_ - skip_edge_px_ || tr.last_box.y2 >= img_h_ - skip_edge_px_);
+            const bool covered = skip_covered_ && tr.covered;
+            if (tr.matched && !cut && !covered) {
                 s = identify(f.bgr, tr, figs);
                 lock_.add_evidence(tr.id, s, f.stamp_s);
             }
@@ -451,7 +644,37 @@ void VisionPipeline::run()
         if (crossing_doubt_) {
             check_crossing(tracks);
         }
+        if (regain_doubt_s_ > 0.0 && lock_.locked()) {
+            const int lid = lock_.locked_id();
+            if (lid != regain_track_) {
+                regain_track_ = lid;
+                regain_unseen_since_ = -1.0;
+            }
+            const Track* me = tracker_.find(lid);
+            if (me && !me->matched) {
+                if (regain_unseen_since_ < 0.0) {
+                    regain_unseen_since_ = f.stamp_s;
+                }
+            } else if (me && regain_unseen_since_ >= 0.0) {
+                if (f.stamp_s - regain_unseen_since_ >= regain_doubt_s_) {
+                    lock_.doubt(lid);
+                }
+                regain_unseen_since_ = -1.0;
+            }
+        } else {
+            regain_track_ = -1;
+            regain_unseen_since_ = -1.0;
+        }
         lock_.decide(alive, f.stamp_s, &matched_ids);
+        {
+            std::vector<RejoinTrack> rt;
+            for (const auto& tr : tracks) {
+                rt.push_back({tr.id, tr.last_box, tr.predicted(), tr.matched, lock_.evidence(tr.id)});
+            }
+            if (const int n = rejoin_.update(f.stamp_s, lock_.locked_id(), rt); n >= 0) {
+                lock_.pass_to(n);
+            }
+        }
         const auto t2 = std::chrono::steady_clock::now();
 
         VisionOut o;
@@ -472,6 +695,38 @@ void VisionPipeline::run()
                     o.s.error_h = (want - o.box.h()) / want;
                 }
             }
+        }
+        if (o.locked && !o.s.seen) {
+            double best = 1.0;
+            for (const auto& tr : tracks) {
+                if (tr.matched && tr.id != o.track_id && lock_.evidence(tr.id) > best) {
+                    best = lock_.evidence(tr.id);
+                    o.maybe = true;
+                    o.maybe_x = (tr.last_box.cx() - img_w_ / 2.0) / (img_w_ / 2.0);
+                }
+            }
+        }
+        if (!o.locked && hold_after_drop_s_ > 0.0) {
+            const int d = lock_.last_dropped();
+            if (d != held_id_) {
+                held_id_ = d;
+                held_since_ = f.rx_s;
+            }
+            const Track* tr = d >= 0 ? tracker_.find(d) : nullptr;
+            // Never after a crossing (round R017): a drop there may be the tracker having swapped the two people, and
+            // holding the dropped track would turn after the wrong one
+            if (tr && tr->matched && f.rx_s - held_since_ <= hold_after_drop_s_ && now_() - last_crossing_t_ > 3.0) {
+                o.held = true;
+                o.track_id = tr->id;
+                o.evidence = lock_.evidence(tr->id);
+                o.box = tr->last_box;
+                o.confidence = tr->score;
+                o.s.seen = true;
+                o.s.error_x = (o.box.cx() - img_w_ / 2.0) / (img_w_ / 2.0);
+                o.s.error_h = 0.0;
+            }
+        } else if (o.locked) {
+            held_id_ = -1;
         }
         if (const TruthFigure* tf = find_target(figs)) {
             o.true_u = tf->box.cx();
@@ -516,4 +771,68 @@ void VisionPipeline::run()
              << ',' << lock_.take_event() << ',' << rec_index << ',' << tr_log.str() << ',' << truth_log.str() << '\n';
     }
     log_.flush();
+}
+
+GroundFlowOut VisionPipeline::ground_flow_latest() const
+{
+    std::lock_guard<std::mutex> lk(gf_m_);
+    return gf_last_;
+}
+
+void VisionPipeline::run_ground_flow(const Frame& f, const std::vector<Box>& people_full)
+{
+    if (!gf_ || !gf_source_ || (f.bgr.empty() && f.gray.empty())) {
+        return;
+    }
+    GfAttitude att;
+    double h = 0.0;
+    const double t = f.rx_s - cam_delay_s_;
+    if (!gf_source_(t, att, h) || h <= 0.3) {
+        return;
+    }
+    const auto work0 = std::chrono::steady_clock::now();
+    if (!gf_cam_set_) {
+        GfCamera cam;
+        cam.f_px = cam_fx_ * gf_scale_;
+        cam.cx = img_w_ * gf_scale_ / 2.0;
+        cam.cy = img_h_ * gf_scale_ / 2.0;
+        cam.pitch_deg = gf_pitch_deg_;
+        GroundFlowParams p = gf_params_;
+        p.box_margin_px *= gf_scale_;
+        gf_ = std::make_unique<GroundFlow>(p, cam);
+        gf_cam_set_ = true;
+    }
+    cv::Mat gray;
+    if (f.gray.empty()) {
+        cv::cvtColor(f.bgr, gray, cv::COLOR_BGR2GRAY);
+    } else {
+        gray = f.gray;
+    }
+    if (gf_scale_ != 1.0) {
+        cv::resize(gray, gray, cv::Size(), gf_scale_, gf_scale_, cv::INTER_AREA);
+    }
+    if (roll_.on()) {
+        cv::Mat up;
+        cv::rotate(gray, up, upright_code(roll_.deg));
+        gray = up;
+    }
+    std::vector<Box> people;
+    people.reserve(people_full.size());
+    for (Box b : people_full) {
+        b.x1 *= gf_scale_;
+        b.y1 *= gf_scale_;
+        b.x2 *= gf_scale_;
+        b.y2 *= gf_scale_;
+        people.push_back(b);
+    }
+    const GroundFlowOut g = gf_->update(gray, t, att, h, people);
+    const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - work0).count();
+    std::lock_guard<std::mutex> lk(gf_m_);
+    gf_cost_.frames++;
+    gf_cost_.ok += g.ok ? 1 : 0;
+    gf_cost_.ms += ms;
+    gf_cost_.ms_max = std::max(gf_cost_.ms_max, ms);
+    if (g.ok) {
+        gf_last_ = g;
+    }
 }

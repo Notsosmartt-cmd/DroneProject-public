@@ -1,0 +1,7 @@
+set	start	end	seconds	status	logs
+gt5_cam640_cd	03:39:06	03:51:27	741	done	/home/user/node_logs/phase6_grass_trees_20261210_0339
+gt5_look_ps	03:51:32	04:03:24	712	done	/home/user/node_logs/phase6_grass_trees_20261210_0351
+gt5_look_ps_cd	04:03:29	04:15:18	709	done	/home/user/node_logs/phase6_grass_trees_20261210_0403
+gt5_look_cd	04:15:23	04:25:28	605	done	/home/user/node_logs/phase6_grass_trees_20261210_0415
+fol_r25_ps_cd	04:25:33	04:37:18	705	done	/home/user/node_logs/follow_mpfb_20261210_0425
+fol_r25_cd	04:37:26	04:40:44	198	done	/home/user/node_logs/follow_mpfb_20261210_0437

@@ -1,0 +1,58 @@
+[
+ {
+  "name": "walkup_new_brake",
+  "started": "2026-12-12 06:55",
+  "places": "200x250",
+  "modes": "gps",
+  "reps": 1,
+  "tilt_down_deg": 22.0,
+  "node_args": "tracker_first_miss_gate_h=0.4 follow_engage_max_m=13 follow_brake_closing=true",
+  "build": "/home/user/build/shirt_node_places6",
+  "node_md5": "316a515a27e3",
+  "leg_sha1": "7c17345f7292",
+  "sim_conf_sha1": "eb44e9960658",
+  "commit": "15647ac with uncommitted changes"
+ },
+ {
+  "name": "walkup_new_brake",
+  "started": "2026-12-12 07:04",
+  "places": "200x250",
+  "modes": "gps",
+  "reps": 2,
+  "tilt_down_deg": 22.0,
+  "node_args": "tracker_first_miss_gate_h=0.4 follow_engage_max_m=13 follow_brake_closing=true",
+  "build": "/home/user/build/shirt_node_places6",
+  "node_md5": "316a515a27e3",
+  "leg_sha1": "7c17345f7292",
+  "sim_conf_sha1": "eb44e9960658",
+  "commit": "15647ac with uncommitted changes"
+ },
+ {
+  "name": "walkup_new_brake",
+  "started": "2026-12-12 07:13",
+  "places": "200x250",
+  "modes": "gps",
+  "reps": 3,
+  "tilt_down_deg": 22.0,
+  "node_args": "tracker_first_miss_gate_h=0.4 follow_engage_max_m=13 follow_brake_closing=true",
+  "build": "/home/user/build/shirt_node_places6",
+  "node_md5": "316a515a27e3",
+  "leg_sha1": "7c17345f7292",
+  "sim_conf_sha1": "eb44e9960658",
+  "commit": "15647ac with uncommitted changes"
+ },
+ {
+  "name": "walkup_new_brake",
+  "started": "2026-12-12 07:22",
+  "places": "200x250",
+  "modes": "gps",
+  "reps": 4,
+  "tilt_down_deg": 22.0,
+  "node_args": "tracker_first_miss_gate_h=0.4 follow_engage_max_m=13 follow_brake_closing=true",
+  "build": "/home/user/build/shirt_node_places6",
+  "node_md5": "316a515a27e3",
+  "leg_sha1": "7c17345f7292",
+  "sim_conf_sha1": "eb44e9960658",
+  "commit": "15647ac with uncommitted changes"
+ }
+]

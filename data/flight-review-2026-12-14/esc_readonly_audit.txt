@@ -1,0 +1,8 @@
+23 firmware 935addf1d6bec6e955b155494a52e7eb4b750eb3 ESC/RPM topics []
+PWM [('DSHOT_TEL_CFG', 0), ('PWM_AUX_TIM0', 400), ('PWM_AUX_TIM1', 400)]
+30 firmware 935addf1d6bec6e955b155494a52e7eb4b750eb3 ESC/RPM topics []
+PWM [('DSHOT_TEL_CFG', 0), ('PWM_AUX_TIM0', 400), ('PWM_AUX_TIM1', 400)]
+32 firmware 935addf1d6bec6e955b155494a52e7eb4b750eb3 ESC/RPM topics []
+PWM [('DSHOT_TEL_CFG', 0), ('PWM_AUX_TIM0', 400), ('PWM_AUX_TIM1', 400)]
+34 firmware 935addf1d6bec6e955b155494a52e7eb4b750eb3 ESC/RPM topics []
+PWM [('DSHOT_TEL_CFG', 0), ('PWM_AUX_TIM0', 400), ('PWM_AUX_TIM1', 400)]

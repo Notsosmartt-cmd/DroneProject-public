@@ -1,0 +1,30 @@
+{
+ "clip": "trees_snow_25",
+ "scene": "winter_forest",
+ "weather": "snow",
+ "frames_scored": 195,
+ "has_target": true,
+ "wrong_lock_events": 0,
+ "wrong_lock_s": 0.0,
+ "unmatched_target_box_s": 0.0,
+ "any_lock": false,
+ "target_visible_s": 26.0,
+ "locked_on_target_share": 0.0,
+ "first_clear_view_s": 0.267,
+ "first_lock_on_target_s": null,
+ "time_to_lock_s": null,
+ "locked_share_after_first_lock": null,
+ "back_view_s": 0.0,
+ "locked_share_back_view": null,
+ "detector_recall_target": 1.0,
+ "target_track_switches": 0,
+ "after_hidden": [],
+ "classifier_vs_truth": {
+  "cant_tell": {
+   "cant_tell": 68
+  },
+  "target": {
+   "cant_tell": 127
+  }
+ }
+}

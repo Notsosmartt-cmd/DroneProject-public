@@ -1,0 +1,6037 @@
+{
+  "_HASH_CHECK": {
+    "value": -176590.046875,
+    "type": 5,
+    "index": 65535
+  },
+  "ASPD_SCALE_1": {
+    "value": 1.0,
+    "type": 9,
+    "index": 0
+  },
+  "BAT1_A_PER_V": {
+    "value": 36.367515563964844,
+    "type": 9,
+    "index": 1
+  },
+  "BAT1_CAPACITY": {
+    "value": 1800.0,
+    "type": 9,
+    "index": 2
+  },
+  "BAT1_I_FILT": {
+    "value": 0.0,
+    "type": 9,
+    "index": 3
+  },
+  "BAT1_I_OVERWRITE": {
+    "value": 0.0,
+    "type": 9,
+    "index": 4
+  },
+  "BAT1_N_CELLS": {
+    "value": 4.203895392974451e-45,
+    "type": 6,
+    "index": 5
+  },
+  "BAT1_R_INTERNAL": {
+    "value": -1.0,
+    "type": 9,
+    "index": 6
+  },
+  "BAT1_SOURCE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 7
+  },
+  "BAT1_V_CHANNEL": {
+    "value": NaN,
+    "type": 6,
+    "index": 8
+  },
+  "BAT1_V_CHARGED": {
+    "value": 4.050000190734863,
+    "type": 9,
+    "index": 9
+  },
+  "BAT1_V_DIV": {
+    "value": 18.512388229370117,
+    "type": 9,
+    "index": 10
+  },
+  "BAT1_V_EMPTY": {
+    "value": 3.5999999046325684,
+    "type": 9,
+    "index": 11
+  },
+  "BAT1_V_FILT": {
+    "value": 0.0,
+    "type": 9,
+    "index": 12
+  },
+  "BAT2_A_PER_V": {
+    "value": 36.367515563964844,
+    "type": 9,
+    "index": 13
+  },
+  "BAT2_CAPACITY": {
+    "value": -1.0,
+    "type": 9,
+    "index": 14
+  },
+  "BAT2_I_FILT": {
+    "value": 0.0,
+    "type": 9,
+    "index": 15
+  },
+  "BAT2_I_OVERWRITE": {
+    "value": 0.0,
+    "type": 9,
+    "index": 16
+  },
+  "BAT2_N_CELLS": {
+    "value": 0.0,
+    "type": 6,
+    "index": 17
+  },
+  "BAT2_R_INTERNAL": {
+    "value": -1.0,
+    "type": 9,
+    "index": 18
+  },
+  "BAT2_SOURCE": {
+    "value": NaN,
+    "type": 6,
+    "index": 19
+  },
+  "BAT2_V_CHANNEL": {
+    "value": NaN,
+    "type": 6,
+    "index": 20
+  },
+  "BAT2_V_CHARGED": {
+    "value": 4.050000190734863,
+    "type": 9,
+    "index": 21
+  },
+  "BAT2_V_DIV": {
+    "value": 18.100000381469727,
+    "type": 9,
+    "index": 22
+  },
+  "BAT2_V_EMPTY": {
+    "value": 3.5999999046325684,
+    "type": 9,
+    "index": 23
+  },
+  "BAT2_V_FILT": {
+    "value": 0.0,
+    "type": 9,
+    "index": 24
+  },
+  "BAT_AVRG_CURRENT": {
+    "value": 15.0,
+    "type": 9,
+    "index": 25
+  },
+  "BAT_CRIT_THR": {
+    "value": 0.07000000029802322,
+    "type": 9,
+    "index": 26
+  },
+  "BAT_EMERGEN_THR": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 27
+  },
+  "BAT_LOW_THR": {
+    "value": 0.15000000596046448,
+    "type": 9,
+    "index": 28
+  },
+  "BAT_V_OFFS_CURR": {
+    "value": 0.0,
+    "type": 9,
+    "index": 29
+  },
+  "BMM350_AVG": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 30
+  },
+  "BMM350_DRIVE": {
+    "value": 9.80908925027372e-45,
+    "type": 6,
+    "index": 31
+  },
+  "BMM350_ODR": {
+    "value": 4.203895392974451e-45,
+    "type": 6,
+    "index": 32
+  },
+  "CAL_ACC0_ID": {
+    "value": 9.734576605731712e-39,
+    "type": 6,
+    "index": 33
+  },
+  "CAL_ACC0_PRIO": {
+    "value": 7.006492321624085e-44,
+    "type": 6,
+    "index": 34
+  },
+  "CAL_ACC0_ROT": {
+    "value": NaN,
+    "type": 6,
+    "index": 35
+  },
+  "CAL_ACC0_XOFF": {
+    "value": -0.017871441319584846,
+    "type": 9,
+    "index": 36
+  },
+  "CAL_ACC0_XSCALE": {
+    "value": 0.9957805871963501,
+    "type": 9,
+    "index": 37
+  },
+  "CAL_ACC0_YOFF": {
+    "value": -0.09791884571313858,
+    "type": 9,
+    "index": 38
+  },
+  "CAL_ACC0_YSCALE": {
+    "value": 0.9941115379333496,
+    "type": 9,
+    "index": 39
+  },
+  "CAL_ACC0_ZOFF": {
+    "value": 0.05662137642502785,
+    "type": 9,
+    "index": 40
+  },
+  "CAL_ACC0_ZSCALE": {
+    "value": 0.9894017577171326,
+    "type": 9,
+    "index": 41
+  },
+  "CAL_ACC1_ID": {
+    "value": 3.489762866988309e-39,
+    "type": 6,
+    "index": 42
+  },
+  "CAL_ACC1_PRIO": {
+    "value": 7.006492321624085e-44,
+    "type": 6,
+    "index": 43
+  },
+  "CAL_ACC1_ROT": {
+    "value": NaN,
+    "type": 6,
+    "index": 44
+  },
+  "CAL_ACC1_XOFF": {
+    "value": 0.015528767369687557,
+    "type": 9,
+    "index": 45
+  },
+  "CAL_ACC1_XSCALE": {
+    "value": 1.0,
+    "type": 9,
+    "index": 46
+  },
+  "CAL_ACC1_YOFF": {
+    "value": -0.06098134070634842,
+    "type": 9,
+    "index": 47
+  },
+  "CAL_ACC1_YSCALE": {
+    "value": 1.0,
+    "type": 9,
+    "index": 48
+  },
+  "CAL_ACC1_ZOFF": {
+    "value": 0.02842012606561184,
+    "type": 9,
+    "index": 49
+  },
+  "CAL_ACC1_ZSCALE": {
+    "value": 1.0,
+    "type": 9,
+    "index": 50
+  },
+  "CAL_ACC2_ID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 51
+  },
+  "CAL_ACC3_ID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 52
+  },
+  "CAL_AIR_CMODEL": {
+    "value": 0.0,
+    "type": 6,
+    "index": 53
+  },
+  "CAL_AIR_TUBED_MM": {
+    "value": 1.5,
+    "type": 9,
+    "index": 54
+  },
+  "CAL_AIR_TUBELEN": {
+    "value": 0.20000000298023224,
+    "type": 9,
+    "index": 55
+  },
+  "CAL_BARO0_ID": {
+    "value": 5.644700664903978e-39,
+    "type": 6,
+    "index": 56
+  },
+  "CAL_BARO0_OFF": {
+    "value": 1501.46484375,
+    "type": 9,
+    "index": 57
+  },
+  "CAL_BARO0_PRIO": {
+    "value": 7.006492321624085e-44,
+    "type": 6,
+    "index": 58
+  },
+  "CAL_GYRO0_ID": {
+    "value": 9.367234621099747e-39,
+    "type": 6,
+    "index": 59
+  },
+  "CAL_GYRO0_PRIO": {
+    "value": 7.006492321624085e-44,
+    "type": 6,
+    "index": 60
+  },
+  "CAL_GYRO0_ROT": {
+    "value": NaN,
+    "type": 6,
+    "index": 61
+  },
+  "CAL_GYRO0_XOFF": {
+    "value": 0.0015442072181031108,
+    "type": 9,
+    "index": 62
+  },
+  "CAL_GYRO0_YOFF": {
+    "value": -0.0017001619562506676,
+    "type": 9,
+    "index": 63
+  },
+  "CAL_GYRO0_ZOFF": {
+    "value": -0.0012229235144332051,
+    "type": 9,
+    "index": 64
+  },
+  "CAL_GYRO1_ID": {
+    "value": 3.489762866988309e-39,
+    "type": 6,
+    "index": 65
+  },
+  "CAL_GYRO1_PRIO": {
+    "value": 7.006492321624085e-44,
+    "type": 6,
+    "index": 66
+  },
+  "CAL_GYRO1_ROT": {
+    "value": NaN,
+    "type": 6,
+    "index": 67
+  },
+  "CAL_GYRO1_XOFF": {
+    "value": -0.034449502825737,
+    "type": 9,
+    "index": 68
+  },
+  "CAL_GYRO1_YOFF": {
+    "value": -0.025153467431664467,
+    "type": 9,
+    "index": 69
+  },
+  "CAL_GYRO1_ZOFF": {
+    "value": 0.0219303909689188,
+    "type": 9,
+    "index": 70
+  },
+  "CAL_GYRO2_ID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 71
+  },
+  "CAL_GYRO3_ID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 72
+  },
+  "CAL_MAG0_ID": {
+    "value": 5.560478423302663e-40,
+    "type": 6,
+    "index": 73
+  },
+  "CAL_MAG0_PITCH": {
+    "value": 0.0,
+    "type": 9,
+    "index": 74
+  },
+  "CAL_MAG0_PRIO": {
+    "value": 1.0509738482436128e-43,
+    "type": 6,
+    "index": 75
+  },
+  "CAL_MAG0_ROLL": {
+    "value": 0.0,
+    "type": 9,
+    "index": 76
+  },
+  "CAL_MAG0_ROT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 77
+  },
+  "CAL_MAG0_XCOMP": {
+    "value": 0.0,
+    "type": 9,
+    "index": 78
+  },
+  "CAL_MAG0_XODIAG": {
+    "value": 0.005523819476366043,
+    "type": 9,
+    "index": 79
+  },
+  "CAL_MAG0_XOFF": {
+    "value": 0.002764375414699316,
+    "type": 9,
+    "index": 80
+  },
+  "CAL_MAG0_XSCALE": {
+    "value": 1.0274461507797241,
+    "type": 9,
+    "index": 81
+  },
+  "CAL_MAG0_YAW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 82
+  },
+  "CAL_MAG0_YCOMP": {
+    "value": 0.0,
+    "type": 9,
+    "index": 83
+  },
+  "CAL_MAG0_YODIAG": {
+    "value": 0.07202111184597015,
+    "type": 9,
+    "index": 84
+  },
+  "CAL_MAG0_YOFF": {
+    "value": -0.002608334645628929,
+    "type": 9,
+    "index": 85
+  },
+  "CAL_MAG0_YSCALE": {
+    "value": 0.9672197699546814,
+    "type": 9,
+    "index": 86
+  },
+  "CAL_MAG0_ZCOMP": {
+    "value": 0.0,
+    "type": 9,
+    "index": 87
+  },
+  "CAL_MAG0_ZODIAG": {
+    "value": -0.05700185149908066,
+    "type": 9,
+    "index": 88
+  },
+  "CAL_MAG0_ZOFF": {
+    "value": -0.03641050308942795,
+    "type": 9,
+    "index": 89
+  },
+  "CAL_MAG0_ZSCALE": {
+    "value": 1.006994605064392,
+    "type": 9,
+    "index": 90
+  },
+  "CAL_MAG1_ID": {
+    "value": 5.553640086796758e-40,
+    "type": 6,
+    "index": 91
+  },
+  "CAL_MAG1_PITCH": {
+    "value": 0.0,
+    "type": 9,
+    "index": 92
+  },
+  "CAL_MAG1_PRIO": {
+    "value": 0.0,
+    "type": 6,
+    "index": 93
+  },
+  "CAL_MAG1_ROLL": {
+    "value": 0.0,
+    "type": 9,
+    "index": 94
+  },
+  "CAL_MAG1_ROT": {
+    "value": NaN,
+    "type": 6,
+    "index": 95
+  },
+  "CAL_MAG1_XCOMP": {
+    "value": 0.0,
+    "type": 9,
+    "index": 96
+  },
+  "CAL_MAG1_XODIAG": {
+    "value": -0.01220574788749218,
+    "type": 9,
+    "index": 97
+  },
+  "CAL_MAG1_XOFF": {
+    "value": -0.02226095460355282,
+    "type": 9,
+    "index": 98
+  },
+  "CAL_MAG1_XSCALE": {
+    "value": 0.9817920327186584,
+    "type": 9,
+    "index": 99
+  },
+  "CAL_MAG1_YAW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 100
+  },
+  "CAL_MAG1_YCOMP": {
+    "value": 0.0,
+    "type": 9,
+    "index": 101
+  },
+  "CAL_MAG1_YODIAG": {
+    "value": -0.10163770616054535,
+    "type": 9,
+    "index": 102
+  },
+  "CAL_MAG1_YOFF": {
+    "value": 0.02057625539600849,
+    "type": 9,
+    "index": 103
+  },
+  "CAL_MAG1_YSCALE": {
+    "value": 1.0664951801300049,
+    "type": 9,
+    "index": 104
+  },
+  "CAL_MAG1_ZCOMP": {
+    "value": 0.0,
+    "type": 9,
+    "index": 105
+  },
+  "CAL_MAG1_ZODIAG": {
+    "value": -0.038880955427885056,
+    "type": 9,
+    "index": 106
+  },
+  "CAL_MAG1_ZOFF": {
+    "value": 0.17518575489521027,
+    "type": 9,
+    "index": 107
+  },
+  "CAL_MAG1_ZSCALE": {
+    "value": 0.9627901911735535,
+    "type": 9,
+    "index": 108
+  },
+  "CAL_MAG2_ID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 109
+  },
+  "CAL_MAG2_ROT": {
+    "value": NaN,
+    "type": 6,
+    "index": 110
+  },
+  "CAL_MAG3_ID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 111
+  },
+  "CAL_MAG3_ROT": {
+    "value": NaN,
+    "type": 6,
+    "index": 112
+  },
+  "CAL_MAG_COMP_TYP": {
+    "value": 0.0,
+    "type": 6,
+    "index": 113
+  },
+  "CAL_MAG_SIDES": {
+    "value": 8.828180325246348e-44,
+    "type": 6,
+    "index": 114
+  },
+  "CAM_CAP_FBACK": {
+    "value": 0.0,
+    "type": 6,
+    "index": 115
+  },
+  "CA_AIRFRAME": {
+    "value": 0.0,
+    "type": 6,
+    "index": 116
+  },
+  "CA_FAILURE_MODE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 117
+  },
+  "CA_ICE_PERIOD": {
+    "value": 0.0,
+    "type": 9,
+    "index": 118
+  },
+  "CA_METHOD": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 119
+  },
+  "CA_R0_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 120
+  },
+  "CA_R10_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 121
+  },
+  "CA_R11_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 122
+  },
+  "CA_R1_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 123
+  },
+  "CA_R2_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 124
+  },
+  "CA_R3_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 125
+  },
+  "CA_R4_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 126
+  },
+  "CA_R5_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 127
+  },
+  "CA_R6_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 128
+  },
+  "CA_R7_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 129
+  },
+  "CA_R8_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 130
+  },
+  "CA_R9_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 131
+  },
+  "CA_ROTOR0_AX": {
+    "value": 0.1736481785774231,
+    "type": 9,
+    "index": 132
+  },
+  "CA_ROTOR0_AY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 133
+  },
+  "CA_ROTOR0_AZ": {
+    "value": -0.9848077297210693,
+    "type": 9,
+    "index": 134
+  },
+  "CA_ROTOR0_CT": {
+    "value": 6.5,
+    "type": 9,
+    "index": 135
+  },
+  "CA_ROTOR0_KM": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 136
+  },
+  "CA_ROTOR0_PX": {
+    "value": 1.0,
+    "type": 9,
+    "index": 137
+  },
+  "CA_ROTOR0_PY": {
+    "value": 1.0,
+    "type": 9,
+    "index": 138
+  },
+  "CA_ROTOR0_PZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 139
+  },
+  "CA_ROTOR10_AX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 140
+  },
+  "CA_ROTOR10_AY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 141
+  },
+  "CA_ROTOR10_AZ": {
+    "value": -1.0,
+    "type": 9,
+    "index": 142
+  },
+  "CA_ROTOR10_CT": {
+    "value": 6.5,
+    "type": 9,
+    "index": 143
+  },
+  "CA_ROTOR10_KM": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 144
+  },
+  "CA_ROTOR10_PX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 145
+  },
+  "CA_ROTOR10_PY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 146
+  },
+  "CA_ROTOR10_PZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 147
+  },
+  "CA_ROTOR11_AX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 148
+  },
+  "CA_ROTOR11_AY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 149
+  },
+  "CA_ROTOR11_AZ": {
+    "value": -1.0,
+    "type": 9,
+    "index": 150
+  },
+  "CA_ROTOR11_CT": {
+    "value": 6.5,
+    "type": 9,
+    "index": 151
+  },
+  "CA_ROTOR11_KM": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 152
+  },
+  "CA_ROTOR11_PX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 153
+  },
+  "CA_ROTOR11_PY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 154
+  },
+  "CA_ROTOR11_PZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 155
+  },
+  "CA_ROTOR1_AX": {
+    "value": 0.1736481785774231,
+    "type": 9,
+    "index": 156
+  },
+  "CA_ROTOR1_AY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 157
+  },
+  "CA_ROTOR1_AZ": {
+    "value": -0.9848077297210693,
+    "type": 9,
+    "index": 158
+  },
+  "CA_ROTOR1_CT": {
+    "value": 6.5,
+    "type": 9,
+    "index": 159
+  },
+  "CA_ROTOR1_KM": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 160
+  },
+  "CA_ROTOR1_PX": {
+    "value": -1.0,
+    "type": 9,
+    "index": 161
+  },
+  "CA_ROTOR1_PY": {
+    "value": -1.0,
+    "type": 9,
+    "index": 162
+  },
+  "CA_ROTOR1_PZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 163
+  },
+  "CA_ROTOR2_AX": {
+    "value": 0.1736481785774231,
+    "type": 9,
+    "index": 164
+  },
+  "CA_ROTOR2_AY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 165
+  },
+  "CA_ROTOR2_AZ": {
+    "value": -0.9848077297210693,
+    "type": 9,
+    "index": 166
+  },
+  "CA_ROTOR2_CT": {
+    "value": 6.5,
+    "type": 9,
+    "index": 167
+  },
+  "CA_ROTOR2_KM": {
+    "value": -0.05000000074505806,
+    "type": 9,
+    "index": 168
+  },
+  "CA_ROTOR2_PX": {
+    "value": 1.0,
+    "type": 9,
+    "index": 169
+  },
+  "CA_ROTOR2_PY": {
+    "value": -1.0,
+    "type": 9,
+    "index": 170
+  },
+  "CA_ROTOR2_PZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 171
+  },
+  "CA_ROTOR3_AX": {
+    "value": 0.1736481785774231,
+    "type": 9,
+    "index": 172
+  },
+  "CA_ROTOR3_AY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 173
+  },
+  "CA_ROTOR3_AZ": {
+    "value": -0.9848077297210693,
+    "type": 9,
+    "index": 174
+  },
+  "CA_ROTOR3_CT": {
+    "value": 6.5,
+    "type": 9,
+    "index": 175
+  },
+  "CA_ROTOR3_KM": {
+    "value": -0.05000000074505806,
+    "type": 9,
+    "index": 176
+  },
+  "CA_ROTOR3_PX": {
+    "value": -1.0,
+    "type": 9,
+    "index": 177
+  },
+  "CA_ROTOR3_PY": {
+    "value": 1.0,
+    "type": 9,
+    "index": 178
+  },
+  "CA_ROTOR3_PZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 179
+  },
+  "CA_ROTOR4_AX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 180
+  },
+  "CA_ROTOR4_AY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 181
+  },
+  "CA_ROTOR4_AZ": {
+    "value": -1.0,
+    "type": 9,
+    "index": 182
+  },
+  "CA_ROTOR4_CT": {
+    "value": 6.5,
+    "type": 9,
+    "index": 183
+  },
+  "CA_ROTOR4_KM": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 184
+  },
+  "CA_ROTOR4_PX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 185
+  },
+  "CA_ROTOR4_PY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 186
+  },
+  "CA_ROTOR4_PZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 187
+  },
+  "CA_ROTOR5_AX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 188
+  },
+  "CA_ROTOR5_AY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 189
+  },
+  "CA_ROTOR5_AZ": {
+    "value": -1.0,
+    "type": 9,
+    "index": 190
+  },
+  "CA_ROTOR5_CT": {
+    "value": 6.5,
+    "type": 9,
+    "index": 191
+  },
+  "CA_ROTOR5_KM": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 192
+  },
+  "CA_ROTOR5_PX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 193
+  },
+  "CA_ROTOR5_PY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 194
+  },
+  "CA_ROTOR5_PZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 195
+  },
+  "CA_ROTOR6_AX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 196
+  },
+  "CA_ROTOR6_AY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 197
+  },
+  "CA_ROTOR6_AZ": {
+    "value": -1.0,
+    "type": 9,
+    "index": 198
+  },
+  "CA_ROTOR6_CT": {
+    "value": 6.5,
+    "type": 9,
+    "index": 199
+  },
+  "CA_ROTOR6_KM": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 200
+  },
+  "CA_ROTOR6_PX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 201
+  },
+  "CA_ROTOR6_PY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 202
+  },
+  "CA_ROTOR6_PZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 203
+  },
+  "CA_ROTOR7_AX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 204
+  },
+  "CA_ROTOR7_AY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 205
+  },
+  "CA_ROTOR7_AZ": {
+    "value": -1.0,
+    "type": 9,
+    "index": 206
+  },
+  "CA_ROTOR7_CT": {
+    "value": 6.5,
+    "type": 9,
+    "index": 207
+  },
+  "CA_ROTOR7_KM": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 208
+  },
+  "CA_ROTOR7_PX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 209
+  },
+  "CA_ROTOR7_PY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 210
+  },
+  "CA_ROTOR7_PZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 211
+  },
+  "CA_ROTOR8_AX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 212
+  },
+  "CA_ROTOR8_AY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 213
+  },
+  "CA_ROTOR8_AZ": {
+    "value": -1.0,
+    "type": 9,
+    "index": 214
+  },
+  "CA_ROTOR8_CT": {
+    "value": 6.5,
+    "type": 9,
+    "index": 215
+  },
+  "CA_ROTOR8_KM": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 216
+  },
+  "CA_ROTOR8_PX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 217
+  },
+  "CA_ROTOR8_PY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 218
+  },
+  "CA_ROTOR8_PZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 219
+  },
+  "CA_ROTOR9_AX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 220
+  },
+  "CA_ROTOR9_AY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 221
+  },
+  "CA_ROTOR9_AZ": {
+    "value": -1.0,
+    "type": 9,
+    "index": 222
+  },
+  "CA_ROTOR9_CT": {
+    "value": 6.5,
+    "type": 9,
+    "index": 223
+  },
+  "CA_ROTOR9_KM": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 224
+  },
+  "CA_ROTOR9_PX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 225
+  },
+  "CA_ROTOR9_PY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 226
+  },
+  "CA_ROTOR9_PZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 227
+  },
+  "CA_ROTOR_COUNT": {
+    "value": 5.605193857299268e-45,
+    "type": 6,
+    "index": 228
+  },
+  "CA_R_REV": {
+    "value": 0.0,
+    "type": 6,
+    "index": 229
+  },
+  "CA_SV0_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 230
+  },
+  "CA_SV10_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 231
+  },
+  "CA_SV11_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 232
+  },
+  "CA_SV12_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 233
+  },
+  "CA_SV13_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 234
+  },
+  "CA_SV14_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 235
+  },
+  "CA_SV1_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 236
+  },
+  "CA_SV2_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 237
+  },
+  "CA_SV3_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 238
+  },
+  "CA_SV4_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 239
+  },
+  "CA_SV5_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 240
+  },
+  "CA_SV6_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 241
+  },
+  "CA_SV7_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 242
+  },
+  "CA_SV8_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 243
+  },
+  "CA_SV9_SLEW": {
+    "value": 0.0,
+    "type": 9,
+    "index": 244
+  },
+  "CBRK_BUZZER": {
+    "value": 0.0,
+    "type": 6,
+    "index": 245
+  },
+  "CBRK_FLIGHTTERM": {
+    "value": 1.6985418945773973e-40,
+    "type": 6,
+    "index": 246
+  },
+  "CBRK_IO_SAFETY": {
+    "value": 3.0866401273682746e-41,
+    "type": 6,
+    "index": 247
+  },
+  "CBRK_SUPPLY_CHK": {
+    "value": 0.0,
+    "type": 6,
+    "index": 248
+  },
+  "CBRK_UAVCAN_FW": {
+    "value": 0.0,
+    "type": 6,
+    "index": 249
+  },
+  "CBRK_USB_CHK": {
+    "value": 2.772440985697364e-40,
+    "type": 6,
+    "index": 250
+  },
+  "CBRK_VTOLARMING": {
+    "value": 0.0,
+    "type": 6,
+    "index": 251
+  },
+  "COM_ACT_FAIL_ACT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 252
+  },
+  "COM_ARMABLE": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 253
+  },
+  "COM_ARM_AUTH_ID": {
+    "value": 1.401298464324817e-44,
+    "type": 6,
+    "index": 254
+  },
+  "COM_ARM_AUTH_MET": {
+    "value": 0.0,
+    "type": 6,
+    "index": 255
+  },
+  "COM_ARM_AUTH_REQ": {
+    "value": 0.0,
+    "type": 6,
+    "index": 256
+  },
+  "COM_ARM_AUTH_TO": {
+    "value": 1.0,
+    "type": 9,
+    "index": 257
+  },
+  "COM_ARM_BAT_MIN": {
+    "value": -1.0,
+    "type": 9,
+    "index": 258
+  },
+  "COM_ARM_CHK_ESCS": {
+    "value": 0.0,
+    "type": 6,
+    "index": 259
+  },
+  "COM_ARM_HFLT_CHK": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 260
+  },
+  "COM_ARM_IMU_ACC": {
+    "value": 0.699999988079071,
+    "type": 9,
+    "index": 261
+  },
+  "COM_ARM_IMU_GYR": {
+    "value": 0.25,
+    "type": 9,
+    "index": 262
+  },
+  "COM_ARM_MAG_ANG": {
+    "value": 8.407790785948902e-44,
+    "type": 6,
+    "index": 263
+  },
+  "COM_ARM_MAG_STR": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 264
+  },
+  "COM_ARM_MIS_REQ": {
+    "value": 0.0,
+    "type": 6,
+    "index": 265
+  },
+  "COM_ARM_ODID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 266
+  },
+  "COM_ARM_ON_BOOT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 267
+  },
+  "COM_ARM_SWISBTN": {
+    "value": 0.0,
+    "type": 6,
+    "index": 268
+  },
+  "COM_ARM_TRAFF": {
+    "value": 0.0,
+    "type": 6,
+    "index": 269
+  },
+  "COM_ARM_WO_GPS": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 270
+  },
+  "COM_CC_TEMP_WARN": {
+    "value": 80.0,
+    "type": 9,
+    "index": 271
+  },
+  "COM_CPU_MAX": {
+    "value": 95.0,
+    "type": 9,
+    "index": 272
+  },
+  "COM_DISARM_LAND": {
+    "value": 2.0,
+    "type": 9,
+    "index": 273
+  },
+  "COM_DISARM_PRFLT": {
+    "value": 10.0,
+    "type": 9,
+    "index": 274
+  },
+  "COM_DLL_EXCEPT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 275
+  },
+  "COM_DL_LOSS_T": {
+    "value": 1.401298464324817e-44,
+    "type": 6,
+    "index": 276
+  },
+  "COM_FAIL_ACT_T": {
+    "value": 5.0,
+    "type": 9,
+    "index": 277
+  },
+  "COM_FLIGHT_UUID": {
+    "value": 2.5223372357846707e-44,
+    "type": 6,
+    "index": 278
+  },
+  "COM_FLTMODE1": {
+    "value": 1.1210387714598537e-44,
+    "type": 6,
+    "index": 279
+  },
+  "COM_FLTMODE2": {
+    "value": NaN,
+    "type": 6,
+    "index": 280
+  },
+  "COM_FLTMODE3": {
+    "value": NaN,
+    "type": 6,
+    "index": 281
+  },
+  "COM_FLTMODE4": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 282
+  },
+  "COM_FLTMODE5": {
+    "value": NaN,
+    "type": 6,
+    "index": 283
+  },
+  "COM_FLTMODE6": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 284
+  },
+  "COM_FLTMODE_BOOT": {
+    "value": 5.605193857299268e-45,
+    "type": 6,
+    "index": 285
+  },
+  "COM_FLT_TIME_MAX": {
+    "value": NaN,
+    "type": 6,
+    "index": 286
+  },
+  "COM_FORCE_SAFETY": {
+    "value": 0.0,
+    "type": 6,
+    "index": 287
+  },
+  "COM_GNSSLOSS_ACT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 288
+  },
+  "COM_HLDL_LOSS_T": {
+    "value": 1.6815581571897805e-43,
+    "type": 6,
+    "index": 289
+  },
+  "COM_HOME_EN": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 290
+  },
+  "COM_HOME_IN_AIR": {
+    "value": 0.0,
+    "type": 6,
+    "index": 291
+  },
+  "COM_LOW_BAT_ACT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 292
+  },
+  "COM_MODE0_HASH": {
+    "value": 0.0,
+    "type": 6,
+    "index": 293
+  },
+  "COM_MODE1_HASH": {
+    "value": 0.0,
+    "type": 6,
+    "index": 294
+  },
+  "COM_MODE2_HASH": {
+    "value": 0.0,
+    "type": 6,
+    "index": 295
+  },
+  "COM_MODE3_HASH": {
+    "value": 0.0,
+    "type": 6,
+    "index": 296
+  },
+  "COM_MODE4_HASH": {
+    "value": 0.0,
+    "type": 6,
+    "index": 297
+  },
+  "COM_MODE5_HASH": {
+    "value": 0.0,
+    "type": 6,
+    "index": 298
+  },
+  "COM_MODE6_HASH": {
+    "value": 0.0,
+    "type": 6,
+    "index": 299
+  },
+  "COM_MODE7_HASH": {
+    "value": 0.0,
+    "type": 6,
+    "index": 300
+  },
+  "COM_MODE_ARM_CHK": {
+    "value": 0.0,
+    "type": 6,
+    "index": 301
+  },
+  "COM_OBL_RC_ACT": {
+    "value": 7.006492321624085e-45,
+    "type": 6,
+    "index": 302
+  },
+  "COM_OF_LOSS_T": {
+    "value": 1.0,
+    "type": 9,
+    "index": 303
+  },
+  "COM_PARACHUTE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 304
+  },
+  "COM_POS_FS_EPH": {
+    "value": 5.0,
+    "type": 9,
+    "index": 305
+  },
+  "COM_POS_LOW_ACT": {
+    "value": 4.203895392974451e-45,
+    "type": 6,
+    "index": 306
+  },
+  "COM_POS_LOW_EPH": {
+    "value": -1.0,
+    "type": 9,
+    "index": 307
+  },
+  "COM_POWER_COUNT": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 308
+  },
+  "COM_PREARM_MODE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 309
+  },
+  "COM_QC_ACT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 310
+  },
+  "COM_RAM_MAX": {
+    "value": 95.0,
+    "type": 9,
+    "index": 311
+  },
+  "COM_RCL_EXCEPT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 312
+  },
+  "COM_RC_IN_MODE": {
+    "value": 4.203895392974451e-45,
+    "type": 6,
+    "index": 313
+  },
+  "COM_RC_LOSS_T": {
+    "value": 0.5,
+    "type": 9,
+    "index": 314
+  },
+  "COM_SPOOLUP_TIME": {
+    "value": 1.0,
+    "type": 9,
+    "index": 315
+  },
+  "COM_THROW_EN": {
+    "value": 0.0,
+    "type": 6,
+    "index": 316
+  },
+  "COM_THROW_SPEED": {
+    "value": 5.0,
+    "type": 9,
+    "index": 317
+  },
+  "COM_VEL_FS_EVH": {
+    "value": 1.0,
+    "type": 9,
+    "index": 318
+  },
+  "COM_WIND_MAX": {
+    "value": -1.0,
+    "type": 9,
+    "index": 319
+  },
+  "COM_WIND_MAX_ACT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 320
+  },
+  "COM_WIND_WARN": {
+    "value": -1.0,
+    "type": 9,
+    "index": 321
+  },
+  "CP_DELAY": {
+    "value": 0.4000000059604645,
+    "type": 9,
+    "index": 322
+  },
+  "CP_DIST": {
+    "value": -1.0,
+    "type": 9,
+    "index": 323
+  },
+  "CP_GO_NO_DATA": {
+    "value": 0.0,
+    "type": 6,
+    "index": 324
+  },
+  "CP_GUIDE_ANG": {
+    "value": 30.0,
+    "type": 9,
+    "index": 325
+  },
+  "DSHOT_3D_DEAD_H": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 326
+  },
+  "DSHOT_3D_DEAD_L": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 327
+  },
+  "DSHOT_3D_ENABLE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 328
+  },
+  "DSHOT_BIDIR_EDT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 329
+  },
+  "DSHOT_ESC_TYPE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 330
+  },
+  "DSHOT_MIN": {
+    "value": 0.054999999701976776,
+    "type": 9,
+    "index": 331
+  },
+  "DSHOT_MOT_POL1": {
+    "value": 1.961817850054744e-44,
+    "type": 6,
+    "index": 332
+  },
+  "DSHOT_MOT_POL2": {
+    "value": 1.961817850054744e-44,
+    "type": 6,
+    "index": 333
+  },
+  "DSHOT_MOT_POL3": {
+    "value": 1.961817850054744e-44,
+    "type": 6,
+    "index": 334
+  },
+  "DSHOT_MOT_POL4": {
+    "value": 1.961817850054744e-44,
+    "type": 6,
+    "index": 335
+  },
+  "DSHOT_MOT_POL5": {
+    "value": 1.961817850054744e-44,
+    "type": 6,
+    "index": 336
+  },
+  "DSHOT_MOT_POL6": {
+    "value": 1.961817850054744e-44,
+    "type": 6,
+    "index": 337
+  },
+  "DSHOT_MOT_POL7": {
+    "value": 1.961817850054744e-44,
+    "type": 6,
+    "index": 338
+  },
+  "DSHOT_MOT_POL8": {
+    "value": 1.961817850054744e-44,
+    "type": 6,
+    "index": 339
+  },
+  "DSHOT_TEL_CFG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 340
+  },
+  "EKF2_ABIAS_INIT": {
+    "value": 0.20000000298023224,
+    "type": 9,
+    "index": 341
+  },
+  "EKF2_ABL_ACCLIM": {
+    "value": 25.0,
+    "type": 9,
+    "index": 342
+  },
+  "EKF2_ABL_GYRLIM": {
+    "value": 3.0,
+    "type": 9,
+    "index": 343
+  },
+  "EKF2_ABL_LIM": {
+    "value": 0.4000000059604645,
+    "type": 9,
+    "index": 344
+  },
+  "EKF2_ABL_TAU": {
+    "value": 0.5,
+    "type": 9,
+    "index": 345
+  },
+  "EKF2_ACC_B_NOISE": {
+    "value": 0.003000000026077032,
+    "type": 9,
+    "index": 346
+  },
+  "EKF2_ACC_NOISE": {
+    "value": 0.3499999940395355,
+    "type": 9,
+    "index": 347
+  },
+  "EKF2_AGP0_ID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 348
+  },
+  "EKF2_AGP1_ID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 349
+  },
+  "EKF2_AGP2_ID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 350
+  },
+  "EKF2_AGP3_ID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 351
+  },
+  "EKF2_ANGERR_INIT": {
+    "value": 0.10000000149011612,
+    "type": 9,
+    "index": 352
+  },
+  "EKF2_ARSP_THR": {
+    "value": 0.0,
+    "type": 9,
+    "index": 353
+  },
+  "EKF2_ASPD_MAX": {
+    "value": 20.0,
+    "type": 9,
+    "index": 354
+  },
+  "EKF2_ASP_DELAY": {
+    "value": 100.0,
+    "type": 9,
+    "index": 355
+  },
+  "EKF2_AVEL_DELAY": {
+    "value": 5.0,
+    "type": 9,
+    "index": 356
+  },
+  "EKF2_AVEL_EN": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 357
+  },
+  "EKF2_BARO_CTRL": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 358
+  },
+  "EKF2_BARO_DELAY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 359
+  },
+  "EKF2_BARO_GATE": {
+    "value": 5.0,
+    "type": 9,
+    "index": 360
+  },
+  "EKF2_BARO_NOISE": {
+    "value": 3.5,
+    "type": 9,
+    "index": 361
+  },
+  "EKF2_BCOEF_X": {
+    "value": 100.0,
+    "type": 9,
+    "index": 362
+  },
+  "EKF2_BCOEF_Y": {
+    "value": 100.0,
+    "type": 9,
+    "index": 363
+  },
+  "EKF2_BETA_GATE": {
+    "value": 5.0,
+    "type": 9,
+    "index": 364
+  },
+  "EKF2_BETA_NOISE": {
+    "value": 0.30000001192092896,
+    "type": 9,
+    "index": 365
+  },
+  "EKF2_DECL_TYPE": {
+    "value": 4.203895392974451e-45,
+    "type": 6,
+    "index": 366
+  },
+  "EKF2_DELAY_MAX": {
+    "value": 200.0,
+    "type": 9,
+    "index": 367
+  },
+  "EKF2_DRAG_CTRL": {
+    "value": 0.0,
+    "type": 6,
+    "index": 368
+  },
+  "EKF2_DRAG_NOISE": {
+    "value": 2.5,
+    "type": 9,
+    "index": 369
+  },
+  "EKF2_EAS_NOISE": {
+    "value": 1.399999976158142,
+    "type": 9,
+    "index": 370
+  },
+  "EKF2_EN": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 371
+  },
+  "EKF2_EVA_NOISE": {
+    "value": 0.10000000149011612,
+    "type": 9,
+    "index": 372
+  },
+  "EKF2_EVP_GATE": {
+    "value": 5.0,
+    "type": 9,
+    "index": 373
+  },
+  "EKF2_EVP_NOISE": {
+    "value": 0.10000000149011612,
+    "type": 9,
+    "index": 374
+  },
+  "EKF2_EVV_GATE": {
+    "value": 3.0,
+    "type": 9,
+    "index": 375
+  },
+  "EKF2_EVV_NOISE": {
+    "value": 0.10000000149011612,
+    "type": 9,
+    "index": 376
+  },
+  "EKF2_EV_CTRL": {
+    "value": 0.0,
+    "type": 6,
+    "index": 377
+  },
+  "EKF2_EV_DELAY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 378
+  },
+  "EKF2_EV_NOISE_MD": {
+    "value": 0.0,
+    "type": 6,
+    "index": 379
+  },
+  "EKF2_EV_POS_X": {
+    "value": 0.0,
+    "type": 9,
+    "index": 380
+  },
+  "EKF2_EV_POS_Y": {
+    "value": 0.0,
+    "type": 9,
+    "index": 381
+  },
+  "EKF2_EV_POS_Z": {
+    "value": 0.0,
+    "type": 9,
+    "index": 382
+  },
+  "EKF2_EV_QMIN": {
+    "value": 0.0,
+    "type": 6,
+    "index": 383
+  },
+  "EKF2_FUSE_BETA": {
+    "value": 0.0,
+    "type": 6,
+    "index": 384
+  },
+  "EKF2_GBIAS_INIT": {
+    "value": 0.10000000149011612,
+    "type": 9,
+    "index": 385
+  },
+  "EKF2_GND_EFF_DZ": {
+    "value": 4.0,
+    "type": 9,
+    "index": 386
+  },
+  "EKF2_GND_MAX_HGT": {
+    "value": 0.5,
+    "type": 9,
+    "index": 387
+  },
+  "EKF2_GPS_CHECK": {
+    "value": 2.8684579564729005e-42,
+    "type": 6,
+    "index": 388
+  },
+  "EKF2_GPS_CTRL": {
+    "value": 9.80908925027372e-45,
+    "type": 6,
+    "index": 389
+  },
+  "EKF2_GPS_MODE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 390
+  },
+  "EKF2_GPS_P_GATE": {
+    "value": 5.0,
+    "type": 9,
+    "index": 391
+  },
+  "EKF2_GPS_P_NOISE": {
+    "value": 0.5,
+    "type": 9,
+    "index": 392
+  },
+  "EKF2_GPS_V_GATE": {
+    "value": 5.0,
+    "type": 9,
+    "index": 393
+  },
+  "EKF2_GPS_V_NOISE": {
+    "value": 0.30000001192092896,
+    "type": 9,
+    "index": 394
+  },
+  "EKF2_GPS_YAW_OFF": {
+    "value": 0.0,
+    "type": 9,
+    "index": 395
+  },
+  "EKF2_GRAV_NOISE": {
+    "value": 1.0,
+    "type": 9,
+    "index": 396
+  },
+  "EKF2_GSF_TAS": {
+    "value": 15.0,
+    "type": 9,
+    "index": 397
+  },
+  "EKF2_GYR_B_LIM": {
+    "value": 0.15000000596046448,
+    "type": 9,
+    "index": 398
+  },
+  "EKF2_GYR_B_NOISE": {
+    "value": 0.0010000000474974513,
+    "type": 9,
+    "index": 399
+  },
+  "EKF2_GYR_NOISE": {
+    "value": 0.014999999664723873,
+    "type": 9,
+    "index": 400
+  },
+  "EKF2_HDG_GATE": {
+    "value": 2.5999999046325684,
+    "type": 9,
+    "index": 401
+  },
+  "EKF2_HEAD_NOISE": {
+    "value": 0.30000001192092896,
+    "type": 9,
+    "index": 402
+  },
+  "EKF2_HGT_REF": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 403
+  },
+  "EKF2_IMU_CTRL": {
+    "value": 9.80908925027372e-45,
+    "type": 6,
+    "index": 404
+  },
+  "EKF2_IMU_POS_X": {
+    "value": 0.0,
+    "type": 9,
+    "index": 405
+  },
+  "EKF2_IMU_POS_Y": {
+    "value": 0.0,
+    "type": 9,
+    "index": 406
+  },
+  "EKF2_IMU_POS_Z": {
+    "value": 0.0,
+    "type": 9,
+    "index": 407
+  },
+  "EKF2_LOG_VERBOSE": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 408
+  },
+  "EKF2_MAG_ACCLIM": {
+    "value": 0.5,
+    "type": 9,
+    "index": 409
+  },
+  "EKF2_MAG_B_NOISE": {
+    "value": 9.999999747378752e-05,
+    "type": 9,
+    "index": 410
+  },
+  "EKF2_MAG_CHECK": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 411
+  },
+  "EKF2_MAG_CHK_INC": {
+    "value": 20.0,
+    "type": 9,
+    "index": 412
+  },
+  "EKF2_MAG_CHK_STR": {
+    "value": 0.20000000298023224,
+    "type": 9,
+    "index": 413
+  },
+  "EKF2_MAG_DECL": {
+    "value": -10.65445613861084,
+    "type": 9,
+    "index": 414
+  },
+  "EKF2_MAG_DELAY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 415
+  },
+  "EKF2_MAG_E_NOISE": {
+    "value": 0.0010000000474974513,
+    "type": 9,
+    "index": 416
+  },
+  "EKF2_MAG_GATE": {
+    "value": 3.0,
+    "type": 9,
+    "index": 417
+  },
+  "EKF2_MAG_NOISE": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 418
+  },
+  "EKF2_MAG_TYPE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 419
+  },
+  "EKF2_MCOEF": {
+    "value": 0.15000000596046448,
+    "type": 9,
+    "index": 420
+  },
+  "EKF2_MIN_RNG": {
+    "value": 0.009999999776482582,
+    "type": 9,
+    "index": 421
+  },
+  "EKF2_MULTI_IMU": {
+    "value": 4.203895392974451e-45,
+    "type": 6,
+    "index": 422
+  },
+  "EKF2_NOAID_NOISE": {
+    "value": 10.0,
+    "type": 9,
+    "index": 423
+  },
+  "EKF2_NOAID_TOUT": {
+    "value": 7.006492321624085e-39,
+    "type": 6,
+    "index": 424
+  },
+  "EKF2_OF_CTRL": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 425
+  },
+  "EKF2_OF_DELAY": {
+    "value": 20.0,
+    "type": 9,
+    "index": 426
+  },
+  "EKF2_OF_GATE": {
+    "value": 3.0,
+    "type": 9,
+    "index": 427
+  },
+  "EKF2_OF_GYR_SRC": {
+    "value": 0.0,
+    "type": 6,
+    "index": 428
+  },
+  "EKF2_OF_N_MAX": {
+    "value": 0.5,
+    "type": 9,
+    "index": 429
+  },
+  "EKF2_OF_N_MIN": {
+    "value": 0.15000000596046448,
+    "type": 9,
+    "index": 430
+  },
+  "EKF2_OF_POS_X": {
+    "value": 0.0,
+    "type": 9,
+    "index": 431
+  },
+  "EKF2_OF_POS_Y": {
+    "value": 0.0,
+    "type": 9,
+    "index": 432
+  },
+  "EKF2_OF_POS_Z": {
+    "value": 0.0,
+    "type": 9,
+    "index": 433
+  },
+  "EKF2_OF_QMIN": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 434
+  },
+  "EKF2_OF_QMIN_GND": {
+    "value": 0.0,
+    "type": 6,
+    "index": 435
+  },
+  "EKF2_PCOEF_XN": {
+    "value": 0.0,
+    "type": 9,
+    "index": 436
+  },
+  "EKF2_PCOEF_XP": {
+    "value": 0.0,
+    "type": 9,
+    "index": 437
+  },
+  "EKF2_PCOEF_YN": {
+    "value": 0.0,
+    "type": 9,
+    "index": 438
+  },
+  "EKF2_PCOEF_YP": {
+    "value": 0.0,
+    "type": 9,
+    "index": 439
+  },
+  "EKF2_PCOEF_Z": {
+    "value": 0.0,
+    "type": 9,
+    "index": 440
+  },
+  "EKF2_POS_LOCK": {
+    "value": 0.0,
+    "type": 6,
+    "index": 441
+  },
+  "EKF2_PREDICT_US": {
+    "value": 1.401298464324817e-41,
+    "type": 6,
+    "index": 442
+  },
+  "EKF2_REQ_EPH": {
+    "value": 3.0,
+    "type": 9,
+    "index": 443
+  },
+  "EKF2_REQ_EPV": {
+    "value": 5.0,
+    "type": 9,
+    "index": 444
+  },
+  "EKF2_REQ_FIX": {
+    "value": 4.203895392974451e-45,
+    "type": 6,
+    "index": 445
+  },
+  "EKF2_REQ_GPS_H": {
+    "value": 10.0,
+    "type": 9,
+    "index": 446
+  },
+  "EKF2_REQ_HDRIFT": {
+    "value": 0.10000000149011612,
+    "type": 9,
+    "index": 447
+  },
+  "EKF2_REQ_NSATS": {
+    "value": 8.407790785948902e-45,
+    "type": 6,
+    "index": 448
+  },
+  "EKF2_REQ_PDOP": {
+    "value": 2.5,
+    "type": 9,
+    "index": 449
+  },
+  "EKF2_REQ_SACC": {
+    "value": 0.5,
+    "type": 9,
+    "index": 450
+  },
+  "EKF2_REQ_VDRIFT": {
+    "value": 0.20000000298023224,
+    "type": 9,
+    "index": 451
+  },
+  "EKF2_RNGBC_CTRL": {
+    "value": 0.0,
+    "type": 6,
+    "index": 452
+  },
+  "EKF2_RNGBC_DELAY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 453
+  },
+  "EKF2_RNGBC_GATE": {
+    "value": 5.0,
+    "type": 9,
+    "index": 454
+  },
+  "EKF2_RNGBC_NOISE": {
+    "value": 30.0,
+    "type": 9,
+    "index": 455
+  },
+  "EKF2_RNG_A_HMAX": {
+    "value": 5.0,
+    "type": 9,
+    "index": 456
+  },
+  "EKF2_RNG_A_VMAX": {
+    "value": 1.0,
+    "type": 9,
+    "index": 457
+  },
+  "EKF2_RNG_CTRL": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 458
+  },
+  "EKF2_RNG_DELAY": {
+    "value": 5.0,
+    "type": 9,
+    "index": 459
+  },
+  "EKF2_RNG_FOG": {
+    "value": 1.0,
+    "type": 9,
+    "index": 460
+  },
+  "EKF2_RNG_GATE": {
+    "value": 5.0,
+    "type": 9,
+    "index": 461
+  },
+  "EKF2_RNG_K_GATE": {
+    "value": 1.0,
+    "type": 9,
+    "index": 462
+  },
+  "EKF2_RNG_NOISE": {
+    "value": 0.10000000149011612,
+    "type": 9,
+    "index": 463
+  },
+  "EKF2_RNG_PITCH": {
+    "value": 0.0,
+    "type": 9,
+    "index": 464
+  },
+  "EKF2_RNG_POS_X": {
+    "value": 0.0,
+    "type": 9,
+    "index": 465
+  },
+  "EKF2_RNG_POS_Y": {
+    "value": 0.0,
+    "type": 9,
+    "index": 466
+  },
+  "EKF2_RNG_POS_Z": {
+    "value": 0.0,
+    "type": 9,
+    "index": 467
+  },
+  "EKF2_RNG_QLTY_T": {
+    "value": 1.0,
+    "type": 9,
+    "index": 468
+  },
+  "EKF2_RNG_SFE": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 469
+  },
+  "EKF2_SEL_ERR_RED": {
+    "value": 0.20000000298023224,
+    "type": 9,
+    "index": 470
+  },
+  "EKF2_SEL_IMU_ACC": {
+    "value": 1.0,
+    "type": 9,
+    "index": 471
+  },
+  "EKF2_SEL_IMU_ANG": {
+    "value": 15.0,
+    "type": 9,
+    "index": 472
+  },
+  "EKF2_SEL_IMU_RAT": {
+    "value": 7.0,
+    "type": 9,
+    "index": 473
+  },
+  "EKF2_SEL_IMU_VEL": {
+    "value": 2.0,
+    "type": 9,
+    "index": 474
+  },
+  "EKF2_SENS_EN": {
+    "value": 1.1475233124355927e-41,
+    "type": 6,
+    "index": 475
+  },
+  "EKF2_SYNT_MAG_Z": {
+    "value": 0.0,
+    "type": 6,
+    "index": 476
+  },
+  "EKF2_TAS_GATE": {
+    "value": 5.0,
+    "type": 9,
+    "index": 477
+  },
+  "EKF2_TAU_POS": {
+    "value": 0.25,
+    "type": 9,
+    "index": 478
+  },
+  "EKF2_TAU_VEL": {
+    "value": 0.25,
+    "type": 9,
+    "index": 479
+  },
+  "EKF2_TERR_GRAD": {
+    "value": 0.5,
+    "type": 9,
+    "index": 480
+  },
+  "EKF2_TERR_NOISE": {
+    "value": 5.0,
+    "type": 9,
+    "index": 481
+  },
+  "EKF2_VEL_LIM": {
+    "value": 100.0,
+    "type": 9,
+    "index": 482
+  },
+  "EKF2_WIND_NSD": {
+    "value": 0.05000000074505806,
+    "type": 9,
+    "index": 483
+  },
+  "ESC_TEMP_WARN_TH": {
+    "value": 90.0,
+    "type": 9,
+    "index": 484
+  },
+  "EV_TSK_RC_LOSS": {
+    "value": 0.0,
+    "type": 6,
+    "index": 485
+  },
+  "EV_TSK_STAT_DIS": {
+    "value": 0.0,
+    "type": 6,
+    "index": 486
+  },
+  "FD_ACT_EN": {
+    "value": 0.0,
+    "type": 6,
+    "index": 487
+  },
+  "FD_ALT_LOSS": {
+    "value": 0.0,
+    "type": 9,
+    "index": 488
+  },
+  "FD_ALT_LOSS_T": {
+    "value": 1.0,
+    "type": 9,
+    "index": 489
+  },
+  "FD_EXT_ATS_EN": {
+    "value": 0.0,
+    "type": 6,
+    "index": 490
+  },
+  "FD_EXT_ATS_TRIG": {
+    "value": 2.6624670822171524e-42,
+    "type": 6,
+    "index": 491
+  },
+  "FD_FAIL_P": {
+    "value": 8.407790785948902e-44,
+    "type": 6,
+    "index": 492
+  },
+  "FD_FAIL_P_TTRI": {
+    "value": 0.30000001192092896,
+    "type": 9,
+    "index": 493
+  },
+  "FD_FAIL_R": {
+    "value": 8.407790785948902e-44,
+    "type": 6,
+    "index": 494
+  },
+  "FD_FAIL_R_TTRI": {
+    "value": 0.30000001192092896,
+    "type": 9,
+    "index": 495
+  },
+  "FD_IMB_PROP_THR": {
+    "value": 4.203895392974451e-44,
+    "type": 6,
+    "index": 496
+  },
+  "FLW_TGT_ALT_M": {
+    "value": 0.0,
+    "type": 6,
+    "index": 497
+  },
+  "FLW_TGT_DST": {
+    "value": 8.0,
+    "type": 9,
+    "index": 498
+  },
+  "FLW_TGT_FA": {
+    "value": 180.0,
+    "type": 9,
+    "index": 499
+  },
+  "FLW_TGT_HT": {
+    "value": 8.0,
+    "type": 9,
+    "index": 500
+  },
+  "FLW_TGT_MAX_VEL": {
+    "value": 5.0,
+    "type": 9,
+    "index": 501
+  },
+  "FLW_TGT_RS": {
+    "value": 0.10000000149011612,
+    "type": 9,
+    "index": 502
+  },
+  "FW_AIRSPD_MAX": {
+    "value": 20.0,
+    "type": 9,
+    "index": 503
+  },
+  "FW_AIRSPD_TRIM": {
+    "value": 15.0,
+    "type": 9,
+    "index": 504
+  },
+  "FW_GND_SPD_MIN": {
+    "value": 5.0,
+    "type": 9,
+    "index": 505
+  },
+  "FW_PSP_OFF": {
+    "value": 0.0,
+    "type": 9,
+    "index": 506
+  },
+  "FW_T_CLMB_R_SP": {
+    "value": 3.0,
+    "type": 9,
+    "index": 507
+  },
+  "FW_T_SINK_R_SP": {
+    "value": 2.0,
+    "type": 9,
+    "index": 508
+  },
+  "GF_ACTION": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 509
+  },
+  "GF_MAX_HOR_DIST": {
+    "value": 40.0,
+    "type": 9,
+    "index": 510
+  },
+  "GF_MAX_VER_DIST": {
+    "value": 20.0,
+    "type": 9,
+    "index": 511
+  },
+  "GF_SOURCE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 512
+  },
+  "GPS_1_CONFIG": {
+    "value": 2.8166099132928823e-43,
+    "type": 6,
+    "index": 513
+  },
+  "GPS_1_GNSS": {
+    "value": 0.0,
+    "type": 6,
+    "index": 514
+  },
+  "GPS_1_PROTOCOL": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 515
+  },
+  "GPS_2_CONFIG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 516
+  },
+  "GPS_CFG_WIPE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 517
+  },
+  "GPS_DUMP_COMM": {
+    "value": 0.0,
+    "type": 6,
+    "index": 518
+  },
+  "GPS_SAT_INFO": {
+    "value": 0.0,
+    "type": 6,
+    "index": 519
+  },
+  "GPS_UBX_BAUD2": {
+    "value": 3.2285916618043785e-40,
+    "type": 6,
+    "index": 520
+  },
+  "GPS_UBX_CFG_INTF": {
+    "value": 0.0,
+    "type": 6,
+    "index": 521
+  },
+  "GPS_UBX_DGNSS_TO": {
+    "value": 0.0,
+    "type": 6,
+    "index": 522
+  },
+  "GPS_UBX_DYNMODEL": {
+    "value": 9.80908925027372e-45,
+    "type": 6,
+    "index": 523
+  },
+  "GPS_UBX_JAM_DET": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 524
+  },
+  "GPS_UBX_MIN_CNO": {
+    "value": 0.0,
+    "type": 6,
+    "index": 525
+  },
+  "GPS_UBX_MIN_ELEV": {
+    "value": 0.0,
+    "type": 6,
+    "index": 526
+  },
+  "GPS_UBX_MODE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 527
+  },
+  "GPS_UBX_PPK": {
+    "value": 0.0,
+    "type": 6,
+    "index": 528
+  },
+  "GPS_UBX_RATE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 529
+  },
+  "GPS_YAW_OFFSET": {
+    "value": 0.0,
+    "type": 9,
+    "index": 530
+  },
+  "HTE_ACC_GATE": {
+    "value": 3.0,
+    "type": 9,
+    "index": 531
+  },
+  "HTE_HT_ERR_INIT": {
+    "value": 0.10000000149011612,
+    "type": 9,
+    "index": 532
+  },
+  "HTE_HT_NOISE": {
+    "value": 0.003599999938160181,
+    "type": 9,
+    "index": 533
+  },
+  "HTE_THR_RANGE": {
+    "value": 0.20000000298023224,
+    "type": 9,
+    "index": 534
+  },
+  "HTE_VXY_THR": {
+    "value": 10.0,
+    "type": 9,
+    "index": 535
+  },
+  "HTE_VZ_THR": {
+    "value": 2.0,
+    "type": 9,
+    "index": 536
+  },
+  "IMU_ACCEL_CUTOFF": {
+    "value": 30.0,
+    "type": 9,
+    "index": 537
+  },
+  "IMU_DGYRO_CUTOFF": {
+    "value": 20.0,
+    "type": 9,
+    "index": 538
+  },
+  "IMU_GYRO_CAL_EN": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 539
+  },
+  "IMU_GYRO_CUTOFF": {
+    "value": 40.0,
+    "type": 9,
+    "index": 540
+  },
+  "IMU_GYRO_DNF_BW": {
+    "value": 15.0,
+    "type": 9,
+    "index": 541
+  },
+  "IMU_GYRO_DNF_EN": {
+    "value": 0.0,
+    "type": 6,
+    "index": 542
+  },
+  "IMU_GYRO_DNF_HMC": {
+    "value": 4.203895392974451e-45,
+    "type": 6,
+    "index": 543
+  },
+  "IMU_GYRO_DNF_MIN": {
+    "value": 25.0,
+    "type": 9,
+    "index": 544
+  },
+  "IMU_GYRO_NF0_BW": {
+    "value": 20.0,
+    "type": 9,
+    "index": 545
+  },
+  "IMU_GYRO_NF0_FRQ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 546
+  },
+  "IMU_GYRO_NF1_BW": {
+    "value": 20.0,
+    "type": 9,
+    "index": 547
+  },
+  "IMU_GYRO_NF1_FRQ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 548
+  },
+  "IMU_GYRO_RATEMAX": {
+    "value": 1.1210387714598537e-42,
+    "type": 6,
+    "index": 549
+  },
+  "IMU_INTEG_RATE": {
+    "value": 2.802596928649634e-43,
+    "type": 6,
+    "index": 550
+  },
+  "LNDMC_ALT_GND": {
+    "value": 2.0,
+    "type": 9,
+    "index": 551
+  },
+  "LNDMC_ROT_MAX": {
+    "value": 20.0,
+    "type": 9,
+    "index": 552
+  },
+  "LNDMC_XY_VEL_MAX": {
+    "value": 1.5,
+    "type": 9,
+    "index": 553
+  },
+  "LNDMC_Z_VEL_MAX": {
+    "value": 0.25,
+    "type": 9,
+    "index": 554
+  },
+  "LND_FLIGHT_T_HI": {
+    "value": 0.0,
+    "type": 6,
+    "index": 555
+  },
+  "LND_FLIGHT_T_LO": {
+    "value": 1.522031613587354e-31,
+    "type": 6,
+    "index": 556
+  },
+  "MAN_ARM_GESTURE": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 557
+  },
+  "MAN_DEADZONE": {
+    "value": 0.10000000149011612,
+    "type": 9,
+    "index": 558
+  },
+  "MAN_KILL_GEST_T": {
+    "value": -1.0,
+    "type": 9,
+    "index": 559
+  },
+  "MAN_OVERRIDE_SPD": {
+    "value": 1.0,
+    "type": 9,
+    "index": 560
+  },
+  "MAV_0_CONFIG": {
+    "value": 1.4153114489680652e-43,
+    "type": 6,
+    "index": 561
+  },
+  "MAV_0_FLOW_CTRL": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 562
+  },
+  "MAV_0_FORWARD": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 563
+  },
+  "MAV_0_MODE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 564
+  },
+  "MAV_0_RADIO_CTL": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 565
+  },
+  "MAV_0_RATE": {
+    "value": 1.6815581571897805e-42,
+    "type": 6,
+    "index": 566
+  },
+  "MAV_1_CONFIG": {
+    "value": 1.4293244336113134e-43,
+    "type": 6,
+    "index": 567
+  },
+  "MAV_1_FLOW_CTRL": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 568
+  },
+  "MAV_1_FORWARD": {
+    "value": 0.0,
+    "type": 6,
+    "index": 569
+  },
+  "MAV_1_MODE": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 570
+  },
+  "MAV_1_RADIO_CTL": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 571
+  },
+  "MAV_1_RATE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 572
+  },
+  "MAV_2_CONFIG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 573
+  },
+  "MAV_COMP_ID": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 574
+  },
+  "MAV_FWDEXTSP": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 575
+  },
+  "MAV_HASH_CHK_EN": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 576
+  },
+  "MAV_HB_FORW_EN": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 577
+  },
+  "MAV_PROTO_VER": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 578
+  },
+  "MAV_RADIO_TOUT": {
+    "value": 7.006492321624085e-45,
+    "type": 6,
+    "index": 579
+  },
+  "MAV_SIK_RADIO_ID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 580
+  },
+  "MAV_SYS_ID": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 581
+  },
+  "MAV_TYPE": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 582
+  },
+  "MAV_USEHILGPS": {
+    "value": 0.0,
+    "type": 6,
+    "index": 583
+  },
+  "MBE_ENABLE": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 584
+  },
+  "MBE_LEARN_GAIN": {
+    "value": 18.0,
+    "type": 9,
+    "index": 585
+  },
+  "MC_ACRO_EXPO": {
+    "value": 0.0,
+    "type": 9,
+    "index": 586
+  },
+  "MC_ACRO_EXPO_Y": {
+    "value": 0.0,
+    "type": 9,
+    "index": 587
+  },
+  "MC_ACRO_P_MAX": {
+    "value": 100.0,
+    "type": 9,
+    "index": 588
+  },
+  "MC_ACRO_R_MAX": {
+    "value": 100.0,
+    "type": 9,
+    "index": 589
+  },
+  "MC_ACRO_SUPEXPO": {
+    "value": 0.0,
+    "type": 9,
+    "index": 590
+  },
+  "MC_ACRO_SUPEXPOY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 591
+  },
+  "MC_ACRO_Y_MAX": {
+    "value": 100.0,
+    "type": 9,
+    "index": 592
+  },
+  "MC_AIRMODE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 593
+  },
+  "MC_AT_APPLY": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 594
+  },
+  "MC_AT_EN": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 595
+  },
+  "MC_AT_RISE_TIME": {
+    "value": 0.14000000059604645,
+    "type": 9,
+    "index": 596
+  },
+  "MC_AT_SYSID_AMP": {
+    "value": 0.699999988079071,
+    "type": 9,
+    "index": 597
+  },
+  "MC_BAT_SCALE_EN": {
+    "value": 0.0,
+    "type": 6,
+    "index": 598
+  },
+  "MC_MAN_TILT_TAU": {
+    "value": 0.0,
+    "type": 9,
+    "index": 599
+  },
+  "MC_ORBIT_RAD_MAX": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 600
+  },
+  "MC_ORBIT_YAW_MOD": {
+    "value": 0.0,
+    "type": 6,
+    "index": 601
+  },
+  "MC_PITCHRATE_D": {
+    "value": 0.003000000026077032,
+    "type": 9,
+    "index": 602
+  },
+  "MC_PITCHRATE_FF": {
+    "value": 0.0,
+    "type": 9,
+    "index": 603
+  },
+  "MC_PITCHRATE_I": {
+    "value": 0.20000000298023224,
+    "type": 9,
+    "index": 604
+  },
+  "MC_PITCHRATE_K": {
+    "value": 1.0,
+    "type": 9,
+    "index": 605
+  },
+  "MC_PITCHRATE_MAX": {
+    "value": 220.0,
+    "type": 9,
+    "index": 606
+  },
+  "MC_PITCHRATE_P": {
+    "value": 0.15000000596046448,
+    "type": 9,
+    "index": 607
+  },
+  "MC_PITCH_P": {
+    "value": 4.0,
+    "type": 9,
+    "index": 608
+  },
+  "MC_PR_INT_LIM": {
+    "value": 0.30000001192092896,
+    "type": 9,
+    "index": 609
+  },
+  "MC_REF_FF": {
+    "value": 0.0,
+    "type": 9,
+    "index": 610
+  },
+  "MC_REF_FF_MAX": {
+    "value": 100.0,
+    "type": 9,
+    "index": 611
+  },
+  "MC_REF_W_N": {
+    "value": 50.0,
+    "type": 9,
+    "index": 612
+  },
+  "MC_ROLLRATE_D": {
+    "value": 0.003000000026077032,
+    "type": 9,
+    "index": 613
+  },
+  "MC_ROLLRATE_FF": {
+    "value": 0.0,
+    "type": 9,
+    "index": 614
+  },
+  "MC_ROLLRATE_I": {
+    "value": 0.20000000298023224,
+    "type": 9,
+    "index": 615
+  },
+  "MC_ROLLRATE_K": {
+    "value": 1.0,
+    "type": 9,
+    "index": 616
+  },
+  "MC_ROLLRATE_MAX": {
+    "value": 220.0,
+    "type": 9,
+    "index": 617
+  },
+  "MC_ROLLRATE_P": {
+    "value": 0.15000000596046448,
+    "type": 9,
+    "index": 618
+  },
+  "MC_ROLL_P": {
+    "value": 4.0,
+    "type": 9,
+    "index": 619
+  },
+  "MC_RR_INT_LIM": {
+    "value": 0.30000001192092896,
+    "type": 9,
+    "index": 620
+  },
+  "MC_SLOW_DEF_HVEL": {
+    "value": 3.0,
+    "type": 9,
+    "index": 621
+  },
+  "MC_SLOW_DEF_VVEL": {
+    "value": 1.0,
+    "type": 9,
+    "index": 622
+  },
+  "MC_SLOW_DEF_YAWR": {
+    "value": 45.0,
+    "type": 9,
+    "index": 623
+  },
+  "MC_SLOW_MAP_HVEL": {
+    "value": 0.0,
+    "type": 6,
+    "index": 624
+  },
+  "MC_SLOW_MAP_PTCH": {
+    "value": 0.0,
+    "type": 6,
+    "index": 625
+  },
+  "MC_SLOW_MAP_VVEL": {
+    "value": 0.0,
+    "type": 6,
+    "index": 626
+  },
+  "MC_SLOW_MAP_YAWR": {
+    "value": 0.0,
+    "type": 6,
+    "index": 627
+  },
+  "MC_SLOW_MIN_HVEL": {
+    "value": 0.30000001192092896,
+    "type": 9,
+    "index": 628
+  },
+  "MC_SLOW_MIN_VVEL": {
+    "value": 0.30000001192092896,
+    "type": 9,
+    "index": 629
+  },
+  "MC_SLOW_MIN_YAWR": {
+    "value": 3.0,
+    "type": 9,
+    "index": 630
+  },
+  "MC_YAWRATE_D": {
+    "value": 0.0,
+    "type": 9,
+    "index": 631
+  },
+  "MC_YAWRATE_FF": {
+    "value": 0.0,
+    "type": 9,
+    "index": 632
+  },
+  "MC_YAWRATE_I": {
+    "value": 0.10000000149011612,
+    "type": 9,
+    "index": 633
+  },
+  "MC_YAWRATE_K": {
+    "value": 1.0,
+    "type": 9,
+    "index": 634
+  },
+  "MC_YAWRATE_MAX": {
+    "value": 200.0,
+    "type": 9,
+    "index": 635
+  },
+  "MC_YAWRATE_P": {
+    "value": 0.20000000298023224,
+    "type": 9,
+    "index": 636
+  },
+  "MC_YAW_P": {
+    "value": 2.799999952316284,
+    "type": 9,
+    "index": 637
+  },
+  "MC_YAW_TQ_CUTOFF": {
+    "value": 2.0,
+    "type": 9,
+    "index": 638
+  },
+  "MC_YAW_WEIGHT": {
+    "value": 0.4000000059604645,
+    "type": 9,
+    "index": 639
+  },
+  "MC_YR_INT_LIM": {
+    "value": 0.30000001192092896,
+    "type": 9,
+    "index": 640
+  },
+  "MIS_COMMAND_TOUT": {
+    "value": 0.0,
+    "type": 9,
+    "index": 641
+  },
+  "MIS_LND_ABRT_ALT": {
+    "value": 4.203895392974451e-44,
+    "type": 6,
+    "index": 642
+  },
+  "MIS_MNT_YAW_CTL": {
+    "value": 0.0,
+    "type": 6,
+    "index": 643
+  },
+  "MIS_TAKEOFF_ALT": {
+    "value": 2.5,
+    "type": 9,
+    "index": 644
+  },
+  "MIS_YAW_ERR": {
+    "value": 12.0,
+    "type": 9,
+    "index": 645
+  },
+  "MIS_YAW_TMT": {
+    "value": -1.0,
+    "type": 9,
+    "index": 646
+  },
+  "MNT_MODE_IN": {
+    "value": NaN,
+    "type": 6,
+    "index": 647
+  },
+  "MOTFAIL_C2T": {
+    "value": 35.0,
+    "type": 9,
+    "index": 648
+  },
+  "MOTFAIL_OFF": {
+    "value": 10.0,
+    "type": 9,
+    "index": 649
+  },
+  "MOTFAIL_TIME": {
+    "value": 1.0,
+    "type": 9,
+    "index": 650
+  },
+  "MPC_ACC_DECOUPLE": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 651
+  },
+  "MPC_ACC_DOWN_MAX": {
+    "value": 3.0,
+    "type": 9,
+    "index": 652
+  },
+  "MPC_ACC_HOR": {
+    "value": 3.0,
+    "type": 9,
+    "index": 653
+  },
+  "MPC_ACC_HOR_MAX": {
+    "value": 5.0,
+    "type": 9,
+    "index": 654
+  },
+  "MPC_ACC_UP_MAX": {
+    "value": 4.0,
+    "type": 9,
+    "index": 655
+  },
+  "MPC_ALT_MODE": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 656
+  },
+  "MPC_AUTO_NUDGING": {
+    "value": 0.0,
+    "type": 6,
+    "index": 657
+  },
+  "MPC_HOLD_MAX_XY": {
+    "value": 0.800000011920929,
+    "type": 9,
+    "index": 658
+  },
+  "MPC_HOLD_MAX_Z": {
+    "value": 0.6000000238418579,
+    "type": 9,
+    "index": 659
+  },
+  "MPC_JERK_AUTO": {
+    "value": 4.0,
+    "type": 9,
+    "index": 660
+  },
+  "MPC_JERK_MAX": {
+    "value": 8.0,
+    "type": 9,
+    "index": 661
+  },
+  "MPC_LAND_ALT1": {
+    "value": 10.0,
+    "type": 9,
+    "index": 662
+  },
+  "MPC_LAND_ALT2": {
+    "value": 5.0,
+    "type": 9,
+    "index": 663
+  },
+  "MPC_LAND_ALT3": {
+    "value": 1.0,
+    "type": 9,
+    "index": 664
+  },
+  "MPC_LAND_CRWL": {
+    "value": 0.30000001192092896,
+    "type": 9,
+    "index": 665
+  },
+  "MPC_LAND_RADIUS": {
+    "value": -1.0,
+    "type": 9,
+    "index": 666
+  },
+  "MPC_LAND_SPEED": {
+    "value": 0.699999988079071,
+    "type": 9,
+    "index": 667
+  },
+  "MPC_MANTHR_MIN": {
+    "value": 0.07999999821186066,
+    "type": 9,
+    "index": 668
+  },
+  "MPC_MAN_TILT_MAX": {
+    "value": 35.0,
+    "type": 9,
+    "index": 669
+  },
+  "MPC_MAN_Y_MAX": {
+    "value": 150.0,
+    "type": 9,
+    "index": 670
+  },
+  "MPC_MAN_Y_TAU": {
+    "value": 0.07999999821186066,
+    "type": 9,
+    "index": 671
+  },
+  "MPC_POS_MODE": {
+    "value": 5.605193857299268e-45,
+    "type": 6,
+    "index": 672
+  },
+  "MPC_THR_CURVE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 673
+  },
+  "MPC_THR_HOVER": {
+    "value": 0.5,
+    "type": 9,
+    "index": 674
+  },
+  "MPC_THR_MAX": {
+    "value": 1.0,
+    "type": 9,
+    "index": 675
+  },
+  "MPC_THR_MIN": {
+    "value": 0.11999999731779099,
+    "type": 9,
+    "index": 676
+  },
+  "MPC_THR_XY_MARG": {
+    "value": 0.30000001192092896,
+    "type": 9,
+    "index": 677
+  },
+  "MPC_TILTMAX_AIR": {
+    "value": 45.0,
+    "type": 9,
+    "index": 678
+  },
+  "MPC_TILTMAX_LND": {
+    "value": 12.0,
+    "type": 9,
+    "index": 679
+  },
+  "MPC_TKO_RAMP_T": {
+    "value": 3.0,
+    "type": 9,
+    "index": 680
+  },
+  "MPC_TKO_SPEED": {
+    "value": 1.5,
+    "type": 9,
+    "index": 681
+  },
+  "MPC_VELD_LP": {
+    "value": 5.0,
+    "type": 9,
+    "index": 682
+  },
+  "MPC_VEL_LP": {
+    "value": 0.0,
+    "type": 9,
+    "index": 683
+  },
+  "MPC_VEL_MANUAL": {
+    "value": 3.0,
+    "type": 9,
+    "index": 684
+  },
+  "MPC_VEL_MAN_BACK": {
+    "value": -1.0,
+    "type": 9,
+    "index": 685
+  },
+  "MPC_VEL_MAN_SIDE": {
+    "value": -1.0,
+    "type": 9,
+    "index": 686
+  },
+  "MPC_VEL_NF_BW": {
+    "value": 5.0,
+    "type": 9,
+    "index": 687
+  },
+  "MPC_VEL_NF_FRQ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 688
+  },
+  "MPC_XY_CRUISE": {
+    "value": 3.0,
+    "type": 9,
+    "index": 689
+  },
+  "MPC_XY_ERR_MAX": {
+    "value": 2.0,
+    "type": 9,
+    "index": 690
+  },
+  "MPC_XY_P": {
+    "value": 0.949999988079071,
+    "type": 9,
+    "index": 691
+  },
+  "MPC_XY_TRAJ_P": {
+    "value": 0.5,
+    "type": 9,
+    "index": 692
+  },
+  "MPC_XY_VEL_ALL": {
+    "value": -10.0,
+    "type": 9,
+    "index": 693
+  },
+  "MPC_XY_VEL_D_ACC": {
+    "value": 0.20000000298023224,
+    "type": 9,
+    "index": 694
+  },
+  "MPC_XY_VEL_I_ACC": {
+    "value": 0.4000000059604645,
+    "type": 9,
+    "index": 695
+  },
+  "MPC_XY_VEL_MAX": {
+    "value": 3.0,
+    "type": 9,
+    "index": 696
+  },
+  "MPC_XY_VEL_P_ACC": {
+    "value": 1.7999999523162842,
+    "type": 9,
+    "index": 697
+  },
+  "MPC_YAWRAUTO_ACC": {
+    "value": 20.0,
+    "type": 9,
+    "index": 698
+  },
+  "MPC_YAWRAUTO_MAX": {
+    "value": 45.0,
+    "type": 9,
+    "index": 699
+  },
+  "MPC_YAW_MODE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 700
+  },
+  "MPC_Z_ERR_MAX": {
+    "value": 1.0,
+    "type": 9,
+    "index": 701
+  },
+  "MPC_Z_P": {
+    "value": 1.0,
+    "type": 9,
+    "index": 702
+  },
+  "MPC_Z_VEL_ALL": {
+    "value": -3.0,
+    "type": 9,
+    "index": 703
+  },
+  "MPC_Z_VEL_D_ACC": {
+    "value": 0.0,
+    "type": 9,
+    "index": 704
+  },
+  "MPC_Z_VEL_I_ACC": {
+    "value": 2.0,
+    "type": 9,
+    "index": 705
+  },
+  "MPC_Z_VEL_MAX_DN": {
+    "value": 1.5,
+    "type": 9,
+    "index": 706
+  },
+  "MPC_Z_VEL_MAX_UP": {
+    "value": 3.0,
+    "type": 9,
+    "index": 707
+  },
+  "MPC_Z_VEL_P_ACC": {
+    "value": 4.0,
+    "type": 9,
+    "index": 708
+  },
+  "MPC_Z_V_AUTO_DN": {
+    "value": 1.5,
+    "type": 9,
+    "index": 709
+  },
+  "MPC_Z_V_AUTO_UP": {
+    "value": 3.0,
+    "type": 9,
+    "index": 710
+  },
+  "NAV_ACC_RAD": {
+    "value": 10.0,
+    "type": 9,
+    "index": 711
+  },
+  "NAV_DLL_ACT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 712
+  },
+  "NAV_FORCE_VT": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 713
+  },
+  "NAV_FW_ALTL_RAD": {
+    "value": 5.0,
+    "type": 9,
+    "index": 714
+  },
+  "NAV_FW_ALT_RAD": {
+    "value": 10.0,
+    "type": 9,
+    "index": 715
+  },
+  "NAV_LOITER_RAD": {
+    "value": 80.0,
+    "type": 9,
+    "index": 716
+  },
+  "NAV_LTR_LAST_DL": {
+    "value": 0.0,
+    "type": 6,
+    "index": 717
+  },
+  "NAV_MC_ALT_RAD": {
+    "value": 0.800000011920929,
+    "type": 9,
+    "index": 718
+  },
+  "NAV_MIN_GND_DIST": {
+    "value": -1.0,
+    "type": 9,
+    "index": 719
+  },
+  "NAV_MIN_LTR_ALT": {
+    "value": -1.0,
+    "type": 9,
+    "index": 720
+  },
+  "NAV_RCL_ACT": {
+    "value": 4.203895392974451e-45,
+    "type": 6,
+    "index": 721
+  },
+  "NAV_TRAFF_AVOID": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 722
+  },
+  "NAV_TRAFF_A_HOR": {
+    "value": 500.0,
+    "type": 9,
+    "index": 723
+  },
+  "NAV_TRAFF_A_VER": {
+    "value": 500.0,
+    "type": 9,
+    "index": 724
+  },
+  "NAV_TRAFF_COLL_T": {
+    "value": 8.407790785948902e-44,
+    "type": 6,
+    "index": 725
+  },
+  "PLD_BTOUT": {
+    "value": 5.0,
+    "type": 9,
+    "index": 726
+  },
+  "PLD_FAPPR_ALT": {
+    "value": 0.10000000149011612,
+    "type": 9,
+    "index": 727
+  },
+  "PLD_HACC_RAD": {
+    "value": 0.20000000298023224,
+    "type": 9,
+    "index": 728
+  },
+  "PLD_MAX_SRCH": {
+    "value": 4.203895392974451e-45,
+    "type": 6,
+    "index": 729
+  },
+  "PLD_SRCH_ALT": {
+    "value": 10.0,
+    "type": 9,
+    "index": 730
+  },
+  "PLD_SRCH_TOUT": {
+    "value": 10.0,
+    "type": 9,
+    "index": 731
+  },
+  "PWM_AUX_CENT1": {
+    "value": NaN,
+    "type": 6,
+    "index": 732
+  },
+  "PWM_AUX_CENT2": {
+    "value": NaN,
+    "type": 6,
+    "index": 733
+  },
+  "PWM_AUX_CENT3": {
+    "value": NaN,
+    "type": 6,
+    "index": 734
+  },
+  "PWM_AUX_CENT4": {
+    "value": NaN,
+    "type": 6,
+    "index": 735
+  },
+  "PWM_AUX_CENT5": {
+    "value": NaN,
+    "type": 6,
+    "index": 736
+  },
+  "PWM_AUX_CENT6": {
+    "value": NaN,
+    "type": 6,
+    "index": 737
+  },
+  "PWM_AUX_CENT7": {
+    "value": NaN,
+    "type": 6,
+    "index": 738
+  },
+  "PWM_AUX_CENT8": {
+    "value": NaN,
+    "type": 6,
+    "index": 739
+  },
+  "PWM_AUX_DIS1": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 740
+  },
+  "PWM_AUX_DIS2": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 741
+  },
+  "PWM_AUX_DIS3": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 742
+  },
+  "PWM_AUX_DIS4": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 743
+  },
+  "PWM_AUX_DIS5": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 744
+  },
+  "PWM_AUX_DIS6": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 745
+  },
+  "PWM_AUX_DIS7": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 746
+  },
+  "PWM_AUX_DIS8": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 747
+  },
+  "PWM_AUX_FAIL1": {
+    "value": NaN,
+    "type": 6,
+    "index": 748
+  },
+  "PWM_AUX_FAIL2": {
+    "value": NaN,
+    "type": 6,
+    "index": 749
+  },
+  "PWM_AUX_FAIL3": {
+    "value": NaN,
+    "type": 6,
+    "index": 750
+  },
+  "PWM_AUX_FAIL4": {
+    "value": NaN,
+    "type": 6,
+    "index": 751
+  },
+  "PWM_AUX_FAIL5": {
+    "value": NaN,
+    "type": 6,
+    "index": 752
+  },
+  "PWM_AUX_FAIL6": {
+    "value": NaN,
+    "type": 6,
+    "index": 753
+  },
+  "PWM_AUX_FAIL7": {
+    "value": NaN,
+    "type": 6,
+    "index": 754
+  },
+  "PWM_AUX_FAIL8": {
+    "value": NaN,
+    "type": 6,
+    "index": 755
+  },
+  "PWM_AUX_FUNC1": {
+    "value": 1.4573504028978098e-43,
+    "type": 6,
+    "index": 756
+  },
+  "PWM_AUX_FUNC2": {
+    "value": 1.4153114489680652e-43,
+    "type": 6,
+    "index": 757
+  },
+  "PWM_AUX_FUNC3": {
+    "value": 1.4293244336113134e-43,
+    "type": 6,
+    "index": 758
+  },
+  "PWM_AUX_FUNC4": {
+    "value": 1.4433374182545616e-43,
+    "type": 6,
+    "index": 759
+  },
+  "PWM_AUX_FUNC5": {
+    "value": 0.0,
+    "type": 6,
+    "index": 760
+  },
+  "PWM_AUX_FUNC6": {
+    "value": 0.0,
+    "type": 6,
+    "index": 761
+  },
+  "PWM_AUX_FUNC7": {
+    "value": 0.0,
+    "type": 6,
+    "index": 762
+  },
+  "PWM_AUX_FUNC8": {
+    "value": 0.0,
+    "type": 6,
+    "index": 763
+  },
+  "PWM_AUX_MAX1": {
+    "value": 2.6624670822171524e-42,
+    "type": 6,
+    "index": 764
+  },
+  "PWM_AUX_MAX2": {
+    "value": 2.6624670822171524e-42,
+    "type": 6,
+    "index": 765
+  },
+  "PWM_AUX_MAX3": {
+    "value": 2.6624670822171524e-42,
+    "type": 6,
+    "index": 766
+  },
+  "PWM_AUX_MAX4": {
+    "value": 2.6624670822171524e-42,
+    "type": 6,
+    "index": 767
+  },
+  "PWM_AUX_MAX5": {
+    "value": 2.802596928649634e-42,
+    "type": 6,
+    "index": 768
+  },
+  "PWM_AUX_MAX6": {
+    "value": 2.802596928649634e-42,
+    "type": 6,
+    "index": 769
+  },
+  "PWM_AUX_MAX7": {
+    "value": 2.802596928649634e-42,
+    "type": 6,
+    "index": 770
+  },
+  "PWM_AUX_MAX8": {
+    "value": 2.802596928649634e-42,
+    "type": 6,
+    "index": 771
+  },
+  "PWM_AUX_MIN1": {
+    "value": 1.5414283107572988e-42,
+    "type": 6,
+    "index": 772
+  },
+  "PWM_AUX_MIN2": {
+    "value": 1.5414283107572988e-42,
+    "type": 6,
+    "index": 773
+  },
+  "PWM_AUX_MIN3": {
+    "value": 1.5414283107572988e-42,
+    "type": 6,
+    "index": 774
+  },
+  "PWM_AUX_MIN4": {
+    "value": 1.5414283107572988e-42,
+    "type": 6,
+    "index": 775
+  },
+  "PWM_AUX_MIN5": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 776
+  },
+  "PWM_AUX_MIN6": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 777
+  },
+  "PWM_AUX_MIN7": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 778
+  },
+  "PWM_AUX_MIN8": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 779
+  },
+  "PWM_AUX_REV": {
+    "value": 0.0,
+    "type": 6,
+    "index": 780
+  },
+  "PWM_AUX_TIM0": {
+    "value": 5.605193857299268e-43,
+    "type": 6,
+    "index": 781
+  },
+  "PWM_AUX_TIM1": {
+    "value": 5.605193857299268e-43,
+    "type": 6,
+    "index": 782
+  },
+  "PWM_AUX_TIM2": {
+    "value": 5.605193857299268e-43,
+    "type": 6,
+    "index": 783
+  },
+  "PWM_MAIN_CENT1": {
+    "value": NaN,
+    "type": 6,
+    "index": 784
+  },
+  "PWM_MAIN_CENT2": {
+    "value": NaN,
+    "type": 6,
+    "index": 785
+  },
+  "PWM_MAIN_CENT3": {
+    "value": NaN,
+    "type": 6,
+    "index": 786
+  },
+  "PWM_MAIN_CENT4": {
+    "value": NaN,
+    "type": 6,
+    "index": 787
+  },
+  "PWM_MAIN_CENT5": {
+    "value": NaN,
+    "type": 6,
+    "index": 788
+  },
+  "PWM_MAIN_CENT6": {
+    "value": NaN,
+    "type": 6,
+    "index": 789
+  },
+  "PWM_MAIN_CENT7": {
+    "value": NaN,
+    "type": 6,
+    "index": 790
+  },
+  "PWM_MAIN_CENT8": {
+    "value": NaN,
+    "type": 6,
+    "index": 791
+  },
+  "PWM_MAIN_DIS1": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 792
+  },
+  "PWM_MAIN_DIS2": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 793
+  },
+  "PWM_MAIN_DIS3": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 794
+  },
+  "PWM_MAIN_DIS4": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 795
+  },
+  "PWM_MAIN_DIS5": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 796
+  },
+  "PWM_MAIN_DIS6": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 797
+  },
+  "PWM_MAIN_DIS7": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 798
+  },
+  "PWM_MAIN_DIS8": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 799
+  },
+  "PWM_MAIN_FAIL1": {
+    "value": NaN,
+    "type": 6,
+    "index": 800
+  },
+  "PWM_MAIN_FAIL2": {
+    "value": NaN,
+    "type": 6,
+    "index": 801
+  },
+  "PWM_MAIN_FAIL3": {
+    "value": NaN,
+    "type": 6,
+    "index": 802
+  },
+  "PWM_MAIN_FAIL4": {
+    "value": NaN,
+    "type": 6,
+    "index": 803
+  },
+  "PWM_MAIN_FAIL5": {
+    "value": NaN,
+    "type": 6,
+    "index": 804
+  },
+  "PWM_MAIN_FAIL6": {
+    "value": NaN,
+    "type": 6,
+    "index": 805
+  },
+  "PWM_MAIN_FAIL7": {
+    "value": NaN,
+    "type": 6,
+    "index": 806
+  },
+  "PWM_MAIN_FAIL8": {
+    "value": NaN,
+    "type": 6,
+    "index": 807
+  },
+  "PWM_MAIN_FUNC1": {
+    "value": 0.0,
+    "type": 6,
+    "index": 808
+  },
+  "PWM_MAIN_FUNC2": {
+    "value": 0.0,
+    "type": 6,
+    "index": 809
+  },
+  "PWM_MAIN_FUNC3": {
+    "value": 0.0,
+    "type": 6,
+    "index": 810
+  },
+  "PWM_MAIN_FUNC4": {
+    "value": 0.0,
+    "type": 6,
+    "index": 811
+  },
+  "PWM_MAIN_FUNC5": {
+    "value": 0.0,
+    "type": 6,
+    "index": 812
+  },
+  "PWM_MAIN_FUNC6": {
+    "value": 0.0,
+    "type": 6,
+    "index": 813
+  },
+  "PWM_MAIN_FUNC7": {
+    "value": 0.0,
+    "type": 6,
+    "index": 814
+  },
+  "PWM_MAIN_FUNC8": {
+    "value": 0.0,
+    "type": 6,
+    "index": 815
+  },
+  "PWM_MAIN_MAX1": {
+    "value": 2.802596928649634e-42,
+    "type": 6,
+    "index": 816
+  },
+  "PWM_MAIN_MAX2": {
+    "value": 2.802596928649634e-42,
+    "type": 6,
+    "index": 817
+  },
+  "PWM_MAIN_MAX3": {
+    "value": 2.802596928649634e-42,
+    "type": 6,
+    "index": 818
+  },
+  "PWM_MAIN_MAX4": {
+    "value": 2.802596928649634e-42,
+    "type": 6,
+    "index": 819
+  },
+  "PWM_MAIN_MAX5": {
+    "value": 2.802596928649634e-42,
+    "type": 6,
+    "index": 820
+  },
+  "PWM_MAIN_MAX6": {
+    "value": 2.802596928649634e-42,
+    "type": 6,
+    "index": 821
+  },
+  "PWM_MAIN_MAX7": {
+    "value": 2.802596928649634e-42,
+    "type": 6,
+    "index": 822
+  },
+  "PWM_MAIN_MAX8": {
+    "value": 2.802596928649634e-42,
+    "type": 6,
+    "index": 823
+  },
+  "PWM_MAIN_MIN1": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 824
+  },
+  "PWM_MAIN_MIN2": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 825
+  },
+  "PWM_MAIN_MIN3": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 826
+  },
+  "PWM_MAIN_MIN4": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 827
+  },
+  "PWM_MAIN_MIN5": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 828
+  },
+  "PWM_MAIN_MIN6": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 829
+  },
+  "PWM_MAIN_MIN7": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 830
+  },
+  "PWM_MAIN_MIN8": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 831
+  },
+  "PWM_MAIN_REV": {
+    "value": 0.0,
+    "type": 6,
+    "index": 832
+  },
+  "PWM_MAIN_TIM0": {
+    "value": 5.605193857299268e-43,
+    "type": 6,
+    "index": 833
+  },
+  "PWM_MAIN_TIM1": {
+    "value": 5.605193857299268e-43,
+    "type": 6,
+    "index": 834
+  },
+  "PWM_MAIN_TIM2": {
+    "value": 5.605193857299268e-43,
+    "type": 6,
+    "index": 835
+  },
+  "PWM_SBUS_MODE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 836
+  },
+  "RC10_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 837
+  },
+  "RC10_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 838
+  },
+  "RC10_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 839
+  },
+  "RC10_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 840
+  },
+  "RC11_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 841
+  },
+  "RC11_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 842
+  },
+  "RC11_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 843
+  },
+  "RC11_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 844
+  },
+  "RC12_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 845
+  },
+  "RC12_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 846
+  },
+  "RC12_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 847
+  },
+  "RC12_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 848
+  },
+  "RC13_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 849
+  },
+  "RC13_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 850
+  },
+  "RC13_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 851
+  },
+  "RC13_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 852
+  },
+  "RC14_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 853
+  },
+  "RC14_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 854
+  },
+  "RC14_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 855
+  },
+  "RC14_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 856
+  },
+  "RC15_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 857
+  },
+  "RC15_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 858
+  },
+  "RC15_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 859
+  },
+  "RC15_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 860
+  },
+  "RC16_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 861
+  },
+  "RC16_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 862
+  },
+  "RC16_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 863
+  },
+  "RC16_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 864
+  },
+  "RC17_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 865
+  },
+  "RC17_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 866
+  },
+  "RC17_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 867
+  },
+  "RC17_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 868
+  },
+  "RC18_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 869
+  },
+  "RC18_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 870
+  },
+  "RC18_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 871
+  },
+  "RC18_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 872
+  },
+  "RC1_MAX": {
+    "value": 1994.0,
+    "type": 9,
+    "index": 873
+  },
+  "RC1_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 874
+  },
+  "RC1_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 875
+  },
+  "RC1_TRIM": {
+    "value": 1489.0,
+    "type": 9,
+    "index": 876
+  },
+  "RC2_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 877
+  },
+  "RC2_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 878
+  },
+  "RC2_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 879
+  },
+  "RC2_TRIM": {
+    "value": 1494.0,
+    "type": 9,
+    "index": 880
+  },
+  "RC3_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 881
+  },
+  "RC3_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 882
+  },
+  "RC3_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 883
+  },
+  "RC3_TRIM": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 884
+  },
+  "RC4_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 885
+  },
+  "RC4_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 886
+  },
+  "RC4_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 887
+  },
+  "RC4_TRIM": {
+    "value": 1507.0,
+    "type": 9,
+    "index": 888
+  },
+  "RC5_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 889
+  },
+  "RC5_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 890
+  },
+  "RC5_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 891
+  },
+  "RC5_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 892
+  },
+  "RC6_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 893
+  },
+  "RC6_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 894
+  },
+  "RC6_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 895
+  },
+  "RC6_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 896
+  },
+  "RC7_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 897
+  },
+  "RC7_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 898
+  },
+  "RC7_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 899
+  },
+  "RC7_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 900
+  },
+  "RC8_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 901
+  },
+  "RC8_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 902
+  },
+  "RC8_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 903
+  },
+  "RC8_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 904
+  },
+  "RC9_MAX": {
+    "value": 2000.0,
+    "type": 9,
+    "index": 905
+  },
+  "RC9_MIN": {
+    "value": 1000.0,
+    "type": 9,
+    "index": 906
+  },
+  "RC9_REV": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 907
+  },
+  "RC9_TRIM": {
+    "value": 1500.0,
+    "type": 9,
+    "index": 908
+  },
+  "RC_ARMSWITCH_TH": {
+    "value": 0.75,
+    "type": 9,
+    "index": 909
+  },
+  "RC_CHAN_CNT": {
+    "value": 2.5223372357846707e-44,
+    "type": 6,
+    "index": 910
+  },
+  "RC_ENG_MOT_TH": {
+    "value": 0.75,
+    "type": 9,
+    "index": 911
+  },
+  "RC_FAILS_THR": {
+    "value": 0.0,
+    "type": 6,
+    "index": 912
+  },
+  "RC_GEAR_TH": {
+    "value": 0.75,
+    "type": 9,
+    "index": 913
+  },
+  "RC_KILLSWITCH_TH": {
+    "value": 0.75,
+    "type": 9,
+    "index": 914
+  },
+  "RC_LOITER_TH": {
+    "value": 0.75,
+    "type": 9,
+    "index": 915
+  },
+  "RC_MAP_ARM_SW": {
+    "value": 0.0,
+    "type": 6,
+    "index": 916
+  },
+  "RC_MAP_AUX1": {
+    "value": 0.0,
+    "type": 6,
+    "index": 917
+  },
+  "RC_MAP_AUX2": {
+    "value": 0.0,
+    "type": 6,
+    "index": 918
+  },
+  "RC_MAP_AUX3": {
+    "value": 0.0,
+    "type": 6,
+    "index": 919
+  },
+  "RC_MAP_AUX4": {
+    "value": 0.0,
+    "type": 6,
+    "index": 920
+  },
+  "RC_MAP_AUX5": {
+    "value": 0.0,
+    "type": 6,
+    "index": 921
+  },
+  "RC_MAP_AUX6": {
+    "value": 0.0,
+    "type": 6,
+    "index": 922
+  },
+  "RC_MAP_ENG_MOT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 923
+  },
+  "RC_MAP_FAILSAFE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 924
+  },
+  "RC_MAP_FLAPS": {
+    "value": 0.0,
+    "type": 6,
+    "index": 925
+  },
+  "RC_MAP_FLTMODE": {
+    "value": 8.407790785948902e-45,
+    "type": 6,
+    "index": 926
+  },
+  "RC_MAP_FLTM_BTN": {
+    "value": 0.0,
+    "type": 6,
+    "index": 927
+  },
+  "RC_MAP_GEAR_SW": {
+    "value": 0.0,
+    "type": 6,
+    "index": 928
+  },
+  "RC_MAP_KILL_SW": {
+    "value": 7.006492321624085e-45,
+    "type": 6,
+    "index": 929
+  },
+  "RC_MAP_LOITER_SW": {
+    "value": 0.0,
+    "type": 6,
+    "index": 930
+  },
+  "RC_MAP_MODE_SW": {
+    "value": 0.0,
+    "type": 6,
+    "index": 931
+  },
+  "RC_MAP_OFFB_SW": {
+    "value": 0.0,
+    "type": 6,
+    "index": 932
+  },
+  "RC_MAP_PARAM1": {
+    "value": 0.0,
+    "type": 6,
+    "index": 933
+  },
+  "RC_MAP_PARAM2": {
+    "value": 0.0,
+    "type": 6,
+    "index": 934
+  },
+  "RC_MAP_PARAM3": {
+    "value": 0.0,
+    "type": 6,
+    "index": 935
+  },
+  "RC_MAP_PAY_SW": {
+    "value": 0.0,
+    "type": 6,
+    "index": 936
+  },
+  "RC_MAP_PITCH": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 937
+  },
+  "RC_MAP_RETURN_SW": {
+    "value": 0.0,
+    "type": 6,
+    "index": 938
+  },
+  "RC_MAP_ROLL": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 939
+  },
+  "RC_MAP_TERM_SW": {
+    "value": 0.0,
+    "type": 6,
+    "index": 940
+  },
+  "RC_MAP_THROTTLE": {
+    "value": 4.203895392974451e-45,
+    "type": 6,
+    "index": 941
+  },
+  "RC_MAP_TRANS_SW": {
+    "value": 0.0,
+    "type": 6,
+    "index": 942
+  },
+  "RC_MAP_YAW": {
+    "value": 5.605193857299268e-45,
+    "type": 6,
+    "index": 943
+  },
+  "RC_OFFB_TH": {
+    "value": 0.75,
+    "type": 9,
+    "index": 944
+  },
+  "RC_PAYLOAD_MIDTH": {
+    "value": 0.25,
+    "type": 9,
+    "index": 945
+  },
+  "RC_PAYLOAD_TH": {
+    "value": 0.75,
+    "type": 9,
+    "index": 946
+  },
+  "RC_RETURN_TH": {
+    "value": 0.75,
+    "type": 9,
+    "index": 947
+  },
+  "RC_RSSI_PWM_CHAN": {
+    "value": 0.0,
+    "type": 6,
+    "index": 948
+  },
+  "RC_RSSI_PWM_MAX": {
+    "value": 2.802596928649634e-42,
+    "type": 6,
+    "index": 949
+  },
+  "RC_RSSI_PWM_MIN": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 950
+  },
+  "RC_TRANS_TH": {
+    "value": 0.75,
+    "type": 9,
+    "index": 951
+  },
+  "RO_SPEED_LIM": {
+    "value": -1.0,
+    "type": 9,
+    "index": 952
+  },
+  "RTL_APPR_FORCE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 953
+  },
+  "RTL_CONE_ANG": {
+    "value": 6.305843089461677e-44,
+    "type": 6,
+    "index": 954
+  },
+  "RTL_DESCEND_ALT": {
+    "value": 10.0,
+    "type": 9,
+    "index": 955
+  },
+  "RTL_LAND_DELAY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 956
+  },
+  "RTL_LOITER_RAD": {
+    "value": 80.0,
+    "type": 9,
+    "index": 957
+  },
+  "RTL_MIN_DIST": {
+    "value": 10.0,
+    "type": 9,
+    "index": 958
+  },
+  "RTL_PLD_MD": {
+    "value": 0.0,
+    "type": 6,
+    "index": 959
+  },
+  "RTL_RETURN_ALT": {
+    "value": 30.0,
+    "type": 9,
+    "index": 960
+  },
+  "RTL_TIME_FACTOR": {
+    "value": 1.100000023841858,
+    "type": 9,
+    "index": 961
+  },
+  "RTL_TIME_MARGIN": {
+    "value": 1.401298464324817e-43,
+    "type": 6,
+    "index": 962
+  },
+  "RTL_TYPE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 963
+  },
+  "SDLOG_BACKEND": {
+    "value": 4.203895392974451e-45,
+    "type": 6,
+    "index": 964
+  },
+  "SDLOG_BOOT_BAT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 965
+  },
+  "SDLOG_DIRS_MAX": {
+    "value": 0.0,
+    "type": 6,
+    "index": 966
+  },
+  "SDLOG_MAX_SIZE": {
+    "value": 1.4349296274686127e-42,
+    "type": 6,
+    "index": 967
+  },
+  "SDLOG_MISSION": {
+    "value": 0.0,
+    "type": 6,
+    "index": 968
+  },
+  "SDLOG_MODE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 969
+  },
+  "SDLOG_PROFILE": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 970
+  },
+  "SDLOG_ROTATE": {
+    "value": 1.2611686178923354e-43,
+    "type": 6,
+    "index": 971
+  },
+  "SDLOG_UTC_OFFSET": {
+    "value": 0.0,
+    "type": 6,
+    "index": 972
+  },
+  "SDLOG_UUID": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 973
+  },
+  "SENS_BARO_QNH": {
+    "value": 1013.25,
+    "type": 9,
+    "index": 974
+  },
+  "SENS_BARO_RATE": {
+    "value": 20.0,
+    "type": 9,
+    "index": 975
+  },
+  "SENS_BAR_AUTOCAL": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 976
+  },
+  "SENS_BOARD_ROT": {
+    "value": 5.605193857299268e-45,
+    "type": 6,
+    "index": 977
+  },
+  "SENS_BOARD_X_OFF": {
+    "value": 0.3665584921836853,
+    "type": 9,
+    "index": 978
+  },
+  "SENS_BOARD_Y_OFF": {
+    "value": -0.505983293056488,
+    "type": 9,
+    "index": 979
+  },
+  "SENS_BOARD_Z_OFF": {
+    "value": 0.0,
+    "type": 9,
+    "index": 980
+  },
+  "SENS_DPRES_OFF": {
+    "value": 0.0,
+    "type": 9,
+    "index": 981
+  },
+  "SENS_EN_BATT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 982
+  },
+  "SENS_EN_LL40LS": {
+    "value": 0.0,
+    "type": 6,
+    "index": 983
+  },
+  "SENS_EN_MS4525DO": {
+    "value": 0.0,
+    "type": 6,
+    "index": 984
+  },
+  "SENS_EN_MS5525DS": {
+    "value": 0.0,
+    "type": 6,
+    "index": 985
+  },
+  "SENS_EN_SDP3X": {
+    "value": 0.0,
+    "type": 6,
+    "index": 986
+  },
+  "SENS_EN_SF1XX": {
+    "value": 0.0,
+    "type": 6,
+    "index": 987
+  },
+  "SENS_EN_TF02PRO": {
+    "value": 0.0,
+    "type": 6,
+    "index": 988
+  },
+  "SENS_EN_THERMAL": {
+    "value": NaN,
+    "type": 6,
+    "index": 989
+  },
+  "SENS_EN_VL53L0X": {
+    "value": 0.0,
+    "type": 6,
+    "index": 990
+  },
+  "SENS_EN_VL53L1X": {
+    "value": 0.0,
+    "type": 6,
+    "index": 991
+  },
+  "SENS_EXT_I2C_PRB": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 992
+  },
+  "SENS_GPS0_DELAY": {
+    "value": 1.5414283107572988e-43,
+    "type": 6,
+    "index": 993
+  },
+  "SENS_GPS0_ID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 994
+  },
+  "SENS_GPS0_OFFX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 995
+  },
+  "SENS_GPS0_OFFY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 996
+  },
+  "SENS_GPS0_OFFZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 997
+  },
+  "SENS_GPS1_DELAY": {
+    "value": 1.5414283107572988e-43,
+    "type": 6,
+    "index": 998
+  },
+  "SENS_GPS1_ID": {
+    "value": 0.0,
+    "type": 6,
+    "index": 999
+  },
+  "SENS_GPS1_OFFX": {
+    "value": 0.0,
+    "type": 9,
+    "index": 1000
+  },
+  "SENS_GPS1_OFFY": {
+    "value": 0.0,
+    "type": 9,
+    "index": 1001
+  },
+  "SENS_GPS1_OFFZ": {
+    "value": 0.0,
+    "type": 9,
+    "index": 1002
+  },
+  "SENS_GPS_MASK": {
+    "value": 9.80908925027372e-45,
+    "type": 6,
+    "index": 1003
+  },
+  "SENS_GPS_PRIME": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1004
+  },
+  "SENS_GPS_TAU": {
+    "value": 10.0,
+    "type": 9,
+    "index": 1005
+  },
+  "SENS_IMU_AUTOCAL": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1006
+  },
+  "SENS_IMU_CLPNOTI": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1007
+  },
+  "SENS_IMU_MODE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1008
+  },
+  "SENS_MAG_AUTOCAL": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1009
+  },
+  "SENS_MAG_AUTOROT": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1010
+  },
+  "SENS_MAG_MODE": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1011
+  },
+  "SENS_MAG_RATE": {
+    "value": 15.0,
+    "type": 9,
+    "index": 1012
+  },
+  "SENS_MAG_SIDES": {
+    "value": 8.828180325246348e-44,
+    "type": 6,
+    "index": 1013
+  },
+  "SENS_SF0X_CFG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1014
+  },
+  "SENS_TFMINI_CFG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1015
+  },
+  "SENS_ULAND_CFG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1016
+  },
+  "SEP_PORT1_CFG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1017
+  },
+  "SEP_PORT2_CFG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1018
+  },
+  "SER_GPS1_BAUD": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1019
+  },
+  "SER_TEL1_BAUD": {
+    "value": 8.071479154510946e-41,
+    "type": 6,
+    "index": 1020
+  },
+  "SER_TEL2_BAUD": {
+    "value": 1.2914366647217514e-39,
+    "type": 6,
+    "index": 1021
+  },
+  "SYS_AUTOCONFIG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1022
+  },
+  "SYS_AUTOSTART": {
+    "value": 5.606595155763593e-42,
+    "type": 6,
+    "index": 1023
+  },
+  "SYS_CAL_TDEL": {
+    "value": 3.363116314379561e-44,
+    "type": 6,
+    "index": 1024
+  },
+  "SYS_CAL_TMAX": {
+    "value": 1.401298464324817e-44,
+    "type": 6,
+    "index": 1025
+  },
+  "SYS_CAL_TMIN": {
+    "value": 7.006492321624085e-45,
+    "type": 6,
+    "index": 1026
+  },
+  "SYS_DM_BACKEND": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1027
+  },
+  "SYS_FAC_CAL_MODE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1028
+  },
+  "SYS_HAS_BARO": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1029
+  },
+  "SYS_HAS_GPS": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1030
+  },
+  "SYS_HAS_MAG": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1031
+  },
+  "SYS_HAS_NUM_ASPD": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1032
+  },
+  "SYS_HAS_NUM_DIST": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1033
+  },
+  "SYS_HAS_NUM_GNSS": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1034
+  },
+  "SYS_HAS_NUM_OF": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1035
+  },
+  "SYS_HITL": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1036
+  },
+  "SYS_PARAM_VER": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1037
+  },
+  "SYS_RGB_MAXBRT": {
+    "value": 1.0,
+    "type": 9,
+    "index": 1038
+  },
+  "SYS_STCK_EN": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1039
+  },
+  "SYS_USB_AUTO": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 1040
+  },
+  "SYS_VEHICLE_RESP": {
+    "value": -0.4000000059604645,
+    "type": 9,
+    "index": 1041
+  },
+  "TEL_BST_EN": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1042
+  },
+  "TEL_FRSKY_CONFIG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1043
+  },
+  "TEL_HOTT_CONFIG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1044
+  },
+  "THR_MDL_FAC": {
+    "value": 0.0,
+    "type": 9,
+    "index": 1045
+  },
+  "TRIG_MODE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1046
+  },
+  "UAVCAN_BITRATE": {
+    "value": 1.401298464324817e-39,
+    "type": 6,
+    "index": 1047
+  },
+  "UAVCAN_EC_FAIL1": {
+    "value": NaN,
+    "type": 6,
+    "index": 1048
+  },
+  "UAVCAN_EC_FAIL10": {
+    "value": NaN,
+    "type": 6,
+    "index": 1049
+  },
+  "UAVCAN_EC_FAIL11": {
+    "value": NaN,
+    "type": 6,
+    "index": 1050
+  },
+  "UAVCAN_EC_FAIL12": {
+    "value": NaN,
+    "type": 6,
+    "index": 1051
+  },
+  "UAVCAN_EC_FAIL2": {
+    "value": NaN,
+    "type": 6,
+    "index": 1052
+  },
+  "UAVCAN_EC_FAIL3": {
+    "value": NaN,
+    "type": 6,
+    "index": 1053
+  },
+  "UAVCAN_EC_FAIL4": {
+    "value": NaN,
+    "type": 6,
+    "index": 1054
+  },
+  "UAVCAN_EC_FAIL5": {
+    "value": NaN,
+    "type": 6,
+    "index": 1055
+  },
+  "UAVCAN_EC_FAIL6": {
+    "value": NaN,
+    "type": 6,
+    "index": 1056
+  },
+  "UAVCAN_EC_FAIL7": {
+    "value": NaN,
+    "type": 6,
+    "index": 1057
+  },
+  "UAVCAN_EC_FAIL8": {
+    "value": NaN,
+    "type": 6,
+    "index": 1058
+  },
+  "UAVCAN_EC_FAIL9": {
+    "value": NaN,
+    "type": 6,
+    "index": 1059
+  },
+  "UAVCAN_EC_FUNC1": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1060
+  },
+  "UAVCAN_EC_FUNC10": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1061
+  },
+  "UAVCAN_EC_FUNC11": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1062
+  },
+  "UAVCAN_EC_FUNC12": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1063
+  },
+  "UAVCAN_EC_FUNC2": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1064
+  },
+  "UAVCAN_EC_FUNC3": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1065
+  },
+  "UAVCAN_EC_FUNC4": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1066
+  },
+  "UAVCAN_EC_FUNC5": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1067
+  },
+  "UAVCAN_EC_FUNC6": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1068
+  },
+  "UAVCAN_EC_FUNC7": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1069
+  },
+  "UAVCAN_EC_FUNC8": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1070
+  },
+  "UAVCAN_EC_FUNC9": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1071
+  },
+  "UAVCAN_EC_MAX1": {
+    "value": 1.1478035721284577e-41,
+    "type": 6,
+    "index": 1072
+  },
+  "UAVCAN_EC_MAX10": {
+    "value": 1.1478035721284577e-41,
+    "type": 6,
+    "index": 1073
+  },
+  "UAVCAN_EC_MAX11": {
+    "value": 1.1478035721284577e-41,
+    "type": 6,
+    "index": 1074
+  },
+  "UAVCAN_EC_MAX12": {
+    "value": 1.1478035721284577e-41,
+    "type": 6,
+    "index": 1075
+  },
+  "UAVCAN_EC_MAX2": {
+    "value": 1.1478035721284577e-41,
+    "type": 6,
+    "index": 1076
+  },
+  "UAVCAN_EC_MAX3": {
+    "value": 1.1478035721284577e-41,
+    "type": 6,
+    "index": 1077
+  },
+  "UAVCAN_EC_MAX4": {
+    "value": 1.1478035721284577e-41,
+    "type": 6,
+    "index": 1078
+  },
+  "UAVCAN_EC_MAX5": {
+    "value": 1.1478035721284577e-41,
+    "type": 6,
+    "index": 1079
+  },
+  "UAVCAN_EC_MAX6": {
+    "value": 1.1478035721284577e-41,
+    "type": 6,
+    "index": 1080
+  },
+  "UAVCAN_EC_MAX7": {
+    "value": 1.1478035721284577e-41,
+    "type": 6,
+    "index": 1081
+  },
+  "UAVCAN_EC_MAX8": {
+    "value": 1.1478035721284577e-41,
+    "type": 6,
+    "index": 1082
+  },
+  "UAVCAN_EC_MAX9": {
+    "value": 1.1478035721284577e-41,
+    "type": 6,
+    "index": 1083
+  },
+  "UAVCAN_EC_MIN1": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1084
+  },
+  "UAVCAN_EC_MIN10": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1085
+  },
+  "UAVCAN_EC_MIN11": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1086
+  },
+  "UAVCAN_EC_MIN12": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1087
+  },
+  "UAVCAN_EC_MIN2": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1088
+  },
+  "UAVCAN_EC_MIN3": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1089
+  },
+  "UAVCAN_EC_MIN4": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1090
+  },
+  "UAVCAN_EC_MIN5": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1091
+  },
+  "UAVCAN_EC_MIN6": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1092
+  },
+  "UAVCAN_EC_MIN7": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1093
+  },
+  "UAVCAN_EC_MIN8": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1094
+  },
+  "UAVCAN_EC_MIN9": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1095
+  },
+  "UAVCAN_EC_REV": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1096
+  },
+  "UAVCAN_ENABLE": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 1097
+  },
+  "UAVCAN_LGT_FN0": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1098
+  },
+  "UAVCAN_LGT_ID0": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1099
+  },
+  "UAVCAN_LGT_MODE": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1100
+  },
+  "UAVCAN_LGT_NUM": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1101
+  },
+  "UAVCAN_NODE_ID": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1102
+  },
+  "UAVCAN_PUB_ARM": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1103
+  },
+  "UAVCAN_PUB_MBD": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1104
+  },
+  "UAVCAN_PUB_RTCM": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1105
+  },
+  "UAVCAN_SUB_ASPD": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1106
+  },
+  "UAVCAN_SUB_BARO": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1107
+  },
+  "UAVCAN_SUB_BAT": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1108
+  },
+  "UAVCAN_SUB_BTN": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1109
+  },
+  "UAVCAN_SUB_DPRES": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1110
+  },
+  "UAVCAN_SUB_FLOW": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1111
+  },
+  "UAVCAN_SUB_FUEL": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1112
+  },
+  "UAVCAN_SUB_GPS": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1113
+  },
+  "UAVCAN_SUB_GPS_R": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1114
+  },
+  "UAVCAN_SUB_HYGRO": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1115
+  },
+  "UAVCAN_SUB_ICE": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1116
+  },
+  "UAVCAN_SUB_IMU": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1117
+  },
+  "UAVCAN_SUB_MAG": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1118
+  },
+  "UAVCAN_SUB_MBD": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1119
+  },
+  "UAVCAN_SUB_RNG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1120
+  },
+  "UAVCAN_SV_DIS1": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1121
+  },
+  "UAVCAN_SV_DIS10": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1122
+  },
+  "UAVCAN_SV_DIS11": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1123
+  },
+  "UAVCAN_SV_DIS12": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1124
+  },
+  "UAVCAN_SV_DIS13": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1125
+  },
+  "UAVCAN_SV_DIS14": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1126
+  },
+  "UAVCAN_SV_DIS15": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1127
+  },
+  "UAVCAN_SV_DIS2": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1128
+  },
+  "UAVCAN_SV_DIS3": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1129
+  },
+  "UAVCAN_SV_DIS4": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1130
+  },
+  "UAVCAN_SV_DIS5": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1131
+  },
+  "UAVCAN_SV_DIS6": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1132
+  },
+  "UAVCAN_SV_DIS7": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1133
+  },
+  "UAVCAN_SV_DIS8": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1134
+  },
+  "UAVCAN_SV_DIS9": {
+    "value": 7.006492321624085e-43,
+    "type": 6,
+    "index": 1135
+  },
+  "UAVCAN_SV_FAIL1": {
+    "value": NaN,
+    "type": 6,
+    "index": 1136
+  },
+  "UAVCAN_SV_FAIL10": {
+    "value": NaN,
+    "type": 6,
+    "index": 1137
+  },
+  "UAVCAN_SV_FAIL11": {
+    "value": NaN,
+    "type": 6,
+    "index": 1138
+  },
+  "UAVCAN_SV_FAIL12": {
+    "value": NaN,
+    "type": 6,
+    "index": 1139
+  },
+  "UAVCAN_SV_FAIL13": {
+    "value": NaN,
+    "type": 6,
+    "index": 1140
+  },
+  "UAVCAN_SV_FAIL14": {
+    "value": NaN,
+    "type": 6,
+    "index": 1141
+  },
+  "UAVCAN_SV_FAIL15": {
+    "value": NaN,
+    "type": 6,
+    "index": 1142
+  },
+  "UAVCAN_SV_FAIL2": {
+    "value": NaN,
+    "type": 6,
+    "index": 1143
+  },
+  "UAVCAN_SV_FAIL3": {
+    "value": NaN,
+    "type": 6,
+    "index": 1144
+  },
+  "UAVCAN_SV_FAIL4": {
+    "value": NaN,
+    "type": 6,
+    "index": 1145
+  },
+  "UAVCAN_SV_FAIL5": {
+    "value": NaN,
+    "type": 6,
+    "index": 1146
+  },
+  "UAVCAN_SV_FAIL6": {
+    "value": NaN,
+    "type": 6,
+    "index": 1147
+  },
+  "UAVCAN_SV_FAIL7": {
+    "value": NaN,
+    "type": 6,
+    "index": 1148
+  },
+  "UAVCAN_SV_FAIL8": {
+    "value": NaN,
+    "type": 6,
+    "index": 1149
+  },
+  "UAVCAN_SV_FAIL9": {
+    "value": NaN,
+    "type": 6,
+    "index": 1150
+  },
+  "UAVCAN_SV_FUNC1": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1151
+  },
+  "UAVCAN_SV_FUNC10": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1152
+  },
+  "UAVCAN_SV_FUNC11": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1153
+  },
+  "UAVCAN_SV_FUNC12": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1154
+  },
+  "UAVCAN_SV_FUNC13": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1155
+  },
+  "UAVCAN_SV_FUNC14": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1156
+  },
+  "UAVCAN_SV_FUNC15": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1157
+  },
+  "UAVCAN_SV_FUNC2": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1158
+  },
+  "UAVCAN_SV_FUNC3": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1159
+  },
+  "UAVCAN_SV_FUNC4": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1160
+  },
+  "UAVCAN_SV_FUNC5": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1161
+  },
+  "UAVCAN_SV_FUNC6": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1162
+  },
+  "UAVCAN_SV_FUNC7": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1163
+  },
+  "UAVCAN_SV_FUNC8": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1164
+  },
+  "UAVCAN_SV_FUNC9": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1165
+  },
+  "UAVCAN_SV_MAX1": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1166
+  },
+  "UAVCAN_SV_MAX10": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1167
+  },
+  "UAVCAN_SV_MAX11": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1168
+  },
+  "UAVCAN_SV_MAX12": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1169
+  },
+  "UAVCAN_SV_MAX13": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1170
+  },
+  "UAVCAN_SV_MAX14": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1171
+  },
+  "UAVCAN_SV_MAX15": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1172
+  },
+  "UAVCAN_SV_MAX2": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1173
+  },
+  "UAVCAN_SV_MAX3": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1174
+  },
+  "UAVCAN_SV_MAX4": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1175
+  },
+  "UAVCAN_SV_MAX5": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1176
+  },
+  "UAVCAN_SV_MAX6": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1177
+  },
+  "UAVCAN_SV_MAX7": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1178
+  },
+  "UAVCAN_SV_MAX8": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1179
+  },
+  "UAVCAN_SV_MAX9": {
+    "value": 1.401298464324817e-42,
+    "type": 6,
+    "index": 1180
+  },
+  "UAVCAN_SV_MIN1": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1181
+  },
+  "UAVCAN_SV_MIN10": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1182
+  },
+  "UAVCAN_SV_MIN11": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1183
+  },
+  "UAVCAN_SV_MIN12": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1184
+  },
+  "UAVCAN_SV_MIN13": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1185
+  },
+  "UAVCAN_SV_MIN14": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1186
+  },
+  "UAVCAN_SV_MIN15": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1187
+  },
+  "UAVCAN_SV_MIN2": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1188
+  },
+  "UAVCAN_SV_MIN3": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1189
+  },
+  "UAVCAN_SV_MIN4": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1190
+  },
+  "UAVCAN_SV_MIN5": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1191
+  },
+  "UAVCAN_SV_MIN6": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1192
+  },
+  "UAVCAN_SV_MIN7": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1193
+  },
+  "UAVCAN_SV_MIN8": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1194
+  },
+  "UAVCAN_SV_MIN9": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1195
+  },
+  "UAVCAN_SV_REV": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1196
+  },
+  "UAVCAN_TRACE_EN": {
+    "value": 1.401298464324817e-45,
+    "type": 6,
+    "index": 1197
+  },
+  "USB_MAV_MODE": {
+    "value": 2.802596928649634e-45,
+    "type": 6,
+    "index": 1198
+  },
+  "UXRCE_DDS_CFG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1199
+  },
+  "VERTIQ_IO_CFG": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1200
+  },
+  "VT_B_DEC_I": {
+    "value": 0.10000000149011612,
+    "type": 9,
+    "index": 1201
+  },
+  "VT_B_DEC_MSS": {
+    "value": 2.0,
+    "type": 9,
+    "index": 1202
+  },
+  "WV_EN": {
+    "value": 0.0,
+    "type": 6,
+    "index": 1203
+  },
+  "WV_GAIN": {
+    "value": 1.0,
+    "type": 9,
+    "index": 1204
+  },
+  "WV_ROLL_MIN": {
+    "value": 1.0,
+    "type": 9,
+    "index": 1205
+  }
+}

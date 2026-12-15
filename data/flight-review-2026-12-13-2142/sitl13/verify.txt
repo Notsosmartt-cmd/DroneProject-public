@@ -1,0 +1,12 @@
+../log_13 sp max 11.265177813935034 drops 0
+first thr 1.039326999999986 peak pitch stick -0.28340074
+rawMid sp max 9.90499827651731 drops 0
+first thr 1.1759999999999984 peak pitch stick -0.28300002
+rawMid2 sp max 9.904998088642898 drops 0
+first thr 1.1720000000000006 peak pitch stick -0.28300002
+biasMid sp max 19.91499643468603 drops 0
+first thr 1.1199999999999974 peak pitch stick -0.569
+autoMid sp max 24.884817487640294 drops 0
+first thr 1.2759999999999998 peak pitch stick 0.0
+autoMidGain sp max 26.623642949026575 drops 0
+first thr 1.3599999999999994 peak pitch stick 0.0

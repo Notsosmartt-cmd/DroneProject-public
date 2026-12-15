@@ -1,0 +1,14 @@
+back_hold {'sq640': 53, 'lb320': 65}
+cross_blue {'sq640': 83, 'lb320': 121}
+cross_same_cloth {'sq640': 126, 'lb320': 171}
+group {'sq640': 141, 'lb320': 241}
+group_rain {'sq640': 180, 'lb320': 317}
+leave_return {'sq640': 181, 'lb320': 320}
+no_target {'sq640': 181, 'lb320': 320}
+orbit {'sq640': 221, 'lb320': 394}
+person_hide {'sq640': 222, 'lb320': 400}
+tree_hide {'sq640': 222, 'lb320': 402}
+walk_away {'sq640': 237, 'lb320': 423}
+walk_away_fog {'sq640': 296, 'lb320': 491}
+sq640  8-10 m: 37% of 276  10-12 m: 36% of 478  12-15 m: 49% of 41  15-30 m: 25% of 4  fog: 79% of 75
+lb320  8-10 m: 67% of 276  10-12 m: 58% of 478  12-15 m: 61% of 41  15-30 m: 25% of 4  fog: 91% of 75

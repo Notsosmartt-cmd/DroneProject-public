@@ -37,7 +37,10 @@ os.environ.setdefault("YOLO_OFFLINE", "True")
 import cv2
 import numpy as np
 
-from effects import square
+# its neighbour effects.py is found also under `python -I`, which leaves the script's own folder off the path (problem P5,
+# 2026-12-10: run that way the whole chain after it failed)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from effects import square  # noqa: E402
 
 ID_STEP = 20
 CLASSES = ["cant_tell", "not_target", "target"]

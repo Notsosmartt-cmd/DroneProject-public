@@ -1,0 +1,4 @@
+set	start	end	seconds	status	logs
+gfn_camon_a	20:05:18	20:09:26	248	done	/home/user/node_logs/follow_mpfb_20261211_2005
+gfn_camoff_b	20:09:31	20:13:43	252	done	/home/user/node_logs/follow_mpfb_20261211_2009
+gps_camoff_a	20:13:48	20:18:05	257	done	/home/user/node_logs/follow_mpfb_20261211_2013

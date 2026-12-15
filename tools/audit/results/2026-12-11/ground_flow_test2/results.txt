@@ -1,0 +1,18 @@
+1244 frame pairs about 0.3 s apart, 1229 with an estimate (99%)
+true speed 0-0.1 m/s: 493 pairs, error mean 0.000 median 0.000 p90 0.001 m/s
+true speed 0.1-0.6 m/s: 124 pairs, error mean 0.002 median 0.002 p90 0.003 m/s
+true speed 0.6-9 m/s: 612 pairs, error mean 0.006 median 0.005 p90 0.008 m/s
+all: error mean 0.003, median 0.003, p90 0.006 m/s; points kept median 322
+
+-- unchained, gap 0.3:
+1244 frame pairs about 0.3 s apart, 1244 with an estimate (100%)
+true speed 0-0.1 m/s: 493 pairs, error mean 0.005 median 0.000 p90 0.000 m/s
+true speed 0.1-0.6 m/s: 127 pairs, error mean 0.304 median 0.002 p90 0.904 m/s
+true speed 0.6-9 m/s: 624 pairs, error mean 1.067 median 0.919 p90 1.989 m/s
+all: error mean 0.568, median 0.052, p90 1.519 m/s; points kept median 344
+
+-- hover run, chained, gap 0.3:
+577 frame pairs about 0.3 s apart, 577 with an estimate (100%)
+true speed 0-0.1 m/s: 561 pairs, error mean 0.000 median 0.000 p90 0.001 m/s
+true speed 0.1-0.6 m/s: 16 pairs, error mean 0.002 median 0.001 p90 0.003 m/s
+all: error mean 0.000, median 0.000, p90 0.001 m/s; points kept median 397

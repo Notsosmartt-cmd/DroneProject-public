@@ -1,0 +1,27 @@
+Simulator saved values: EKF2_GPS_CTRL=7 EKF2_EV_CTRL=4 GF_ACTION=3
++ EKF2_EV_CTRL: curr: 4 -> new: 0
++ GF_ACTION: curr: 3 -> new: 0
+connected; ground 0.04 m AMSL
+hover at 5.00 m; hovering 30 s
+no stats on /world/scene_grass_trees/stats in 20 s (is GZ_PARTITION set?)
+
+corner (5 N, 0 E): nearest 0.05 m after 6.5 s
+corner (5 N, 5 E): nearest 0.05 m after 6.3 s
+corner (0 N, 5 E): nearest 0.02 m after 6.3 s
+corner (0 N, 0 E): nearest 0.01 m after 6.5 s
+landed and disarmed: yes
+log /home/user/PX4-Autopilot/build/px4_sitl_default/rootfs/log/2026-12-11/20_26_38.ulg
+hover thrust estimate (PX4): end of hover 0.598, mean 0.598, valid 1
+collective thrust setpoint over the hover: mean 0.597, sd 0.001
+motor commands over the hover (0-1): 0.619, 0.576, 0.634, 0.560
+position hold x: sd 0.018 m, largest from mean 0.051 m
+position hold y: sd 0.014 m, largest from mean 0.039 m
+position hold z: sd 0.008 m, largest from mean 0.024 m
+attitude over the hover: roll sd 0.13 deg, pitch sd 0.12 deg
+body rate rms over the hover: roll 0.29, pitch 0.26, yaw 0.08 deg/s
+square: largest tilt 18.0 deg, largest speed 2.76 m/s, height range 5.05-5.12 m (local frame)
+square: highest motor command 0.650
+/mnt/g/DroneProject/data/first-flight-review/run_qav250_review.sh: line 42: ene_grass_trees: command not found
+Flight driver exit code: 127
+  EKF2_EV_CTRL: curr: 0 -> new: 4
++ GF_ACTION: curr: 0 -> new: 3

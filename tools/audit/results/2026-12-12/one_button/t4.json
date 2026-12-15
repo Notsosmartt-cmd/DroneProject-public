@@ -1,0 +1,200 @@
+[
+ {
+  "scenario": "c_full_1",
+  "armed": true,
+  "highest_m": 1.95,
+  "modes": [
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.7,
+    "Hold",
+    1.13
+   ],
+   [
+    14.8,
+    "Altitude",
+    1.95
+   ],
+   [
+    21.3,
+    "Altitude (motors off)",
+    -0.0
+   ]
+  ],
+  "motors_off_at_m": -0.0,
+  "motors_off_s": 21.3,
+  "to_1_8m_s": 10.3,
+  "hover": {
+   "secs": 3.1,
+   "height_m": 1.93,
+   "height_min_max": [
+    1.89,
+    1.95
+   ],
+   "moved_sideways_m": 0.03
+  },
+  "pilot": [
+   "0.00 test: radio on",
+   "10.62 pilot: GO pressed",
+   "22.02 test: hovering",
+   "30.02 pilot: GO again in the hover (the radio ignores it)",
+   "47.32 test: person locked",
+   "47.32 pilot: Follow on",
+   "62.95 pilot: GO while following (the radio ignores it)",
+   "64.95 pilot: Follow off",
+   "70.95 pilot: GO after following (the radio ignores it)",
+   "76.95 pilot: Follow on",
+   "92.54 pilot: GO while following (the radio ignores it)",
+   "94.54 pilot: Follow off",
+   "100.54 pilot: GO after following (the radio ignores it)",
+   "106.54 pilot: throttle to the middle, quickly",
+   "110.84 pilot: GO in Position, throttle in the middle (the radio ignores it)",
+   "114.84 pilot: SB to alt",
+   "115.84 pilot: SB to pos",
+   "119.84 pilot: GO in Position, latch free, throttle in the middle (the radio ignores it)",
+   "128.42 pilot: throttle down to land",
+   "135.84 test: landed",
+   "141.84 pilot: GO for a second flight",
+   "148.85 test: hovering",
+   "156.85 pilot: SB to alt",
+   "167.39 test: end"
+  ],
+  "fastest_down_m_s": 0.79
+ },
+ {
+  "scenario": "c_full_2",
+  "armed": true,
+  "highest_m": 2.04,
+  "modes": [
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.8,
+    "Hold",
+    1.19
+   ],
+   [
+    19.8,
+    "Altitude",
+    2.01
+   ],
+   [
+    26.4,
+    "Altitude (motors off)",
+    -0.0
+   ]
+  ],
+  "motors_off_at_m": -0.0,
+  "motors_off_s": 26.4,
+  "to_1_8m_s": 10.3,
+  "hover": {
+   "secs": 8.0,
+   "height_m": 2.0,
+   "height_min_max": [
+    1.89,
+    2.04
+   ],
+   "moved_sideways_m": 0.07
+  },
+  "pilot": [
+   "0.01 test: radio on",
+   "10.39 pilot: GO pressed",
+   "22.80 test: hovering",
+   "34.38 pilot: GO again in the hover (the radio ignores it)",
+   "47.23 test: person locked",
+   "47.24 pilot: Follow on",
+   "59.24 pilot: GO while following (the radio ignores it)",
+   "61.24 pilot: Follow off",
+   "70.82 pilot: GO after following (the radio ignores it)",
+   "76.82 pilot: Follow on",
+   "88.82 pilot: GO while following (the radio ignores it)",
+   "90.82 pilot: Follow off",
+   "96.82 pilot: GO after following (the radio ignores it)",
+   "106.41 pilot: throttle to the middle, quickly",
+   "110.71 pilot: GO in Position, throttle in the middle (the radio ignores it)",
+   "114.71 pilot: SB to alt",
+   "115.71 pilot: SB to pos",
+   "119.71 pilot: GO in Position, latch free, throttle in the middle (the radio ignores it)",
+   "124.71 pilot: throttle down to land",
+   "132.02 test: landed",
+   "141.61 pilot: GO for a second flight",
+   "153.62 test: hovering",
+   "161.62 pilot: SB to alt",
+   "168.63 test: end"
+  ],
+  "fastest_down_m_s": 0.81
+ },
+ {
+  "scenario": "c_full_3",
+  "armed": true,
+  "highest_m": 2.01,
+  "modes": [
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.7,
+    "Hold",
+    1.15
+   ],
+   [
+    19.9,
+    "Altitude",
+    2.01
+   ],
+   [
+    26.5,
+    "Altitude (motors off)",
+    -0.0
+   ]
+  ],
+  "motors_off_at_m": -0.0,
+  "motors_off_s": 26.5,
+  "to_1_8m_s": 10.4,
+  "hover": {
+   "secs": 8.2,
+   "height_m": 1.97,
+   "height_min_max": [
+    1.88,
+    2.01
+   ],
+   "moved_sideways_m": 0.04
+  },
+  "pilot": [
+   "0.00 test: radio on",
+   "14.21 pilot: GO pressed",
+   "26.58 test: hovering",
+   "34.58 pilot: GO again in the hover (the radio ignores it)",
+   "48.93 test: person locked",
+   "48.93 pilot: Follow on",
+   "60.93 pilot: GO while following (the radio ignores it)",
+   "62.93 pilot: Follow off",
+   "68.93 pilot: GO after following (the radio ignores it)",
+   "74.93 pilot: Follow on",
+   "90.52 pilot: GO while following (the radio ignores it)",
+   "92.52 pilot: Follow off",
+   "98.52 pilot: GO after following (the radio ignores it)",
+   "104.52 pilot: throttle to the middle, quickly",
+   "108.83 pilot: GO in Position, throttle in the middle (the radio ignores it)",
+   "116.41 pilot: SB to alt",
+   "117.41 pilot: SB to pos",
+   "121.41 pilot: GO in Position, latch free, throttle in the middle (the radio ignores it)",
+   "126.41 pilot: throttle down to land",
+   "133.87 test: landed",
+   "139.87 pilot: GO for a second flight",
+   "155.52 test: hovering",
+   "163.52 pilot: SB to alt",
+   "170.43 test: end"
+  ],
+  "fastest_down_m_s": 0.8
+ }
+]

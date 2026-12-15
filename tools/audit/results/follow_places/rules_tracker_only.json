@@ -1,0 +1,41 @@
+[
+ {
+  "name": "rules_tracker_only",
+  "started": "2026-12-11 23:58",
+  "places": "180x300",
+  "modes": "gps",
+  "reps": 1,
+  "node_args": "tracker_first_miss_gate_h=0.4",
+  "build": "/home/user/build/shirt_node_places3",
+  "node_md5": "56beb781b589",
+  "leg_sha1": "7c17345f7292",
+  "sim_conf_sha1": "eb44e9960658",
+  "commit": "15647ac with uncommitted changes"
+ },
+ {
+  "name": "rules_tracker_only",
+  "started": "2026-12-12 00:16",
+  "places": "180x300",
+  "modes": "gps",
+  "reps": 2,
+  "node_args": "tracker_first_miss_gate_h=0.4",
+  "build": "/home/user/build/shirt_node_places3",
+  "node_md5": "56beb781b589",
+  "leg_sha1": "7c17345f7292",
+  "sim_conf_sha1": "eb44e9960658",
+  "commit": "15647ac with uncommitted changes"
+ },
+ {
+  "name": "rules_tracker_only",
+  "started": "2026-12-12 00:34",
+  "places": "180x300",
+  "modes": "gps",
+  "reps": 3,
+  "node_args": "tracker_first_miss_gate_h=0.4",
+  "build": "/home/user/build/shirt_node_places3",
+  "node_md5": "56beb781b589",
+  "leg_sha1": "7c17345f7292",
+  "sim_conf_sha1": "eb44e9960658",
+  "commit": "15647ac with uncommitted changes"
+ }
+]

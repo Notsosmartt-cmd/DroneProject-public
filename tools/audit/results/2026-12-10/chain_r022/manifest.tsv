@@ -1,0 +1,9 @@
+set	start	end	seconds	status	logs
+fol_r25_nogps_one_a	18:08:54	18:13:09	255	done	/home/user/node_logs/follow_mpfb_20261210_1808
+fol_r25_gps1_one_a	18:13:14	18:17:23	249	done	/home/user/node_logs/follow_mpfb_20261210_1813
+fol_r25_gps3_one_a	18:17:31	18:22:21	290	done	/home/user/node_logs/follow_mpfb_20261210_1817
+fol_r25_nogps_one_b	18:22:29	18:26:42	253	done	/home/user/node_logs/follow_mpfb_20261210_1822
+fol_r25_gps1_one_b	18:26:47	18:29:37	170	done	/home/user/node_logs/follow_mpfb_20261210_1826
+fol_r25_gps3_one_b	18:29:42	18:33:41	239	done	/home/user/node_logs/follow_mpfb_20261210_1829
+fol_r25_gps1_one_c	18:33:46	18:37:44	238	done	/home/user/node_logs/follow_mpfb_20261210_1833
+fol_r25_gps3_one_c	18:37:49	18:40:36	167	done	/home/user/node_logs/follow_mpfb_20261210_1837

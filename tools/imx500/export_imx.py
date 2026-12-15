@@ -37,6 +37,13 @@ from ultralytics import YOLO  # noqa: E402  (after JAVA_HOME is set)
 
 COUNT = int(os.environ.get("CALIB_COUNT", "300"))
 model = YOLO(str(weights))
+if "turned" in weights.stem:
+    # turn_model.py's one-sided padding is a few modules more than the stock YOLO11n's count, which is how the exporter
+    # recognises the model; the operations its settings name are the same ones.
+    from ultralytics.utils.export import imx as _imx
+    _cfg = _imx.MCT_CONFIG["YOLO11"]["detect"]
+    _n = len(list(model.model.modules()))
+    _cfg["n_layers"] = _cfg["n_layers"] | set(range(_n - 12, _n + 13))
 with tempfile.TemporaryDirectory() as d:
     # An evenly spaced subset of the images is copied to a temporary folder, so nothing (Ultralytics writes a
     # labels.cache beside the images it reads) is written into the pool. No labels: calibration needs images only.

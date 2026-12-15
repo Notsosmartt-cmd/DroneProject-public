@@ -14,15 +14,23 @@ struct CameraModel {
     double cx = 640.0, cy = 480.0;
     double mount_pitch_deg = 0.0;  // camera tilt on the frame, nose up positive (a down-tilted camera is negative)
     double above_body_m = 0.242;   // camera height above the point whose altitude PX4 reports
+    double ahead_of_body_m = 0.0;  // camera ahead of the point whose position PX4 reports; added to the camera's range
 };
 
 // error_x (box centre offset in half-widths, + = right) as it would be now, after the drone has turned turned_deg
 // (clockwise +) since the frame was taken. For a still target this is exact; for a moving one it removes the drone's
 // own turn, which is what makes a delayed yaw loop overshoot.
-double turn_corrected_error_x(double error_x, double turned_deg, const CameraModel& cam);
+// With v_px (the box centre's row) the lens's tilt is taken into account (problem L8, 2026-12-10): a camera tilted
+// down sees a sideways offset larger in bearing the lower it is in the picture (about 10% at 25 degrees). Without
+// v_px (or v_px < 0) the level-lens form, as before.
+double turn_corrected_error_x(double error_x, double turned_deg, const CameraModel& cam, double v_px = -1.0,
+                              double pitch_deg = 0.0);
 
 // Bearing of an image column from the nose, degrees, clockwise +.
-double bearing_deg(double error_x, const CameraModel& cam);
+double bearing_deg(double error_x, const CameraModel& cam, double v_px = -1.0, double pitch_deg = 0.0);
+// The forward share of the ray through row v_px of a lens tilted by mount_pitch_deg + pitch_deg (nose up positive),
+// per unit of the ray's sideways share: 1 for a level lens on the centre row.
+double tilt_forward(const CameraModel& cam, double v_px, double pitch_deg);
 
 // Horizontal distance along the view to the feet, from the box's bottom row, the camera's height above the ground
 // and the drone's pitch. Negative when unusable (feet at or above the horizon, or less than min_depression_deg below).
@@ -65,7 +73,31 @@ struct RangeParams {
     // The person's width as the detector boxes it, learned while the feet-row range is good (main.cpp); 0 = not known.
     // With the feet cut off and the head cut off or too near the lens's height, the box width gives the range.
     double person_width_m = 0.0;
+    bool cut_nearest = false;       // feet cut off: always take the width's range into account too (problem F13)
+    // The learned width has the hands in it; with the picture cut above them only the shoulders show, about a tenth
+    // narrower (0.52-0.54 m against 0.59 m in the simulator). Used with cut_nearest only, and brought in gradually: the
+    // whole width while the picture's bottom edge is under a fifth of the person's height, this share of it once the edge
+    // is above the hands (0.45 of it). Applied at once when the feet went, the range fell by a tenth from one frame to
+    // the next and the drone braked for it (round grid2, 2026-12-11).
+    double cut_width_frac = 1.0;
     double body_mid_frac = 0.55;    // height of the body's middle as a share of person_height_m (for the width range)
+};
+
+// With the feet cut off nothing in the box says how far a person is who turns side-on: they look half as wide and read
+// twice as far (1.4 m read 3.3 m, finding 144). But they cannot have got there since the last frame. This keeps the
+// last accepted place over the ground and lets a cut-off person be farther from the drone than that place by rate_m_s
+// times the time since, no more; nearer is always believed. A range from the feet is taken as it is and starts it again.
+class CutRangeLimit {
+public:
+    explicit CutRangeLimit(double rate_m_s = 0.0, double max_age_s = 2.0) : rate_(rate_m_s), max_age_s_(max_age_s) {}
+    // range_m along bearing_deg (clockwise from north) from the drone at north_m, east_m; returns the range to use.
+    double limit(double t, double range_m, bool feet_cut, double bearing_deg, double north_m, double east_m);
+    void reset() { have_ = false; }
+
+private:
+    double rate_, max_age_s_;
+    bool have_ = false;
+    double t_ = 0.0, north_ = 0.0, east_ = 0.0;
 };
 
 // Range from a box (x1, y1, x2, y2 in pixels). Prefers the ground-plane range, which needs no person height; the

@@ -1,0 +1,45 @@
+Simulator saved values: EKF2_GPS_CTRL=0 EKF2_EV_CTRL=4 GF_ACTION=3; GPS will return to 0, its value before this review.
++ EKF2_GPS_CTRL: curr: 0 -> new: 7
++ EKF2_EV_CTRL: curr: 4 -> new: 0
++ GF_ACTION: curr: 3 -> new: 0
++ MC_ROLLRATE_P: curr: 0.0760 -> new: 0.1500
++ MC_ROLLRATE_I: curr: 0.3000 -> new: 0.2000
++ MC_ROLLRATE_D: curr: 0.0012 -> new: 0.0030
++ MC_PITCHRATE_P: curr: 0.0820 -> new: 0.1500
++ MC_PITCHRATE_I: curr: 0.3500 -> new: 0.2000
++ MC_PITCHRATE_D: curr: 0.0012 -> new: 0.0030
++ MC_YAWRATE_P: curr: 0.2500 -> new: 0.2000
++ MC_YAWRATE_I: curr: 0.3000 -> new: 0.1000
+  MPC_THR_HOVER: curr: 0.6000 -> new: 0.5000
+connected; ground 0.03 m AMSL
+hover at 5.00 m; hovering 30 s
+scene_grass_trees: real-time factor 1.000 over 19.9 s (lowest reported 0.893); camera 600 frames, 30.0 per simulated second, 30.0 per real second
+corner (5 N, 0 E): nearest 0.05 m after 6.3 s
+corner (5 N, 5 E): nearest 0.04 m after 6.5 s
+corner (0 N, 5 E): nearest 0.03 m after 6.5 s
+corner (0 N, 0 E): nearest 0.02 m after 6.3 s
+landed and disarmed: yes
+log /home/user/PX4-Autopilot/build/px4_sitl_default/rootfs/log/2026-12-11/21_16_34.ulg
+hover thrust estimate (PX4): end of hover 0.489, mean 0.490, valid 1
+collective thrust setpoint over the hover: mean 0.489, sd 0.001
+motor commands over the hover (0-1): 0.489, 0.449, 0.547, 0.471
+position hold x: sd 0.017 m, largest from mean 0.040 m
+position hold y: sd 0.009 m, largest from mean 0.019 m
+position hold z: sd 0.008 m, largest from mean 0.017 m
+attitude over the hover: roll sd 0.90 deg, pitch sd 0.15 deg
+body rate rms over the hover: roll 88.35, pitch 12.16, yaw 4.52 deg/s
+square: largest tilt 19.8 deg, largest speed 2.80 m/s, height range 4.71-4.78 m (local frame)
+square: highest motor command 0.998
+Flight driver exit code: 0
+  MC_ROLLRATE_P: curr: 0.1500 -> new: 0.0760
+  MC_ROLLRATE_I: curr: 0.2000 -> new: 0.3000
+  MC_ROLLRATE_D: curr: 0.0030 -> new: 0.0012
+  MC_PITCHRATE_P: curr: 0.1500 -> new: 0.0820
+  MC_PITCHRATE_I: curr: 0.2000 -> new: 0.3500
+  MC_PITCHRATE_D: curr: 0.0030 -> new: 0.0012
+  MC_YAWRATE_P: curr: 0.2000 -> new: 0.2500
+  MC_YAWRATE_I: curr: 0.1000 -> new: 0.3000
++ MPC_THR_HOVER: curr: 0.5000 -> new: 0.6000
+  EKF2_GPS_CTRL: curr: 7 -> new: 0
+  EKF2_EV_CTRL: curr: 0 -> new: 4
++ GF_ACTION: curr: 0 -> new: 3

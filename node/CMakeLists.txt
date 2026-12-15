@@ -16,6 +16,7 @@ add_library(node_core STATIC
   src/control/pose_history.cpp
   src/control/target_geometry.cpp
   src/control/follow.cpp
+  src/control/ground_flow_geom.cpp
   src/control/route.cpp
   src/safety/state_machine.cpp
   src/log/csv_log.cpp
@@ -43,7 +44,7 @@ add_test(NAME route_tests COMMAND route_tests)
 # The vision pipeline (phase 6) needs OpenCV; the YOLO detector and the shirt classifier need NCNN, and Gazebo
 # camera frames need Gazebo's transport library. Each is optional: a build without one says so at run time.
 #   NCNN on this PC: built in WSL and installed to ~/opt/ncnn; on the Pi: /usr/local (tools/pi_bench/install_node_deps.sh)
-find_package(OpenCV QUIET COMPONENTS core imgproc imgcodecs videoio)
+find_package(OpenCV QUIET COMPONENTS core imgproc imgcodecs videoio video)
 find_package(Threads REQUIRED)
 if(OpenCV_FOUND)
   add_library(node_vision STATIC
@@ -51,6 +52,7 @@ if(OpenCV_FOUND)
     src/vision/camera_source.cpp
     src/vision/colour.cpp
     src/vision/pipeline.cpp
+    src/vision/ground_flow.cpp
   )
   target_link_libraries(node_vision PUBLIC node_core ${OpenCV_LIBS} Threads::Threads)
   target_include_directories(node_vision PUBLIC ${OpenCV_INCLUDE_DIRS})
@@ -88,6 +90,8 @@ if(OpenCV_FOUND)
   endif()
   add_executable(vision_replay src/vision_replay.cpp)
   target_link_libraries(vision_replay PRIVATE node_vision)
+  add_executable(crop_check src/crop_check.cpp)
+  target_link_libraries(crop_check PRIVATE node_vision)
 else()
   message(WARNING "OpenCV not found: building without the vision pipeline")
 endif()

@@ -1,0 +1,121 @@
+{
+ "/home/user/node_logs/follow_mpfb_20261210_0556": {
+  "runs": 3,
+  "tracking_s": 191.1,
+  "events": {
+   "drop track lost": 0,
+   "drop not target": 4,
+   "lock": 6,
+   "doubt": 34,
+   "wrong stretches >1 s": 0,
+   "runs": 3,
+   "tracking s": 191.14999999999998,
+   "crossings": 6,
+   "crossings with no lock at the start": 0,
+   "crossings with a not-target drop": 1,
+   "crossings with a takeover": 0
+  },
+  "split": {
+   "all": {
+    "t": 176.5,
+    "seen": 0.977,
+    "on": 0.95,
+    "wrong": 0.002,
+    "none": 0.048,
+    "cls_t": 0.43,
+    "cls_n": 0.001,
+    "cls_c": 0.57
+   },
+   "0-6 m": {
+    "t": 158.4,
+    "seen": 0.981,
+    "on": 0.955,
+    "wrong": 0.002,
+    "none": 0.044,
+    "cls_t": 0.393,
+    "cls_n": 0.001,
+    "cls_c": 0.606
+   },
+   "6-8 m": {
+    "t": 2.2,
+    "seen": 1.0,
+    "on": 1.0,
+    "wrong": 0.0,
+    "none": 0.0,
+    "cls_t": 0.364,
+    "cls_n": 0.0,
+    "cls_c": 0.636
+   },
+   "8-10 m": {
+    "t": 2.5,
+    "seen": 1.0,
+    "on": 1.0,
+    "wrong": 0.0,
+    "none": 0.0,
+    "cls_t": 0.87,
+    "cls_n": 0.0,
+    "cls_c": 0.13
+   },
+   "10-12 m": {
+    "t": 0.6,
+    "seen": 1.0,
+    "on": 1.0,
+    "wrong": 0.0,
+    "none": 0.0,
+    "cls_t": 1.0,
+    "cls_n": 0.0,
+    "cls_c": 0.0
+   },
+   "12-15 m": {
+    "t": 0.9,
+    "seen": 1.0,
+    "on": 1.0,
+    "wrong": 0.0,
+    "none": 0.0,
+    "cls_t": 1.0,
+    "cls_n": 0.0,
+    "cls_c": 0.0
+   },
+   ">15 m": {
+    "t": 12.0,
+    "seen": 0.91,
+    "on": 0.862,
+    "wrong": 0.0,
+    "none": 0.138,
+    "cls_t": 0.787,
+    "cls_n": 0.0,
+    "cls_c": 0.213
+   },
+   "front": {
+    "t": 11.7,
+    "seen": 0.966,
+    "on": 0.901,
+    "wrong": 0.0,
+    "none": 0.099,
+    "cls_t": 0.905,
+    "cls_n": 0.009,
+    "cls_c": 0.085
+   },
+   "side": {
+    "t": 17.8,
+    "seen": 0.908,
+    "on": 0.872,
+    "wrong": 0.0,
+    "none": 0.128,
+    "cls_t": 0.671,
+    "cls_n": 0.002,
+    "cls_c": 0.327
+   },
+   "back": {
+    "t": 147.0,
+    "seen": 0.986,
+    "on": 0.963,
+    "wrong": 0.002,
+    "none": 0.035,
+    "cls_t": 0.366,
+    "cls_n": 0.0,
+    "cls_c": 0.634
+   }
+  }
+ }
+}

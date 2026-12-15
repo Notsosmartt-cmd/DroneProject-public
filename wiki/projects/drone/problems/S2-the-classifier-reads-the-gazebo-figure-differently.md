@@ -6,7 +6,7 @@ tags: [drone, problem, simulator]
 node: problem
 id: S2
 area: simulator
-status: open
+status: done
 lane: Gazebo
 relationships:
   - target: "[[projects/drone/findings/finding-079-in-closed-loop-with-the-people]]"
@@ -17,7 +17,7 @@ track: software
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T06:06:33Z
+updated: 2026-12-10T09:59:38Z
 summary: >-
   The classifier reads the Gazebo figure differently from the renders at the same size: its back "not target" 62-85% against 20-27% (findings 79, 80). Suspects: one 1024 px image for the whole body with the shirt in small islands on black, a default material and no tone curve, the 
 provenance:
@@ -31,7 +31,7 @@ lifecycle_changed: 2026-12-10
 
 # S2: The classifier reads the Gazebo figure differently from the renders
 
-**Status:** open (narrowed 2026-12-10: the back views are settled) · **Area:** simulator · **Tested first in:** Gazebo · **Who:** software (an agent can close it)
+**Status:** done (whole-person classifier) · **Area:** simulator · **Tested first in:** Gazebo · **Who:** software (an agent can close it)
 
 ## Problem and evidence
 
@@ -51,6 +51,7 @@ In every view and distance group the classifier's answers within 10 points of th
 
 - Entered 2026-12-09 from the roadmap's register (state then: not built).
 - 2026-12-10: narrowed by round R008. The figure test is still worth making for side views at small sizes and far fronts; the shirt's texture is no longer the suspect for the back.
+- 2026-12-10: closed for the whole-person classifier on the evidence flown since the crop fix, against the pass marks above: backs called "not target" 0% (R009-R011 hover sets, 175-219 s of back view each; mark 25% at most); fronts 98% target and sides 100% at 7-9 m, against the renders' 95% and 86-97% at the same sizes (finding 85; mark within 10 points); fronts beyond 15 m 87-88% target in the ladder sets (lad_r9, lad_r6_near, lad_r2_near, finding 81; mark 85%). The three-way figure test was not needed. Still open elsewhere: the torso crop reads the figure's back as "not target" about twice as often as the renders' (finding 94, C21).
 
 ## Links
 

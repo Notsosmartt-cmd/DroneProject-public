@@ -1,0 +1,103 @@
+[
+ {
+  "scenario": "b_boot_rest",
+  "armed": false,
+  "highest_m": 0.0
+ },
+ {
+  "scenario": "boot_on_2",
+  "armed": true,
+  "highest_m": 2.04,
+  "modes": [
+   [
+    -8.0,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -2.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.7,
+    "Hold",
+    1.18
+   ]
+  ],
+  "to_1_8m_s": 10.0,
+  "hover": {
+   "secs": 11.7,
+   "height_m": 2.01,
+   "height_min_max": [
+    1.93,
+    2.04
+   ],
+   "moved_sideways_m": 0.05
+  },
+  "pilot": [
+   "0.00 test: radio on",
+   "29.59 test: end"
+  ],
+  "fastest_down_m_s": 0.01
+ },
+ {
+  "scenario": "boot_on_switch",
+  "armed": false,
+  "highest_m": 0.0
+ },
+ {
+  "scenario": "relink",
+  "armed": true,
+  "highest_m": 1.97,
+  "modes": [
+   [
+    -19.4,
+    "Hold (motors off)",
+    0.0
+   ],
+   [
+    -12.8,
+    "Position (motors off)",
+    0.0
+   ],
+   [
+    -2.0,
+    "Takeoff (motors off)",
+    0.0
+   ],
+   [
+    0.0,
+    "Takeoff",
+    0.0
+   ],
+   [
+    6.7,
+    "Hold",
+    1.11
+   ]
+  ],
+  "to_1_8m_s": 11.3,
+  "hover": {
+   "secs": 6.1,
+   "height_m": 1.92,
+   "height_min_max": [
+    1.82,
+    1.97
+   ],
+   "moved_sideways_m": 0.03
+  },
+  "pilot": [
+   "0.00 test: radio on",
+   "6.01 test: radio off",
+   "11.01 test: radio back, GO is on",
+   "34.58 test: end"
+  ],
+  "fastest_down_m_s": -0.0
+ }
+]

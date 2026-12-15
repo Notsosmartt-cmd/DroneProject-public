@@ -1,0 +1,12 @@
+Long first-flight log; high-rate actuator timestamps; throttle is last recorded setpoint.
+Stabilized: 20.30s; 203 actuator samples; max stick 83.2%
+  stick >= 70%: 0.60s
+  stick >= 80%: 0.40s
+  all four motor commands >= 0.9: 0.00s
+  per-motor time at >= 0.99: M1 0.00s, M2 7.10s, M3 0.00s, M4 0.00s
+Altitude: 15.30s; 153 actuator samples; max stick 89.1%
+  stick >= 70%: 2.40s
+  stick >= 80%: 0.80s
+  all four motor commands >= 0.9: 0.00s
+  per-motor time at >= 0.99: M1 0.00s, M2 15.30s, M3 0.00s, M4 0.00s
+Commands are not measured speed or thrust; floor contact and the approximate timestamps limit interpretation.

@@ -15,7 +15,7 @@ track: software
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T04:41:12Z
+updated: 2026-12-10T09:59:14Z
 summary: >-
   More variation in the shade of blue in training (hue jitter is 0.008 of the colour circle; tools/audit/scoreboard.py TRAIN)
 provenance:
@@ -41,11 +41,14 @@ Found 2026-12-09 21:55. finding 80: the Gazebo figure's back is called "not targ
 
 ## Tested so far
 
-not yet: needs no render. Retrain version 3.2 batch `a` at two or three hue ranges over five seeds and score the test split, the video test and the Gazebo figure test (roadmap step 13, problem S2)
+Five-seed training and offline scoring already exist for v3.2 at three hue ranges and v3.5 at the default and 0.06. On the new real reference crops, wider jitter raised mean target ranking at matched false acceptance but slightly lowered target acceptance at saved thresholds. Seed ranges overlap. On the saved Gazebo figure sequence hue 0.06 accepted two fewer side crops across five seeds. The lightweight reference checks do not warrant a recipe change. [[projects/drone/findings/finding-170-wide-hue-jitter-did-not-improve|170]].
 
 ## History
 
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: idea).
+- 2026-12-10: trained at hue 0.03 and 0.06 ([[projects/drone/findings/finding-095-wider-hue-jitter-in-training-gives|finding 95]]): a small gain at matched wrong accepts; the version 3.5 pilot is trained at the default and at 0.06.
+- 2026-12-12 — Reused those v3.5 checkpoints to score the 202 reviewed reference crops across all five seeds. The default setting remains the control.
+- 2026-12-15: measured on the real reviewed crops: the cloth's hue matches the renders within 4 degrees, but the rendered cloth is a third darker and flatter ([[projects/drone/findings/finding-200-in-the-real-crops-the-shirts|finding 200]]).
 
 ## Links
 

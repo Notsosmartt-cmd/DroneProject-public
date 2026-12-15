@@ -1,0 +1,3 @@
+nogps_follow (369 s, done): 
+ev_follow: exit 1 (no logs)
+ev_follow_bad: exit 1 (no logs)

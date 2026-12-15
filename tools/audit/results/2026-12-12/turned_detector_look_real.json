@@ -1,0 +1,26 @@
+{
+ "turned_8bit": {
+  "model": "sources/downloads/yolo/yolo11n_turned_imx_model",
+  "picture": "sideways, camera look at gain 1, real footage",
+  "frames": 127,
+  "found": 98.4,
+  "found_at_01": 98.4,
+  "false_per_100": 0.0,
+  "nobody_in": 80,
+  "clips": {
+   "real": 98
+  }
+ },
+ "stock_8bit_upright": {
+  "model": "sources/downloads/yolo/yolo11n_imx_model",
+  "picture": "upright, camera look at gain 1, real footage",
+  "frames": 127,
+  "found": 96.9,
+  "found_at_01": 96.9,
+  "false_per_100": 0.0,
+  "nobody_in": 80,
+  "clips": {
+   "real": 97
+  }
+ }
+}

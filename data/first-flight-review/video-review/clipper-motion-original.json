@@ -1,0 +1,44 @@
+[
+  {
+    "t": 19.639,
+    "kind": "motion",
+    "energy": 1.41,
+    "rel": 2.72
+  },
+  {
+    "t": 19.989,
+    "kind": "motion",
+    "energy": 1.23,
+    "rel": 2.37
+  },
+  {
+    "t": 20.574,
+    "kind": "motion",
+    "energy": 1.14,
+    "rel": 2.19
+  },
+  {
+    "t": 21.041,
+    "kind": "motion",
+    "energy": 1.24,
+    "rel": 2.39
+  },
+  {
+    "t": 33.666,
+    "kind": "motion",
+    "energy": 1.27,
+    "rel": 2.44
+  },
+  {
+    "t": 40.096,
+    "kind": "motion",
+    "energy": 1.24,
+    "rel": 2.38
+  },
+  {
+    "t": 41.148,
+    "kind": "motion",
+    "energy": 1.25,
+    "rel": 2.4
+  }
+]

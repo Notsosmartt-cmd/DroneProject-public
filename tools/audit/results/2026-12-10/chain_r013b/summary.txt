@@ -1,0 +1,6 @@
+gt5_floor_ps_cd: skipped: PX4 already running (no logs)
+gt5_hold2_ps_cd: skipped: PX4 already running (no logs)
+fol_r25_hold2_ps_cd: skipped: PX4 already running (no logs)
+gt5_floor_ps_cd (899 s, done):  592 | 100% | 100% | 0.0% | 0% 
+gt5_hold2_ps_cd (898 s, done):  574 | 100% | 100% | 0.1% | 0% 
+fol_r25_hold2_ps_cd (503 s, done):  166 | 100% | 99% | 0.0% | 1% 

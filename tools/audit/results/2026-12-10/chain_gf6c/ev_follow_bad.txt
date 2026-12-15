@@ -1,0 +1,16 @@
+set ev_follow_bad, 11:08:25-11:14:37 (372 s wall), done; logs /home/user/node_logs/follow_mpfb_20261211_1108
+
+== /home/user/node_logs/follow_mpfb_20261211_1108: 0 runs, 0 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+events: drop track lost 0, drop not target 0, lock 0, doubt 0, wrong stretches >1 s 0, crossings 0, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261211_1108
+run_20261211_110903  on target    0.0 s  wrong   0.0 s  unmatched   0.0 s  end: 
+run_20261211_111201  on target    0.0 s  wrong   0.0 s  unmatched   0.0 s  end: 
+run_20261211_111309  on target    0.0 s  wrong   0.0 s  unmatched   0.0 s  end: 
+
+run | result | s | lock s | worst | mean | wrong | switch | cross kept | backs held | gaps <3 s | longest | box err | lat ms 50/95 | det ms
+run_20261211_110903.csv | never in Offboard
+run_20261211_111201.csv | never in Offboard
+run_20261211_111309.csv | never in Offboard
+passed 0 of 3; crossings kept 0/0; backs held 0/0; gaps re-seen within 3 s 0/0; switches 0

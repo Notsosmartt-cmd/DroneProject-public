@@ -22,7 +22,8 @@ step with the path. The idle is a slow sway between two nearby standing poses (o
 Figures (FIGURES below): shirt (the target: the owner's shirt with the photo textures, plain khaki trousers, the
 people.py spec the camera-grid renders use) and others in the renders' roles: lookalike (the same cloth and shade
 without the print, "blue_long_exact"), blue (a plain blue short-sleeved top, "blue_short"), red (another colour,
-"color"). Output folders: actor_shirt, actor_mpfb_lookalike, actor_mpfb_blue, actor_mpfb_red. Intermediate glTF in
+"color"), printlook (the same cloth with another white print, "print_long"). Output folders: actor_shirt,
+actor_mpfb_lookalike, actor_mpfb_blue, actor_mpfb_red, actor_mpfb_print. Intermediate glTF in
 <model>/build/ (git-ignored). Starts from Blender's empty start-up scene; no scene file is opened or saved.
 """
 import argparse
@@ -59,6 +60,12 @@ FIGURES = {
                   {"height": 1.78, "gender": 1.0, "weight": 0.5, "top": (128, 130, 134), "sleeves": "long",
                    "skin": (196, 150, 124), "hair": (46, 30, 22), "legs": (30, 32, 38), "shoes": (35, 36, 40)},
                   "punkduck_male_classic_jeans", "blue_long_exact", {"shirt": (1.05, 0.95, 0.5)}),
+    # print look-alike (problem S14, 2026-12-11): the same blue cloth with another white print, the look-alike the
+    # classifiers accept most often (role print_long, make_other_print.py's first print)
+    "printlook": ("actor_mpfb_print",
+                  {"height": 1.75, "gender": 1.0, "weight": 0.55, "top": (128, 130, 134), "sleeves": "long",
+                   "skin": (180, 136, 110), "hair": (40, 28, 20), "legs": (32, 34, 40), "shoes": (35, 36, 40)},
+                  "punkduck_male_classic_jeans", "print_long", {"shirt": (1.0, 1.0, 0.5)}),
     "blue": ("actor_mpfb_blue",
              {"height": 1.76, "gender": 1.0, "weight": 0.5, "top": (128, 130, 134), "sleeves": "short",
               "skin": (222, 182, 160), "hair": (112, 76, 44), "legs": (110, 112, 116), "shoes": (35, 36, 40)},

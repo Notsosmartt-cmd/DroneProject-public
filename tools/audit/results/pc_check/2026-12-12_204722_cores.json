@@ -1,0 +1,93 @@
+{
+ "what": "cores",
+ "started": "2026-12-12 20:47:22",
+ "logical_processors": 32,
+ "finished": null,
+ "cores": [
+  {
+   "cpu": 0,
+   "rounds": 535,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 535
+   }
+  },
+  {
+   "cpu": 1,
+   "rounds": 544,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 544
+   }
+  },
+  {
+   "cpu": 2,
+   "rounds": 546,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 546
+   }
+  },
+  {
+   "cpu": 3,
+   "rounds": 535,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 535
+   }
+  },
+  {
+   "cpu": 4,
+   "rounds": 550,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 550
+   }
+  },
+  {
+   "cpu": 5,
+   "rounds": 544,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 544
+   }
+  },
+  {
+   "cpu": 6,
+   "rounds": 543,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 543
+   }
+  },
+  {
+   "cpu": 7,
+   "rounds": 538,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 538
+   }
+  },
+  {
+   "cpu": 8,
+   "rounds": 555,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 555
+   }
+  },
+  {
+   "cpu": 9,
+   "rounds": 552,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 552
+   }
+  },
+  {
+   "cpu": 10,
+   "rounds": 548,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 548
+   }
+  },
+  {
+   "cpu": 11,
+   "rounds": 541,
+   "answers": {
+    "(True, '771e27ba42d71070', 'ed29ab944c779e55')": 541
+   }
+  }
+ ],
+ "now": "processor 12"
+}

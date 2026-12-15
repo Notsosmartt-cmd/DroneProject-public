@@ -1,0 +1,89 @@
+Drone camera: PX4's own mono_cam (99.7 degrees, level); set DRONE_CAM=stock for the truth tools and camera_fx=539.94 camera_pitch_deg=0 for the node
+Starting Gazebo with shirt_lawn (server drawing on the AMD card; Mesa 26.2.8 from /home/user/opt/mesa-26.2.8)
+Couldn't find a preferred IP via the getifaddrs() call; I'm assuming that your IP address is 127.0.0.1.  This should work for local processes, but will almost certainly not work if you have remote processes.Report to the disc-zmq development team to seek a fix.
+Couldn't find a preferred IP via the getifaddrs() call; I'm assuming that your IP address is 127.0.0.1.  This should work for local processes, but will almost certainly not work if you have remote processes.Report to the disc-zmq development team to seek a fix.
+Couldn't find a preferred IP via the getifaddrs() call; I'm assuming that your IP address is 127.0.0.1.  This should work for local processes, but will almost certainly not work if you have remote processes.Report to the disc-zmq development team to seek a fix.
+Couldn't find a preferred IP via the getifaddrs() call; I'm assuming that your IP address is 127.0.0.1.  This should work for local processes, but will almost certainly not work if you have remote processes.Report to the disc-zmq development team to seek a fix.
+
+______  __   __    ___ 
+| ___ \ \ \ / /   /   |
+| |_/ /  \ V /   / /| |
+|  __/   /   \  / /_| |
+| |     / /^\ \ \___  |
+\_|     \/   \/     |_/
+
+px4 starting.
+
+INFO  [px4] startup script: /bin/sh etc/init.d-posix/rcS 0
+env SYS_AUTOSTART: 4010
+INFO  [param] selected parameter default file parameters.bson
+INFO  [param] selected parameter backup file parameters_backup.bson
+  SYS_AUTOCONFIG: curr: 0 -> new: 1
+  SYS_AUTOSTART: curr: 0 -> new: 4010
+  CAL_ACC0_ID: curr: 0 -> new: 1310988
+  CAL_GYRO0_ID: curr: 0 -> new: 1310988
+  CAL_ACC1_ID: curr: 0 -> new: 1310996
+  CAL_GYRO1_ID: curr: 0 -> new: 1310996
+  CAL_ACC2_ID: curr: 0 -> new: 1311004
+  CAL_GYRO2_ID: curr: 0 -> new: 1311004
+  CAL_MAG0_ID: curr: 0 -> new: 197388
+  CAL_MAG0_PRIO: curr: -1 -> new: 50
+  CAL_MAG1_ID: curr: 0 -> new: 197644
+  CAL_MAG1_PRIO: curr: -1 -> new: 50
+  SENS_BOARD_X_OFF: curr: 0.0000 -> new: 0.0000
+  SENS_DPRES_OFF: curr: 0.0000 -> new: 0.0010
+  CA_ROTOR0_PX: curr: 0.1300 -> new: 1.0000
+  CA_ROTOR1_PX: curr: -0.1300 -> new: -1.0000
+  CA_ROTOR0_PY: curr: 0.2200 -> new: 1.0000
+  CA_ROTOR1_PY: curr: -0.2000 -> new: -1.0000
+  CA_ROTOR2_PX: curr: 0.1300 -> new: 1.0000
+  CA_ROTOR3_PX: curr: -0.1300 -> new: -1.0000
+  CA_ROTOR2_PY: curr: -0.2200 -> new: -1.0000
+  CA_ROTOR3_PY: curr: 0.2000 -> new: 1.0000
+  MPC_XY_VEL_MAX: curr: 12.0000 -> new: 3.0000
+  GF_ACTION: curr: 2 -> new: 3
+  MPC_THR_HOVER: curr: 0.6000 -> new: 0.5000
+  GF_MAX_HOR_DIST: curr: 0.0000 -> new: 60.0000
+  GF_MAX_VER_DIST: curr: 0.0000 -> new: 20.0000
+  MPC_YAWRAUTO_MAX: curr: 60.0000 -> new: 45.0000
+  CA_ROTOR0_AX: curr: 0.0000 -> new: 0.1736
+  CA_ROTOR1_AX: curr: 0.0000 -> new: 0.1736
+  CA_ROTOR2_AX: curr: 0.0000 -> new: 0.1736
+  CA_ROTOR0_AZ: curr: -1.0000 -> new: -0.9848
+  CA_ROTOR1_AZ: curr: -1.0000 -> new: -0.9848
+  CA_ROTOR3_AX: curr: 0.0000 -> new: 0.1736
+  CA_ROTOR2_AZ: curr: -1.0000 -> new: -0.9848
+  CA_ROTOR3_AZ: curr: -1.0000 -> new: -0.9848
+  SIM_GZ_EC_MAX1: curr: 1000 -> new: 1860
+  COM_OBL_RC_ACT: curr: 0 -> new: 5
+  COM_RCL_EXCEPT: curr: 0 -> new: 4
+  SIM_GZ_EC_MAX2: curr: 1000 -> new: 1860
+  SIM_GZ_EC_MAX3: curr: 1000 -> new: 1860
+  SIM_GZ_EC_MAX4: curr: 1000 -> new: 1860
+INFO  [dataman] data manager file './dataman' size is 1208528 bytes
+INFO  [init] Gazebo simulator 8.15.0
+INFO  [init] Standalone PX4 launch, waiting for Gazebo
+INFO  [init] Gazebo world is ready
+INFO  [init] Spawning Gazebo model
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="qav250"]/link[@name="base_link"]/sensor[@name="air_pressure_sensor"]/gz_frame_id:/mnt/g/DroneProject/data/flight-review-2026-12-13-2142/sitl13/fit/qav250/model.sdf:L53]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="qav250"]/link[@name="base_link"]/sensor[@name="magnetometer_sensor"]/gz_frame_id:/mnt/g/DroneProject/data/flight-review-2026-12-13-2142/sitl13/fit/qav250/model.sdf:L67]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="qav250"]/link[@name="base_link"]/sensor[@name="imu_sensor"]/gz_frame_id:/mnt/g/DroneProject/data/flight-review-2026-12-13-2142/sitl13/fit/qav250/model.sdf:L93]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="qav250"]/link[@name="base_link"]/sensor[@name="navsat_sensor"]/gz_frame_id:/mnt/g/DroneProject/data/flight-review-2026-12-13-2142/sitl13/fit/qav250/model.sdf:L145]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="mono_cam"]/link[@name="camera_link"]/sensor[@name="camera"]/gz_frame_id:/home/user/PX4-Autopilot/Tools/simulation/gz/models/mono_cam/model.sdf:L51]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;31m[Err] [Ogre2RenderEngine.cc:758] [0m[1;31mUnable to load Ogre Plugin[[0m[1;31m/usr/lib/x86_64-linux-gnu/OGRE-2.3/OGRE/RenderSystem_GL3Plus[0m[1;31m]. Rendering will not be possible.[0m[1;31mMake sure you have installed OGRE properly.[0m
+[1;31m[Err] [Ogre2RenderEngine.cc:790] [0m[1;31munable to find [0m[1;31mOpenGL 3+ Rendering Subsystem[0m[1;31m. OGRE is probably installed incorrectly. Double check the OGRE cmake output, and make sure OpenGL is enabled.[0m[1;31m[0m
+Stack trace (most recent call last) in thread 42:
+#12   Object "[0xffffffffffffffff]", at 0xffffffffffffffff, in 
+#11   Object "/lib/x86_64-linux-gnu/libc.so.6", at 0x7cd860329b0b, in 
+#10   Object "/lib/x86_64-linux-gnu/libc.so.6", at 0x7cd86029c873, in 
+#9    Object "/lib/x86_64-linux-gnu/libstdc++.so.6", at 0x7cd85b8ecdb3, in 
+#8    Object "/usr/lib/x86_64-linux-gnu/gz-sim-8/plugins/libgz-sim-sensors-system.so", at 0x7cd8379ae51c, in gz::sim::v8::systems::SensorsPrivate::RenderThread()
+#7    Object "/usr/lib/x86_64-linux-gnu/gz-sim-8/plugins/libgz-sim-sensors-system.so", at 0x7cd8379adb8b, in gz::sim::v8::systems::SensorsPrivate::WaitForInit()
+#6    Object "/lib/x86_64-linux-gnu/libgz-sim8-rendering.so.8", at 0x7cd83737bd49, in gz::sim::v8::RenderUtil::Init()
+#5    Object "/lib/x86_64-linux-gnu/libgz-rendering8.so.8", at 0x7cd8372348e2, in gz::rendering::v8::RenderEngineManager::Engine(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+#4    Object "/lib/x86_64-linux-gnu/libgz-rendering8.so.8", at 0x7cd83723462b, in gz::rendering::v8::RenderEngineManagerPrivate::Engine(EngineInfo, std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+#3    Object "/lib/x86_64-linux-gnu/libgz-rendering8.so.8", at 0x7cd83723c8e7, in gz::rendering::v8::BaseRenderEngine::Load(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)
+#2    Object "/usr/lib/x86_64-linux-gnu/gz-rendering-8/engine-plugins/libgz-rendering-ogre2.so", at 0x7cd82c5fb074, in gz::rendering::v8::Ogre2RenderEngine::LoadImpl(std::map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > const&)
+#1    Object "/usr/lib/x86_64-linux-gnu/gz-rendering-8/engine-plugins/libgz-rendering-ogre2.so", at 0x7cd82c5fa06c, in gz::rendering::v8::Ogre2RenderEngine::LoadAttempt()
+#0    Object "/usr/lib/x86_64-linux-gnu/gz-rendering-8/engine-plugins/libgz-rendering-ogre2.so", at 0x7cd82c5f890a, in gz::rendering::v8::Ogre2RenderEngine::CreateRenderSystem()
+Segmentation fault (Address not mapped to object [(nil)])

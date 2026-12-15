@@ -6,7 +6,7 @@ tags: [drone, problem, follow]
 node: problem
 id: F2
 area: follow
-status: in-progress
+status: done
 lane: Gazebo
 relationships:
   - target: "[[projects/drone/findings/finding-081-one-profile-for-the-camera-the]]"
@@ -15,7 +15,7 @@ track: software
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T05:41:05Z
+updated: 2026-12-12T21:43:47Z
 summary: >-
   Nothing protects the gap when the person stops. Measured at the 2 m rung (finding 81, 2026-12-09 22:27): the person stopped and the drone flew over them in about 2 s, in all four runs with today's limits and with the near limits (closest 0.8-0.9 m before the person left the pictu
 provenance:
@@ -34,6 +34,8 @@ lifecycle_changed: 2026-12-10
 ## Problem and evidence
 
 Nothing protects the gap when the person stops. Measured at the 2 m rung (finding 81, 2026-12-09 22:27): the person stopped and the drone flew over them in about 2 s, in all four runs with today's limits and with the near limits (closest 0.8-0.9 m before the person left the picture). Two causes in the log: the follow law kept 0.7-0.9 m/s of forward speed from the person's fitted walking speed, which lags by its 1.5 s window; and once the frame cut the feet the range read 1.65-1.80 m while the true gap fell to 0.4 m, because with the lens tilted 25 degrees the nearest ground in the picture is 1.8 m ahead
+
+**2026-12-10 ([[projects/drone/rounds/R010-the-tracker-waits-through-a-cover-instead|R010]]):** what the 1.1 m on a dead stop costs. At the end of the follow course's leg the person stops and turns back. The drone closes to 1.1 m; at that distance, 2 m up with the camera 25° down, the picture holds only their head and shoulders at its bottom edge; the colour check reads that box as "not target" and the lock drops; the person then walks out of the picture 1.5 m from the drone. This is what ends the second run of every 2.5 m follow set at 45 s since round R004.
 
 ## Fix
 
@@ -59,6 +61,10 @@ From [[references/drone-close-follow-height-and-distance-research|the close-foll
 - 2026-12-09: options from web research added (the close-follow research page).
 - [[projects/drone/rounds/R004-close-follow-at-2-5-m-behind-and|R004]]: two changes built and flown. Inside the standoff the person's fitted speed is no longer added (`follow_ff_fade_m`), and with the feet cut the range comes from the head's row. At 2.5 m behind the nearest approach went from 0.5 m to 1.3-1.5 m; at 2 m behind from 0.3-0.5 m to 0.9-1.0 m, still under its floor. Not built: the climb-and-back-off rule inside the floor. Not flown: 5 runs of 3 minutes at the Pi's speed.
 - Entered 2026-12-09 from the roadmap's register (state then: not built).
+- 2026-12-10: the end of the follow course's second run traced in round R010: the dead stop to 1.1 m, the person cut by the frame, the lock dropped, then the turn-back out of the picture. A larger braking room or backing off faster would keep the person whole in the picture; not tried.
+- 2026-12-12 08:00 ([[projects/drone/findings/finding-151-a-drone-told-the-wrong-tilt|finding 151]]): approaches as near as 0.20 m came from a wrong tilt setting, not from the brake (first put down here to a wearer walking up; corrected). `follow_brake_closing` was built for that and shows no gain; off.
+- 2026-12-12 17:00: at the one distance the owner set (2.5 m; floor 1.0 m) the mark is met: 24 flights of 100 s, with a dead stop and a turn-back in each, nearest 1.01 m. Three things differ from the mark as written: flights of 100 s, not 3 minutes; only the goal's distance, not every rung; the margin is 1 cm. No back-off rule was needed. Closed at the goal's distance.
+- 2026-12-12 17:45: measured over the ground, not along the nose, the nearest in those 24 flights is 1.31 m. A wearer who turns round and walks **at** the drone is another case, and it fails: [[projects/drone/problems/F17-the-drone-passes-over-a-wearer-who|F17]].
 
 ## Links
 

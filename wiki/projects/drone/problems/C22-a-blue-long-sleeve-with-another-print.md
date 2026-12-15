@@ -6,14 +6,14 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C22
 area: data-candidate
-status: waiting
+status: open
 lane: a data version
 track: software
-blocked_by: "D1"
+blocked_by: ""
 sources:
   - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
 created: 2026-12-10T05:58:57Z
-updated: 2026-12-10T06:01:20Z
+updated: 2026-12-10T08:01:13Z
 summary: >-
   The look-alike in a blue long-sleeve with another print is called target on 6.8% of its test crops, the highest of any role; training has one other print image.
 provenance:
@@ -27,7 +27,7 @@ lifecycle_changed: 2026-12-10
 
 # C22: A blue long-sleeve with another print is the look-alike accepted most often
 
-**Status:** waiting · **Who:** software (an agent can close it); waits for D1 · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
+**Status:** open (in version 3.5, agreed 2026-12-10) · **Who:** software (an agent can close it); waits for D1 · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
 
 ## Candidate
 
@@ -39,11 +39,13 @@ Version 3.2's 128 px classifier, five seeds, the test crops of version 3.2 and t
 
 ## Tested so far
 
-Not yet.
+The existing v3.5 checkpoints' validation cap still accepts 46.5% of definite broad-test alternate-print negatives and 10.0% in the pilot test. The 2–4 m pilot slice has only five definite alternate-print test crops. The proposed v3.6 render remains pending. [[projects/drone/findings/finding-180-the-validation-cap-leaves-the-broad|180]].
 
 ## History
 
 - Opened 2026-12-10 from the review of the trained classifier's test answers (finding 85).
+- 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
+- 2026-12-11: measured in flight. In Gazebo the print look-alike (`mpfb_print`, rounds R027b-R030) took a wrong lock for over 1 s in 10 of 30 hover runs (up to 15 s), the classifiers answering "target" on it at close range; no lock option removed it (problem L13). This is now the largest wrong-follow risk measured.
 
 ## Links
 

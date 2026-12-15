@@ -6,13 +6,13 @@ tags: [drone, problem, follow]
 node: problem
 id: F4
 area: follow
-status: in-progress
+status: done
 lane: Gazebo
 track: software
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T05:16:24Z
+updated: 2026-12-13T01:44:10Z
 summary: >-
   At 2 m up the props are about 0.3 m above the wearer's head, and the height rests on the barometer and GPS (not measured on this drone)
 provenance:
@@ -56,6 +56,10 @@ From [[references/drone-close-follow-height-and-distance-research|the close-foll
 - The autopilot's own settings on the real drone moved to H9 (hardware); this page is the software part, height from the picture.
 - 2026-12-09: options from web research added (the close-follow research page).
 - Entered 2026-12-09 from the roadmap's register (state then: not built).
+- 2026-12-11 ([[projects/drone/findings/finding-131-the-pi-speed-ground-flow-follow|finding 131]]): ground-flow velocity takes its scale from this height one for one; at the Pi's speed the node's corrected height read 18% high under the simulated barometer drift, and the GPS-off follow trailed because of it.
+- 2026-12-11 ([[projects/drone/findings/finding-132-with-the-height-correction-working-the|finding 132]]): the picture correction follows the simulated 0.8 m drift at the Pi's speed (about 4.5 picture heights a second), ending within 0.07 m.
+- 2026-12-11: the mount's effects and the order of the changes are on [[projects/drone/plan/camera-mount-changes|what the mount changes]].
+- 2026-12-12 21:00, from 21 flights kept today (rounds `chip14`, `rolled`, `pi_turn2`; GPS on in 11 and off in 10; the simulated barometer drifting to 0.8 m wrong in each): the lens stayed between 1.90 and 2.17 m over the ground where 2.0 was asked. Within 0.3 m every time: the mark is met and this is closed. With GPS off there is no GPS height error to withstand; the presets of S8 with GPS on were not flown again.
 
 ## Links
 

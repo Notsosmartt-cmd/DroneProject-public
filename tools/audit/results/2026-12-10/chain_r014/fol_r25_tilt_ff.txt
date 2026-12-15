@@ -1,0 +1,41 @@
+set fol_r25_tilt_ff, 07:46:47-07:54:29 (462 s wall), done; logs /home/user/node_logs/follow_mpfb_20261210_0746
+
+== /home/user/node_logs/follow_mpfb_20261210_0746: 3 runs, 216 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 209 | 98% | 97% | 0.5% | 2% | 47 / 0 / 52%
+0-6 m | 202 | 98% | 97% | 0.5% | 2% | 47 / 0 / 52%
+6-8 m | 3 | 100% | 100% | 0.0% | 0% | 28 / 0 / 72%
+8-10 m | 4 | 100% | 100% | 0.0% | 0% | 58 / 0 / 42%
+front | 0 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+side | 5 | 70% | 70% | 0.0% | 30% | 72 / 9 / 19%
+back | 204 | 99% | 98% | 0.5% | 2% | 47 / 0 / 53%
+events: drop track lost 0, drop not target 1, lock 0, doubt 4, wrong stretches >1 s 1, crossings 5, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261210_0746
+run_20261210_074721  on target  125.3 s  wrong   0.0 s  unmatched   7.0 s  end: tracking
+    31.2 s lock 1
+    52.5 s drop 1 track lost
+    64.8 s lock 3
+    95.5 s doubt 3 crossing
+run_20261210_075022  on target   16.3 s  wrong   1.0 s  unmatched   2.0 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 21.1-22.1 s on crosser_green
+    2.8 s lock 1
+    9.8 s doubt 1 and lift 2 crossing
+    21.6 s doubt 1 and lift 5 crossing
+    22.1 s drop 1 not target
+run_20261210_075052  on target  117.0 s  wrong   0.0 s  unmatched   7.3 s  end: tracking
+    30.6 s lock 2
+    46.8 s drop 2 track lost
+    68.1 s lock 3
+    97.4 s doubt 3 and lift 6 crossing
+
+follow at 2.5 m: in band = 1.8-3.2 m, never nearer than 1 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261210_074721.csv | worst 0.53, in band 80% | 100 | 102 | 11 | 2.8/1.1/4.7 | 80% | 0.23 | 100% | 0.53 | 0 | 5/5
+run_20261210_075022.csv | only 16 s, stopped, 1 switches, flew 20 m | 16 | 20 | 10 | 2.6/2.3/3.3 | 100% | 0.25 | 100% | 0.36 | 1 | 1/1
+run_20261210_075052.csv | worst 0.48, in band 81% | 100 | 102 | 11 | 2.8/1.1/4.7 | 81% | 0.23 | 100% | 0.48 | 0 | 8/8
+passed 0 of 3
+
+follow: 2 runs, 196 s with the target in view; distance p5/p50/p95 1.63/2.78/4.08 m; camera height p5/p50/p95 1.76/2.32/2.53 m; views {'back': 0.9741, 'front': 0.0023, 'side': 0.0237}; motion {'across': 0.1707, 'away': 0.8199, 'toward': 0.0094}
+hover: 1 runs, 12 s with the target in view; distance p5/p50/p95 2.0/3.29/8.94 m; camera height p5/p50/p95 1.44/2.19/2.65 m; views {'back': 1.0}; motion {'across': 0.082, 'away': 0.918}
+wrote tools/audit/results/2026-12-10/chain_r014/fol_r25_tilt_ff_flown.json

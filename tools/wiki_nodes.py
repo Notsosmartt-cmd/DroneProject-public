@@ -38,7 +38,7 @@ AREAS = {"L": "lock", "F": "follow", "S": "simulator", "D": "data", "C": "data-c
 AREA_TITLES = [("lock", "The lock and the identity check (the node)"), ("follow", "The follow at the goal distance"),
                ("simulator", "The simulator"), ("data", "Data and models"), ("data-candidate", "Data candidates (fixed in the stills)"),
                ("bench", "The bench and the first flights"), ("records", "Records and process")]
-STATUSES = {"problem": ("open", "in-progress", "waiting", "done", "dropped"), "round": ("planned", "running", "done"),
+STATUSES = {"problem": ("found", "open", "in-progress", "waiting", "done", "dropped"), "round": ("planned", "running", "done"),
             "finding": ("recorded", "corrected", "superseded")}
 
 
@@ -77,7 +77,7 @@ def link(path, label=None):
 
 def head_text(fields):
     """Header in a fixed order. fields: dict; title and summary are written as folded scalars."""
-    order = ["title", "category", "tags", "node", "id", "seq", "number", "area", "kind", "status", "call", "lane", "track", "blocked_by", "prev", "next",
+    order = ["title", "category", "tags", "node", "id", "seq", "number", "area", "kind", "status", "call", "lane", "track", "blocked_by", "found_in", "prev", "next",
              "replaces", "superseded_by", "when", "relationships", "sources", "created", "updated", "summary", "provenance",
              "base_confidence", "lifecycle", "lifecycle_changed"]
     lines = ["---"]
@@ -164,13 +164,15 @@ def set_fields(path, changes):
 # ---- new pages ---------------------------------------------------------------------------------------------------
 
 def new_problem(ident, title, area=None, lane="", body=None, status="open", sources=None, summary=None, rel=None,
-                track=None, blocked_by=""):
+                track=None, blocked_by="", found_in=""):
     area = area or AREAS.get(re.match(r"[A-Za-z]+", ident).group(0).upper(), "records")
     track = track or ("hardware" if area == "bench" else "software")
     path = BASE / "problems" / f"{ident}-{slug(title)}.md"
     f = base_fields(f"{ident}: {title}", "problem", ident, ["drone", "problem", area], summary or title,
                     sources or ["conversation"])
     f.update(area=area, status=status, lane=lane, track=track, blocked_by=blocked_by)
+    if found_in:
+        f.update(status="found", found_in=found_in)    # logged while iterating; evaluated at the end of the chain
     if rel:
         f["relationships"] = rel
     write_page(path, f, body or f"# {ident}: {title}\n\n## Problem and evidence\n\n## Fix\n\n## Test and pass mark\n\n## History\n")
@@ -229,7 +231,7 @@ def build_index():
     for _p, h in probs:
         counts[h.get("status", "?")] = counts.get(h.get("status", "?"), 0) + 1
     lines += ["**Now:** " + ", ".join(f"{v} {k}" for k, v in sorted(counts.items())) + f" ({len(probs)} pages).", ""]
-    live = [h for _p, h in probs if h.get("status") in ("open", "in-progress", "waiting")]
+    live = [h for _p, h in probs if h.get("status") in ("found", "open", "in-progress", "waiting")]
     n_ready = sum(1 for h in live if is_ready(h))
     n_soft_blocked = sum(1 for h in live if h.get("track") == "software" and not is_ready(h))
     n_hard = sum(1 for h in live if h.get("track") == "hardware")
@@ -362,12 +364,23 @@ def health(accept=False):
         return q.read_text(encoding="utf-8") if q.exists() else ""
 
     soft, hard = read("work-order-software.md"), read("work-order-hardware.md")
-    cut = soft.find("## Waiting for the owner")
+    cut = soft.find("## Found while iterating")
+    if cut < 0:
+        cut = soft.find("## Waiting for the owner")
     ready_ids = ids_in(soft[soft.find("## Ready"):cut if cut >= 0 else len(soft)]) if "## Ready" in soft else set()
+    fcut, wcut = soft.find("## Found while iterating"), soft.find("## Waiting for the owner")
+    found_ids = ids_in(soft[fcut:wcut if wcut > fcut else len(soft)]) if fcut >= 0 else set()
+    cut = wcut
     waiting_ids = ids_in(soft[cut:]) if cut >= 0 else set()
     hard_ids = ids_in(hard)
     for p, h in pages("problem"):
-        i, live = h["id"], h.get("status") in ("open", "in-progress", "waiting")
+        i, live = h["id"], h.get("status") in ("found", "open", "in-progress", "waiting")
+        if h.get("status") == "found":
+            if i not in found_ids:
+                warn.append(f"{i} was found while iterating but is not in the software work order's 'Found while iterating' section")
+            continue
+        if i in found_ids:
+            warn.append(f"{i} is in 'Found while iterating' but its status is {h.get('status')}: it was evaluated, move it to its section")
         if h.get("track") not in ("software", "hardware"):
             warn.append(f"{i}: no track; set track=software (an agent can close it) or track=hardware (the owner's hands)")
             continue
@@ -430,6 +443,8 @@ def main():
     s.add_argument("--kind", default="logic")
     s.add_argument("--who", choices=("software", "hardware"), help="new problem: who can close it (default by its letter)")
     s.add_argument("--blocked-by", default="", help="new problem: what it waits for (an id, or the owner's yes)")
+    s.add_argument("--found-in", default="", help="new problem found while iterating: the round or chain it came up in "
+                   "(status found; it goes in the software work order's 'Found while iterating' section until evaluated)")
     s = sub.add_parser("set")
     s.add_argument("id")
     s.add_argument("pairs", nargs="+")
@@ -455,7 +470,7 @@ def main():
         if a.node == "problem":
             if len(a.args) != 2:
                 raise SystemExit('new problem ID "title"')
-            p = new_problem(a.args[0], a.args[1], a.area, a.lane, track=a.who, blocked_by=a.blocked_by)
+            p = new_problem(a.args[0], a.args[1], a.area, a.lane, track=a.who, blocked_by=a.blocked_by, found_in=a.found_in)
         elif a.node == "round":
             p = new_round(" ".join(a.args), a.kind)
         else:

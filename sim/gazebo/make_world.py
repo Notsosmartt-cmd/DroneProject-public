@@ -101,6 +101,18 @@ def densify(points, step=0.25):
     return out
 
 
+# S4 (2026-12-10, --turn-rate): the figures turn on the spot at no more than this many degrees a second (None: a
+# fixed turn_s for any angle, 180 degrees a second for a turnaround, as the worlds were built until then)
+TURN_RATE_DEG_S = None
+
+
+def turn_time(turn_s, d_yaw):
+    """Seconds for a turn on the spot of d_yaw radians."""
+    if TURN_RATE_DEG_S:
+        return max(turn_s, abs(math.degrees(math.remainder(d_yaw, 2 * math.pi))) / TURN_RATE_DEG_S)
+    return turn_s
+
+
 def path_waypoints(points, speed, turn_s=1.0):
     """points: list of (x, y). Walk them in order, turn on the spot, walk back, and end facing the start."""
     out, t = [], 0.0
@@ -116,13 +128,13 @@ def path_waypoints(points, speed, turn_s=1.0):
             prev_yaw = math.atan2(y - py, x - px)
             out.append(waypoint(t, x, y, prev_yaw))
             if abs(math.remainder(yaw - prev_yaw, 2 * math.pi)) > 0.5:  # turnaround
-                t += turn_s
+                t += turn_time(turn_s, yaw - prev_yaw)
                 out.append(waypoint(t, x, y, yaw))
         else:
             out.append(waypoint(t, x, y, yaw))
     first_yaw = math.atan2(legs[1][1] - legs[0][1], legs[1][0] - legs[0][0])
     if abs(math.remainder(first_yaw - prev_yaw, 2 * math.pi)) > 0.5:  # turn back to the start heading before the loop repeats
-        t += turn_s
+        t += turn_time(turn_s, first_yaw - prev_yaw)
         out.append(waypoint(t, legs[-1][0], legs[-1][1], first_yaw))
     return out, t
 
@@ -136,7 +148,7 @@ def timeline_waypoints(steps, turn_s=1.0):
     def turn_to(new_yaw):
         nonlocal t, yaw
         if yaw is not None and abs(math.remainder(new_yaw - yaw, 2 * math.pi)) > 0.5:
-            t += turn_s
+            t += turn_time(turn_s, new_yaw - yaw)
             out.append(waypoint(t, x, y, new_yaw))
         yaw = new_yaw
 
@@ -741,6 +753,8 @@ def layout_world(scene, margin=0.0, min_box=None, crowns=None, figures=False, vi
         world_name += "_textured"
     if people and figures and not flat:           # MPFB people for the figures (mpfb_figures.py): its own world too
         world_name += f"_{people}"
+    if TURN_RATE_DEG_S and figures and not flat:  # S4: slower turns on the spot, its own world
+        world_name += f"_turn{int(TURN_RATE_DEG_S)}"
     fig_record = None
     look_record = None
     if look == "textured" and not flat:
@@ -981,10 +995,14 @@ def layout_main():
     ap.add_argument("--figure-paths", choices=("lawn", "standable"), default="lawn",
                     help="standable: the phase 6 paths (target arc with turnarounds, crosser) fitted to the scene's "
                          "standable map, in scene_<scene>_figures.sdf (SIM_PLAN phase 10A step 6)")
-    ap.add_argument("--people", choices=("mpfb", "mpfb_lookalike", "mpfb_blue"),
+    ap.add_argument("--people", choices=("mpfb", "mpfb_lookalike", "mpfb_blue", "mpfb_print"),
                     help="MPFB people instead of the stock figures: the shirt wearer as the target and an MPFB crosser "
                          "(sim/gazebo/mpfb_figures.py; world name gets _<set>; figures from export_shirt_person.py)")
+    ap.add_argument("--turn-rate", type=float, help="figures turn on the spot at most this many degrees a second (S4); world name gets _turn<N>")
     a = ap.parse_args()
+    if a.turn_rate:
+        global TURN_RATE_DEG_S
+        TURN_RATE_DEG_S = a.turn_rate
     figures = "standable" if a.figure_paths == "standable" else a.figures
     if figures and not (MODELS / "actor_blue" / "meshes" / "walk.dae").exists():
         make_models()

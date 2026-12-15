@@ -44,6 +44,14 @@ The carried-walk log of Stage 3: range from the picture within 10% of a tape at 
 ## History
 
 - Entered 2026-12-09 from the roadmap's register (state then: waits on the camera; the wearer's height is in the profile as 1.80 m (the owner's 1.75-1.85 m, 2026-12-09) until the exact figure).
+- 2026-12-11: the mount's effects and the order of the changes are on [[projects/drone/plan/camera-mount-changes|what the mount changes]].
+- 2026-12-11 23:00: the same picture gives the tilt and the lens's width: `docs/CAMERA_ANGLE_GUIDE.md`.
+- 2026-12-11 (tilt): the best downward tilt for this rolled camera is about 25 degrees (22 to 28 fine), worked out from the lens and the follow band; at 25 degrees the feet are in the picture from 1.2 m ahead and there is room for 10 degrees of drone pitch. A diagram of the angle, the wedge and the check is `docs/qav250-reference/camera-tilt-diagram.png`; the reasoning is under "Tilt" on [[references/drone-camera-mount-as-built]]. Not measured on the drone.
+- 2026-12-11 23:45 ([[projects/drone/findings/finding-146-the-cameras-tilt-read-from-the|finding 146]]): after the owner angled the camera down, the tilt read from a room photo is about 16 degrees (likely 11 to 20); the toy photos allow 15 to 30. Not a measurement with a tool on the frame.
+- 2026-12-12 ([[projects/drone/findings/finding-148-a-card-and-string-measurement-puts|finding 148]]): a card-and-string reading by the owner (gap about 33 mm on an 88.9 mm card) gives about 22 degrees down, give or take 2; it replaces the picture-based 16 as the best estimate. Still not a measurement with a tool on the frame; the card's orientation (long side vertical) was confirmed by the owner.
+- 2026-12-12 01:25: 22 degrees is in the profile's as-built camera. What to do when it changes again: `docs/CAMERA_TILT_CHANGE.md`.
+- 2026-12-12 06:00 ([[projects/drone/findings/finding-151-a-drone-told-the-wrong-tilt|finding 151]]): the tilt is needed to about one degree; two degrees out stopped the follow from starting, or started it too early.
+- 2026-12-12 08:00 ([[projects/drone/findings/finding-151-a-drone-told-the-wrong-tilt|finding 151]]): a tilt set 2-4 degrees too large is dangerous (0.49 and 0.20 m); too small is safe (the follow does not start). Until it is measured to a degree, set the smaller figure. An idea to try: the node checking its own tilt from a whole person standing at two distances (head row, feet row and known height).
 
 ## Links
 

@@ -1,0 +1,38 @@
+{
+ "float_turned": {
+  "model": "sources/downloads/yolo/yolo11n_turned.pt",
+  "picture": "sideways, camera look at gain 1, real footage",
+  "frames": 49,
+  "found": 98.0,
+  "found_at_01": 100.0,
+  "false_per_100": 0.0,
+  "nobody_in": 34,
+  "clips": {
+   "real": 98
+  }
+ },
+ "float_stock_up": {
+  "model": "sources/downloads/yolo/yolo11n.pt",
+  "picture": "upright, camera look at gain 1, real footage",
+  "frames": 49,
+  "found": 98.0,
+  "found_at_01": 100.0,
+  "false_per_100": 0.0,
+  "nobody_in": 34,
+  "clips": {
+   "real": 98
+  }
+ },
+ "float_stock_side": {
+  "model": "sources/downloads/yolo/yolo11n.pt",
+  "picture": "sideways, camera look at gain 1, real footage",
+  "frames": 49,
+  "found": 32.7,
+  "found_at_01": 42.9,
+  "false_per_100": 0.0,
+  "nobody_in": 34,
+  "clips": {
+   "real": 33
+  }
+ }
+}

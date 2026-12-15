@@ -32,7 +32,15 @@ void LockManager::add_evidence(int track_id, const IdScores& s, double t)
     } else {
         weight = en.t >= 0 ? std::clamp((t - en.t) * p_.ref_rate_hz, 1.0, p_.max_weight) : 1.0;
     }
-    en.e = std::clamp(en.e + weight * frame_evidence(s, p_.clip, p_.clip_neg), -p_.cap, p_.cap);
+    if (en.doubt_pending) {
+        en.doubt_until = t + p_.doubt_window_s;
+        en.doubt_pending = false;
+    }
+    const double pos = (p_.doubt_clip_pos > 0.0 && t < en.doubt_until) ? p_.doubt_clip_pos : p_.clip;
+    en.e = std::clamp(en.e + weight * frame_evidence(s, pos, p_.clip_neg), -p_.cap, p_.cap);
+    if (p_.drop_floor && dropped_.count(track_id)) {
+        en.e = std::max(en.e, p_.drop_at);
+    }
     en.t = t;
 }
 
@@ -49,11 +57,15 @@ void LockManager::tracks_removed(const std::vector<int>& ids, double)
             event_ = "drop " + std::to_string(id) + " track lost";
             locked_id_ = -1;
         }
+        if (id == last_dropped_) {
+            last_dropped_ = -1;
+        }
         scores_.erase(id);
+        dropped_.erase(id);
     }
 }
 
-void LockManager::decide(const std::vector<int>& alive, double, const std::vector<int>* matched)
+void LockManager::decide(const std::vector<int>& alive, double t, const std::vector<int>* matched)
 {
     int replacing = -1;  // a locked track with no box now, which another track may replace
     if (locked_id_ >= 0) {
@@ -62,9 +74,18 @@ void LockManager::decide(const std::vector<int>& alive, double, const std::vecto
             locked_id_ = -1;
         } else if (evidence(locked_id_) <= p_.drop_at) {
             event_ = "drop " + std::to_string(locked_id_) + " not target";
+            dropped_[locked_id_] = true;
+            last_dropped_ = locked_id_;
             locked_id_ = -1;
         } else if (matched && std::find(matched->begin(), matched->end(), locked_id_) == matched->end()) {
-            replacing = locked_id_;
+            if (empty_since_ < 0.0) {
+                empty_since_ = t;
+            }
+            if (t - empty_since_ >= p_.takeover_min_empty_s) {
+                replacing = locked_id_;
+            }
+        } else {
+            empty_since_ = -1.0;
         }
         if (locked_id_ >= 0 && replacing < 0) {
             return;
@@ -87,10 +108,24 @@ void LockManager::decide(const std::vector<int>& alive, double, const std::vecto
     }
     if (best >= 0 && best_e >= p_.lock_on && second <= p_.rival_max) {
         locked_id_ = best;
+        empty_since_ = -1.0;
+        last_dropped_ = -1;
         ++locks_;
         event_ = (event_.empty() ? "" : event_ + "; ") + "lock " + std::to_string(best) +
                  (replacing >= 0 ? " (replaces empty " + std::to_string(replacing) + ")" : "");
     }
+}
+
+void LockManager::pass_to(int track_id)
+{
+    if (locked_id_ < 0 || track_id == locked_id_) {
+        return;
+    }
+    Entry& e = scores_[track_id];
+    e.e = std::max(e.e, std::min(p_.lock_on, evidence(locked_id_)));
+    event_ = (event_.empty() ? "" : event_ + "; ") + "rejoin " + std::to_string(track_id) + " for " + std::to_string(locked_id_);
+    locked_id_ = track_id;
+    empty_since_ = -1.0;
 }
 
 std::string LockManager::take_event()
@@ -108,6 +143,7 @@ void LockManager::doubt(int track_id)
     const double floor = p_.per_second ? 0.5 * p_.drop_at : 0.0;
     if (it != scores_.end() && it->second.e > floor) {
         it->second.e = floor;
+        it->second.doubt_pending = true;
         event_ = (event_.empty() ? "" : event_ + "; ") + "doubt " + std::to_string(track_id) + " range jump";
     }
 }
@@ -119,6 +155,7 @@ void LockManager::crossing(int locked_track, int other_track)
     auto mine = scores_.find(locked_track);
     if (mine != scores_.end() && mine->second.e > floor) {
         mine->second.e = floor;
+        mine->second.doubt_pending = true;
         what = "doubt " + std::to_string(locked_track);
     }
     auto other = scores_.find(other_track);

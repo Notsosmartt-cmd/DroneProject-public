@@ -1,0 +1,26 @@
+Simulator saved values: EKF2_GPS_CTRL=7 EKF2_EV_CTRL=4 GF_ACTION=3; GPS will return to 0, its value before this review.
++ EKF2_EV_CTRL: curr: 4 -> new: 0
++ GF_ACTION: curr: 3 -> new: 0
+connected; ground 0.07 m AMSL
+hover at 4.99 m; hovering 30 s
+scene_grass_trees: real-time factor 1.000 over 19.9 s (lowest reported 0.982); camera 600 frames, 30.0 per simulated second, 30.0 per real second
+corner (5 N, 0 E): nearest 0.02 m after 6.5 s
+corner (5 N, 5 E): nearest 0.04 m after 6.5 s
+corner (0 N, 5 E): nearest 0.01 m after 6.3 s
+corner (0 N, 0 E): nearest 0.03 m after 6.3 s
+landed and disarmed: yes
+log /home/user/PX4-Autopilot/build/px4_sitl_default/rootfs/log/2026-12-11/20_29_24.ulg
+hover thrust estimate (PX4): end of hover 0.598, mean 0.598, valid 1
+collective thrust setpoint over the hover: mean 0.597, sd 0.001
+motor commands over the hover (0-1): 0.619, 0.576, 0.634, 0.560
+position hold x: sd 0.015 m, largest from mean 0.036 m
+position hold y: sd 0.011 m, largest from mean 0.025 m
+position hold z: sd 0.007 m, largest from mean 0.017 m
+attitude over the hover: roll sd 0.12 deg, pitch sd 0.09 deg
+body rate rms over the hover: roll 0.25, pitch 0.21, yaw 0.06 deg/s
+square: largest tilt 18.2 deg, largest speed 2.75 m/s, height range 5.02-5.08 m (local frame)
+square: highest motor command 0.649
+Flight driver exit code: 0
+  EKF2_GPS_CTRL: curr: 7 -> new: 0
+  EKF2_EV_CTRL: curr: 0 -> new: 4
++ GF_ACTION: curr: 0 -> new: 3

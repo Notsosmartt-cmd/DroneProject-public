@@ -78,6 +78,9 @@ ap.add_argument("--scale", type=float, default=1.0, help="flight only: picture s
 ap.add_argument("--grass", type=float, default=100.0, help="flight only: grass blades kept, percent of the scene's particle count")
 ap.add_argument("--shutter", type=float, default=0.15, help="shutter open time as a fraction of a frame (0 = no motion blur)")
 ap.add_argument("--seconds", type=float, help="shorten the clip (tests of the renderer only)")
+ap.add_argument("--set2", action="store_true", help="video test set 2 (version 3.5 row 8, C6): the AI Camera's 1280 x 960 picture "
+                "at 66.3 degrees (sim/flight_profile.json), the level head and version 3.3's sleeve lettering, the label rule of "
+                "version 3.5 (back views need 80 px)")
 ap.add_argument("--rule", default=str(HERE / "synthetic_data" / "v3.1_2026-12-04_fixed_weather" / "pool.json"))
 args = ap.parse_args(argv)
 if args.frame_list:                     # flight only: render chosen frames (tests of the render settings)
@@ -104,6 +107,12 @@ if not FLIGHT and (args.scale != 1.0 or args.grass != 100.0):
     raise SystemExit("--scale and --grass are for --flight only (the video test set renders as it always has)")
 W, H = (round(1280 * args.scale), round(960 * args.scale)) if FLIGHT else (1536, 864)    # flight: the Gazebo drone camera's picture
 FOV_DEG = math.degrees(1.74) if FLIGHT else 66.0                  # flight: x500_mono_cam, 1.74 rad across
+if args.set2:                      # set 2: the profile camera and the corrected people (people.py defaults are version 3.3's)
+    W, H, FOV_DEG = 1280, 960, 66.3
+    import people as _people_module
+    _people_module.HEAD_LEVEL = True
+    if args.rule.endswith("v3.1_2026-12-04_fixed_weather/pool.json") or "v3.1_2026-12-04_fixed_weather" in args.rule:
+        args.rule = str(HERE / "synthetic_data" / "v3.5_2026-12-09_near_follow_bundle" / "pool.json")
 FPS = int(round(scenario["fps"]))    # flight logs store it as a float (15.0)
 N = int(round(scenario["seconds"] * FPS))
 SEED = scenario["seed"]
@@ -172,7 +181,7 @@ for k, spec in enumerate(scenario["people"]):
     person.show(True)
     colours = {"skin": rng.choice(SKIN), "hair": rng.choice(HAIR), "legs": rng.choice(LEGS)}
     role = spec["role"]
-    if role in ("target", "blue_long_exact"):
+    if role in ("target", "blue_long_exact", "print_long"):     # print_long: set 2 (the look-alike with another print)
         shirt = (rng.uniform(0.9, 1.2), rng.uniform(0.85, 1.0), 0.5)
         person.restyle(role, shirt=shirt, **colours)
         look = {"shirt": [round(v, 3) for v in shirt]}
@@ -275,7 +284,10 @@ def _find_place():
     # The search is deterministic, so a crashed search resumes after the last place it ruled out (Blender crashed inside
     # scene.ray_cast now and then on this PC; a long search kept being cut short and started over).
     progress = CLIP / "search_progress.json"
-    done_upto = json.loads(progress.read_text())["ruled_out_below"] if progress.exists() else 0
+    try:
+        done_upto = json.loads(progress.read_text())["ruled_out_below"] if progress.exists() else 0
+    except (ValueError, KeyError):
+        done_upto = 0   # a file cut off by a stop of the PC (2026-12-10 03:18 left one of NUL bytes): search again
     for attempt in range(6000):
         if attempt % 5 == 0 and attempt > done_upto:
             progress.write_text(json.dumps({"ruled_out_below": attempt}))
@@ -317,7 +329,9 @@ def _find_place():
             ex, ey = place.xy(EYE[f])
             eye = Vector((ex, ey, z0 + EYE[f][2]))
             below = cast(eye, DOWN, 40)
-            if below is None or (eye - below[0]).length < 2.0 or any(cast(eye, d, 0.6) for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1))):
+            # at least 1.2 m of air under the camera: the goal follow flies 2.0 m over the person's feet, and a rule of 2.0 m
+            # rejected nearly every place wherever the ground rose at all (video test set 2, 2026-12-10, problem D8)
+            if below is None or (eye - below[0]).length < 1.2 or any(cast(eye, d, 0.6) for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1))):
                 ok = False
                 break
             tx, ty = place.xy(watch[f]["xy"])

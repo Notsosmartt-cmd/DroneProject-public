@@ -1,0 +1,4 @@
+set	start	end	seconds	status	logs
+gt5_look_v35	17:34:10	17:48:48	878	done	/home/user/node_logs/phase6_grass_trees_20261210_1734
+fol_r25_v35	17:48:53	17:58:49	596	done	/home/user/node_logs/follow_mpfb_20261210_1748
+fol_r25_v35_pi	17:58:57	18:08:48	591	done	/home/user/node_logs/follow_mpfb_20261210_1758

@@ -1,0 +1,86 @@
+{
+ "name": "cls_v3.5_pilot1_nostates",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Problem D9, ablation: version 3.5's pilot without the body states; validation and test as cls_v3.5_pilot1.",
+ "train": [
+  {
+   "pool": "v3.5",
+   "split": "train",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.5",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.5",
+   "split": "test",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.5",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "state": [
+     "sit",
+     "kneel",
+     "bend",
+     "crouch"
+    ]
+   },
+   "why": "D9 (d): without the body states (rows 12-13)",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.5",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "state": [
+     "sit",
+     "kneel",
+     "bend",
+     "crouch"
+    ]
+   },
+   "why": "D9 (d): without the body states (rows 12-13)",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.5",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "state": [
+     "sit",
+     "kneel",
+     "bend",
+     "crouch"
+    ]
+   },
+   "why": "D9 (d): without the body states (rows 12-13)",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

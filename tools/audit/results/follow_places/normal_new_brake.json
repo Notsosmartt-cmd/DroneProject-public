@@ -1,0 +1,16 @@
+[
+ {
+  "name": "normal_new_brake",
+  "started": "2026-12-12 07:26",
+  "places": "200x250",
+  "modes": "gps,nogps",
+  "reps": 3,
+  "tilt_down_deg": 22.0,
+  "node_args": "tracker_first_miss_gate_h=0.4 follow_brake_closing=true",
+  "build": "/home/user/build/shirt_node_places6",
+  "node_md5": "316a515a27e3",
+  "leg_sha1": "7c17345f7292",
+  "sim_conf_sha1": "eb44e9960658",
+  "commit": "15647ac with uncommitted changes"
+ }
+]

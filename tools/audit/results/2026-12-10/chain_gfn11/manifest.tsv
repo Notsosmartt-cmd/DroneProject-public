@@ -1,0 +1,6 @@
+set	start	end	seconds	status	logs
+gfn_pid_a	15:01:19	15:05:30	251	done	/home/user/node_logs/follow_mpfb_20261211_1501
+gfn_pid_b	15:05:35	15:09:45	250	done	/home/user/node_logs/follow_mpfb_20261211_1505
+gfn_pid_c	15:09:50	15:14:00	250	done	/home/user/node_logs/follow_mpfb_20261211_1509
+gfn_pid_d	15:14:05	15:18:12	247	done	/home/user/node_logs/follow_mpfb_20261211_1514
+gfn_pid_e	15:18:17	15:22:27	250	done	/home/user/node_logs/follow_mpfb_20261211_1518

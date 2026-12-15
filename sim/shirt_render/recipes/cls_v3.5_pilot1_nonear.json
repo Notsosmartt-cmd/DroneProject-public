@@ -1,0 +1,71 @@
+{
+ "name": "cls_v3.5_pilot1_nonear",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Problem D9, ablation: version 3.5's pilot without the near band (row 1); validation and test as cls_v3.5_pilot1.",
+ "train": [
+  {
+   "pool": "v3.5",
+   "split": "train",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.5",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.5",
+   "split": "test",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.5",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "distance_m_max": 4.0
+   },
+   "why": "D9 (a): without the near band (row 1): training crops under 4 m from the camera left out",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.5",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "distance_m_max": 4.0
+   },
+   "why": "D9 (a): without the near band (row 1): training crops under 4 m from the camera left out",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.5",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "distance_m_max": 4.0
+   },
+   "why": "D9 (a): without the near band (row 1): training crops under 4 m from the camera left out",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

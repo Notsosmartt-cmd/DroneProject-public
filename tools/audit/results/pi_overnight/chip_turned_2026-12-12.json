@@ -1,0 +1,29 @@
+{
+ "note": "copied from the console, 2026-12-12 11:33-11:58; chip_speed.py and vision_replay on the Pi",
+ "turned_640_at_14fps": {
+  "results_s": 14.0,
+  "network_ms": 33.6,
+  "post_ms": 32.8
+ },
+ "turned_640_at_30fps": {
+  "results_s": 6.9,
+  "network_ms": 33.8,
+  "post_ms": 32.8
+ },
+ "node_chip_groundflow_roll90_40s": {
+  "results_s": 14.0,
+  "pi_busy_pct": 25.95,
+  "ground_flow_ms": 18.5,
+  "pictures_with_a_person": 0
+ },
+ "roll_clip_own_detector_390_pictures": {
+  "looks_s": 4.49,
+  "detector_ms": 135,
+  "shirt_checks_ms": 81,
+  "per_person_ms": 37,
+  "people_a_picture": 2.5,
+  "locked_pictures": 347,
+  "threads": 2,
+  "gf_scale": 0.25
+ }
+}

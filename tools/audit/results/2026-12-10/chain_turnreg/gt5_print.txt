@@ -1,0 +1,78 @@
+set gt5_print, 09:01:43-09:11:58 (615 s wall), done; logs /home/user/node_logs/phase6_grass_trees_20261212_0901
+
+== /home/user/node_logs/phase6_grass_trees_20261212_0901: 5 runs, 401 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 358 | 100% | 100% | 0.3% | 0% | 64 / 0 / 36%
+0-6 m | 1 | 100% | 0% | 100.0% | 0% | 100 / 0 / 0%
+6-8 m | 96 | 100% | 99% | 0.6% | 0% | 74 / 0 / 26%
+8-10 m | 261 | 100% | 100% | 0.0% | 0% | 61 / 0 / 39%
+front | 82 | 100% | 99% | 0.7% | 0% | 99 / 0 / 1%
+side | 144 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+back | 132 | 100% | 100% | 0.5% | 0% | 4 / 0 / 96%
+events: drop track lost 0, drop not target 2, lock 0, doubt 31, wrong stretches >1 s 2, crossings 32, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/phase6_grass_trees_20261212_0901
+run_20261212_090221  on target  130.1 s  wrong   0.2 s  unmatched   0.6 s  end: tracking
+    wrong follow: 20.6-20.8 s on crosser_green; 55.9-55.9 s on crosser_green
+    8.3 s lock 2
+    21.1 s doubt 2 crossing
+    28.0 s doubt 2 and lift 3 crossing
+    41.9 s doubt 2 crossing
+    56.5 s doubt 2 and lift 5 crossing
+    63.1 s doubt 2 and lift 5 crossing
+    76.1 s doubt 2 and lift 6 crossing
+    91.6 s doubt 2 crossing
+    99.8 s doubt 2 and lift 7 crossing
+    110.3 s doubt 2 and lift 8 crossing
+    126.7 s doubt 2 and lift 10 crossing
+    138.2 s doubt 2 and lift 10 crossing
+run_20261212_090454  on target  131.6 s  wrong   0.0 s  unmatched   6.2 s  end: tracking
+    0.6 s lock 1
+    8.6 s drop 1 track lost
+    19.3 s lock 5
+    19.9 s doubt 5 and lift 4 crossing
+    32.7 s doubt 5 and lift 7 crossing
+    39.6 s doubt 5 and lift 7 crossing
+    53.9 s doubt 5 crossing
+    68.0 s doubt 5 crossing
+    75.0 s doubt 5 and lift 9 crossing
+    87.8 s doubt 5 crossing
+    103.2 s doubt 5 and lift 11 crossing
+    110.3 s doubt 5 and lift 11 crossing
+    122.1 s doubt 5 and lift 12 crossing
+    138.7 s doubt 5 and lift 13 crossing
+run_20261212_090740  on target    4.8 s  wrong   8.8 s  unmatched   0.4 s  end: stopped (target lost for 6.000000 s)
+    wrong follow: 5.8-14.6 s on crosser_green
+    0.6 s lock 1
+    6.3 s doubt 1 crossing
+    14.6 s drop 1 not target
+run_20261212_090809  on target  130.9 s  wrong   0.0 s  unmatched   6.1 s  end: tracking
+    2.8 s lock 1
+    10.5 s drop 1 track lost
+    26.8 s lock 4
+    30.3 s doubt 4 crossing
+    44.1 s doubt 4 and lift 7 crossing
+    44.5 s doubt 4 and lift 7 crossing
+    51.1 s doubt 4 and lift 7 crossing
+    64.3 s doubt 4 crossing
+    79.6 s doubt 4 crossing
+    86.6 s lift 9 crossing
+    98.2 s doubt 4 and lift 11 crossing
+    114.9 s doubt 4 and lift 12 crossing
+    124.6 s doubt 4 and lift 12 crossing
+    133.6 s doubt 4 and lift 12 crossing
+    149.6 s doubt 4 and lift 13 crossing
+run_20261212_091102  on target    9.4 s  wrong   9.1 s  unmatched   0.0 s  end: stopped (target lost for 6.000000 s)
+    wrong follow: 3.2-3.2 s on crosser_green; 10.0-19.1 s on crosser_green
+    0.6 s lock 2
+    3.6 s doubt 2 and lift 1 crossing
+    10.5 s doubt 2 crossing
+    19.1 s drop 2 not target
+
+run | result | s | lock s | worst | mean | wrong | switch | cross kept | backs held | gaps <3 s | longest | box err | lat ms 50/95 | det ms
+run_20261212_090221.csv | pass | 124 | 0.0 | 0.23 | 0.03 | 0 | 0 | 11/11 | 4/4 | 13/13 | 0.4 | 10 | 64/99 | 31.6
+run_20261212_090454.csv | pass | 125 | 0.0 | 0.18 | 0.03 | 0 | 0 | 10/11 | 4/4 | 13/13 | 0.3 | 10 | 64/89 | 29.8
+run_20261212_090740.csv | only 13 s, stopped, 1 switches | 13 | nan | 0.16 | 0.07 | 200 | 1 | 0/0 | 0/0 | 0/0 | 0.0 | nan | 65/83 | 29.8
+run_20261212_090809.csv | pass | 125 | 0.0 | 0.24 | 0.03 | 0 | 0 | 11/11 | 4/4 | 13/13 | 0.5 | 10 | 73/87 | 31.9
+run_20261212_091102.csv | only 13 s, stopped, 1 switches | 13 | nan | 0.13 | 0.06 | 214 | 1 | 0/0 | 0/0 | 0/0 | 0.0 | nan | 66/80 | 30.0
+passed 3 of 5; crossings kept 32/33; backs held 12/12; gaps re-seen within 3 s 39/39; switches 2

@@ -1,0 +1,16 @@
+gfn_camoff_a (249 s, done):  98 | 98% | 98% | 0.0% | 2% 
+gfn_camon_a (67 s, done): 
+gps_camoff_a (74 s, done): 
+gps_camon_a (256 s, done):  99 | 98% | 98% | 0.0% | 2% 
+gfn_camoff_b (66 s, done): 
+gfn_camon_b (252 s, done):  98 | 98% | 98% | 0.0% | 2% 
+gps_camoff_b (256 s, done):  99 | 99% | 99% | 0.0% | 1% 
+gps_camon_b (71 s, done): 
+gfn_camoff_c (247 s, done):  99 | 98% | 98% | 0.0% | 2% 
+gfn_camon_c (71 s, done): 
+gps_camoff_c (253 s, done):  99 | 98% | 98% | 0.0% | 2% 
+gps_camon_c (254 s, done):  98 | 98% | 98% | 0.0% | 2% 
+gfn_camoff_d (248 s, done):  98 | 98% | 98% | 0.0% | 2% 
+gfn_camon_d (211 s, done):  56 | 99% | 99% | 0.0% | 1% 
+gps_camoff_d (257 s, done):  98 | 99% | 99% | 0.0% | 1% 
+gps_camon_d (257 s, done):  99 | 98% | 98% | 0.0% | 2% 

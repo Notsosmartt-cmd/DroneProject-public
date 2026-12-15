@@ -45,6 +45,7 @@ bool PoseHistory::at(double t, Pose& out) const
             out.down_m = a.down_m + k * (b.down_m - a.down_m);
             out.yaw_deg = a.yaw_deg + k * (b.yaw_deg - a.yaw_deg);
             out.pitch_deg = a.pitch_deg + k * (b.pitch_deg - a.pitch_deg);
+            out.roll_deg = a.roll_deg + k * (b.roll_deg - a.roll_deg);
             return true;
         }
     }

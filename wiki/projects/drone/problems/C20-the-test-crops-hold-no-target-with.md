@@ -6,14 +6,14 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C20
 area: data-candidate
-status: waiting
+status: open
 lane: a data version
 track: software
-blocked_by: "D1"
+blocked_by: ""
 sources:
   - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
 created: 2026-12-10T05:48:01Z
-updated: 2026-12-10T06:01:20Z
+updated: 2026-12-10T08:01:13Z
 summary: >-
   On the 18 test targets in a crouch, sit, kneel or bend the classifier says not target 31% of the time against 14% upright, also after training on the version 3.3 pilot; too few test crops to judge each state.
 provenance:
@@ -27,7 +27,7 @@ lifecycle_changed: 2026-12-10
 
 # C20: Targets crouching, sitting, kneeling or bending are missed twice as often, and the test holds only 18 of them
 
-**Status:** waiting · **Who:** software (an agent can close it); waits for D1 · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
+**Status:** open (in version 3.5, agreed 2026-12-10) · **Who:** software (an agent can close it); waits for D1 · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
 
 ## Candidate
 
@@ -44,6 +44,7 @@ The slices above. Goes with [[projects/drone/problems/C6-a-second-video-test-set
 ## History
 
 - Opened 2026-12-10 from the review of the trained classifier's test answers (finding 85). Corrected the same day: the first slice dropped groups under 8 crops and so read the test as holding none of these; it holds 18.
+- 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
 
 ## Links
 

@@ -1,0 +1,4 @@
+set	start	end	seconds	status	logs
+nogps_follow	10:33:06	10:39:15	369	done	/home/user/node_logs/follow_mpfb_20261211_1033
+ev_follow	10:39:20	10:43:48	268	exit 1	-
+ev_follow_bad	10:43:53	10:48:24	271	exit 1	-

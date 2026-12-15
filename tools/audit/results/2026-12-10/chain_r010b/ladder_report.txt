@@ -1,0 +1,3 @@
+set | run | s | arrives s | dist held 50 / min | in band | under floor | 95% of |offset| | feet cut / head cut | range from | end: target at (offset min..max), m, in view
+lad_r25_conf | 021446 | 100 | 24 | 2.8 / 1.2 | 71% | 0% | 0.39 | 7% / 10% | {'ground': 83, 'head': 9, 'jump': 3, 'ground_only': 3, 'none': 1, 'height': 0} | (0.04, 0.11), 2.8, True
+lad_r25_conf | 021651 | 45 | 11 | 2.7 / 1.1 | 67% | 0% | 0.11 | 17% / 7% | {'ground': 79, 'head': 12, 'ground_only': 8, 'height': 1} | (-2.4, 0.15), 1.6, False

@@ -38,6 +38,7 @@ lifecycle_changed: 2026-12-10
 | Visual-inertial odometry (VIO) | camera plus IMU, usually keeping only a recent window of the map; lighter, no memory of far places |
 | Full SLAM (for example ORB-SLAM3) | keeps the map and closes loops, so it can also relocalise after losing track; heavier |
 | Lidar versions | FAST-LIO and others; the Purdue forest video's overlays name one ([[references/drone-purdue-forest-tracking-demo]]) |
+| All the families | [[concepts/drone-slam-kinds-explained]] |
 | LingBot-Map | does a similar job (poses and depth) with a neural network, on a datacenter GPU ([[references/drone-lingbot-map-v2-and-phone-scanning-apps]]) |
 
 ## What has been run on a Pi 4
@@ -50,7 +51,7 @@ lifecycle_changed: 2026-12-10
 | Kimera-VIO on a Compute Module 5 | OpenMV AE3 global-shutter camera | flown in AltHold, "looks ok" |
 | ORB-SLAM3 on a Pi 4 | an install guide exists; **no frame rate found** | |
 
-Everything flown was ArduPilot or a custom controller. **No report shows a Pi 4 feeding PX4**, and PX4's docs want 30 to 50 Hz (10 Hz is too low for it to fuse) with a velocity estimate ([[references/drone-gps-for-boundary-only]]).
+Everything flown was ArduPilot or a custom controller. **No report shows a Pi 4 feeding PX4**, and PX4's docs want 30 to 50 Hz with a velocity estimate (corrected 2026-12-10: the v1.18.0 source accepts vision input down to 5 Hz, so 10 Hz is fused, though below the recommendation; [[references/drone-vio-with-the-ai-camera-shutter-imu-rate-and-px4-limits]]) ([[references/drone-gps-for-boundary-only]]).
 
 ## How it could be used here (inference)
 

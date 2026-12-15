@@ -1,5 +1,7 @@
 #include "link/px4_link.hpp"
 
+#include <limits>
+
 #include <chrono>
 #include <cmath>
 #include <iostream>
@@ -30,6 +32,7 @@ bool Px4Link::connect(const std::string& url, const std::string& component, doub
     action_ = std::make_unique<Action>(system_);
     offboard_ = std::make_unique<Offboard>(system_);
     telemetry_ = std::make_unique<Telemetry>(system_);
+    mocap_ = std::make_unique<mavsdk::Mocap>(system_);
     telemetry_->set_rate_position(10.0);
     // Heading and position for the turn correction and slow follow, sampled by the node's 20 Hz loop.
     telemetry_->set_rate_attitude_euler(50.0);
@@ -37,7 +40,8 @@ bool Px4Link::connect(const std::string& url, const std::string& component, doub
     return true;
 }
 
-bool Px4Link::pose(double& north_m, double& east_m, double& down_m, double& yaw_deg, double& pitch_deg) const
+bool Px4Link::pose(double& north_m, double& east_m, double& down_m, double& yaw_deg, double& pitch_deg,
+                   double* roll_deg) const
 {
     if (!telemetry_) {
         return false;
@@ -53,7 +57,39 @@ bool Px4Link::pose(double& north_m, double& east_m, double& down_m, double& yaw_
     down_m = pv.position.down_m;
     yaw_deg = att.yaw_deg;
     pitch_deg = att.pitch_deg;
+    if (roll_deg) {
+        *roll_deg = att.roll_deg;
+    }
     return true;
+}
+
+bool Px4Link::send_vision_velocity(double forward_m_s, double right_m_s, double down_m_s, double variance)
+{
+    if (!mocap_) {
+        return false;
+    }
+    if (!std::isfinite(forward_m_s) || !std::isfinite(right_m_s) || !std::isfinite(down_m_s)) {
+        return false;
+    }
+    const float nan = std::numeric_limits<float>::quiet_NaN();
+    mavsdk::Mocap::Odometry o{};
+    o.time_usec = 0;
+    o.frame_id = mavsdk::Mocap::Odometry::MavFrame::LocalFrd;
+    o.position_body = {nan, nan, nan};
+    o.q = {nan, nan, nan, nan};
+    o.speed_body = {static_cast<float>(forward_m_s), static_cast<float>(right_m_s), static_cast<float>(down_m_s)};
+    o.angular_velocity_body = {nan, nan, nan};
+    o.pose_covariance.covariance_matrix = {nan};
+    std::vector<float> vc(21, nan);
+    for (int i : {0, 6, 11}) {
+        vc[i] = static_cast<float>(variance);
+    }
+    for (int i : {1, 2, 7}) {
+        vc[i] = 0.0f;
+    }
+    o.velocity_covariance.covariance_matrix = vc;
+    o.estimator_type = mavsdk::Mocap::Odometry::MavEstimatorType::Vio;
+    return mocap_->set_odometry(o) == mavsdk::Mocap::Result::Success;
 }
 
 bool Px4Link::link_ok() const { return system_ && system_->is_connected(); }

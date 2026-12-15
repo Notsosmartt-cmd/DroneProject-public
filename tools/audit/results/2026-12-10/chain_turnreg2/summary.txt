@@ -1,0 +1,2 @@
+fol_r25_far_pi_old (934 s, done):  491 | 98% | 97% | 0.2% | 2% 
+fol_r25_far_pi_nogate (708 s, done):  313 | 98% | 96% | 0.4% | 4% 

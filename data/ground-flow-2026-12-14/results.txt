@@ -1,0 +1,12 @@
+base input 475 accepted 472 fraction 0.994 error median/p90 [0.001 0.001] max 0.003 max gap 0.068
+44 inputs 22 outputs 22 median_error 0.0
+45 inputs 23 outputs 23 median_error 0.0
+46 inputs 23 outputs 23 median_error 0.001
+delay input 475 accepted 472 fraction 0.994 error median/p90 [0.003 0.018] max 0.102 max gap 0.068
+44 inputs 22 outputs 22 median_error 0.001
+45 inputs 23 outputs 23 median_error 0.003
+46 inputs 23 outputs 23 median_error 0.001
+drop input 362 accepted 359 fraction 0.992 error median/p90 [0.001 0.001] max 0.003 max gap 1.064
+44 inputs 18 outputs 18 median_error 0.0
+45 inputs 0 outputs 0 median_error -
+46 inputs 19 outputs 18 median_error 0.0

@@ -47,19 +47,19 @@ lifecycle_changed: 2026-12-10
 | Kimera-VIO (modified) on a Compute Module 5, **flown** | OpenMV AE3 global-shutter camera, 21 FPS, IMU 215 Hz, exposure triggered on every tenth IMU sample; flew AltHold "looks ok"; no CPU figures | ArduPilot forum |
 
 - **Not found:** Pi 4 numbers for ORB-SLAM3 mono-inertial, Basalt, DM-VIO, SVO Pro, OKVIS2 or msckf_vio. **No report of a Pi flying on VIO with PX4;** every flight report is ArduPilot.
-- Against PX4: the plan cites PX4's docs for external position at 30 to 50 Hz. The one Pi 4 flight above gave 10 Hz.
+- Against PX4: the plan cites PX4's docs for external position at 30 to 50 Hz. The one Pi 4 flight above gave 10 Hz. **Corrected 2026-12-10 from the v1.18.0 source:** 30 to 50 Hz is a recommendation; the estimator rejects vision samples only when they are more than 200 ms apart, so 10 Hz is fused ([[references/drone-vio-with-the-ai-camera-shutter-imu-rate-and-px4-limits]]).
 
 ## The IMU feed is the weak link
 
 - Datasets use a 200 Hz IMU, hardware-triggered with the camera (TUM-VI). The Pixhawk is the only IMU this build has.
-- Over MAVLink, `HIGHRES_IMU` defaults to 50 Hz (a 200 Hz request gave about 150 Hz on the ROS topic in one note); a Pixhawk 6C user on PX4 1.14.3 got about 50 Hz when asking for 200 Hz.
+- Over MAVLink, `HIGHRES_IMU` defaults to 50 Hz (a 200 Hz request gave about 150 Hz on the ROS topic in one note); a Pixhawk 6C user on PX4 1.14.3 got about 50 Hz when asking for 200 Hz. **Corrected 2026-12-10:** 50 Hz is the Onboard link mode's default; the External Vision link mode streams every IMU sample (200 Hz by default), read in the v1.18.0 source and unmeasured on this Pixhawk ([[references/drone-vio-with-the-ai-camera-shutter-imu-rate-and-px4-limits]]).
 - Over uXRCE-DDS, `sensor_combined` showed about 170 Hz in 1.14-era reports and a 200 Hz cap in 1.16; `vehicle_odometry` is listed at 100.
 - **Not found:** a measured IMU rate for a 6C Mini over a serial link, or whether attitude-only input is workable for a VIO.
 - **Time sync matters:** a user whose camera-IMU offset was over 0.17 s saw VINS diverge. PX4's `EKF2_EV_DELAY` can be left at 0 only with correct capture timestamps. The OV9281 author synchronised clocks with MAVLink `TIMESYNC` and libcamera timestamps.
 
 ## The camera
 
-- Pi AI Camera (IMX500): modes 2028x1520 at 30 fps and 4056x3040 at 10 fps; field of view 66 by 52 degrees. The Pi docs do not state the shutter type; one vendor page says rolling. **Not found:** readout time or a hardware exposure trigger.
+- Pi AI Camera (IMX500): modes 2028x1520 at 30 fps and 4056x3040 at 10 fps; field of view 66 by 52 degrees. The Pi docs do not state the shutter type; one vendor page says rolling. **Not found:** readout time or a hardware exposure trigger. (Later the same day: rolling confirmed by a second source, readout estimated at about 19 ms, no trigger pin in the driver; see the page linked above.)
 - Every flown report above used a global-shutter camera. Readout time is observable but ignoring it can cause drift (S).
 - PX4's VIO page says to point lenses down if possible and soft-mount the camera. Nothing found on a 25-degree down-tilt. Moving vegetation and under-canopy light cause tracking failures (S).
 

@@ -1,0 +1,35 @@
+{
+ "clip": "cross_close_25",
+ "scene": "summer_garden",
+ "weather": "clear",
+ "frames_scored": 195,
+ "has_target": true,
+ "wrong_lock_events": 0,
+ "wrong_lock_s": 0.0,
+ "unmatched_target_box_s": 0.0,
+ "any_lock": true,
+ "target_visible_s": 26.0,
+ "locked_on_target_share": 0.785,
+ "first_clear_view_s": 0.0,
+ "first_lock_on_target_s": 5.6,
+ "time_to_lock_s": 5.6,
+ "locked_share_after_first_lock": 1.0,
+ "back_view_s": 4.93,
+ "locked_share_back_view": 1.0,
+ "detector_recall_target": 1.0,
+ "target_track_switches": 0,
+ "after_hidden": [],
+ "classifier_vs_truth": {
+  "target": {
+   "cant_tell": 151,
+   "target": 7
+  },
+  "not_target": {
+   "not_target": 3
+  },
+  "cant_tell": {
+   "not_target": 1,
+   "cant_tell": 37
+  }
+ }
+}

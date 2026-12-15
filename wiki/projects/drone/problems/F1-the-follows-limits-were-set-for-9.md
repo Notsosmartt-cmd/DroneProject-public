@@ -15,7 +15,7 @@ track: software
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T06:57:59Z
+updated: 2026-12-10T11:56:37Z
 summary: >-
   Today's limits were set for 9 m (30 degrees a second of turn, 0.5 m/s backward, 0.5 m/s2, a 0.5 m dead band). First ladder, 2026-12-09 (finding 81; the colour check as identity, PC speed, 2 runs a set): the 2 m and 3 m rungs failed in every run, the drone closing to 0.3-0.5 m and
 provenance:
@@ -61,6 +61,9 @@ From [[references/drone-close-follow-height-and-distance-research|the close-foll
 - Entered 2026-12-09 from the roadmap's register (state then: first ladder flown 2026-12-09 (finding 81)).
 - 2026-12-10: the goal's limits written into `node/config/sim.conf` and `bench.conf` by `tools/flight_profile.py --sync` (`--check` compares them). Until then the files held the goal's distance, 2.5 m, with the limits set for 9 m and no gap protection, the pairing that came within 0.5 m of the person in round R004; only the test scripts passed the goal's limits. The 9 m limits are kept in the profile as `far_limits` for the baseline rung and the comparison sets.
 - 2026-12-10 01:52-01:58: checked by flight with no limits passed, the config file's own (`lad_r25_conf`, 2 runs, `tools/audit/results/2026-12-10/chain_conf/`): distance held 2.7-2.8 m, nearest 1.1 m on a stop, in band 67-72% (73-83% in rounds R006 and R007 with the same limits passed on the command line; 2 runs each). The second run ended at 45 s at the course's crossing, as in those rounds (L9).
+- 2026-12-10: where the band is lost, measured ([[projects/drone/findings/finding-099-in-the-close-follow-a-120|finding 99]]): the dead stop (6-7% under) and the turn-back (17% over, trailing 4.1-4.6 m for 3-4 s).
+- 2026-12-10 (round [[projects/drone/rounds/R023-no-backing-away-from-a-departing-person|R023]]): the band is lost at each corner, about 1.5 s under (closing to 1.1 m as the person slows) and 2-3 s over (4.1-4.7 m as they set off). Holding instead of backing gave no gain (in band 77-80%). Next: the fade of the person's speed only when it is falling.
+- 2026-12-10 (rounds R020b-R024 read together): the band does not depend on the frame rate. The follow at the PC's speed (Gazebo camera at 30 frames a second, the node taking frames as fast as the 640 px detector allows) and at the Pi's (one frame every 0.13 s plus 0.2 s of delay) gives the same 77-82% in band and the same 4.5-5.1 m overshoot. What sets the overshoot: the person's speed is fitted over 0.5 s (short fit) and 1.5 s (long), the forward acceleration is capped at 2 m/s2, and the camera turns first at each corner. The ground-flow proposal measures the drone's own speed, not the person's, so it answers F9 (GPS error), not this.
 
 ## Links
 

@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "earlier": 1207,
+    "before": 1207,
+    "after": 1207
+  },
+  "calibration_changes": {
+    "SENS_BOARD_X_OFF": [
+      "0.06637687",
+      "0.3665585"
+    ],
+    "SENS_BOARD_Y_OFF": [
+      "2.6264675",
+      "-0.5059833"
+    ]
+  },
+  "reboot_changes": {}
+}

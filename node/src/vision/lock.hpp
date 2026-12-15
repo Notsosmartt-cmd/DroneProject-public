@@ -39,6 +39,20 @@ struct LockParams {
     bool per_second = false;
     double rate_hz = 4.0;
     double clip_neg = 3.0;  // used in both modes; the per-frame default keeps it equal to clip
+    // L2 (2026-12-10, config evidence_drop_floor): a track dropped for "not target" keeps its evidence at drop_at at the
+    // lowest, so its first clear "target" answers lock it again (it sank to -10 to -12 and took 1.5-2.1 s, finding 79)
+    bool drop_floor = false;
+    // A locked track without a box may be replaced by another track only once it has had no box for this long (problem
+    // L13, 2026-12-11): a look-alike crossing close in front hid the wearer for a moment and, misread as the target for
+    // a second, took the lock at once. A walk-in re-detection under a new track number still takes over after this
+    // wait. 0 = at once (the old behaviour).
+    double takeover_min_empty_s = 0.0;
+    // After a doubt (a crossing, a range jump, a track regained after a gap), "target" answers count at most this much
+    // a second for doubt_window_s, instead of clip (problem L13, 2026-12-11: a doubted track on the print look-alike,
+    // answered "target" on some frames among the "not target" ones, hovered above the drop for 7 s). The wearer's own
+    // steady "target" answers still lift it back, more slowly. 0 = clip throughout.
+    double doubt_clip_pos = 0.0;
+    double doubt_window_s = 3.0;
 };
 
 class LockManager {
@@ -60,6 +74,8 @@ public:
     double evidence(int track_id) const;
     // The latest lock event ("lock 3", "drop 3 not target", "drop 3 track lost"), cleared by take_event().
     std::string take_event();
+    // The track last dropped for "not target", while it lives (-1: none); cleared by a new lock.
+    int last_dropped() const { return last_dropped_; }
     int locks() const { return locks_; }
     // Something outside the identity check says this track is probably no longer the target (slow follow: its range
     // jumped further than a walking person can move, as when the track slid onto someone passing behind): its evidence
@@ -72,6 +88,10 @@ public:
     // took 5-6 s of "not target" answers to drop (audit finding 52).
     void crossing(int locked_track, int other_track);
 
+    // The locked person has been found again under another number by where they are (rejoin.hpp, problem L15). Their score
+    // comes with them, up to the lock-on level only, so their own answers soon decide.
+    void pass_to(int track_id);
+
     // Exposed for the unit tests.
     static double frame_evidence(const IdScores& s, double clip);
     static double frame_evidence(const IdScores& s, double clip, double clip_neg);
@@ -80,10 +100,15 @@ private:
     struct Entry {
         double e = 0.0;
         double t = -1.0;  // time of the last update
+        bool doubt_pending = false;   // doubted since the last answer: its doubt window starts with the next answer
+        double doubt_until = -1.0;
     };
     LockParams p_;
     std::map<int, Entry> scores_;
+    std::map<int, bool> dropped_;   // tracks dropped for "not target" (drop_floor)
     int locked_id_ = -1;
+    double empty_since_ = -1.0;  // when the locked track last lost its box (takeover_min_empty_s)
     int locks_ = 0;
+    int last_dropped_ = -1;
     std::string event_;
 };

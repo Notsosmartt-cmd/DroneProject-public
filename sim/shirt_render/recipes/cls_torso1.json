@@ -1,0 +1,36 @@
+{
+ "name": "cls_torso1",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "The torso crop classifier (C21): upper-body crops of large people from version 3.2 batch a and the version 3.3 pilot.",
+ "train": [
+  {
+   "pool": "torso1",
+   "split": "train",
+   "batches": [
+    "v3.2_a",
+    "v3.3_pilot1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "torso1",
+   "split": "val",
+   "batches": [
+    "v3.2_a",
+    "v3.3_pilot1"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "torso1",
+   "split": "test",
+   "batches": [
+    "v3.2_a",
+    "v3.3_pilot1"
+   ]
+  }
+ ]
+}

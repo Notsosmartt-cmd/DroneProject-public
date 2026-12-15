@@ -1,0 +1,152 @@
+Shirt classifier cls_v3.5_pilot1_192 (192 px), 5 seeds; test crops: 302 target, 1006 not target, 450 can't tell
+
+TARGETS by share of the person visible (ray cast): bin | crops | called target / not target / can't tell
+  0-0.5 | 11 | 60% / 13% / 27%
+  0.7-0.85 | 17 | 74% / 15% / 11%
+  0.85-0.95 | 39 | 63% / 19% / 18%
+  0.95-1.01 | 231 | 66% / 18% / 16%
+
+TARGETS by share of the crop filled by other people: bin | crops | called target / not target / can't tell
+  0-0.001 | 241 | 66% / 18% / 16%
+  0.001-0.05 | 28 | 66% / 11% / 23%
+  0.05-0.1 | 16 | 57% / 19% / 24%
+  0.1-0.21 | 17 | 73% / 20% / 7%
+
+TARGETS by blur, px: bin | crops | called target / not target / can't tell
+  0-0.5 | 119 | 69% / 15% / 16%
+  0.5-2 | 151 | 64% / 17% / 19%
+  2-4 | 24 | 68% / 24% / 8%
+  4-8 | 8 | 50% / 42% / 8%
+
+TARGETS by noise, levels of 255: bin | crops | called target / not target / can't tell
+  0.5-1.5 | 128 | 65% / 18% / 17%
+  1.5-3 | 116 | 67% / 16% / 17%
+  3-10 | 58 | 63% / 21% / 16%
+
+TARGETS by JPEG quality (0 = none): bin | crops | called target / not target / can't tell
+  0-1 | 95 | 59% / 17% / 24%
+  1-50 | 44 | 66% / 17% / 16%
+  50-70 | 88 | 70% / 16% / 14%
+  70-101 | 75 | 69% / 20% / 11%
+
+TARGETS by loss of contrast: bin | crops | called target / not target / can't tell
+  0-0.02 | 207 | 64% / 20% / 16%
+  0.02-0.1 | 31 | 72% / 8% / 20%
+  0.1-0.25 | 49 | 76% / 13% / 11%
+  0.25-1.01 | 15 | 47% / 21% / 32%
+
+TARGETS by fog transmittance: bin | crops | called target / not target / can't tell
+  0.6-0.8 | 17 | 69% / 26% / 5%
+  0.8-0.95 | 66 | 68% / 11% / 22%
+  0.95-1.01 | 217 | 64% / 19% / 16%
+
+TARGETS by weather: bin | crops | called target / not target / can't tell
+  clear | 148 | 65% / 19% / 16%
+  dawn_dusk | 24 | 59% / 22% / 19%
+  fog | 11 | 71% / 20% / 9%
+  haze | 45 | 67% / 9% / 24%
+  high_sun | 28 | 59% / 29% / 13%
+  rain | 30 | 77% / 12% / 11%
+  snow | 16 | 66% / 14% / 20%
+
+TARGETS by light: bin | crops | called target / not target / can't tell
+  low_sun | 83 | 72% / 11% / 16%
+  overcast | 146 | 68% / 16% / 16%
+  sun | 73 | 54% / 28% / 18%
+
+TARGETS by place: bin | crops | called target / not target / can't tell
+  desert_highway | 65 | 66% / 17% / 17%
+  street_test | 15 | 75% / 17% / 8%
+  summer_garden | 70 | 69% / 11% / 21%
+  winter_forest | 70 | 53% / 35% / 12%
+  woodland_test | 13 | 45% / 15% / 40%
+  yard_test | 69 | 77% / 9% / 14%
+
+TARGETS by body state (version 3.3 pilot): bin | crops | called target / not target / can't tell
+  stand | 61 | 60% / 21% / 20%
+  turn | 71 | 64% / 21% / 15%
+  walk | 152 | 70% / 14% / 16%
+
+TARGETS by worn things (version 3.3 pilot): bin | crops | called target / not target / can't tell
+  (none) | 270 | 66% / 17% / 17%
+
+TARGETS by person box side, px: bin | crops | called target / not target / can't tell
+  0-60 | 14 | 53% / 40% / 7%
+  60-80 | 59 | 53% / 30% / 17%
+  80-120 | 101 | 60% / 20% / 20%
+  120-170 | 65 | 76% / 10% / 14%
+  170-250 | 42 | 80% / 6% / 14%
+  250-2000 | 21 | 73% / 8% / 19%
+
+TARGETS by body state (groups; every crop counted): group | crops | called target / not target / can't tell
+  upright (walk, turn, stand) | 284 | 66% / 17% / 16%
+  crouch, sit, kneel or bend | 18 | 54% / 26% / 20%
+
+TARGETS by worn things (groups; every crop counted): group | crops | called target / not target / can't tell
+  nothing worn | 270 | 66% / 17% / 17%
+  a cap or beanie | 21 | 62% / 23% / 15%
+  a backpack, handbag or strap | 24 | 58% / 27% / 15%
+
+NOT-TARGET crops by body state (groups; every crop counted): group | crops | called target / not target / can't tell
+  upright (walk, turn, stand) | 945 | 5% / 76% / 19%
+  crouch, sit, kneel or bend | 61 | 7% / 77% / 16%
+
+NOT-TARGET crops by worn things (groups; every crop counted): group | crops | called target / not target / can't tell
+  nothing worn | 927 | 5% / 76% / 19%
+  a cap or beanie | 37 | 4% / 72% / 24%
+  a backpack, handbag or strap | 65 | 4% / 73% / 23%
+
+NOT-TARGET crops by role: bin | crops | called target (wrong accept) | called can't tell
+  blue_long | 118 | 2.4% | 32%
+  blue_long_exact | 174 | 3.0% | 30%
+  blue_short | 40 | 0.5% | 22%
+  color | 472 | 0.6% | 9%
+  navy_long | 125 | 1.9% | 29%
+  print_long | 77 | 44.9% | 21%
+
+NOT-TARGET crops by view angle: bin | crops | called target (wrong accept) | called can't tell
+  0-60 | 356 | 5.2% | 11%
+  60-120 | 325 | 7.8% | 11%
+  120-181 | 325 | 1.3% | 36%
+
+NOT-TARGET crops by distance, m: bin | crops | called target (wrong accept) | called can't tell
+  0-8 | 88 | 2.0% | 15%
+  8-12 | 191 | 4.8% | 18%
+  12-18 | 411 | 2.9% | 19%
+  18-40 | 316 | 8.0% | 21%
+
+NOT-TARGET crops by person box side, px: bin | crops | called target (wrong accept) | called can't tell
+  0-80 | 213 | 7.9% | 20%
+  80-120 | 379 | 4.1% | 19%
+  120-170 | 243 | 4.4% | 19%
+  170-2000 | 171 | 2.9% | 19%
+
+NOT-TARGET crops by weather: bin | crops | called target (wrong accept) | called can't tell
+  clear | 520 | 3.7% | 19%
+  dawn_dusk | 93 | 2.6% | 21%
+  fog | 46 | 5.2% | 23%
+  haze | 139 | 7.6% | 23%
+  high_sun | 79 | 4.6% | 21%
+  rain | 59 | 4.7% | 10%
+  snow | 70 | 10.0% | 9%
+
+NOT-TARGET crops by light: bin | crops | called target (wrong accept) | called can't tell
+  low_sun | 252 | 5.6% | 24%
+  overcast | 461 | 5.3% | 17%
+  sun | 293 | 3.2% | 18%
+
+NOT-TARGET crops by place: bin | crops | called target (wrong accept) | called can't tell
+  desert_highway | 216 | 3.0% | 22%
+  street_test | 51 | 4.7% | 20%
+  summer_garden | 225 | 7.3% | 21%
+  winter_forest | 252 | 1.9% | 17%
+  woodland_test | 53 | 7.5% | 26%
+  yard_test | 209 | 6.7% | 15%
+
+SAME CLOTH WITHOUT THE PRINT (blue_long_exact) called target, by view and size: bin | crops | wrong accept
+  front, under 120 px | 41 | 2.9%
+  front, 120 px and more | 28 | 0.0%
+  side, under 120 px | 39 | 9.2%
+  side, 120 px and more | 27 | 1.5%
+  back, under 120 px | 17 | 0.0%
+  back, 120 px and more | 22 | 0.0%

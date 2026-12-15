@@ -38,7 +38,7 @@ SERVER_GPU=auto
 GPU_NAME=AMD
 PI_HOST=
 QGC_LINK=1
-CAMERA=profile
+CAMERA=${SIM_CAMERA:-profile}   # SIM_CAMERA=profile_noisy for the camera with sensor noise (problem S14)
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -72,17 +72,41 @@ export GZ_SIM_RESOURCE_PATH=${GZ_SIM_RESOURCE_PATH:-} GZ_SIM_SYSTEM_PLUGIN_PATH=
 # shellcheck disable=SC1091
 . "$BUILD/rootfs/gz_env.sh"
 export GZ_SIM_RESOURCE_PATH="$HERE/models:$GZ_SIM_RESOURCE_PATH"
+sync_camera() {
+  [ -n "${PX4_ISOLATED_WORKDIR:-}" ] || python3 -I "$HERE/../../tools/flight_profile.py" --sync > /dev/null
+}
 case "$CAMERA" in
   profile)
-    python3 -I "$HERE/../../tools/flight_profile.py" --sync > /dev/null
+    sync_camera
     export GZ_SIM_RESOURCE_PATH="$HERE/camera_models:$GZ_SIM_RESOURCE_PATH"
     echo "Drone camera: the flight profile's ($(python3 -I "$HERE/../../tools/flight_profile.py" --show | sed -n 2p | sed 's/^ *//'))" ;;
+  asbuilt)
+    # the camera as it is mounted on the drone, its picture turned upright (problem S15); set DRONE_CAM=asbuilt for the tools
+    sync_camera
+    export GZ_SIM_RESOURCE_PATH="$HERE/camera_models_asbuilt:$GZ_SIM_RESOURCE_PATH"
+    echo "Drone camera: as mounted on the drone ($(grep -o "across.*down" "$HERE/camera_models_asbuilt/mono_cam/model.sdf" | head -1))" ;;
+  profile_noisy)
+    # the profile's camera with Gazebo's Gaussian sensor noise, CAM_NOISE (0-1 of full scale; default 0.012, about 3 of
+    # 255 levels, the middle of the renders' 0.5-10) (problem S14, 2026-12-11)
+    python3 -I "$HERE/../../tools/flight_profile.py" --sync > /dev/null
+    mkdir -p "$HERE/camera_models_noisy/mono_cam"
+    sed "s#<update_rate>30</update_rate>#<update_rate>30</update_rate>\n        <noise><type>gaussian</type><mean>0</mean><stddev>${CAM_NOISE:-0.012}</stddev></noise>#" \
+      "$HERE/camera_models/mono_cam/model.sdf" > "$HERE/camera_models_noisy/mono_cam/model.sdf"
+    cp "$HERE/camera_models/mono_cam/model.config" "$HERE/camera_models_noisy/mono_cam/" 2>/dev/null || true
+    export GZ_SIM_RESOURCE_PATH="$HERE/camera_models_noisy:$GZ_SIM_RESOURCE_PATH"
+    echo "Drone camera: the flight profile's, with Gaussian noise ${CAM_NOISE:-0.012}" ;;
   stock) echo "Drone camera: PX4's own mono_cam (99.7 degrees, level); set DRONE_CAM=stock for the truth tools and camera_fx=539.94 camera_pitch_deg=0 for the node" ;;
-  *) echo "--camera takes profile or stock" >&2; exit 2 ;;
+  *) echo "--camera takes profile, asbuilt, profile_noisy or stock" >&2; exit 2 ;;
 esac
 export PX4_GZ_WORLDS="$HERE/worlds"
 export PX4_GZ_WORLD=$WORLD
 export PX4_GZ_STANDALONE=1
+
+if [ -n "${PX4_ISOLATED_WORKDIR:-}" ]; then
+  [ "$MODEL" = gz_x500_mono_cam ] || { echo "Isolated startup requires the x500 camera model" >&2; exit 2; }
+  [ "$HEADLESS_RUN:$QGC_LINK:$PI_HOST" = "1:0:" ] || { echo "Isolated startup requires headless mode and local links" >&2; exit 2; }
+  mkdir "$PX4_ISOLATED_WORKDIR"
+fi
 
 # Simulation parameters, then the vehicle's (applied in this order, so the vehicle file wins)
 load_params() {
@@ -108,16 +132,18 @@ fi
 if [ "$SERVER_GPU" = auto ]; then
   if [ ${#MESA_GPU_ENV[@]} -gt 0 ]; then SERVER_GPU=1; else SERVER_GPU=0; fi
 fi
+seed_args=()
+if [ -n "${GZ_SCENARIO_SEED:-}" ]; then seed_args=(--seed "$GZ_SCENARIO_SEED"); fi
 
 if [ "$SERVER_GPU" = 1 ]; then
   echo "Starting Gazebo with $WORLD (server drawing on the $GPU_NAME card; $MESA_LABEL)"
-  env "${MESA_GPU_ENV[@]}" gz sim --verbose=1 -r -s "$HERE/worlds/$WORLD.sdf" &
+  env "${MESA_GPU_ENV[@]}" gz sim --verbose=1 -r -s "${seed_args[@]}" "$HERE/worlds/$WORLD.sdf" &
 else
   echo "Starting Gazebo with $WORLD (server drawing in software)"
   # Measured 2026-12-08: with the drone camera and the walking figures this runs at 0.69-0.79 of real time, and the
   # node's timers run on the real clock, so timed tests (hides against the 3 s stop) fail unfairly.
   echo "WARNING: software drawing runs slower than real time with the camera on; do not use it for timed tests" >&2
-  GALLIUM_DRIVER=llvmpipe LIBGL_ALWAYS_SOFTWARE=1 gz sim --verbose=1 -r -s "$HERE/worlds/$WORLD.sdf" &
+  GALLIUM_DRIVER=llvmpipe LIBGL_ALWAYS_SOFTWARE=1 gz sim --verbose=1 -r -s "${seed_args[@]}" "$HERE/worlds/$WORLD.sdf" &
 fi
 for _ in $(seq 1 60); do
   gz topic -l 2>/dev/null | grep -q "^/world/$WORLD/clock" && break
@@ -160,6 +186,10 @@ if [ -n "$PI_HOST" ]; then
   ) &
 fi
 
+if [ -n "${PX4_ISOLATED_WORKDIR:-}" ]; then
+  export PX4_SYS_AUTOSTART=4010 PX4_SIM_MODEL="$MODEL" GZ_IP=127.0.0.1
+  exec "$BUILD/bin/px4" "$BUILD/etc" -w "$PX4_ISOLATED_WORKDIR" < <(tail -f /dev/null)
+fi
 if [ "$MODEL" = gz_qav250 ]; then
   # Not a PX4 make target: start PX4 the way its gz_<model> targets do (build/px4_sitl_default/rootfs, GZ_IP), with the
   # x500 camera airframe and the model spawned from this repo's models folder (px4-rc.gzsim reads PX4_GZ_MODELS).

@@ -6,13 +6,14 @@ tags: [drone, problem, simulator]
 node: problem
 id: S10
 area: simulator
-status: open
+status: waiting
 lane: Gazebo, bench or field
 track: software
+blocked_by: "H8, and a checkpoint that needs another scene copy"
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T04:41:12Z
+updated: 2026-12-10T08:28:36Z
 summary: >-
   Three of the seven scenes have no Gazebo copy; the site world's house is a placeholder block
 provenance:
@@ -26,7 +27,7 @@ lifecycle_changed: 2026-12-10
 
 # S10: Three scenes have no Gazebo copy and the building is a placeholder
 
-**Status:** open (open) · **Area:** simulator · **Tested first in:** Gazebo, bench or field · **Who:** software (an agent can close it)
+**Status:** waiting (H8) · **Area:** simulator · **Tested first in:** Gazebo, bench or field · **Who:** software (an agent can close it)
 
 ## Problem and evidence
 
@@ -44,6 +45,7 @@ The copy check of phase 10A
 
 - The building's tape measurement moved to H8 (hardware); this page is the three scene copies, which an agent can build.
 - Entered 2026-12-09 from the roadmap's register (state then: open).
+- 2026-12-10: set to wait: the building needs H8 (measured by tape), and no checkpoint in the work order needs one of the three missing scene copies yet.
 
 ## Links
 

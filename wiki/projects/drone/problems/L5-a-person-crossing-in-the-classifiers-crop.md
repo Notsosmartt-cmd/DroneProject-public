@@ -6,7 +6,7 @@ tags: [drone, problem, lock]
 node: problem
 id: L5
 area: lock
-status: open
+status: done
 lane: replay, then Gazebo
 relationships:
   - target: "[[projects/drone/findings/finding-079-in-closed-loop-with-the-people]]"
@@ -15,7 +15,7 @@ track: software
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T06:06:33Z
+updated: 2026-12-10T10:19:38Z
 summary: >-
   A person crossing in front of the target inside the classifier's crop: 30 of 111 crossings dropped the lock, 11 handed it over for under 1 s (finding 79)
 provenance:
@@ -29,7 +29,7 @@ lifecycle_changed: 2026-12-10
 
 # L5: A person crossing in the classifier's crop drops the lock
 
-**Status:** open (not built) · **Area:** lock · **Tested first in:** replay, then Gazebo · **Who:** software (an agent can close it)
+**Status:** done (identity_skip_covered, R013) · **Area:** lock · **Tested first in:** replay, then Gazebo · **Who:** software (an agent can close it)
 
 ## Problem and evidence
 
@@ -49,6 +49,9 @@ Crossings with a drop: under 5 in 100; no takeover over 1 s
 
 - Entered 2026-12-09 from the roadmap's register (state then: not built).
 - 2026-12-10: measured again in rounds R008 and R009. Under the per-frame rule this is now what ends the hover runs; the per-second rule rides it out. The broken track that follows a crossing is its own page, L10.
+- 2026-12-10: round R010: under the per-second rule 0 of 42 crossings dropped the lock. The tracker now marks a track as covered while a nearer one lies over it (`Track::covered`); skipping the classifier's answer for a covered track, the fix written here, can use that mark. Still to fly under the per-frame rule.
+- 2026-12-10: round R011: under the default rule no crossing dropped the lock in the hover set (53 of 53). The skip-covered option (`identity_skip_covered`) is flown in round R018 for the per-frame comparison only.
+- 2026-12-10: round R013 (finding 96): `identity_skip_covered` lets the per-frame rule keep 53 of 53 crossings (5 of 5 runs). Done; off by default, since the default per-second rule does not drop at crossings (R011).
 
 ## Links
 

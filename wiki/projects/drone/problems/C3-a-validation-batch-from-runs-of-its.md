@@ -12,11 +12,11 @@ relationships:
   - target: "[[projects/drone/findings/finding-069-version-3-3s-pilot-does-not-beat]]"
     type: derived_from
 track: software
-blocked_by: "D1"
+blocked_by: ""
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T04:41:12Z
+updated: 2026-12-10T08:01:13Z
 summary: >-
   A validation batch from runs of its own with every pilot and full batch
 provenance:
@@ -30,7 +30,7 @@ lifecycle_changed: 2026-12-10
 
 # C3: A validation batch from runs of its own with every pilot and full batch
 
-**Status:** open (ready) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
+**Status:** open (in version 3.5, agreed 2026-12-10) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -47,6 +47,7 @@ the `val` size in `batch_sizes.py`
 ## History
 
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: ready).
+- 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
 
 ## Links
 

@@ -1,0 +1,34 @@
+set fol_r25_gps1_one_b, 18:26:47-18:29:37 (170 s wall), done; logs /home/user/node_logs/follow_mpfb_20261210_1826
+
+== /home/user/node_logs/follow_mpfb_20261210_1826: 1 runs, 23 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 16 | 100% | 90% | 0.0% | 10% | 73 / 3 / 24%
+0-6 m | 10 | 100% | 100% | 0.0% | 0% | 93 / 2 / 4%
+6-8 m | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+8-10 m | 2 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+10-12 m | 0 | 100% | 18% | 0.0% | 82% | 0 / 0 / 100%
+12-15 m | 4 | 100% | 63% | 0.0% | 37% | 9 / 7 / 84%
+front | 1 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+side | 3 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+back | 12 | 100% | 86% | 0.0% | 14% | 63 / 4 / 33%
+events: drop track lost 1, drop not target 0, lock 0, doubt 0, wrong stretches >1 s 0, crossings 1, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261210_1826
+run_20261210_182723  on target   30.0 s  wrong   0.0 s  unmatched  25.4 s  end: stopped (target lost for 3.000000 s)
+    15.5 s lock 1
+    20.0 s lift 2 crossing
+    22.2 s drop 1 not target
+    31.5 s lock 1
+    43.5 s drop 1 not target
+    44.9 s lock 1
+    51.8 s drop 1 track lost
+    65.3 s lock 3
+    95.1 s drop 3 track lost
+
+follow at 2.5 m: in band = 1.8-3.2 m, never nearer than 1 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261210_182723.csv | only 23 s, stopped, flew 17 m, in band 0% | 23 | 17 | nan | nan/3.7/13.4 | 0% | 2.97 | 63% | 0.34 | 0 | 6/6
+passed 0 of 1
+
+hover: 1 runs, 13 s with the target in view; distance p5/p50/p95 2.23/3.82/12.4 m; camera height p5/p50/p95 1.11/1.57/3.41 m; views {'back': 0.6654, 'front': 0.0865, 'side': 0.2481}; motion {'across': 0.3947, 'away': 0.1053, 'toward': 0.5}
+wrote tools/audit/results/2026-12-10/chain_r022/fol_r25_gps1_one_b_flown.json

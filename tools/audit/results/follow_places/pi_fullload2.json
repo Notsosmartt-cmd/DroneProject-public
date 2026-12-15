@@ -1,0 +1,30 @@
+[
+ {
+  "name": "pi_fullload2",
+  "started": "2026-12-12 06:15",
+  "places": "200x250,200x300",
+  "modes": "gps",
+  "reps": 1,
+  "tilt_down_deg": 22.0,
+  "node_args": "tracker_first_miss_gate_h=0.4 vision_min_period_s=0.5 vision_extra_delay_s=0.5 follow_max_age_s=1.5 vision_max_age_s=1.0",
+  "build": "/home/user/build/shirt_node_places5",
+  "node_md5": "03839d36fab5",
+  "leg_sha1": "7c17345f7292",
+  "sim_conf_sha1": "eb44e9960658",
+  "commit": "15647ac with uncommitted changes"
+ },
+ {
+  "name": "pi_fullload2",
+  "started": "2026-12-12 06:44",
+  "places": "200x250,200x300",
+  "modes": "gps",
+  "reps": 2,
+  "tilt_down_deg": 22.0,
+  "node_args": "tracker_first_miss_gate_h=0.4 vision_min_period_s=0.5 vision_extra_delay_s=0.5 follow_max_age_s=1.5 vision_max_age_s=1.0",
+  "build": "/home/user/build/shirt_node_places5",
+  "node_md5": "03839d36fab5",
+  "leg_sha1": "7c17345f7292",
+  "sim_conf_sha1": "eb44e9960658",
+  "commit": "15647ac with uncommitted changes"
+ }
+]

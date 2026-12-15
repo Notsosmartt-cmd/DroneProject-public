@@ -1,0 +1,2 @@
+set	start	end	seconds	status	logs
+gt5_cam640_ps_cd	03:01:58	03:16:30	872	done (5 runs finished; the set was written to the manifest by hand after the PC stopped at 03:18)	/home/user/node_logs/phase6_grass_trees_20261210_0301

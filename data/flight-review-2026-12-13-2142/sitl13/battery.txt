@@ -1,0 +1,12 @@
+12 55 11.083 13.291 [2.66 2.86 4.46] [2.66 2.86 4.46] []
+13 55 10.833 12.892 [1.45] [1.45] []
+14 96 11.002 13.074 [ 3.85  7.85 11.45 11.65] [ 3.85  7.85 11.45 11.65] [(4.17, '[health_and_arming_checks] Battery 1: over voltage. Land now! \t'), (12.49, '[health_and_arming_checks] Battery 1: over voltage. Land now! \t')]
+15 61 11.023 12.798 [1.24] [1.24] [(2.33, '[health_and_arming_checks] Battery 1: over voltage. Land now! \t')]
+16 64 10.892 12.831 [1.85] [1.85] []
+17 38 11.943 12.438 [] [] []
+[('MC_PITCHRATE_P', 0.15000000596046448), ('MPC_THR_HOVER', 0.5), ('CA_ROTOR0_AX', 0.1736481785774231), ('CA_ROTOR0_PX', 1.0), ('MIS_TAKEOFF_ALT', 2.5)]
+vehicle_local_position_groundtruth 10692000 24768000 705
+height -0.029999971 -0.02999981 -0.029999971
+manual_control_setpoint 10700000 24156000 71
+actuator_armed 10556000 24380000 31
+arm 18980000

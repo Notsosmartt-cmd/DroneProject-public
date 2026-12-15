@@ -44,3 +44,35 @@ IdScores colour_identity(const ColourStats& s, const ColourIdParams& p)
     }
     return scores(0.15, 0.15, 0.70);
 }
+
+Box torso_box(const Box& b, double top, double bottom)
+{
+    const double h = b.h();
+    return Box{b.x1, b.y1 + top * h, b.x2, b.y1 + bottom * h};
+}
+
+namespace {
+int top_label(const IdScores& s)   // 0 target, 1 not target, 2 can't tell
+{
+    return s.p_target >= s.p_not && s.p_target >= s.p_cant ? 0 : (s.p_not >= s.p_cant ? 1 : 2);
+}
+} // namespace
+
+IdScores torso_when_unsure(const IdScores& whole, const IdScores& torso)
+{
+    if (whole.valid && torso.valid && top_label(whole) == 2 && top_label(torso) == 0) {
+        return torso;
+    }
+    return whole;
+}
+
+IdScores more_certain(const IdScores& whole, const IdScores& torso)
+{
+    if (!torso.valid) {
+        return whole;
+    }
+    if (!whole.valid) {
+        return torso;
+    }
+    return torso.p_cant < whole.p_cant ? torso : whole;
+}

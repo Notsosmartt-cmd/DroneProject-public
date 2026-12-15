@@ -1,0 +1,92 @@
+Camera distance in the training data against the follow (the goal: 2.5 m behind at 2 m up is 3.2 m from the camera). Follow time: the Gazebo follows at the goal (flown_v35.json).
+
+== v3.5/pilot1: 1721 crops, 392 of the wearer
+distance from the camera | follow time | wearer's crops | everyone's crops | wearer's back views (120 deg+)
+0-2 m | 0% | 0% (0) | 0% | 0
+2-3 m | 56% | 2% (8) | 2% | 7
+3-4 m | 18% | 23% (91) | 19% | 79
+4-6 m | 5% | 26% (100) | 26% | 83
+6-10 m | 12% | 13% (50) | 14% | 22
+10-20 m | 6% | 29% (113) | 31% | 35
+20 m+ | 2% | 8% (30) | 8% | 7
+camera height above the feet | follow time | wearer's crops
+0-2 m | 14% | 7% (29)
+2-3 m | 71% | 48% (189)
+3-4 m | 0% | 10% (40)
+4-6 m | 15% | 16% (62)
+6-9 m | 0% | 10% (41)
+9-100 m | 0% | 8% (31)
+
+model cls_v3.5_pilot1_192 (5 seeds) on the test split, by distance from the camera:
+distance | wearer's crops | wearer: target / not target / can't tell | others' crops | others called target
+2-3 m | 3 | 13% / 7% / 80% | 4 | 0.0%
+3-4 m | 19 | 32% / 3% / 65% | 47 | 0.0%
+4-6 m | 23 | 27% / 2% / 71% | 84 | 0.0%
+6-10 m | 13 | 54% / 6% / 40% | 51 | 0.0%
+10-20 m | 25 | 65% / 22% / 14% | 104 | 2.9%
+20 m+ | 8 | 25% / 50% / 25% | 28 | 6.4%
+
+model cls_v3.2_a_128 (5 seeds) on the test split, by distance from the camera:
+distance | wearer's crops | wearer: target / not target / can't tell | others' crops | others called target
+2-3 m | 3 | 13% / 0% / 87% | 4 | 0.0%
+3-4 m | 19 | 36% / 9% / 55% | 47 | 2.1%
+4-6 m | 23 | 46% / 5% / 49% | 84 | 3.3%
+6-10 m | 13 | 54% / 9% / 37% | 51 | 2.4%
+10-20 m | 25 | 71% / 14% / 15% | 104 | 2.3%
+20 m+ | 8 | 50% / 25% / 25% | 28 | 5.7%
+
+== v3.5/val1: 1549 crops, 347 of the wearer
+distance from the camera | follow time | wearer's crops | everyone's crops | wearer's back views (120 deg+)
+0-2 m | 0% | 0% (0) | 0% | 0
+2-3 m | 56% | 3% (10) | 2% | 7
+3-4 m | 18% | 23% (79) | 20% | 76
+4-6 m | 5% | 23% (81) | 26% | 65
+6-10 m | 12% | 11% (39) | 11% | 10
+10-20 m | 6% | 34% (117) | 35% | 32
+20 m+ | 2% | 6% (21) | 7% | 7
+camera height above the feet | follow time | wearer's crops
+0-2 m | 14% | 5% (19)
+2-3 m | 71% | 47% (163)
+3-4 m | 0% | 5% (16)
+4-6 m | 15% | 22% (76)
+6-9 m | 0% | 11% (37)
+9-100 m | 0% | 10% (36)
+
+model cls_v3.5_pilot1_192 (5 seeds) on the test split, by distance from the camera:
+distance | wearer's crops | wearer: target / not target / can't tell | others' crops | others called target
+
+model cls_v3.2_a_128 (5 seeds) on the test split, by distance from the camera:
+distance | wearer's crops | wearer: target / not target / can't tell | others' crops | others called target
+
+== v3.2/a: 4185 crops, 877 of the wearer
+distance from the camera | follow time | wearer's crops | everyone's crops | wearer's back views (120 deg+)
+0-2 m | 0% | 0% (0) | 0% | 0
+2-3 m | 56% | 0% (0) | 0% | 0
+3-4 m | 18% | 0% (2) | 0% | 0
+4-6 m | 5% | 6% (56) | 6% | 19
+6-10 m | 12% | 24% (209) | 24% | 63
+10-20 m | 6% | 51% (444) | 50% | 123
+20 m+ | 2% | 19% (166) | 20% | 57
+camera height above the feet | follow time | wearer's crops
+0-2 m | 14% | 0% (0)
+2-3 m | 71% | 18% (160)
+3-4 m | 0% | 14% (125)
+4-6 m | 15% | 21% (180)
+6-9 m | 0% | 24% (212)
+9-100 m | 0% | 23% (200)
+
+model cls_v3.5_pilot1_192 (5 seeds) on the test split, by distance from the camera:
+distance | wearer's crops | wearer: target / not target / can't tell | others' crops | others called target
+3-4 m | 0 | - | 1 | 0.0%
+4-6 m | 6 | 47% / 3% / 50% | 23 | 0.0%
+6-10 m | 46 | 62% / 8% / 30% | 153 | 1.7%
+10-20 m | 156 | 55% / 16% / 29% | 600 | 3.8%
+20 m+ | 68 | 42% / 29% / 29% | 262 | 7.5%
+
+model cls_v3.2_a_128 (5 seeds) on the test split, by distance from the camera:
+distance | wearer's crops | wearer: target / not target / can't tell | others' crops | others called target
+3-4 m | 0 | - | 1 | 0.0%
+4-6 m | 6 | 53% / 13% / 33% | 23 | 1.7%
+6-10 m | 46 | 73% / 7% / 21% | 153 | 1.7%
+10-20 m | 156 | 63% / 17% / 20% | 600 | 1.1%
+20 m+ | 68 | 59% / 19% / 22% | 262 | 4.4%

@@ -1,0 +1,41 @@
+set conf_follow, 02:10:30-02:20:24 (594 s wall), done; logs /home/user/node_logs/follow_mpfb_20261211_0210
+
+== /home/user/node_logs/follow_mpfb_20261211_0210: 3 runs, 300 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 295 | 98% | 97% | 0.4% | 3% | 49 / 0 / 51%
+0-6 m | 289 | 98% | 97% | 0.4% | 3% | 49 / 0 / 50%
+6-8 m | 3 | 100% | 100% | 0.0% | 0% | 14 / 0 / 86%
+8-10 m | 4 | 100% | 100% | 0.0% | 0% | 54 / 0 / 46%
+front | 1 | 40% | 40% | 0.0% | 60% | 90 / 10 / 0%
+side | 8 | 65% | 65% | 0.0% | 35% | 79 / 11 / 10%
+back | 287 | 99% | 98% | 0.4% | 2% | 48 / 0 / 52%
+events: drop track lost 0, drop not target 1, lock 1, doubt 3, wrong stretches >1 s 1, crossings 6, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261211_0210
+run_20261211_021104  on target  124.2 s  wrong   0.0 s  unmatched   6.6 s  end: tracking
+    32.5 s lock 1
+    52.6 s drop 1 track lost
+    66.9 s lock 3
+    96.7 s doubt 3 crossing
+run_20261211_021418  on target  100.6 s  wrong   1.0 s  unmatched   5.0 s  end: tracking
+    wrong follow: 20.5-21.5 s on crosser_green
+    2.5 s lock 1
+    9.3 s doubt 1 and lift 2 crossing
+    21.0 s doubt 1 and lift 4 crossing
+    21.5 s drop 1 not target
+    22.4 s lock 4
+run_20261211_021621  on target  154.5 s  wrong   0.0 s  unmatched   7.2 s  end: tracking
+    0.7 s lock 1
+    15.0 s doubt 1 and lift 2 crossing
+    26.7 s doubt 1 and lift 2 crossing
+    37.1 s doubt 1 and lift 2 crossing
+    38.6 s drop 1 not target
+    52.3 s lock 1
+    68.1 s drop 1 track lost
+    89.3 s lock 3
+
+run | result | s | lock s | worst | mean | wrong | switch | cross kept | backs held | gaps <3 s | longest | box err | lat ms 50/95 | det ms
+run_20261211_021104.csv | only 100 s, worst 0.50 | 100 | 0.0 | 0.50 | 0.05 | 0 | 0 | 1/1 | 1/3 | 5/5 | 0.9 | 34 | 55/73 | 27.8
+run_20261211_021418.csv | only 100 s, worst 0.93, 1 switches | 100 | 0.0 | 0.93 | 0.06 | 30 | 1 | 1/2 | 1/4 | 7/7 | 2.5 | 35 | 52/65 | 28.1
+run_20261211_021621.csv | only 100 s, worst 0.50 | 100 | 0.0 | 0.50 | 0.04 | 0 | 0 | 0/0 | 1/3 | 4/4 | 0.8 | 35 | 57/70 | 28.3
+passed 0 of 3; crossings kept 2/3; backs held 3/10; gaps re-seen within 3 s 16/16; switches 1

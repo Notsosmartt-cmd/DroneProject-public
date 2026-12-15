@@ -6,7 +6,7 @@ tags: [drone, problem, lock]
 node: problem
 id: L3
 area: lock
-status: open
+status: dropped
 lane: Gazebo
 relationships:
   - target: "[[projects/drone/findings/finding-079-in-closed-loop-with-the-people]]"
@@ -15,7 +15,7 @@ track: software
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T06:06:33Z
+updated: 2026-12-10T18:09:18Z
 summary: >-
   The node stops 3 s after a drop although the tracker still has the same person on the same track (finding 79: 7 of 38 gaps over 3 s, each ended by the person turning)
 provenance:
@@ -47,6 +47,7 @@ Gazebo: no run ends on a back view shorter than 10 s; no wrong follow over 1 s
 
 - Entered 2026-12-09 from the roadmap's register (state then: not built).
 - 2026-12-10: rounds R008 and R009: every short run ended on this 3 s limit, after a drop or a broken track with the target's back turned (lock back after 1.8 s and 4.9 s in the two cases where the target turned).
+- 2026-12-10 (rounds R017 and `r013b`): the held state (`hold_after_drop_s`) held the swapped track, the crosser, for 11-14 s in two sets (hover 4 of 5, one 13.7 s wrong follow, even with the 3 s crossing guard), while the same drops without it ended with no wrong follow. Rejected; the option stays in the node, off by default. With the per-second rule and crossing doubt, drops are rare (hover: none in 53 crossings), and the 3 s stop is the safe end when the tracker loses the person. Dropped 2026-12-10 ([[projects/drone/findings/finding-100-holding-the-dropped-track-after-a|finding 100]]).
 
 ## Links
 

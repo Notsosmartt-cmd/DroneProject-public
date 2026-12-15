@@ -1,0 +1,483 @@
+{
+  "video": "G:\\DroneProject\\FirstManualFlight.MOV",
+  "video_sha256": "eec62d9aa0438dc1f3fa8f47f16805ce52e4bc83b3878804f234c48c909c6e09",
+  "ulog": "G:\\DroneProject\\data\\first-flight-review\\log_7_2026-12-11-12-46-18.ulg",
+  "ulog_sha256": "78c7c3da36c0b55213290390a005e26159a76e5782f0689a6515444d489f6442",
+  "video_metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "audio",
+        "r_frame_rate": "0/0"
+      },
+      {
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "60000/1001",
+        "side_data_list": [
+          {},
+          {}
+        ]
+      },
+      {
+        "codec_type": "data",
+        "r_frame_rate": "0/0"
+      },
+      {
+        "codec_type": "data",
+        "r_frame_rate": "0/0"
+      },
+      {
+        "codec_type": "data",
+        "r_frame_rate": "0/0"
+      },
+      {
+        "codec_type": "data",
+        "r_frame_rate": "0/0"
+      },
+      {
+        "codec_type": "data",
+        "r_frame_rate": "0/0"
+      },
+      {
+        "codec_type": "data",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "47.460000"
+    }
+  },
+  "log_start_boot_us": 77560848,
+  "log_duration_s": 42.601074,
+  "video_minus_log_offset_s": 7.7,
+  "offset_sensitivity_s": 0.3,
+  "audio_error": null,
+  "clipper_motion_module": "G:\\OpenClawStreamClipper\\scripts\\lib\\visual_sense.py",
+  "qav250_corner_model_enabled": true,
+  "motion_events": [
+    {
+      "t": 19.639,
+      "kind": "motion",
+      "energy": 1.41,
+      "rel": 2.72
+    },
+    {
+      "t": 19.989,
+      "kind": "motion",
+      "energy": 1.23,
+      "rel": 2.37
+    },
+    {
+      "t": 20.574,
+      "kind": "motion",
+      "energy": 1.14,
+      "rel": 2.19
+    },
+    {
+      "t": 21.041,
+      "kind": "motion",
+      "energy": 1.24,
+      "rel": 2.39
+    },
+    {
+      "t": 33.666,
+      "kind": "motion",
+      "energy": 1.27,
+      "rel": 2.44
+    },
+    {
+      "t": 40.096,
+      "kind": "motion",
+      "energy": 1.24,
+      "rel": 2.38
+    },
+    {
+      "t": 41.148,
+      "kind": "motion",
+      "energy": 1.25,
+      "rel": 2.4
+    }
+  ],
+  "log_events": [
+    {
+      "log_s": 21.301,
+      "kind": "mode",
+      "value": "Altitude"
+    },
+    {
+      "log_s": 36.585,
+      "kind": "kill",
+      "value": 1
+    },
+    {
+      "log_s": 41.603,
+      "kind": "armed",
+      "value": 0
+    }
+  ],
+  "event_sheets": [
+    {
+      "video_s": 19.639,
+      "sheet": "frames\\event_001_19.64s.jpg"
+    },
+    {
+      "video_s": 19.989,
+      "sheet": "frames\\event_002_19.99s.jpg"
+    },
+    {
+      "video_s": 20.574,
+      "sheet": "frames\\event_003_20.57s.jpg"
+    },
+    {
+      "video_s": 21.041,
+      "sheet": "frames\\event_004_21.04s.jpg"
+    },
+    {
+      "video_s": 33.666,
+      "sheet": "frames\\event_005_33.67s.jpg"
+    },
+    {
+      "video_s": 33.7,
+      "sheet": "frames\\event_006_33.70s.jpg"
+    },
+    {
+      "video_s": 40.096,
+      "sheet": "frames\\event_007_40.10s.jpg"
+    },
+    {
+      "video_s": 40.3,
+      "sheet": "frames\\event_008_40.30s.jpg"
+    },
+    {
+      "video_s": 41.148,
+      "sheet": "frames\\event_009_41.15s.jpg"
+    }
+  ],
+  "comparisons": [
+    {
+      "video_s": 19.639,
+      "nominal_log_s": 11.939,
+      "offset_s": 7.7,
+      "offset_sensitivity_s": 0.3,
+      "motor_command": [
+        0.312237024307251,
+        0.386197954416275,
+        0.46763521432876587,
+        0.4676899313926697
+      ],
+      "roll_pitch_deg": [
+        7.8,
+        -6.32
+      ],
+      "ideal_lowest_center": "M1",
+      "rate_integral": [
+        0.09593130648136139,
+        -0.0845571830868721,
+        0.07008923590183258
+      ],
+      "landed": {
+        "landed": false,
+        "maybe_landed": false,
+        "ground_contact": false
+      },
+      "armed": true,
+      "kill": false,
+      "ideal_lowest_center_sensitivity": {
+        "M1": 9,
+        "M2": 0,
+        "M3": 0,
+        "M4": 0
+      }
+    },
+    {
+      "video_s": 19.989,
+      "nominal_log_s": 12.289,
+      "offset_s": 7.7,
+      "offset_sensitivity_s": 0.3,
+      "motor_command": [
+        0.012933827005326748,
+        0.37930989265441895,
+        0.39679455757141113,
+        0.4616818130016327
+      ],
+      "roll_pitch_deg": [
+        -0.38,
+        -4.78
+      ],
+      "ideal_lowest_center": "M3",
+      "rate_integral": [
+        0.07120342552661896,
+        -0.059255264699459076,
+        0.05156327411532402
+      ],
+      "landed": {
+        "landed": false,
+        "maybe_landed": false,
+        "ground_contact": false
+      },
+      "armed": true,
+      "kill": false,
+      "ideal_lowest_center_sensitivity": {
+        "M1": 4,
+        "M2": 0,
+        "M3": 5,
+        "M4": 0
+      }
+    },
+    {
+      "video_s": 20.574,
+      "nominal_log_s": 12.874,
+      "offset_s": 7.7,
+      "offset_sensitivity_s": 0.3,
+      "motor_command": [
+        0.4327356815338135,
+        0.7292214632034302,
+        0.08540299534797668,
+        7.674456625750281e-10
+      ],
+      "roll_pitch_deg": [
+        -10.84,
+        -1.34
+      ],
+      "ideal_lowest_center": "M3",
+      "rate_integral": [
+        0.12187784165143967,
+        -0.08227963000535965,
+        0.0594668984413147
+      ],
+      "landed": {
+        "landed": false,
+        "maybe_landed": false,
+        "ground_contact": false
+      },
+      "armed": true,
+      "kill": false,
+      "ideal_lowest_center_sensitivity": {
+        "M1": 0,
+        "M2": 0,
+        "M3": 9,
+        "M4": 0
+      }
+    },
+    {
+      "video_s": 21.041,
+      "nominal_log_s": 13.341,
+      "offset_s": 7.7,
+      "offset_sensitivity_s": 0.3,
+      "motor_command": [
+        0.428508996963501,
+        0.9848896861076355,
+        0.18292324244976044,
+        0.08111812174320221
+      ],
+      "roll_pitch_deg": [
+        -5.99,
+        1.73
+      ],
+      "ideal_lowest_center": "M2",
+      "rate_integral": [
+        0.13868646323680878,
+        -0.09353189170360565,
+        0.0835753008723259
+      ],
+      "landed": {
+        "landed": false,
+        "maybe_landed": false,
+        "ground_contact": false
+      },
+      "armed": true,
+      "kill": false,
+      "ideal_lowest_center_sensitivity": {
+        "M1": 0,
+        "M2": 4,
+        "M3": 5,
+        "M4": 0
+      }
+    },
+    {
+      "video_s": 33.666,
+      "nominal_log_s": 25.966,
+      "offset_s": 7.7,
+      "offset_sensitivity_s": 0.3,
+      "motor_command": [
+        4.995137192764787e-09,
+        1.0,
+        0.1881391406059265,
+        0.476642906665802
+      ],
+      "roll_pitch_deg": [
+        -23.88,
+        -4.35
+      ],
+      "ideal_lowest_center": "M3",
+      "rate_integral": [
+        0.29996851086616516,
+        -0.25136879086494446,
+        0.14107739925384521
+      ],
+      "landed": {
+        "landed": false,
+        "maybe_landed": false,
+        "ground_contact": false
+      },
+      "armed": true,
+      "kill": false,
+      "ideal_lowest_center_sensitivity": {
+        "M1": 0,
+        "M2": 0,
+        "M3": 9,
+        "M4": 0
+      }
+    },
+    {
+      "video_s": 33.7,
+      "nominal_log_s": 26.0,
+      "offset_s": 7.7,
+      "offset_sensitivity_s": 0.3,
+      "motor_command": [
+        4.995137192764787e-09,
+        1.0,
+        0.1881391406059265,
+        0.476642906665802
+      ],
+      "roll_pitch_deg": [
+        -27.23,
+        -4.98
+      ],
+      "ideal_lowest_center": "M3",
+      "rate_integral": [
+        0.29996851086616516,
+        -0.25136879086494446,
+        0.14107739925384521
+      ],
+      "landed": {
+        "landed": false,
+        "maybe_landed": false,
+        "ground_contact": false
+      },
+      "armed": true,
+      "kill": false,
+      "ideal_lowest_center_sensitivity": {
+        "M1": 0,
+        "M2": 0,
+        "M3": 9,
+        "M4": 0
+      }
+    },
+    {
+      "video_s": 40.096,
+      "nominal_log_s": 32.396,
+      "offset_s": 7.7,
+      "offset_sensitivity_s": 0.3,
+      "motor_command": [
+        0.06948432326316833,
+        1.0,
+        0.0,
+        0.6525787711143494
+      ],
+      "roll_pitch_deg": [
+        -1.28,
+        -3.15
+      ],
+      "ideal_lowest_center": "M3",
+      "rate_integral": [
+        0.30000001192092896,
+        -0.26099851727485657,
+        0.13402710855007172
+      ],
+      "landed": {
+        "landed": false,
+        "maybe_landed": false,
+        "ground_contact": false
+      },
+      "armed": true,
+      "kill": false,
+      "ideal_lowest_center_sensitivity": {
+        "M1": 0,
+        "M2": 4,
+        "M3": 5,
+        "M4": 0
+      }
+    },
+    {
+      "video_s": 40.3,
+      "nominal_log_s": 32.6,
+      "offset_s": 7.7,
+      "offset_sensitivity_s": 0.3,
+      "motor_command": [
+        0.0,
+        1.0,
+        0.06092075631022453,
+        0.33907952904701233
+      ],
+      "roll_pitch_deg": [
+        -30.4,
+        -5.84
+      ],
+      "ideal_lowest_center": "M3",
+      "rate_integral": [
+        0.29733040928840637,
+        -0.26551389694213867,
+        0.1345822513103485
+      ],
+      "landed": {
+        "landed": false,
+        "maybe_landed": false,
+        "ground_contact": false
+      },
+      "armed": true,
+      "kill": false,
+      "ideal_lowest_center_sensitivity": {
+        "M1": 0,
+        "M2": 1,
+        "M3": 8,
+        "M4": 0
+      }
+    },
+    {
+      "video_s": 41.148,
+      "nominal_log_s": 33.448,
+      "offset_s": 7.7,
+      "offset_sensitivity_s": 0.3,
+      "motor_command": [
+        8.940696183401542e-09,
+        1.0,
+        0.25122925639152527,
+        0.1487707495689392
+      ],
+      "roll_pitch_deg": [
+        -3.78,
+        -1.1
+      ],
+      "ideal_lowest_center": "M3",
+      "rate_integral": [
+        0.28693097829818726,
+        -0.2600177228450775,
+        0.1318817436695099
+      ],
+      "landed": {
+        "landed": false,
+        "maybe_landed": false,
+        "ground_contact": false
+      },
+      "armed": true,
+      "kill": false,
+      "ideal_lowest_center_sensitivity": {
+        "M1": 0,
+        "M2": 0,
+        "M3": 9,
+        "M4": 0
+      }
+    }
+  ],
+  "limits": [
+    "Motion and sound peaks are proposals, not proof of impact.",
+    "Motor commands and PWM outputs are not measured RPM or thrust.",
+    "Corner heights assume ideal equal-arm geometry, correct attitude/mapping and level ground; they do not prove blade contact.",
+    "Alignment offset is supplied, not automatically verified; sensitivity samples are not probabilities.",
+    "Requested frame times may differ from decoded timestamps."
+  ]
+}

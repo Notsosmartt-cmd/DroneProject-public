@@ -76,7 +76,7 @@ The plan's gate (a trunk 10 cm or wider reported by 4 m) leaves a large margin a
 
 ## The residual risk: thin branches
 
-Because no vision method is shown to see twigs, the plan's other safeguards carry that risk: the 0.5 m/s cap, the route taught by carrying the drone through a clear path, the edge-and-clearings fallback, the owner's prop guards (decided 2026-12-09), and the radio's mode switch. The stopping arithmetic above also shows the cap, not the vision range, is the main safety lever.
+Because no vision method is shown to see twigs, the plan's other safeguards carry that risk: the 0.5 m/s cap, a route planned through the surveyed gaps (it is no longer taught by carrying the drone: the owner, 2026-12-10), the edge-and-clearings fallback, the owner's prop guards (decided 2026-12-09), and the radio's mode switch. The stopping arithmetic above also shows the cap, not the vision range, is the main safety lever.
 
 ## Optional: PX4's own help for the pilot
 

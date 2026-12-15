@@ -1,0 +1,9 @@
+[6:27:41.421038651] [53060] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:330 [0mlibcamera v0.5.2+99-bfd68f78
+[6:27:41.467565281] [53067] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx500.json
+[6:27:41.473068040] [53067] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:220 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx500@1a' for pipeline handler rpi/vc4
+[6:27:41.473141225] [53067] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:440 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx500@1a to Unicam device /dev/media2 and ISP device /dev/media1
+[6:27:41.473691984] [53060] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1280x960-YUV420/Rec709
+[6:27:41.474070540] [53067] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:615 [0mSensor: /base/soc/i2c0mux/i2c@1/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected unicam format: 2028x1520-pRAA/RAW
+vision: camera 1280x960 at 30 fps, on-camera detector /home/drone/models/yolo11n_640/network.rpk (whole sensor); detector yolo /home/drone/bench/models/yolo11n_320_ncnn_model at 320 letterbox; identity classifier; log try/logs/01_live/run_20261212_013346_vision.csv
+ground-flow: 648 frames in 60.0 s (10.8 a second), 642 estimates, 83.0 ms a frame, longest 108.0 ms
+done in 60.2 s

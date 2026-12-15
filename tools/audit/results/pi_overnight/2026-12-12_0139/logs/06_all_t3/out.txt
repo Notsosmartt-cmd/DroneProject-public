@@ -1,0 +1,15 @@
+vision: video /home/drone/bench/night_load.avi; detector yolo /home/drone/bench/models/yolo11n_320_ncnn_model at 320 letterbox; identity classifier; log /home/drone/pi_overnight/2026-12-12_0139/logs/06_all_t3/run_20261212_052405_vision.csv
+ground-flow: 997 frames in 52.1 s (19.1 a second), 991 estimates, 51.7 ms a frame, longest 199.6 ms
+done in 52.3 s
+vision: video /home/drone/bench/night_load.avi; detector yolo /home/drone/bench/models/yolo11n_320_ncnn_model at 320 letterbox; identity classifier; log /home/drone/pi_overnight/2026-12-12_0139/logs/06_all_t3/run_20261212_052458_vision.csv
+ground-flow: 1009 frames in 52.1 s (19.4 a second), 1004 estimates, 51.1 ms a frame, longest 142.2 ms
+done in 52.4 s
+vision: video /home/drone/bench/night_load.avi; detector yolo /home/drone/bench/models/yolo11n_320_ncnn_model at 320 letterbox; identity classifier; log /home/drone/pi_overnight/2026-12-12_0139/logs/06_all_t3/run_20261212_052551_vision.csv
+ground-flow: 1007 frames in 52.1 s (19.3 a second), 1001 estimates, 51.3 ms a frame, longest 154.4 ms
+done in 52.3 s
+vision: video /home/drone/bench/night_load.avi; detector yolo /home/drone/bench/models/yolo11n_320_ncnn_model at 320 letterbox; identity classifier; log /home/drone/pi_overnight/2026-12-12_0139/logs/06_all_t3/run_20261212_052645_vision.csv
+ground-flow: 969 frames in 52.2 s (18.6 a second), 963 estimates, 53.3 ms a frame, longest 143.7 ms
+done in 52.2 s
+vision: video /home/drone/bench/night_load.avi; detector yolo /home/drone/bench/models/yolo11n_320_ncnn_model at 320 letterbox; identity classifier; log /home/drone/pi_overnight/2026-12-12_0139/logs/06_all_t3/run_20261212_052738_vision.csv
+ground-flow: 1075 frames in 52.1 s (20.6 a second), 1069 estimates, 47.9 ms a frame, longest 145.1 ms
+done in 52.2 s

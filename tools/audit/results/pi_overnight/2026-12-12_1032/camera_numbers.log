@@ -1,0 +1,24 @@
+[0:25:55.260221718] [23121] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:330 [0mlibcamera v0.5.2+99-bfd68f78
+[0:25:55.286934496] [23128] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx500.json
+[0:25:55.291847903] [23128] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:220 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx500@1a' for pipeline handler rpi/vc4
+[0:25:55.291917366] [23128] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:440 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx500@1a to Unicam device /dev/media0 and ISP device /dev/media2
+[0:25:55.291952773] [23128] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1107 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[0:25:55.299099736] [23121] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1280x960-YUV420/Rec709 (1) 2028x1520-SRGGB10_CSI2P/RAW
+[0:25:55.299568255] [23128] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:615 [0mSensor: /base/soc/i2c0mux/i2c@1/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected unicam format: 2028x1520-pRAA/RAW
+{"time": "2026-12-12 10:32:17", "exposure_ms": 31.62, "gain": 4.0, "lux": 155.11, "frame_ms_median": 33.32, "frame_ms_max": 33.32, "frames_late": 0, "brightness": 99.7, "moving_share": 0.0, "noise_sd_16_40": 1.5, "noise_sd_40_80": 1.69, "noise_sd_80_130": 1.45, "noise_sd_130_200": 0.76, "sharpness": 29.2, "moved_up_deg": 0.016, "moved_side_deg": 0.025, "match": 202.7, "mount": "ok"}
+[0:48:20.288671138] [60194] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:330 [0mlibcamera v0.5.2+99-bfd68f78
+[0:48:20.315848786] [60201] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx500.json
+[0:48:20.320846435] [60201] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:220 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx500@1a' for pipeline handler rpi/vc4
+[0:48:20.320916249] [60201] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:440 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx500@1a to Unicam device /dev/media0 and ISP device /dev/media2
+[0:48:20.320954694] [60201] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1107 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[0:48:20.328199712] [60194] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1280x960-YUV420/Rec709 (1) 2028x1520-SRGGB10_CSI2P/RAW
+[0:48:20.328711786] [60201] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:615 [0mSensor: /base/soc/i2c0mux/i2c@1/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected unicam format: 2028x1520-pRAA/RAW
+{"time": "2026-12-12 10:54:42", "exposure_ms": 29.99, "gain": 3.67, "lux": 183.9, "frame_ms_median": 33.32, "frame_ms_max": 33.33, "frames_late": 0, "brightness": 101.2, "moving_share": 0.0, "noise_sd_16_40": 1.47, "noise_sd_40_80": 1.5, "noise_sd_80_130": 1.18, "noise_sd_130_200": 0.67, "sharpness": 39.1, "moved_up_deg": 0.109, "moved_side_deg": 0.008, "match": 224.4, "mount": "ok"}
+[1:10:45.251403503] [97262] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:330 [0mlibcamera v0.5.2+99-bfd68f78
+[1:10:45.278155818] [97269] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx500.json
+[1:10:45.283096392] [97269] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:220 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx500@1a' for pipeline handler rpi/vc4
+[1:10:45.283166800] [97269] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:440 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx500@1a to Unicam device /dev/media0 and ISP device /dev/media2
+[1:10:45.283207096] [97269] [1;32m INFO [1;37mRPI [1;34mpipeline_base.cpp:1107 [0mUsing configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[1:10:45.290356800] [97262] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1280x960-YUV420/Rec709 (1) 2028x1520-SRGGB10_CSI2P/RAW
+[1:10:45.290810466] [97269] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:615 [0mSensor: /base/soc/i2c0mux/i2c@1/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected unicam format: 2028x1520-pRAA/RAW
+{"time": "2026-12-12 11:17:07", "exposure_ms": 29.99, "gain": 3.68, "lux": 182.71, "frame_ms_median": 33.32, "frame_ms_max": 33.34, "frames_late": 0, "brightness": 100.3, "moving_share": 0.0, "noise_sd_16_40": 1.45, "noise_sd_40_80": 1.5, "noise_sd_80_130": 1.17, "noise_sd_130_200": 0.67, "sharpness": 37.3, "moved_up_deg": 0.133, "moved_side_deg": 0.013, "match": 191.6, "mount": "ok"}

@@ -1,0 +1,86 @@
+{
+  "video_interval_s": [
+    30.89,
+    37.89
+  ],
+  "native_samples": {
+    "throttle_pct": {
+      "n": 35,
+      "minimum": 42.4,
+      "median": 47.9,
+      "maximum": 51.7
+    },
+    "yaw_pct": {
+      "n": 35,
+      "minimum": 15.17,
+      "median": 44.83,
+      "maximum": 64.14
+    },
+    "yaw_req_deg_s": {
+      "n": 350,
+      "minimum": 94.21,
+      "median": 118.88,
+      "maximum": 167.38
+    },
+    "gyro_z_deg_s": {
+      "n": 350,
+      "minimum": -259.32,
+      "median": -203.36,
+      "maximum": -48.6
+    },
+    "M1_pct": {
+      "n": 70,
+      "minimum": 19.92,
+      "median": 58.11,
+      "maximum": 66.31
+    },
+    "M2_pct": {
+      "n": 70,
+      "minimum": 99.81,
+      "median": 100.0,
+      "maximum": 100.0
+    },
+    "M3_pct": {
+      "n": 70,
+      "minimum": 5.44,
+      "median": 15.98,
+      "maximum": 40.37
+    },
+    "M4_pct": {
+      "n": 70,
+      "minimum": 0.0,
+      "median": 0.0,
+      "maximum": 0.0
+    },
+    "ground_contact": {
+      "n": 7,
+      "minimum": 0.0,
+      "median": 0.0,
+      "maximum": 0.0
+    },
+    "landed": {
+      "n": 7,
+      "minimum": 0.0,
+      "median": 0.0,
+      "maximum": 0.0
+    },
+    "torque_setpoint_achieved": {
+      "n": 35,
+      "minimum": 0.0,
+      "median": 0.0,
+      "maximum": 0.0
+    },
+    "pack_V": {
+      "n": 35,
+      "minimum": 11.32,
+      "median": 11.92,
+      "maximum": 12.72
+    },
+    "CH4": {
+      "n": 14,
+      "minimum": 1566.0,
+      "median": 1630.5,
+      "maximum": 1680.0
+    }
+  }
+}

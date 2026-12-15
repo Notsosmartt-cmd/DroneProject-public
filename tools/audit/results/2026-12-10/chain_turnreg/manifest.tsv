@@ -1,0 +1,4 @@
+set	start	end	seconds	status	logs
+gt5_wait	08:46:54	09:01:38	884	done	/home/user/node_logs/phase6_grass_trees_20261212_0846
+gt5_print	09:01:43	09:11:58	615	done	/home/user/node_logs/phase6_grass_trees_20261212_0901
+fol_r25_far_pi	09:12:03	09:23:55	712	done	/home/user/node_logs/follow_mpfb_20261212_0912

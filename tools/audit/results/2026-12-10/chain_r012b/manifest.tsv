@@ -1,0 +1,4 @@
+set	start	end	seconds	status	logs
+gt5_torso2_ps_cd	05:18:58	05:31:02	724	done	/home/user/node_logs/phase6_grass_trees_20261210_0518
+gt5_look_torso2_ps_cd	05:31:07	05:46:19	912	done	/home/user/node_logs/phase6_grass_trees_20261210_0531
+fol_r25_torso2_ps_cd	05:46:24	05:56:16	592	done	/home/user/node_logs/follow_mpfb_20261210_0546

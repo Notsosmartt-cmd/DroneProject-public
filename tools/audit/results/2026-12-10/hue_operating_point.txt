@@ -1,0 +1,12 @@
+G:\DroneProject\tools\audit\operating_point.py:53: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  out.append(float(np.trapz(tp[order], fa[order])))
+test split         entry                               found at 2% wrong          found at 5% wrong           area under curve
+v3.1 test          cls_v3.2_a_128                  0.837 (0.822-0.860)      0.890 (0.869-0.916)      0.945 (0.940-0.953)
+v3.1 test          cls_v3.2_a_hue03_128            0.832 (0.822-0.850)      0.877 (0.860-0.897)      0.935 (0.923-0.941)
+v3.1 test          cls_v3.2_a_hue06_128            0.839 (0.822-0.860)      0.879 (0.869-0.888)      0.942 (0.938-0.947)
+v3.2 test          cls_v3.2_a_128                  0.740 (0.716-0.758)      0.814 (0.806-0.820)      0.934 (0.931-0.937)
+v3.2 test          cls_v3.2_a_hue03_128            0.752 (0.744-0.758)      0.826 (0.806-0.844)      0.937 (0.927-0.946)
+v3.2 test          cls_v3.2_a_hue06_128            0.760 (0.711-0.787)      0.827 (0.787-0.848)      0.939 (0.927-0.949)
+v3.3 pilot test    cls_v3.2_a_128                  0.708 (0.659-0.769)      0.798 (0.780-0.824)      0.930 (0.916-0.958)
+v3.3 pilot test    cls_v3.2_a_hue03_128            0.732 (0.692-0.769)      0.807 (0.769-0.868)      0.934 (0.925-0.948)
+v3.3 pilot test    cls_v3.2_a_hue06_128            0.752 (0.692-0.802)      0.822 (0.747-0.890)      0.943 (0.926-0.965)

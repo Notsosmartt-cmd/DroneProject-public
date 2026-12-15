@@ -1,0 +1,33 @@
+{
+ "what": "memory",
+ "started": "2026-12-12 20:46:36",
+ "logical_processors": 32,
+ "finished": "2026-12-12 20:47:16",
+ "memory": {
+  "1": {
+   "worker": 1,
+   "passes": 5,
+   "gb": 1.0,
+   "bad": []
+  },
+  "2": {
+   "worker": 2,
+   "passes": 4,
+   "gb": 1.0,
+   "bad": []
+  },
+  "3": {
+   "worker": 3,
+   "passes": 4,
+   "gb": 1.0,
+   "bad": []
+  },
+  "0": {
+   "worker": 0,
+   "passes": 4,
+   "gb": 1.0,
+   "bad": []
+  }
+ },
+ "cores": []
+}

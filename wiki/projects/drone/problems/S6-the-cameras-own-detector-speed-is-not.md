@@ -44,6 +44,7 @@ The camera-path sets pass at the measured rate
 ## History
 
 - Entered 2026-12-09 from the roadmap's register (state then: waits on the camera).
+- 2026-12-12 10:40 ([[projects/drone/findings/finding-153-the-camera-chip-gives-14-results|finding 153]]): measured: 14 a second at 14 frames a second, 6.5 at 30. Left: how old a result is when it arrives.
 
 ## Links
 

@@ -1,0 +1,18 @@
+normalized body corner offsets (front/right): M1 (+,+), M2 (-,-), M3 (+,-), M4 (-,+); z is world-down
+video 15.7: roll -11.4..-8.3 pitch -1.9..3.3 lowest rotor centers M2:4/9,M3:5/9
+video 16.0: roll -12.7..-10.9 pitch -1.9..-0.1 lowest rotor centers M3:9/9
+video 20.3: roll -13.9..-0.9 pitch -3.1..0.6 lowest rotor centers M2:2/9,M3:7/9
+video 20.5: roll -13.9..-8.0 pitch -2.8..-0.4 lowest rotor centers M3:9/9
+video 21.0: roll -9.3..-4.7 pitch -0.9..1.9 lowest rotor centers M2:7/9,M3:2/9
+video 33.5: roll -27.2..-1.5 pitch -5.0..-1.8 lowest rotor centers M3:9/9
+video 33.6: roll -30.9..-3.2 pitch -5.3..-2.7 lowest rotor centers M3:9/9
+video 33.7: roll -36.6..-4.8 pitch -5.3..-3.0 lowest rotor centers M3:9/9
+video 33.8: roll -36.6..-18.7 pitch -5.3..-4.0 lowest rotor centers M3:9/9
+video 33.9: roll -36.6..-14.5 pitch -5.3..-2.3 lowest rotor centers M3:9/9
+video 40.1: roll -30.4..-1.3 pitch -5.8..14.3 lowest rotor centers M2:3/9,M3:6/9
+video 40.2: roll -36.8..-1.3 pitch -5.8..3.2 lowest rotor centers M2:1/9,M3:8/9
+video 40.3: roll -36.8..-1.3 pitch -5.8..-3.1 lowest rotor centers M3:9/9
+video 40.4: roll -36.8..-10.6 pitch -5.8..-4.2 lowest rotor centers M3:9/9
+video 40.5: roll -36.8..-17.6 pitch -5.8..-4.2 lowest rotor centers M3:9/9
+video 40.6: roll -36.8..-16.8 pitch -5.0..-3.2 lowest rotor centers M3:9/9
+Offsets 7.50..7.90 are a sensitivity analysis, not a formal confidence interval. The attitude is estimated, arms assumed equal, no landing-gear/propeller geometry or contact measurement. Highest down coordinate means nearest an ideal horizontal plane only.

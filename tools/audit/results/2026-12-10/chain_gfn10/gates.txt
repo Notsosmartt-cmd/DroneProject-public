@@ -1,0 +1,8 @@
+ok   flight profile in step: all in step; 3 gap(s) in what the stills cover (not a mismatch: they wait for a data version)
+ok   node unit tests (/home/user/build/shirt_node_chain): 770 checks, 0 failed, 90 tests
+ok   node build is newer than every source file
+ok   data pools list: v3.5                 synthetic evidence3              allowed=['train', 'val', 'test']  in progress
+ok   no PX4 running
+ok   29 GB of memory free
+NOTE the Gazebo figure test is not built (problem S2, wiki/projects/drone/problems/): the Gazebo sets judge the lock and the flight, not the classifier
+stamp written to /home/user/node_logs/chain_20261210_gfn10/stamp.txt

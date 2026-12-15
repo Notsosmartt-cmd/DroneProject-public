@@ -1,0 +1,84 @@
+set gt5_noise, 03:36:54-03:48:41 (707 s wall), done; logs /home/user/node_logs/phase6_grass_trees_20261211_0336
+
+== /home/user/node_logs/phase6_grass_trees_20261211_0336: 5 runs, 504 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 474 | 100% | 100% | 0.0% | 0% | 65 / 0 / 35%
+6-8 m | 124 | 100% | 100% | 0.0% | 0% | 75 / 0 / 24%
+8-10 m | 350 | 100% | 100% | 0.0% | 0% | 61 / 0 / 39%
+front | 108 | 100% | 100% | 0.0% | 0% | 99 / 0 / 1%
+side | 192 | 100% | 100% | 0.0% | 0% | 100 / 0 / 0%
+back | 173 | 100% | 100% | 0.0% | 0% | 4 / 0 / 96%
+events: drop track lost 0, drop not target 1, lock 0, doubt 40, wrong stretches >1 s 0, crossings 42, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/phase6_grass_trees_20261211_0336
+run_20261211_033728  on target  130.7 s  wrong   0.0 s  unmatched   0.1 s  end: tracking
+    8.6 s lock 2
+    20.9 s doubt 2 and lift 3 crossing
+    27.8 s doubt 2 and lift 3 crossing
+    41.6 s doubt 2 and lift 4 crossing
+    56.1 s doubt 2 and lift 5 crossing
+    62.9 s lift 5 crossing
+    76.0 s doubt 2 and lift 6 crossing
+    91.4 s doubt 2 and lift 7 crossing
+    99.7 s doubt 2 and lift 7 crossing
+    110.0 s doubt 2 and lift 8 crossing
+    126.7 s doubt 2 and lift 9 crossing
+    137.5 s doubt 2 and lift 9 crossing
+run_20261211_034000  on target    2.0 s  wrong   2.7 s  unmatched   1.5 s  end: stopped (target lost for 3.000000 s)
+    wrong follow: 4.1-6.8 s on crosser_green
+    0.6 s lock 2
+    6.8 s drop 2 not target
+run_20261211_034015  on target  129.0 s  wrong   0.0 s  unmatched   0.0 s  end: tracking
+    3.8 s lock 2
+    4.5 s doubt 2 and lift 1 crossing
+    17.3 s doubt 2 and lift 3 crossing
+    24.2 s doubt 2 and lift 3 crossing
+    38.5 s doubt 2 and lift 4 crossing
+    52.7 s doubt 2 and lift 6 crossing
+    59.7 s doubt 2 and lift 6 crossing
+    72.4 s doubt 2 and lift 7 crossing
+    87.9 s doubt 2 and lift 8 crossing
+    94.9 s doubt 2 and lift 8 crossing
+    106.8 s doubt 2 and lift 9 crossing
+    123.3 s doubt 2 and lift 10 crossing
+run_20261211_034242  on target  148.9 s  wrong   1.1 s  unmatched   0.3 s  end: tracking
+    wrong follow: 6.5-7.6 s on crosser_green; 42.0-42.1 s on crosser_green
+    0.7 s lock 1
+    7.0 s doubt 1 crossing
+    7.6 s drop 1 not target; lock 2
+    23.1 s doubt 2 and lift 3 crossing
+    35.6 s doubt 2 and lift 4 crossing
+    42.5 s doubt 2 and lift 4 crossing
+    56.8 s doubt 2 and lift 6 crossing
+    70.8 s doubt 2 and lift 7 crossing
+    77.6 s doubt 2 and lift 7 crossing
+    90.9 s doubt 2 and lift 8 crossing
+    106.1 s doubt 2 and lift 9 crossing
+    113.2 s lift 9 crossing
+    124.8 s doubt 2 and lift 10 crossing
+    141.4 s doubt 2 and lift 11 crossing
+run_20261211_034529  on target  130.7 s  wrong   0.1 s  unmatched   3.0 s  end: tracking
+    wrong follow: 70.3-70.4 s on crosser_green
+    0.6 s lock 1
+    4.7 s drop 1 track lost
+    23.2 s lock 4
+    23.5 s doubt 4 and lift 3 crossing
+    35.4 s doubt 4 and lift 5 crossing
+    42.3 s doubt 4 and lift 5 crossing
+    57.1 s doubt 4 and lift 6 crossing
+    70.9 s doubt 4 and lift 7 crossing
+    77.8 s doubt 4 and lift 7 crossing
+    91.0 s doubt 4 and lift 8 crossing
+    106.1 s doubt 4 and lift 9 crossing
+    112.9 s doubt 4 and lift 9 crossing
+    125.0 s doubt 4 and lift 10 crossing
+    141.4 s doubt 4 and lift 11 crossing
+    151.4 s doubt 4 and lift 11 crossing
+
+run | result | s | lock s | worst | mean | wrong | switch | cross kept | backs held | gaps <3 s | longest | box err | lat ms 50/95 | det ms
+run_20261211_033728.csv | pass | 124 | 0.0 | 0.25 | 0.03 | 0 | 0 | 11/11 | 4/4 | 11/11 | 0.5 | 11 | 73/107 | 34.5
+run_20261211_034000.csv | only 4 s, stopped | 4 | nan | 0.17 | 0.08 | 23 | 0 | 0/0 | 0/0 | 0/0 | 0.0 | nan | 74/107 | 36.9
+run_20261211_034015.csv | pass | 125 | 0.0 | 0.25 | 0.04 | 0 | 0 | 10/11 | 4/4 | 11/11 | 0.4 | 10 | 71/103 | 31.2
+run_20261211_034242.csv | pass | 125 | 0.0 | 0.21 | 0.03 | 0 | 0 | 11/11 | 4/4 | 12/12 | 0.4 | 11 | 75/106 | 32.5
+run_20261211_034529.csv | pass | 125 | 0.0 | 0.16 | 0.03 | 0 | 0 | 11/11 | 4/4 | 13/13 | 0.3 | 10 | 74/109 | 34.2
+passed 4 of 5; crossings kept 43/44; backs held 16/16; gaps re-seen within 3 s 47/47; switches 0

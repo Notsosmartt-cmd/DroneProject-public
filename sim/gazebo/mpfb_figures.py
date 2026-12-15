@@ -11,6 +11,7 @@ Sets (world name gets _<set>):
   mpfb            target: the shirt wearer (actor_shirt); crosser: red long-sleeved top (actor_mpfb_red)
   mpfb_lookalike  crosser: the same blue cloth as the shirt without its print (actor_mpfb_lookalike)
   mpfb_blue       crosser: a plain blue short-sleeved top (actor_mpfb_blue)
+  mpfb_print      crosser: the same blue cloth with another white print (actor_mpfb_print; problem S14)
 """
 import math
 import re
@@ -21,8 +22,9 @@ PEOPLE_SETS = {
     "mpfb": {"actor_blue": "actor_shirt", "actor_green": "actor_mpfb_red"},
     "mpfb_lookalike": {"actor_blue": "actor_shirt", "actor_green": "actor_mpfb_lookalike"},
     "mpfb_blue": {"actor_blue": "actor_shirt", "actor_green": "actor_mpfb_blue"},
+    "mpfb_print": {"actor_blue": "actor_shirt", "actor_green": "actor_mpfb_print"},
 }
-FIGURE_OF = {"actor_shirt": "shirt", "actor_mpfb_red": "red", "actor_mpfb_lookalike": "lookalike", "actor_mpfb_blue": "blue"}
+FIGURE_OF = {"actor_shirt": "shirt", "actor_mpfb_red": "red", "actor_mpfb_lookalike": "lookalike", "actor_mpfb_blue": "blue", "actor_mpfb_print": "printlook"}
 _WP = re.compile(r"<waypoint><time>([-\d.e]+)</time><pose>([^<]+)</pose></waypoint>")
 
 

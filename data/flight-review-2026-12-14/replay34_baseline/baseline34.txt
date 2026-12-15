@@ -1,0 +1,50 @@
+0 STATUSTEXT {severity : 2, text : Manual speed has been constrained by max speed	, id : 0, chunk_seq : 0}
+0 STATUSTEXT {severity : 6, text : [logger] ./log/2026-12-15/03_31_32.ulg	, id : 1, chunk_seq : 0}
+10.788 COMMAND_ACK {command : 211, result : 0, progress : 0, result_param2 : 0, target_system : 0, target_component : 0}
+10.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 0, mavlink_version : 3}
+11.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 0, mavlink_version : 3}
+12.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 3, mavlink_version : 3}
+13.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 3, mavlink_version : 3}
+14.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 3, mavlink_version : 3}
+15.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 3, mavlink_version : 3}
+16.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 3, mavlink_version : 3}
+17.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 29, custom_mode : 50593792, system_status : 3, mavlink_version : 3}
+START 18.228
+18.228 COMMAND_ACK {command : 176, result : 0, progress : 0, result_param2 : 0, target_system : 255, target_component : 190}
+18.228 COMMAND_ACK {command : 400, result : 0, progress : 0, result_param2 : 0, target_system : 255, target_component : 190}
+18.228 STATUSTEXT {severity : 6, text : Armed by external command	, id : 2, chunk_seq : 0}
+18.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+19.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+20.668 STATUSTEXT {severity : 6, text : Takeoff detected	, id : 3, chunk_seq : 0}
+20.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+21.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+22.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+23.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+24.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+25.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+26.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+27.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+28.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+29.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+30.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+31.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+32.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+33.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+34.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+35.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+36.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+37.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+38.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+39.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+40.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+41.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+42.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+43.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+44.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+45.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+46.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+47.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+48.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+49.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+50.868 HEARTBEAT {type : 2, autopilot : 12, base_mode : 209, custom_mode : 131072, system_status : 4, mavlink_version : 3}
+END 32.72

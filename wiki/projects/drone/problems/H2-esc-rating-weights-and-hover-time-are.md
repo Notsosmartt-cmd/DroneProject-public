@@ -34,11 +34,11 @@ The ESC rating is unknown; the pack and the drone are not weighed; the first hov
 
 ## Fix
 
-Read the ESC labels; weigh both; a tethered hover with the current logged
+Read ESC labels when practical; record hover current when a controlled hover is achieved. The owner has no scale, so weighing is not a prerequisite for diagnosing the first flight.
 
 ## Test and pass mark
 
-Weight, hover throttle and hover current in the build tracker (feeds S7 and F7)
+Record available weight, hover throttle and hover current when measurable (feeds S7 and F7).
 
 ## History
 

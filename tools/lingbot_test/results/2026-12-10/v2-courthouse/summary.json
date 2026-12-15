@@ -1,0 +1,30 @@
+{
+  "model": "lingbot-map 2.0 base streaming",
+  "tag": "v2-courthouse",
+  "checkpoint": "model.safetensors",
+  "images": "/home/user/lingbot/data/v2-examples/courthouse",
+  "compile": true,
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "torch": "2.8.0+cu128",
+  "flashinfer": "0.7.7",
+  "load_s": 9.2,
+  "weights_gb_on_gpu": 4.63,
+  "input_wh": [
+    512,
+    288
+  ],
+  "scale_frames": 8,
+  "window": 64,
+  "frames": 286,
+  "keyframes": 286,
+  "total_s": 76.63,
+  "fps_overall": 3.73,
+  "fps_steady": 6.08,
+  "frame_ms_median": 152.7,
+  "frame_ms_p95": 156.9,
+  "first_frames_s": 8.2,
+  "peak_alloc_gb": 10.27,
+  "peak_reserved_gb": 11.9,
+  "path_length_model_units": 24.648,
+  "ply_points": 160370
+}

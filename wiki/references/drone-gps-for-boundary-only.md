@@ -36,6 +36,41 @@ lifecycle_changed: 2026-12-10
 
 **Feasible on paper, shown by nothing.** PX4 has a setting for each part, but no document describes the combination and no flight report was found. The boundary check is the easy half. The hard half is a camera-and-IMU position good enough to fly on, which is the plan's checkpoint 4 item 5 and is unproven on this hardware. The plan already has this as its fallback ("otherwise the camera position decides"); the new idea makes it the main path and keeps GPS only for the fence.
 
+## What GPS does and does not do in this project today (checked against the node's code, 2026-12-10)
+
+**Used for, all inside PX4:**
+- PX4's position estimate: holding position, the position and velocity the node reads, and therefore Offboard flight, Hold, Return, Land and missions.
+- Home and Return: the take-off point is recorded from GPS, and Return flies back to it.
+- The geofence: PX4's polygons, planned from the boundary file for checkpoint 2.
+- Routes and search points (checkpoints 2, 3 and 6): flown as GPS waypoints or position setpoints.
+- Height: mixed with the barometer.
+- In simulation only, the node's `start_at_home` option flies back over the take-off point by its GPS coordinates.
+
+**Not used for:**
+- **Finding or following the person:** the camera does that (detector, shirt check, tracker), and the follow distance comes from the picture's geometry, not from GPS. The node sends velocity in PX4's local frame. No GPS on the person, and no PX4 Follow Target mode (that mode is GPS-driven).
+- **Avoiding trunks or obstacles:** a few metres of error under trees is far too coarse. That has to come from the camera, at checkpoints 4 and 5.
+- **Precise height near the ground:** problem F4 looks at height from the picture.
+- **Anything indoors.**
+
+Under trees GPS may weaken. Checkpoint 4 decides whether flight there stays on GPS, moves to a camera position estimate (the SLAM proposal) with GPS kept for the fence only, or stays where GPS holds.
+
+## Can a camera-plus-IMU estimate take over every other GPS job? (inference from the PX4 source read, 2026-12-10)
+
+Mostly yes in PX4's plumbing; the limit is drift.
+
+| GPS job | Taken over how | What is lost |
+|---|---|---|
+| Position hold, Offboard, the node's position and velocity | the estimator sends `ODOMETRY` to PX4 at 30 to 50 Hz, `EKF2_EV_CTRL` on, `EKF2_GPS_CTRL` 0; EKF2 then gives local position and velocity from it | holds where the estimate thinks it is, which drifts slowly |
+| Hold, Return, Land, missions (need a global position) | set a global origin once (`SET_GPS_GLOBAL_ORIGIN`, for example from the GPS fix at take-off); EKF2 then turns local position into latitude and longitude | the global position drifts with the estimate |
+| Home and Return | home is recorded in that frame at take-off; Return flies to it | the drone returns to where it thinks home is: off by the drift (about 1.7% of the path at the proposed gate) |
+| Routes and search points | missions in latitude and longitude through the origin, or the node sends local setpoints | the points shift with drift; their spacing stays right |
+| Height | the barometer stays the height reference (`EKF2_HGT_REF`); the estimate adds vertical velocity | nothing new |
+| Fence first-position catch | the set origin gives the global position the fence check waits for | none |
+
+**What camera-plus-IMU cannot give:** a fix that stops drift (only loop closure partly does), tracking in blur, darkness, blank sky or water, and a quick start (it needs some motion to initialise). Fail-safes then rest on the node's quality monitor and the pilot (SLAM proposal step 3).
+
+**A middle option to test as well:** keep GPS in the estimator but fuse only the camera estimate's velocity, so GPS still pins down slow drift and the camera smooths the noise under trees. PX4's docs warn that mixing the two can confuse the estimator if they disagree; Gazebo with the under-trees GPS preset can show which is better.
+
 ## The pieces, and what each needs
 
 | Part | Setting and what v1.18.0 does |

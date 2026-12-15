@@ -1,0 +1,3 @@
+fol_r25_far_pi_cuta (955 s, done):  488 | 98% | 98% | 0.2% | 2% 
+fol_r25_far_pi_cutb (955 s, done):  491 | 98% | 97% | 0.2% | 2% 
+gt5_print_cut (797 s, done):  476 | 100% | 100% | 0.2% | 0% 

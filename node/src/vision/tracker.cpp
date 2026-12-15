@@ -42,7 +42,24 @@ double height_similarity(double a, double b)
 constexpr double kStdPos = 1.0 / 20.0;
 constexpr double kStdVel = 1.0 / 160.0;
 constexpr double kStdMeas = 1.0 / 20.0;
+
+double overlap_area(const Box& a, const Box& b)
+{
+    const double w = std::min(a.x2, b.x2) - std::max(a.x1, b.x1);
+    const double h = std::min(a.y2, b.y2) - std::max(a.y1, b.y1);
+    return w > 0 && h > 0 ? w * h : 0.0;
+}
 } // namespace
+
+bool Tracker::cut_alike(const Track& tr, const Box& b) const
+{
+    if (p_.image_h <= 0.0 || tr.cut_top == tr.cut_bottom) {
+        return false;
+    }
+    const bool same = tr.cut_top ? b.y1 <= 4.0 && b.y2 < p_.image_h - 4.0 : b.y2 >= p_.image_h - 4.0 && b.y1 > 4.0;
+    const double r = b.w() / std::max(1.0, tr.last_box.w());
+    return same && r <= p_.max_height_ratio && r >= 1.0 / p_.max_height_ratio;
+}
 
 void Tracker::reset()
 {
@@ -89,11 +106,23 @@ void Tracker::start_track(const Detection& d, double t)
     tr.matched = true;
     tr.score = d.score;
     tr.last_box = d.box;
+    tr.full_h = d.box.h();
+    note_cut(tr, d.box);
     tracks_.push_back(tr);
+}
+
+void Tracker::note_cut(Track& tr, const Box& b) const
+{
+    tr.cut_top = p_.image_h > 0.0 && b.y1 <= 4.0;
+    tr.cut_bottom = p_.image_h > 0.0 && b.y2 >= p_.image_h - 4.0;
+    if (!tr.cut_top && !tr.cut_bottom) {
+        tr.whole_h = b.h();
+    }
 }
 
 void Tracker::correct(Track& tr, const Detection& d, double t)
 {
+    note_cut(tr, d.box);
     const double h = std::max(1.0, tr.kh.x);
     const double r = (kStdMeas * h) * (kStdMeas * h);
     tr.kx.update(d.box.cx(), r);
@@ -128,6 +157,45 @@ const std::vector<Track>& Tracker::update(const std::vector<Detection>& dets, do
         tr.kh.predict(0.0, qp, 0.0);
     }
 
+    // Cover guard: which tracks have a nearer track's box over theirs, and for how long.
+    std::vector<bool> guarded(tracks_.size(), false);
+    for (std::size_t i = 0; i < tracks_.size(); ++i) {
+        Track& tr = tracks_[i];
+        const Box bi = tr.predicted();
+        bool cov = false;
+        for (std::size_t j = 0; j < tracks_.size() && !cov; ++j) {
+            const Track& other = tracks_[j];
+            if (j == i || (other.lost && t - other.last_seen_t > 0.5)) {
+                continue;  // a track that has had no box for a while covers nobody
+            }
+            const Box bj = other.predicted();
+            cov = bj.y2 > bi.y2 && overlap_area(bi, bj) >= p_.cover_share * std::max(1.0, bi.w() * bi.h());
+        }
+        if (cov) {
+            if (!tr.covered) {
+                tr.cover_t0 = t;
+            }
+        } else {
+            tr.cover_t0 = -1;
+            tr.full_h = tr.kh.x;
+        }
+        tr.covered = cov;
+        guarded[i] = cov && p_.cover_guard_s > 0 && t - tr.cover_t0 <= p_.cover_guard_s;
+    }
+    // A box that is only the part of a covered person still showing: much shorter than the track was, and mostly
+    // inside the track's box.
+    std::vector<bool> det_part(dets.size(), false);
+    const auto is_part = [&](int ti, int di) {
+        if (!guarded[ti] || dets[di].box.h() >= p_.cover_min_height * tracks_[ti].full_h) {
+            return false;
+        }
+        const Box& d = dets[di].box;
+        if (overlap_area(tracks_[ti].predicted(), d) >= 0.5 * std::max(1.0, d.w() * d.h())) {
+            det_part[di] = true;
+        }
+        return true;
+    };
+
     std::vector<int> high, low;
     for (int i = 0; i < static_cast<int>(dets.size()); ++i) {
         if (dets[i].score >= p_.high_score) {
@@ -149,16 +217,25 @@ const std::vector<Track>& Tracker::update(const std::vector<Detection>& dets, do
         const Track& tr = tracks_[ti];
         const Box pb = tr.predicted();
         for (int di : high) {
+            if (is_part(ti, di)) {
+                continue;
+            }
             // A lost track may also take a box where it was last seen (it may have stopped behind something).
             const double v = std::max(iou(pb, dets[di].box), tr.lost ? iou(tr.last_box, dets[di].box) : 0.0);
-            const double hs = height_similarity(dets[di].box.h(), pb.h());
+            // Both cut by the same edge of the picture: how much of them shows says nothing, their widths do.
+            const double hs = cut_alike(tr, dets[di].box) ? 1.0 : height_similarity(dets[di].box.h(), pb.h());
             if (v >= p_.match_iou && hs >= min_hs) {
                 pairs.emplace_back(v * hs, ti, di);
             } else if (tr.lost) {
                 const double since = t - tr.last_seen_t;
-                const double gate = (p_.regain_gate_h + p_.regain_gate_h_per_s * since) * pb.h();
-                const double d = std::hypot(dets[di].box.cx() - pb.cx(), dets[di].box.cy() - pb.cy());
-                const double ratio = dets[di].box.h() / std::max(1.0, pb.h());
+                // Last seen cut by one edge of the picture: the whole height from before, and the edge that still showed.
+                const bool cut = tr.whole_h > 0.0 && tr.cut_top != tr.cut_bottom;
+                const double ph = cut ? std::max(tr.whole_h, pb.h()) : pb.h();
+                const Box& db = dets[di].box;
+                const double dy = !cut ? db.cy() - pb.cy() : tr.cut_top ? db.y2 - pb.y2 : db.y1 - pb.y1;
+                const double gate = (p_.regain_gate_h + p_.regain_gate_h_per_s * since) * ph;
+                const double d = std::hypot(db.cx() - pb.cx(), dy);
+                const double ratio = cut_alike(tr, db) ? 1.0 : db.h() / std::max(1.0, ph);
                 if (d < gate && ratio < p_.max_height_ratio && ratio > 1.0 / p_.max_height_ratio) {
                     pairs.emplace_back(0.01 * (1.0 - d / gate), ti, di);
                 }
@@ -174,6 +251,40 @@ const std::vector<Track>& Tracker::update(const std::vector<Detection>& dets, do
         correct(tracks_[ti], dets[di], t);
     }
 
+    // Pass 1b: a track that had a box until now and overlaps none, and a free box close by: the same person, if there is
+    // one such box for the track and one such track for the box (two people side by side are left to start afresh).
+    if (p_.first_miss_gate_h > 0.0) {
+        std::vector<std::pair<int, int>> near;
+        for (int ti = 0; ti < static_cast<int>(tracks_.size()); ++ti) {
+            if (trk_used[ti] || tracks_[ti].lost) {
+                continue;
+            }
+            const Box pb = tracks_[ti].predicted();
+            for (int di : high) {
+                if (det_used[di] || is_part(ti, di)) {
+                    continue;
+                }
+                const Box& d = dets[di].box;
+                const Track& tr = tracks_[ti];
+                const bool alike = cut_alike(tr, d);
+                const double ph = alike ? std::max(pb.h(), tr.whole_h) : pb.h();
+                const double dy = !alike ? d.cy() - pb.cy() : tr.cut_top ? d.y2 - pb.y2 : d.y1 - pb.y1;
+                const double ratio = alike ? 1.0 : d.h() / std::max(1.0, ph);
+                if (std::hypot(d.cx() - pb.cx(), dy) <= p_.first_miss_gate_h * ph &&
+                    ratio <= p_.first_miss_height_ratio && ratio >= 1.0 / p_.first_miss_height_ratio) {
+                    near.emplace_back(ti, di);
+                }
+            }
+        }
+        for (const auto& [ti, di] : near) {
+            const auto same = [&, a = ti, b = di](const auto& q) { return q.first == a || q.second == b; };
+            if (std::count_if(near.begin(), near.end(), same) == 1) {
+                trk_used[ti] = det_used[di] = true;
+                correct(tracks_[ti], dets[di], t);
+            }
+        }
+    }
+
     // Pass 2: weak detections against tracks still without a box: live ones, and ones lost for under
     // weak_regain_s (a person half behind something is often found only weakly as they go behind it and come out;
     // in simulation those weak boxes were there for about 1.5 s of each 2-3.6 s gap behind the hiding box, 2026-12-05).
@@ -185,6 +296,9 @@ const std::vector<Track>& Tracker::update(const std::vector<Detection>& dets, do
         }
         const Box pb = tr.predicted();
         for (int di : low) {
+            if (is_part(ti, di)) {
+                continue;
+            }
             const double v = std::max(iou(pb, dets[di].box), tr.lost ? iou(tr.last_box, dets[di].box) : 0.0);
             const double hs = height_similarity(dets[di].box.h(), pb.h());
             if (v >= p_.low_match_iou && hs >= min_hs) {
@@ -222,9 +336,10 @@ const std::vector<Track>& Tracker::update(const std::vector<Detection>& dets, do
                                  }),
                   tracks_.end());
 
-    // New tracks from confident detections left over, unless they sit on top of a matched track (a duplicate box).
+    // New tracks from confident detections left over, unless they sit on top of a matched track (a duplicate box) or
+    // are the showing part of a covered person (cover guard).
     for (int di : high) {
-        if (det_used[di] || dets[di].score < p_.new_track_score) {
+        if (det_used[di] || det_part[di] || dets[di].score < p_.new_track_score) {
             continue;
         }
         bool dup = false;

@@ -1,0 +1,8 @@
+fol_r25_nogps_one_a (255 s, done):  99 | 98% | 98% | 0.0% | 2% 
+fol_r25_gps1_one_a (249 s, done):  64 | 99% | 99% | 0.0% | 1% 
+fol_r25_gps3_one_a (290 s, done): 
+fol_r25_nogps_one_b (253 s, done):  99 | 98% | 98% | 0.0% | 2% 
+fol_r25_gps1_one_b (170 s, done):  16 | 100% | 90% | 0.0% | 10% 
+fol_r25_gps3_one_b (239 s, done): 
+fol_r25_gps1_one_c (238 s, done): 
+fol_r25_gps3_one_c (167 s, done):  2 | 100% | 36% | 0.0% | 64% 

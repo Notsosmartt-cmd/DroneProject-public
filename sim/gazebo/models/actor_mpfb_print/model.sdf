@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!-- Reference only: make_world.py writes each actor into the world itself (skin walk.dae, animations walking and
+       standing). A waypoint 1 m above the ground stands the figure on the ground, as for Gazebo's stock actor. -->
+  <actor name="actor_mpfb_print">
+    <skin><filename>model://actor_mpfb_print/meshes/walk.dae</filename><scale>1.0</scale></skin>
+    <animation name="walking"><filename>model://actor_mpfb_print/meshes/walk.dae</filename><interpolate_x>true</interpolate_x></animation>
+    <animation name="standing"><filename>model://actor_mpfb_print/meshes/stand.dae</filename></animation>
+    <script><loop>true</loop><auto_start>true</auto_start>
+      <trajectory id="0" type="walking">
+        <waypoint><time>0</time><pose>0 0 1 0 0 0</pose></waypoint>
+        <waypoint><time>4</time><pose>4 0 1 0 0 0</pose></waypoint>
+      </trajectory>
+      <trajectory id="1" type="standing">
+        <waypoint><time>0</time><pose>4 0 1 0 0 0</pose></waypoint>
+        <waypoint><time>4</time><pose>4 0 1 0 0 3.1416</pose></waypoint>
+      </trajectory>
+    </script>
+  </actor>
+</sdf>

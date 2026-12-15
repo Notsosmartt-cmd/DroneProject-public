@@ -51,6 +51,18 @@ GPS-free search matters where satellites fail: dense canopy, indoors, collapsed 
 - **A find is reported in map coordinates**, relative to the launch point rather than latitude and longitude, as a pin on a shared map or in live video. Drift grows with distance flown unless the map lets the drone correct itself.
 - **Radio is often lost too.** Tunnels and concrete block signals, so the drone must run on its own and retrace its path home. DARPA's Subterranean Challenge (ended 2021) drove much of this work.
 
+## Staying inside the search area without GPS (background, 2026-12-10)
+
+A drone without GPS keeps itself in bounds the same way it navigates: everything is in its own map frame, so the boundary must be too. The usual layers:
+
+1. **A boundary in the map frame.** The search area is drawn relative to the launch point (or in the prior map's coordinates), and the onboard estimate is checked against it like a GPS fence. Because the estimate drifts, the margin is widened with distance flown (for example by the expected drift, a percent or two of the path) rather than kept fixed.
+2. **The space bounds itself.** Indoors, in tunnels and in mines the walls are the boundary, and frontier exploration is limited to a set box or volume: the planner simply never picks a goal outside it.
+3. **Fixes that cancel drift.** Returning to places already seen (loop closure), markers placed at the edge (printed tags the camera recognises), matching against a map made earlier or a satellite image, radio beacons set round the area (ultra-wideband ranging), or the range to the ground station's radio.
+4. **Limits that need no position at all.** A maximum time or distance from home, a battery reserve that forces the trip back, a height ceiling from the barometer, or a physical tether.
+5. **Fail-safes on estimate quality.** When the estimator's uncertainty grows past a limit, or tracking is lost, the drone hovers, lands, or retraces its path home; with a pilot watching, it hands back control.
+
+**In PX4 specifically (from the source checked for this project):** the geofence works on the estimated global position, and with vision position and a set origin PX4 has one even with no GPS, so the fence then drifts with the estimate. The alternative this project looked at uses raw GPS for the fence only (`GF_SOURCE` 1) while the camera estimate flies the drone: [[references/drone-gps-for-boundary-only]].
+
 ## Examples named, from memory (check before use)
 
 Skydio drones navigate on cameras; Flyability Elios 3 (cage plus lidar); the DARPA Subterranean Challenge; the FAST-LIO and SUPER software from the University of Hong Kong named in the Purdue forest video (that part is sourced on its own page).

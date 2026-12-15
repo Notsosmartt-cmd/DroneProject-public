@@ -1,0 +1,6 @@
+gfn_cambrake_a (236 s, done):  97 | 99% | 99% | 0.0% | 1% 
+gps_cambrake_a (262 s, done):  99 | 98% | 98% | 0.0% | 2% 
+gfn_cambrake_b (150 s, done):  4 | 100% | 23% | 0.0% | 77% 
+gps_cambrake_b (259 s, done):  98 | 99% | 99% | 0.0% | 1% 
+gfn_cambrake_c (248 s, done):  97 | 98% | 98% | 0.0% | 2% 
+gps_cambrake_c (255 s, done):  99 | 100% | 100% | 0.0% | 0% 

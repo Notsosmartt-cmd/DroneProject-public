@@ -1,0 +1,20 @@
+{
+ "/home/user/node_logs/follow_mpfb_20261211_1936": {
+  "runs": 0,
+  "tracking_s": 0.0,
+  "events": {
+   "drop track lost": 0,
+   "drop not target": 0,
+   "lock": 0,
+   "doubt": 0,
+   "wrong stretches >1 s": 0,
+   "runs": 0,
+   "tracking s": 0.0,
+   "crossings": 0,
+   "crossings with no lock at the start": 0,
+   "crossings with a not-target drop": 0,
+   "crossings with a takeover": 0
+  },
+  "split": {}
+ }
+}

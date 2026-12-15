@@ -1,0 +1,325 @@
+{
+ "what": "viewpoints flown in Gazebo closed-loop runs (candidate 5, docs/DATA_POOLS.md); shares of tracking time with the target in view",
+ "made": "2026-12-10 04:50",
+ "script": "tools/flown_viewpoints.py",
+ "camera": {
+  "which": "profile",
+  "fx_px": 979.89,
+  "image": [
+   1280,
+   960
+  ],
+  "tilt_down_deg": 25.0,
+  "note": "camera height from the target's true feet row and the lens's tilt"
+ },
+ "bins": {
+  "distance_m": [
+   0,
+   1,
+   1.5,
+   2,
+   2.5,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   15,
+   20,
+   30
+  ],
+  "camera_height_m": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   13,
+   20
+  ],
+  "facing_deg": [
+   0,
+   30,
+   60,
+   90,
+   110,
+   150,
+   181
+  ]
+ },
+ "sources": [
+  "/home/user/node_logs/follow_mpfb_20261210_0437"
+ ],
+ "runs": [
+  {
+   "run": "/home/user/node_logs/follow_mpfb_20261210_0437/run_20261210_043801.csv",
+   "kind": "hover",
+   "flown_m": 2.4,
+   "tracking_s": 6.0,
+   "samples": 25
+  },
+  {
+   "run": "/home/user/node_logs/follow_mpfb_20261210_0437/run_20261210_043827.csv",
+   "kind": "follow",
+   "flown_m": 27.1,
+   "tracking_s": 28.8,
+   "samples": 500
+  },
+  {
+   "run": "/home/user/node_logs/follow_mpfb_20261210_0437/run_20261210_043958.csv",
+   "kind": "hover",
+   "flown_m": 0.2,
+   "tracking_s": 2.9,
+   "samples": 0
+  }
+ ],
+ "kinds": {
+  "follow": {
+   "tracking_s_with_target_in_view": 25.0,
+   "quantiles": {
+    "distance_m": {
+     "p5": 1.52,
+     "p25": 2.49,
+     "p50": 2.72,
+     "p75": 3.2,
+     "p95": 7.43
+    },
+    "camera_height_m": {
+     "p5": 1.7,
+     "p25": 2.13,
+     "p50": 2.28,
+     "p75": 2.32,
+     "p95": 2.43
+    },
+    "facing_deg": {
+     "p5": 67.0,
+     "p25": 170.0,
+     "p50": 177.0,
+     "p75": 179.0,
+     "p95": 180.0
+    },
+    "node_range_error_m": {
+     "p5": 0.02,
+     "p25": 0.12,
+     "p50": 0.19,
+     "p75": 0.24,
+     "p95": 0.32
+    }
+   },
+   "share_with_camera_height": 0.87,
+   "shares": {
+    "distance_m": {
+     "1-1.5": 0.03,
+     "1.5-2": 0.096,
+     "2-2.5": 0.124,
+     "2.5-3": 0.466,
+     "3-4": 0.17,
+     "4-5": 0.016,
+     "5-6": 0.016,
+     "6-7": 0.02,
+     "7-8": 0.022,
+     "9-10": 0.04
+    },
+    "camera_height_m": {
+     "1-2": 0.1678,
+     "2-3": 0.8322
+    },
+    "view": {
+     "back": 0.918,
+     "front": 0.022,
+     "side": 0.06
+    },
+    "motion": {
+     "across": 0.348,
+     "away": 0.62,
+     "toward": 0.032
+    },
+    "view_by_motion": {
+     "away": {
+      "back": 1.0
+     },
+     "toward": {
+      "side": 1.0
+     },
+     "across": {
+      "back": 0.8563,
+      "front": 0.0632,
+      "side": 0.0805
+     }
+    }
+   },
+   "joint_distance_height_facing": [
+    {
+     "distance_m": "2.5-3",
+     "camera_height_m": "2-3",
+     "facing_deg": "150-181",
+     "share": 0.53563
+    },
+    {
+     "distance_m": "2-2.5",
+     "camera_height_m": "2-3",
+     "facing_deg": "150-181",
+     "share": 0.13333
+    },
+    {
+     "distance_m": "3-4",
+     "camera_height_m": "2-3",
+     "facing_deg": "150-181",
+     "share": 0.11034
+    },
+    {
+     "distance_m": "3-4",
+     "camera_height_m": "1-2",
+     "facing_deg": "150-181",
+     "share": 0.08506
+    },
+    {
+     "distance_m": "6-7",
+     "camera_height_m": "1-2",
+     "facing_deg": "60-90",
+     "share": 0.02299
+    },
+    {
+     "distance_m": "9-10",
+     "camera_height_m": "2-3",
+     "facing_deg": "30-60",
+     "share": 0.02069
+    },
+    {
+     "distance_m": "9-10",
+     "camera_height_m": "1-2",
+     "facing_deg": "60-90",
+     "share": 0.02069
+    },
+    {
+     "distance_m": "5-6",
+     "camera_height_m": "1-2",
+     "facing_deg": "150-181",
+     "share": 0.01839
+    },
+    {
+     "distance_m": "4-5",
+     "camera_height_m": "2-3",
+     "facing_deg": "150-181",
+     "share": 0.01839
+    },
+    {
+     "distance_m": "7-8",
+     "camera_height_m": "1-2",
+     "facing_deg": "60-90",
+     "share": 0.01609
+    },
+    {
+     "distance_m": "7-8",
+     "camera_height_m": "2-3",
+     "facing_deg": "60-90",
+     "share": 0.0092
+    },
+    {
+     "distance_m": "9-10",
+     "camera_height_m": "1-2",
+     "facing_deg": "30-60",
+     "share": 0.0046
+    },
+    {
+     "distance_m": "1.5-2",
+     "camera_height_m": "2-3",
+     "facing_deg": "150-181",
+     "share": 0.0046
+    }
+   ]
+  },
+  "hover": {
+   "tracking_s_with_target_in_view": 2.6,
+   "quantiles": {
+    "distance_m": {
+     "p5": 39.38,
+     "p25": 39.46,
+     "p50": 39.81,
+     "p75": 39.93,
+     "p95": 39.95
+    },
+    "camera_height_m": {
+     "p5": 0.47,
+     "p25": 0.6,
+     "p50": 0.7,
+     "p75": 1.64,
+     "p95": 2.12
+    },
+    "facing_deg": {
+     "p5": 93.0,
+     "p25": 94.0,
+     "p50": 95.0,
+     "p75": 96.0,
+     "p95": 96.0
+    },
+    "node_range_error_m": {
+     "p5": 0.32,
+     "p25": 1.54,
+     "p50": 1.69,
+     "p75": 1.86,
+     "p95": 3.18
+    }
+   },
+   "share_with_camera_height": 1.0,
+   "shares": {
+    "distance_m": {
+     ">30": 1.0
+    },
+    "camera_height_m": {
+     "0-1": 0.5962,
+     "1-2": 0.25,
+     "2-3": 0.1538
+    },
+    "view": {
+     "side": 1.0
+    },
+    "motion": {
+     "across": 0.1731,
+     "away": 0.5769,
+     "toward": 0.25
+    },
+    "view_by_motion": {
+     "away": {
+      "side": 1.0
+     },
+     "toward": {
+      "side": 1.0
+     },
+     "across": {
+      "side": 1.0
+     }
+    }
+   },
+   "joint_distance_height_facing": [
+    {
+     "distance_m": ">30",
+     "camera_height_m": "0-1",
+     "facing_deg": "90-110",
+     "share": 0.59615
+    },
+    {
+     "distance_m": ">30",
+     "camera_height_m": "1-2",
+     "facing_deg": "90-110",
+     "share": 0.25
+    },
+    {
+     "distance_m": ">30",
+     "camera_height_m": "2-3",
+     "facing_deg": "90-110",
+     "share": 0.15385
+    }
+   ]
+  }
+ }
+}

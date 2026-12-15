@@ -1,0 +1,92 @@
+---
+title: >-
+  One-button take-off
+category: projects
+tags: [drone, plan, px4, radio, takeoff]
+id: one-button-takeoff
+sources:
+  - "conversation (the owner, 2026-12-12: press a button, then it hovers at the height wanted; yes, simulate it)"
+  - "local: tools/one_button/"
+created: 2026-12-12T21:05:00Z
+updated: 2026-12-12T21:05:00Z
+summary: >-
+  The switch set-up for a take-off at one press, as flown in the simulator, and what must be true before the real drone gets it.
+provenance:
+  extracted: 0.6
+  inferred: 0.35
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-12
+---
+
+# One-button take-off
+
+**Status:** flown in the simulator ([[projects/drone/findings/finding-164-one-button-take-off-works-in|finding 164]]); **nothing is set on the real drone.** Asked for by the owner, 2026-12-12: one press, the drone arms, climbs to the height wanted and hovers, then the follow can start.
+
+## Who does what
+
+The Pixhawk does it alone: it arms, climbs and holds still with its own sensors and GPS, and balances the drone. The Pi is needed only for the follow. The detector can run from before take-off.
+
+## The switches
+
+| Switch on the Pocket | Channel | Does |
+|---|---|---|
+| SA (as now) | 5 | Kill |
+| SB (as now) | 6 | Stabilized / Altitude / Position |
+| **Take-off: the button that springs back** | 6 and 7 | see the rule below |
+| **Follow: a two-position switch** | 8 | on: the Pi steers; off: Hold |
+
+**The rule for the button.** A press counts only when the throttle is at the bottom, SB is on Position and Follow is off, and only once. After it the radio sends Takeoff on channel 6 and "arm" on channel 7 for 20 s, then Hold on channel 6. Moving SB off Position gives the modes back to SB and frees the button for the next flight.
+
+**Why not a plain switch:** left on, it makes the drone climb 2 m more each time the follow ends, and it could start the drone when the radio connects.
+
+## In flight
+
+1. Throttle at the bottom, SB on Position, Follow off. Press. About 10 s later it hovers at 2 m.
+2. Follow on. Follow off: it stays where it is.
+3. To take over: move a stick quickly, or put **the throttle in the middle first** and then move SB. With the throttle at the bottom Position mode starts to land.
+4. Kill only in an emergency: it drops.
+
+If the follow has ended by itself (the wearer lost), switch Follow off and on again.
+
+## Settings
+
+Pixhawk (not applied): `COM_FLTMODE2` 10 (Takeoff), `COM_FLTMODE3` 4 (Hold), `RC_MAP_ARM_SW` 7, `RC_MAP_OFFB_SW` 8, `MIS_TAKEOFF_ALT` 2.0. Leave `COM_ARM_SWISBTN` at 0.
+
+**`RC_MAP_ARM_SW` switches off arming by the sticks,** so these settings come only after the manual flights are done.
+
+Radio (a draft for EdgeTX, not tried on a radio):
+
+| Logical switch | Function | Meaning |
+|---|---|---|
+| L1 | throttle below -95, AND SB on Position | ready |
+| L2 | AND: L1, Follow off | may press |
+| L3 | AND: the button, L2 | a good press |
+| L4 | Sticky: set by L3, reset by SB not on Position | latched |
+| L5 | AND: L4, L4; duration 20 s | the 20 s of take-off |
+
+Channel 6: SB; replaced by -16% while L4; replaced by -49% while L5. Channel 7: -100%, +100% while L5. Channel 8: the Follow switch. Check each on QGroundControl's radio page, propellers off.
+
+## What the flights of 11 to 14 December add
+
+The owner, 2026-12-15: no more hardware tests or flights by hand first. The next real flight is this take-off, flown before that in the simulator on a copy of the drone made from the flight logs and videos.
+
+| From the logs and videos | For the take-off |
+|---|---|
+| The hover command goes from 0.50 to 0.61 as the battery falls from 12.4 to 10.2 V ([[projects/drone/findings/finding-190-hover-throttle-follows-the-battery-voltage|finding 190]]) | the simulated drone and the settings have to cover that range |
+| The barometer reads 1 to 3 m low near the ground; the autopilot's height was wrong by 1 to 2 m in flights 30 and 34 ([[projects/drone/findings/finding-191-measured-from-the-video-the-autopilot|finding 191]], [[projects/drone/findings/finding-192-the-barometer-reads-1-to-3|finding 192]]) | the climb and the hover are tested with that error ([[projects/drone/problems/S27-the-simulated-barometer-has-none-of-the|S27]]) |
+| GPS was accepted in 2 of 27 indoor logs ([[projects/drone/findings/finding-193-gps-position-was-accepted-in-2|finding 193]]) | open sky; in simulation, GPS of that quality and GPS that arrives late |
+| The simulated drone answers more sharply than the logs suggest ([[projects/drone/findings/finding-194-the-simulated-qav250-turns-more-sharply|finding 194]]) | flown over a range of responses |
+
+The model itself is [[projects/drone/problems/S7-the-qav250-model-is-built-from-estimates|S7]]. Steps 2 to 5 below are unchanged; what step 1 becomes is the owner's call.
+
+## Before the real drone
+
+In this order; each needs the owner.
+
+1. The checks after the second flight ([[projects/drone/plan/second-flight-checks]]) and a steady hover by hand ([[projects/drone/problems/H10-first-manual-flight-tipped-and-did-not|H10]]).
+2. Radio-loss and kill checks ([[projects/drone/problems/H4-failsafe-and-range-checks-are-owed|H4]]).
+3. A good GPS fix outdoors, and a hover in Position mode. Without a position the Pixhawk refuses Takeoff.
+4. The settings above, tried with the propellers off: every switch, every wrong press, the radio switched on with the button held.
+5. One press in an open place, nobody within 10 m, the radio in hand. Follow only on a later flight.

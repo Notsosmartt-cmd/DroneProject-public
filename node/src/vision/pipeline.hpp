@@ -19,6 +19,9 @@
 //                                        colour: colour_hue_deg = 225 (royal blue), colour_hue_tol_deg = 25
 //                                        classifier: classifier_model, classifier_classes = cant_tell,not_target,target,
 //                                        classifier_size = 128
+//                                        classifier_torso_model (empty: off), classifier_torso_size = 128,
+//                                        classifier_torso_min_h = 200 px: a box at least this tall is also cut at its
+//                                        upper body (rows 0.10-0.58) for the torso classifier; the more certain answer counts
 //   truth_port = 15551 (0 = off)         every figure's true box from tools/truth_bridge.py, simulation only;
 //                                        truth_bind = 127.0.0.1 (0.0.0.0 when the bridge is on another machine)
 //   tracker_high_score = 0.5, tracker_low_score = 0.1, tracker_new_score = 0.6   detector scores the tracker works with
@@ -54,9 +57,12 @@
 #include "config.hpp"
 #include "target/sweep_source.hpp"  // Sighting
 #include "vision/frame_source.hpp"
+#include "vision/ground_flow.hpp"
 #include "vision/identity_rules.hpp"
 #include "vision/lock.hpp"
+#include "vision/rejoin.hpp"
 #include "vision/sim_noise.hpp"
+#include "vision/camera_roll.hpp"
 #include "vision/tracker.hpp"
 #include "vision/truth_source.hpp"
 
@@ -76,6 +82,14 @@ struct VisionOut {
     int track_id = -1;
     double evidence = 0.0;
     bool locked = false;
+    // L3 (config hold_after_drop_s): not locked, but the track just dropped for "not target" is still there and is
+    // turned with (no forward motion) for up to hold_after_drop_s, so a lock that drops at a crossing or a back view
+    // can come back on the same person instead of the node stopping 3 s later
+    bool held = false;
+    // The locked person is out of view and somebody else in it has begun to look like them (evidence over 1, not yet enough
+    // to lock): where in the picture. The search turn stops for them instead of sweeping past (problem F17).
+    bool maybe = false;
+    double maybe_x = 0.0;
     double true_u = -1.0, true_v = -1.0;  // simulation: the target's true box centre in this frame
 };
 
@@ -94,6 +108,23 @@ public:
     // from the vision thread; set it before start().
     using AttitudeFn = std::function<bool(double t, double& yaw_deg, double& pitch_deg)>;
     void set_attitude_source(AttitudeFn f) { attitude_ = std::move(f); }
+    // Ground-flow velocity (config ground_flow = true; problem F9): the attitude and the camera's height above the ground
+    // at a node-clock time. Set before start(). ground_flow_latest() gives the newest estimate (ok = false while none).
+    using GroundFlowSourceFn = std::function<bool(double t, GfAttitude& att, double& height_m)>;
+    void set_ground_flow_source(GroundFlowSourceFn f) { gf_source_ = std::move(f); }
+    GroundFlowOut ground_flow_latest() const;
+    // Frames the ground-flow has worked through, how many gave an estimate, and the time it took in all (ms): for
+    // measuring its cost on the Pi.
+    struct GfCost {
+        long frames = 0, ok = 0;
+        double ms = 0.0, ms_max = 0.0;
+    };
+    GfCost ground_flow_cost() const
+    {
+        std::lock_guard<std::mutex> lk(gf_m_);
+        return gf_cost_;
+    }
+    bool ground_flow_enabled() const { return static_cast<bool>(gf_); }
     // Ask the lock to doubt a track (LockManager::doubt), applied on the vision thread before its next decision.
     void doubt_lock(int track_id) { doubt_id_ = track_id; }
     std::string describe() const { return describe_; }
@@ -113,12 +144,21 @@ private:
     VideoFrameSource* video_ = nullptr;
     std::unique_ptr<YoloDetector> detector_;
     std::unique_ptr<ShirtClassifier> classifier_;
+    std::unique_ptr<ShirtClassifier> torso_classifier_;   // classifier_torso_model (C21): the upper body of a large person
+    double shift_tilt_cos_ = 1.0;
+    double hold_after_drop_s_ = 0.0, held_since_ = -1.0, last_crossing_t_ = -1e9;
+    bool skip_cut_ = false, skip_covered_ = false;
+    double skip_edge_px_ = 4.0;
+    int held_id_ = -1;
+    bool torso_when_unsure_ = true;
+    double torso_min_h_ = 200.0, torso_top_ = 0.10, torso_bottom_ = 0.58;
     std::unique_ptr<TruthSource> truth_;
     std::unique_ptr<cv::VideoWriter> writer_;
     std::string record_path_;
     SimNoise noise_;
     Tracker tracker_;
     LockManager lock_;
+    Rejoin rejoin_;               // lock_rejoin_s
     TruthIdParams truth_id_;
     ColourIdParams colour_id_;
     std::mt19937 rng_{12345};
@@ -129,12 +169,44 @@ private:
     double img_w_ = 1280, img_h_ = 960, box_frac_ = 0.35;
     std::vector<std::pair<double, double>> blind_;
     AttitudeFn attitude_;
+    GroundFlowSourceFn gf_source_;
+    std::unique_ptr<GroundFlow> gf_;
+    GroundFlowParams gf_params_;
+    double gf_pitch_deg_ = 25.0;
+    double gf_scale_ = 1.0;
+    bool gf_own_thread_ = true;
+    bool gf_cam_set_ = false;
+    std::vector<Box> gf_people_;
+    GfCost gf_cost_;
+    std::thread gf_th_;
+    CameraRoll roll_;             // camera_roll_deg
+    bool sim_roll_ = false;       // camera_sim_roll: an upright simulated picture turned to what the rolled sensor would give
+    void as_the_sensor(Frame& f) const;   // camera_sim_roll
+    // The part of the sensor's picture under an upright box, turned upright; box becomes its place in that piece.
+    cv::Mat upright_piece(const cv::Mat& raw, Box& box) const;
+    std::vector<Detection> detect_on_pi(const cv::Mat& raw);
+    int detector_size_ = 320;
+    double gf_min_period_s_ = 0.0, gf_last_rx_ = -1.0;
+    void run_ground_flow(const Frame& f, const std::vector<Box>& people_full);
+    mutable std::mutex gf_m_;
+    GroundFlowOut gf_last_;
     bool motion_comp_ = true, have_prev_att_ = false;
     double cam_fx_ = 539.94, cam_fy_ = 539.94, cam_delay_s_ = 0.0, prev_yaw_ = 0.0, prev_pitch_ = 0.0;
     std::atomic<double> track_t0_{-1.0};
     std::atomic<int> doubt_id_{-1};
     bool crossing_doubt_ = false;
     double crossing_on_iou_ = 0.1, crossing_off_iou_ = 0.02;
+    // A person whose box is under this share of the locked person's height is far behind them, not crossing in front;
+    // their overlap is not a crossing (problem L11, 2026-12-11: a walker 20 m away passing behind the wearer at 9 m set
+    // off the doubt and ended two follow runs). 0 = every overlap counts.
+    double crossing_min_height_ratio_ = 0.0;
+    // The locked track, gone from the picture for at least this long, is matched to a box again (problem L12,
+    // 2026-12-11): the box may be someone else, as when the wearer and a look-alike walked out of the picture together
+    // and the look-alike came back first and took the track for 7-9 s. Its evidence falls to the doubt level (as
+    // doubt()), so a few clear "not target" answers drop it and the wearer's own answers keep it. 0 = off.
+    double regain_doubt_s_ = 0.0;
+    int regain_track_ = -1;
+    double regain_unseen_since_ = -1.0;
     int crossing_locked_ = -1, crossing_partner_ = -1;
 
     std::ofstream log_;

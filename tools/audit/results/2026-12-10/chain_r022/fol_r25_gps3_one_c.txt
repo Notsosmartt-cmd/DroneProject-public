@@ -1,0 +1,27 @@
+set fol_r25_gps3_one_c, 18:37:49-18:40:36 (167 s wall), done; logs /home/user/node_logs/follow_mpfb_20261210_1837
+
+== /home/user/node_logs/follow_mpfb_20261210_1837: 1 runs, 5 s tracking
+split | target in view s | seen | on | wrong | none | cls t / n / c (while seen)
+all | 2 | 100% | 36% | 0.0% | 64% | 0 / 0 / 100%
+8-10 m | 1 | 100% | 0% | 0.0% | 100% | 0 / 0 / 100%
+10-12 m | 1 | 100% | 82% | 0.0% | 18% | 0 / 0 / 100%
+side | 0 | 100% | 100% | 0.0% | 0% | 0 / 0 / 100%
+back | 2 | 100% | 35% | 0.0% | 65% | 0 / 0 / 100%
+events: drop track lost 0, drop not target 0, lock 0, doubt 2, wrong stretches >1 s 0, crossings 0, crossings with no lock at the start 0, crossings with a not-target drop 0, crossings with a takeover 0
+
+== /home/user/node_logs/follow_mpfb_20261210_1837
+run_20261210_183818  on target   14.5 s  wrong   0.0 s  unmatched   5.5 s  end: stopped (target lost for 3.000000 s)
+    25.5 s lock 2
+    28.9 s drop 2 not target
+    69.3 s lock 7
+    81.3 s doubt 7 range jump
+    81.4 s doubt 7 range jump
+    85.9 s drop 7 track lost
+
+follow at 2.5 m: in band = 1.8-3.2 m, never nearer than 1 m
+run | result | s | flown m | in band after s | dist m 50 held/min/max | in band | est err m | est share | worst | switch | gaps <3 s
+run_20261210_183818.csv | only 5 s, stopped, flew 4 m, in band 0% | 5 | 4 | nan | nan/nan/nan | 0% | nan | 0% | 0.09 | 0 | 0/0
+passed 0 of 1
+
+hover: 1 runs, 1 s with the target in view; distance p5/p50/p95 11.67/11.7/11.71 m; camera height p5/p50/p95 1.05/2.35/2.77 m; views {'back': 0.9412, 'side': 0.0588}; motion {'away': 1.0}
+wrote tools/audit/results/2026-12-10/chain_r022/fol_r25_gps3_one_c_flown.json

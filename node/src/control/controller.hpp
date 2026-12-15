@@ -17,11 +17,13 @@ struct ControllerParams {
     double max_forward_m_s = 1.5;
     double max_backward_m_s = 0.5;
     double filter_tau_s = 0.3;        // first-order low-pass on the outputs; 0 = off
+    double brake_filter_tau_s = -1.0;    // the forward speed's smoothing when slowing down or backing away; below 0: as above
     bool forward_enabled = false;     // yaw-track only until the slow-follow stage
     // Largest change of the forward command per second, both ways; 0 = no limit. A quad leans to accelerate, and a
     // forward camera tips with it: a 1.5 m/s step tipped the picture about 150 px between two of the Pi's frames
     // and the tracker lost the target (slow follow, 2026-12-08).
     double max_forward_accel_m_s2 = 0.0;
+    double max_brake_accel_m_s2 = 0.0;  // the same limit when slowing down or backing away; 0: as above
 };
 
 struct Command {

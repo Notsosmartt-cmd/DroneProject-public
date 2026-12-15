@@ -1,0 +1,3 @@
+set	start	end	seconds	status	logs
+fol_r25_pi_adopt	08:25:55	08:25:55	0	skipped: PX4 already running	-
+fol_r25_pi_adopt	09:03:46	09:10:16	390	done	/home/user/node_logs/follow_mpfb_20261210_0903

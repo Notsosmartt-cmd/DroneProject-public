@@ -1,0 +1,20 @@
+simulator stamp, 2026-12-10 06:37:07
+profile sha1: 73c928ddaf87
+camera: Raspberry Pi AI Camera (Sony IMX500), the lens the renders use since version 3.2
+  66.3 x 52.2 degrees, 1280 x 960 px, fx = fy = 979.89 px, tilted 25 degrees down
+  sees from -1.1 to +51.1 degrees below the horizon with the drone level
+  (PX4's mono_cam: 99.7 degrees, fx 539.94: a person is 1.81 times larger in the profile camera)
+wearer's height 1.8 m; Gazebo figure 1.72 m (used below); hover-and-turn height 2 m
+follow rungs (camera taken at the flight height; a drone model adds its own camera offset):
+rung | behind m | up m | head / feet below horizon | person px tall | feet in picture, level | with 10 deg nose up
+r9 (baseline) | 9 | 5 | 20.0 / 29.1 | 155 | yes | yes
+r6 | 6 | 4 | 20.8 / 33.7 | 222 | yes | yes
+r4 | 4 | 3 | 17.7 / 36.9 | 331 | yes | yes
+r3 | 3 | 2.5 | 14.6 / 39.8 | 439 | yes | yes
+r25 (goal) | 2.5 | 2 | 6.4 / 38.7 | 568 | yes | yes
+r2 | 2 | 2 | 8.0 / 45.0 | 657 | yes | no
+node build: /home/user/build/shirt_node_chain, 2026-12-10 04:56:59
+figure actor_mpfb_blue: exported 2026-12-09 17:33
+figure actor_mpfb_lookalike: exported 2026-12-09 17:33
+figure actor_mpfb_red: exported 2026-12-09 17:33
+figure actor_shirt: exported 2026-12-09 17:33

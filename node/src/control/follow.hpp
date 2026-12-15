@@ -31,6 +31,27 @@ struct FollowParams {
     double brake_floor_m = 0.0;
     double brake_accel_m_s2 = 2.0;
     double brake_react_s = 0.5;
+    // The rule above is for a person who stops dead. One who walks towards the drone closes the gap as well: with this on
+    // their own speed is taken off the limit. Flown 2026-12-12: no gain shown (finding 151); off.
+    bool brake_closing = false;
+    // The measured distance is shrinking: the person has stopped or is coming back, whatever the fit (0.5-1.5 s long) still
+    // says of their speed. That speed is added in full up to closing_from m/s of shrinking and not at all from closing_to;
+    // only nearer than the standoff + 0.7 m, so catching up from far off is not slowed. 0 = off (problem F17).
+    double closing_from_m_s = 0.2;
+    double closing_to_m_s = 0.0;
+    // No backing away from a person who is already walking away (round R023): at each corner of the follow course the
+    // person slows, the drone closes to about 1.1 m, and the floor and the distance error then backed it away at up to
+    // 1.25 m/s just as the person set off again, so the gap overshot to 4.1-4.7 m. When the person's speed away from
+    // the drone is at least depart_hold_m_s and the gap is at least depart_hold_min_m, the drone holds instead of
+    // backing. 0 = off.
+    double depart_hold_m_s = 0.0;
+    double depart_hold_min_m = 1.0;
+    // Fade the person's speed only while it is falling (round R024): the fade is there for a person who stops, but at a
+    // corner it also kept the drone still while the person set off again, and the gap overshot to 4.1-4.7 m (R023).
+    // When the person's speed away from the drone has risen by more than ff_rise_m_s over the last ff_rise_window_s,
+    // their speed is added in full. 0 = off.
+    double ff_rise_m_s = 0.0;
+    double ff_rise_window_s = 0.4;
     // A slow correction on the distance error, without the dead band, so the drone does not sit a constant few tenths
     // of a metre off the set distance (round R004: 0.4 m beyond it). m/s per metre-second; 0 = off. The correction
     // is kept within +-integral_max_m_s and dies away quickly once the error changes sign.
@@ -69,14 +90,21 @@ public:
     // A frame's range (m, along the view), the target's bearing from the nose at capture (deg, clockwise +) and the
     // drone's pose at capture. Returns false when the position was left out as too far from the target's track.
     bool measure(double t_capture, double range_m, double bearing_deg, const Pose& at_capture);
+    // The person may be nearer than measure() was told (feet cut off and the readings disagree, finding 144): for the next
+    // half second the forward speed is also kept to what stops brake_floor_m short of this place. It brakes and nothing
+    // else: used as the follow's own distance the same reading made the drone fall back and then rush (finding 147).
+    void maybe_nearer(double t_capture, double range_m, double bearing_deg, const Pose& at_capture);
     // Forward speed now, from the drone's current pose and the horizontal error the yaw loop is using.
-    FollowOut command(double t, const Pose& now, double error_x) const;
+    // closing_m_s: how fast the camera's distance to the person is shrinking now (EscapeClimb::closing).
+    FollowOut command(double t, const Pose& now, double error_x, double closing_m_s = 0.0) const;
     void reset()
     {
+        near_t_ = -1.0;
         pts_.clear();
         first_reject_t_ = -1.0;
         integral_ = 0.0;
         last_cmd_t_ = -1.0;
+        along_hist_.clear();
     }
     double integral() const { return integral_; }
 
@@ -93,7 +121,9 @@ private:
 
     FollowParams p_;
     std::deque<Point> pts_;
+    double near_t_ = -1.0, near_north_ = 0.0, near_east_ = 0.0;  // maybe_nearer()
     double first_reject_t_ = -1.0;
     mutable double integral_ = 0.0;   // the slow correction, m/s (command() is called once a control step)
     mutable double last_cmd_t_ = -1.0;
+    mutable std::deque<std::pair<double, double>> along_hist_;   // (time, the person's speed away), for ff_rise_m_s
 };

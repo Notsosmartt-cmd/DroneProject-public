@@ -11,10 +11,11 @@ status: done
 prev: "[[projects/drone/rounds/R008-the-node-cuts-the-classifiers-crop-as]]"
 when: 2026-12-10 00:55-01:04
 call: kept as a candidate: 2 of 5 runs pass; one 4 s wrong follow
+next: "[[projects/drone/rounds/R010-the-tracker-waits-through-a-cover-instead]]"
 sources:
   - "conversation"
 created: 2026-12-10T05:55:19Z
-updated: 2026-12-10T06:06:33Z
+updated: 2026-12-10T07:01:00Z
 summary: >-
   The hover-and-turn sets with the matched crop of R008 under the per-second lock rule, which needs seconds of not-target answers to drop, to see whether the lock now survives a person crossing in front.
 provenance:
@@ -28,7 +29,7 @@ lifecycle_changed: 2026-12-10
 
 # R009: The matched crop under the per-second lock rule
 
-← [[projects/drone/rounds/R008-the-node-cuts-the-classifiers-crop-as|R008]] · [[projects/drone/rounds/rounds|all rounds]] · (latest round) →
+← [[projects/drone/rounds/R008-the-node-cuts-the-classifiers-crop-as|R008]] · [[projects/drone/rounds/rounds|all rounds]] · [[projects/drone/rounds/R010-the-tracker-waits-through-a-cover-instead|R010]] →
 
 **Kind:** logic · **Status:** done · **Call:** kept as a candidate: 2 of 5 runs pass; one 4 s wrong follow
 

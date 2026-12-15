@@ -1,0 +1,7 @@
+Motor 1 AUX 2: pairs 355, PWM min/median/max 1100/1289/1596 us; command/PWM correlation 0.769
+Motor 2 AUX 3: pairs 355, PWM min/median/max 1100/1900/1900 us; command/PWM correlation 0.951
+Motor 3 AUX 4: pairs 355, PWM min/median/max 1100/1363/1524 us; command/PWM correlation 0.872
+Motor 4 AUX 1: pairs 355, PWM min/median/max 1100/1303/1568 us; command/PWM correlation 0.813
+M2 command >=0.99:
+samples 223 AUX3 PWM min/median/max [1700.0, 1900.0, 1900.0]
+PWM is logged controller output, not independent electrical or RPM measurement; correlation does not identify physical thrust.

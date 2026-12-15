@@ -1,0 +1,12 @@
+log_6_2026-12-11-12-45-30.ulg bootstart 61.964223
+actuator_armed armed [(-0.09, 1), (9.54, 0)]
+actuator_armed kill [(-0.09, 0), (4.52, 1)]
+vehicle_status nav_state [(-0.09, 15)]
+action_request action [(-3.31, 5), (-0.09, 1), (4.51, 4)]
+action_request source [(-3.31, 3), (-0.09, 0), (4.51, 1)]
+log_7_2026-12-11-12-46-18.ulg bootstart 77.560848
+actuator_armed armed [(-0.0, 1), (41.6, 0)]
+actuator_armed kill [(-0.0, 0), (36.58, 1)]
+vehicle_status nav_state [(-0.0, 15), (21.3, 1)]
+action_request action [(-3.66, 3), (-0.01, 1), (21.29, 5), (36.58, 4)]
+action_request source [(-3.66, 1), (-0.01, 0), (21.29, 3), (36.58, 1)]
