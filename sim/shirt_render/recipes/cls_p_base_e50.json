@@ -1,0 +1,44 @@
+{
+ "name": "cls_p_base_e50",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "The same stills as cls_p_base, trained otherwise: 50 epochs, no early stop. Question of the owner, 2026-12-16: more epochs or more starts?",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "train_overrides": {
+  "epochs": 50,
+  "patience": 100
+ }
+}

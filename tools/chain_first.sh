@@ -21,7 +21,7 @@ fi
 python -I tools/audit/mix_check.py sim/shirt_render/recipes/cls_p_all.json || { echo "the mix check failed: nothing trained"; exit 1; }
 for r in cls_p_base cls_p_all cls_p_control cls_p_close cls_p_back cls_p_beside cls_p_cover cls_p_pose cls_p_core cls_p_all_s50 cls_p_all_s25; do
   [ -f "$S/${r}_192/trained.ok" ] && continue
-  python -I tools/audit/scoreboard.py train "sim/shirt_render/recipes/$r.json" --imgsz 192 > "$S/$r.train.log" 2>&1 \
+  mkdir -p "$S/${r}_192"; python -I tools/run_watched.py --watch "$S/${r}_192" --minutes 6 -- python -I tools/audit/scoreboard.py train "sim/shirt_render/recipes/$r.json" --imgsz 192 > "$S/$r.train.log" 2>&1 \
     && touch "$S/${r}_192/trained.ok" && echo "$(date +%H:%M) $r trained" || echo "$(date +%H:%M) $r FAILED (see $S/$r.train.log)"
 done
 C="python -I tools/audit/compare_versions.py"

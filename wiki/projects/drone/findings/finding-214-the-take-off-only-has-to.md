@@ -72,58 +72,9 @@ The twelfth went up and held still: [[projects/drone/problems/F19-in-wind-the-ha
 | `cross_first6`, 6 walk-backs | 1.0 m over the head in each | **6 of 6**, 1.37 to 1.46 m; one lost the wearer afterwards (35 s) and held, as it should |
 | `norm_first6`, 6 ordinary follows | all last, 70% in band, 1.0 m | **6 of 6**, 76 to 84% in band, nearest 1.62 m over the ground |
 
-It took four tries (`hand3` 10 of 12, `hand4` 11 but the walk-back failed, `hand5` 9 of 12); each ended in faults found and repaired, and no mark was changed. The settings are in `node/config/bench.conf` (`first_look_deg_s`, `first_look_s`, `first_approach_m_s`, `engage_height`) and on the Pi since 10:27. **Not released for the real drone:** the take-off package (`package3`) is judged by itself, and a wearer who walks during the hand-over has not been flown. The history below is kept as it was written.
+It took four tries (`hand3` 10 of 12, `hand4` 11 but the walk-back failed, `hand5` 9 of 12); each ended in faults found and repaired, and no mark was changed. The settings are in `node/config/bench.conf` (`first_look_deg_s`, `first_look_s`, `first_approach_m_s`, `engage_height`) and on the Pi since 10:27. **Not released for the real drone:** the take-off package (`package3`) is judged by itself, and a wearer who walks during the hand-over has not been flown. The history is in finding 219.
 
-Pending (2026-12-16 05:15). The rule is met, and the hand-over is in `node/config/bench.conf` on the PC. It becomes the standard when the node with it also passes the two older courses: the wearer walking back at the drone (6 flights, 1.0 m or more over the head in each) and the ordinary follow (6 flights, all lasting, 70% or more in band, never nearer than 1.0 m). Until then the Pi keeps its present copy.
-
-**05:35: not passed.** In the third flight with the wearer walking back, the drone went over their head with only 0.39 m (the other two: 1.38 and 1.60 m). The cause is a change made for the hand-over: the escape climb forgot how fast the wearer was coming whenever the distance went from their feet to their head, and that happens just as somebody walks up. The climb came 0.4 s late. Now the speed is kept and only the jump is taken out (`node/src/control/escape_climb.hpp`, unit test with the recorded distances). Both courses and the 12 hand-overs are flown again from the start with it (`cross_first3`, `norm_first3`, `hand3`); the numbers above are from the build with the fault.
-
-**06:40, the PC stopped at 05:43-06:07 (bugcheck 0x119) and the sets were resumed.** Walk-back course with the repaired climb: four flights that lasted, 1.28, 1.39, 1.45 and 1.52 m over the head. The other two lost the wearer within 10 s. In those two, and in no other flight of the course, old or new, the simulated camera stood still for up to 1.7 and 3.1 s: the PC, not the node. `tools/audit/picture_gaps.py` now checks every flight for it, good ones too; the two are flown again and the first tries kept (`sim/flights/places/cross_first3_stalled/`).
-
-The same check on the hand-overs above: **all 12 of `hand2` had such gaps** (5 to 27 over half a second each), so the 11 of 12 came under worse pictures than meant, and the one that failed (F19) may owe its losses to them.
-
-**07:00, the 12 hand-overs again (`hand3`): 10 of 12, so the rule (11) is not met.** All 12 kept following, none nearer than 1.61 m, never the wrong person; two settled at 2.33 and 1.68 m, outside 2.0 +- 0.3. The walk-back course on the same build: 5 good flights of 5, 1.28 m or more over the head.
-
-The height error was a fault in the node, and the real drone would have had it. The picture gives the true height within a few centimetres. It was compared with one of the autopilot's heights (its local position) and the difference was then taken off another one (the height over home). Home is set at arming while the barometer drifts, so the two differ by a fixed amount each flight, up to 0.23 m here. Over the 12 flights that difference explains the error (correlation 0.97). Both now use the same height (`read_alt_m` in `node/src/main.cpp`). The earlier follow flights did not show it: their simulated barometer had no such drift.
-
-The repaired build takes every test from the start with the same marks: `hand4`, `cross_first4`, `norm_first4`, then `package1`. It is the third try of the hand-over; each earlier one ended in a fault found and repaired, not in a changed mark.
-
-**08:24, everything on `shirt_node_first4`: not standard yet.** The marks were not changed.
-
-| Set | Mark | Result |
-|---|---|---|
-| `hand4`, 12 hand-overs | 11 of 12 | 11 of 12, met; nearest 1.40 m, never the wrong person |
-| `norm_first4`, 6 ordinary follows | all last, 70% in band, 1.0 m | met: 74.7 to 82.5% in band, nearest 1.62 m over the ground |
-| `cross_first4`, 6 walk-backs | 1.0 m over the head in all | **not met: 0.33 m in one flight**, 1.37 m or more in the other five; one lost the wearer at 13.6 s |
-| `package1`, 3 take-offs | as the 60 | 3 of 3 safe |
-| `package1`, 3 hand-overs | as the hand-overs | **2 of 3: one flew on at 1.07 m** and came to 1.11 m from the wearer |
-
-The miss in `hand4` (hand_01) never armed: PX4 stopped answering 16 s in, before any take-off. A simulator fault; it counts as a miss all the same.
-
-Both failures are faults in the node, neither flight had a camera freeze, and the real drone could have had either:
-
-1. **The picture's height was given up for good** (`pkg_hand_07`). The autopilot's height drifted 1.9 m low and the picture held the true height at 2.2 m all the while. Then the autopilot's height came back 1.5 m in about 12 s. Once the two were more than 0.6 m apart every picture was left out, for the rest of the flight. Now pictures that agree with each other for 1 s are taken over, but only when they say the drone is lower than believed, so that it goes up. The other way stays blocked: a wearer who crouches looks like a drone that is too high, and it would go down on them. So a swing of the barometer the other way can still leave the drone too high.
-2. **The climb over a wearer walking up came too late** (`place_gps_200_250_1`). Two pictures were skipped, then the distance changed its way of measuring twice in a row. Too few distances were left to take a speed from, and the climb came with the wearer 1.43 m away instead of about 2.1. Now the last three distances are always kept, and after skipped pictures the drone looks that much further ahead. Replayed over the recorded flights this adds no climb; looking further ahead always (0.7 s instead of 0.6) would have doubled the needless climbs of the ordinary follow, 4 to 8.
-
-Each fault has a test made from its recording, which the old code fails (933 checks pass now). Build `shirt_node_first5` takes every test from the start: `cross_first5`, `package2`, `hand5`, `norm_first5`.
-
-**09:21, build `shirt_node_first5`:** `cross_first5`, the walk-backs: 6 of 6, 1.38 to 1.52 m over the head (mark 1.0), all ran to the end. The one in the air at the PC's stop of 08:39 was flown again (`cross_first5_cut_off/`). One of the six (`place_nogps_200_250_3`) had a camera freeze of 0.55 s and is to be flown again by the rule for stalled flights, pass or not. `package2`, `hand5` and `norm_first5` follow.
-
-**10:20, `package2` and `hand5`: not standard.** `package2`: 3 of 3 take-offs safe, 3 of 3 hand-overs good (still without the camera's delay). `hand5`, the first with 0.15 s of delay: **9 of 12, not met** (11 wanted). No camera freeze in any.
-
-| Flight | What happened |
-|---|---|
-| hand_06 | came to 0.73 m: climbed from a wearer who stood still, after the feet left the picture |
-| hand_07 | the same after 31 s of good following; lost the wearer and gave up |
-| hand_09 | rushed at the wearer at 2.1 m/s, climbed, lost them |
-
-Two faults in the node and one in the test:
-
-1. **The height's jumps were read as speed.** When the picture's height first comes into use, and when it is taken anew (this morning's repair), every distance worked out from the height jumps too, by up to 1.5 m. The follow took that for a wearer walking away at 1.5 m/s and ran after them (hand_09), the climb for a wearer running up (hand_07). Now the speeds are forgotten at each jump.
-2. **The drone's tipping was read as coming nearer** (hand_06, and part of 09). With the feet out of the picture the box grows when the drone tips. Now the climb also wants the box to get wider, at least a quarter as fast as the closing speed means. Replayed over the recorded flights: all 60 real approaches of the walk-back course still start the climb at the same picture, 3 of the 4 false ones are gone, the same for any share from 0.2 to 0.4.
-3. **The test ran at half the camera's rate.** The simulated delay was slept through in the thread that does the looking, so 0.15 s of it left 7.5 looks a second, not the chip's 14. This holds for every follow flight with `vision_extra_delay_s`, also those called "at the chip's speed" (round `chip14`, finding 163): they were stricter than the real camera. Now the result is held back while the next picture is worked on; 15 looks a second (the simulated camera draws 30, so 10 or 15 are to be had).
-
-Build `shirt_node_first6` (943 checks) takes every test from the start, the same marks: `hand6`, `cross_first6`, `norm_first6`, `package3`. The follows of `norm_first5` were stopped after one flight.
+The tries before it, with each fault found and its repair: [[projects/drone/findings/finding-219-the-tries-of-the-hand-over|finding 219]]. The package and what is left: its last entries.
 
 ## What this does not show
 

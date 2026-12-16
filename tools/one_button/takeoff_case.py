@@ -19,6 +19,8 @@ The drone flies the Pixhawk's own saved settings (real_params.py) plus ADDED, an
   person           {"bearing": deg from the nose, "away": m, "turned": deg from facing the drone}: the wearer stands there; "other": the same
                    for somebody in another top. With exit "handover": Follow is switched on in the hover and the Pi's program looks
                    round, finds the wearer and goes to the follow's distance and height (control/first_look.hpp)
+                   walking all the time: {"path": [[ahead, right], ...] m from the take-off spot, "speed": m/s, "stops": {"2": 4}}, a closed
+                   loop from the simulator's start on; stops: seconds standing at a point of the path (its number), facing as they came
   node             other settings of the Pi's program {key: value}
   exit             land (default: SB out of Position and back, throttle down), landmode, hold, radio, gps_hover, gps_climb, kill
 """
@@ -38,7 +40,48 @@ HOME = os.path.expanduser("~")
 ADDED = {"COM_FLTMODE2": 10, "COM_FLTMODE3": 4, "COM_FLTMODE5": 11, "RC_MAP_ARM_SW": 7, "RC_MAP_OFFB_SW": 8, "RC_CHAN_CNT": 8}
 VARIANT = {1.0: "qav250_logs", 0.6: "qav250_logs_turn06", 0.3: "qav250_logs_turn03"}
 MARKS = {"height_off_m": 0.3, "sideways_m": 1.0, "tilt_deg": 25.0}
+BAND = tuple(json.load(open(os.path.join(REPO, "sim", "flight_profile.json")))["follow"]["rungs"]["r25"]["band_m"])     # 1.8 to 3.2 m, as the ordinary follow
 DRAG = 0.063        # wind force per kg and m/s: an estimate (0.015 m2 of drag area at 5 m/s), no log to fit it to
+
+
+def walk(who):
+    """(times, x, y, yaw) of a walker in the simulator's frame (x ahead of the drone at the start, y to its left), one lap. A corner
+    takes a second, as people turn."""
+    pts = [(float(a), -float(b)) for a, b in who["path"]]
+    v, stops = float(who["speed"]), {int(k): float(q) for k, q in who.get("stops", {}).items()}
+    n = len(pts)
+    head = [math.atan2(pts[(i + 1) % n][1] - pts[i][1], pts[(i + 1) % n][0] - pts[i][0]) for i in range(n)]
+    T, t, yaw = [], 0.0, head[0]
+    for i in range(n + 1):
+        j = i % n
+        T.append((t, *pts[j], yaw))
+        if i == n:
+            break
+        if stops.get(j):
+            t += stops[j]
+            T.append((t, *pts[j], yaw))
+        turn = math.remainder(head[j] - yaw, 2 * math.pi)
+        if abs(turn) > 0.05:
+            yaw += turn
+            t += max(0.3, abs(turn) / math.pi * 1.5)
+            T.append((t, *pts[j], yaw))
+        q = pts[(j + 1) % n]
+        t += math.hypot(q[0] - pts[j][0], q[1] - pts[j][1]) / v
+    if abs(math.remainder(head[0] - yaw, 2 * math.pi)) > 0.05:       # the lap ends facing as it began
+        T.append((t + 1.0, *pts[0], yaw + math.remainder(head[0] - yaw, 2 * math.pi)))
+    return T
+
+
+def where(who, sim_s):
+    """The person in PX4's frame (north, east) at these simulator times; PX4's clock is the simulator's (lockstep)."""
+    import numpy as np
+    sim_s = np.asarray(sim_s, float)
+    if "path" in who:
+        T = np.array(walk(who))
+        u = np.mod(sim_s, T[-1, 0])
+        return np.interp(u, T[:, 0], T[:, 2]), np.interp(u, T[:, 0], T[:, 1])
+    b = math.radians(-who["bearing"])
+    return np.full(sim_s.shape, who["away"] * math.sin(b)), np.full(sim_s.shape, who["away"] * math.cos(b))
 
 
 def world_file(c, rnd):
@@ -48,6 +91,13 @@ def world_file(c, rnd):
     t = open(f"{REPO}/sim/gazebo/worlds/{base}.sdf", encoding="utf-8").read()
     if c.get("person"):
         for actor, who in (("target_blue", c["person"]), ("crosser_green", c.get("other") or {"bearing": 180, "away": 60, "turned": 0})):
+            if "path" in who:
+                # one walking trajectory, its steps tied to the ground covered (interpolate_x); standing is a step held still
+                way = "".join(f"<waypoint><time>{q[0]:.3f}</time><pose>{q[1]:.3f} {q[2]:.3f} 1.000 0 0 {q[3]:.4f}</pose></waypoint>" for q in walk(who))
+                going = ('<script><loop>true</loop><delay_start>0</delay_start><auto_start>true</auto_start><trajectory id="0" type="walking">' + way + "</trajectory></script>")
+                t, n = re.subn(rf'(<actor name="{actor}">.*?)<script>.*?</script>', lambda m: m[1] + going, t, count=1, flags=re.S)
+                assert n == 1, actor
+                continue
             b = math.radians(-who["bearing"])                    # the nose is +x, bearings run clockwise, the world's angles do not
             x, y = who["away"] * math.cos(b), who["away"] * math.sin(b)
             spot = f"{x:.3f} {y:.3f} 1.000 0 0 {math.atan2(-y, -x) + math.radians(who.get('turned', 0)):.4f}"
@@ -177,11 +227,11 @@ def fly(out, name, c):
             keys = {"source": "vision", "component": "groundstation", "world": world, "forward_enabled": "true", "auto_takeoff": "false", "start_offboard": "false",
                     "start_at_home": "false", "standby": "true", "camera_topic": f"/world/{world}/model/qav250_0/link/camera_link/sensor/camera/image",
                     "image_width": 960, "image_height": 1280, "camera_fx": 979.8, "camera_pitch_deg": -down, "camera_above_body_m": 0.045, "camera_ahead_of_body_m": 0.08,
-                    "person_height_m": 1.72, "follow_standoff_m": 2.5, "hold_alt_m": 2, "engage_height": "goal", "first_look_deg_s": 20, "first_look_s": 45, "first_approach_m_s": 0.8,
+                    "person_height_m": 1.72, "follow_standoff_m": 2.5, "hold_alt_m": 2, "engage_height": "goal", "first_look_deg_s": 20, "first_look_s": 45, "first_approach_m_s": 0.8, "takeover_seen_only": "true", "takeover_min_empty_s": 0.5,
                     "vision_min_period_s": 0.06, "vision_extra_delay_s": 0.15,          # measured on the Pi 2026-12-16: 95 ms old on arrival, shirt check 14-40 ms
                     "run_s": 0, "log_dir": d, **c.get("node", {})}
             res["node"] = {k: v for k, v in keys.items() if k != "log_dir"}
-            node = subprocess.Popen([os.environ.get("NODE_BUILD", HOME + "/build/shirt_node_first6") + "/shirt_node", REPO + "/node/config/sim.conf", *(f"{k}={v}" for k, v in keys.items())],
+            node = subprocess.Popen([os.environ.get("NODE_BUILD", HOME + "/build/shirt_node_first7") + "/shirt_node", REPO + "/node/config/sim.conf", *(f"{k}={v}" for k, v in keys.items())],
                                     stdout=open(d + "/node.txt", "w"), stderr=subprocess.STDOUT, env=env)
             if not r.wait(lambda: "waiting for the pilot" in open(d + "/node.txt", errors="replace").read(), 60):
                 raise RuntimeError("the Pi's program did not get ready")
@@ -321,11 +371,11 @@ def handover(d, res, tg, g, s, q):
         return h
     a, b = ts[off[0]], ts[off[-1]]
     start = np.median(g["z"][:50])
-    # the wearer in PX4's frame: the simulator's x is east, y is north; the drone starts at the origin with its nose along +x
-    w, o = ({"x": p["away"] * np.sin(np.radians(-p["bearing"])), "y": p["away"] * np.cos(np.radians(-p["bearing"]))} if p else None
-            for p in (res["case"]["person"], res["case"].get("other")))
+    # everybody's true place in PX4's frame, from the same description the world was made from
+    people = {k: p for k, p in (("w", res["case"]["person"]), ("o", res["case"].get("other"))) if p}
     gx, gy = g["x"] - g["x"][0], g["y"] - g["y"][0]
-    to = lambda p: np.hypot(gx - p["x"], gy - p["y"])  # noqa: E731
+    gap = {k: np.hypot(gx - q[0], gy - q[1]) for k, p in people.items() for q in [where(p, tg)]}
+    to, w, o = gap.get, "w", "o" if "o" in gap else None
     m = re.search(r"\[ *([\d.]+)\].*tracking engaged", txt), re.search(r"\[ *([\d.]+)\].*-> tracking", txt)
     k, last = (tg > a) & (tg < b), (tg > b - 20) & (tg < b)
     h |= {"first_seen_s": round(float(m[1][1]) - float(m[0][1]), 1) if all(m) else None, "height_at_start_m": round(float(start - np.interp(a, tg, g["z"])), 2),
@@ -335,6 +385,20 @@ def handover(d, res, tg, g, s, q):
         h |= {"height_m": [round(float(v), 2) for v in (z.min(), np.median(z), z.max())], "distance_m": [round(float(v), 2) for v in (r_.min(), np.median(r_), r_.max())]}
         if o:
             h["nearer_the_other"] = bool(np.median(to(o)[last]) < np.median(r_))
+        if "path" in res["case"]["person"]:
+            # a walker: the same band as the ordinary follow (sim/flight_profile.json), from 15 s after the first sight; under the drone
+            # counts as near only when it is not well over their head
+            seen = a + (h["first_seen_s"] or 0) + 15
+            j = (tg > seen) & (tg < b)
+            r2, up = gap["w"][k], start - g["z"][k] - 1.72
+            h["in_band_pct"] = round(100 * float(((gap["w"][j] >= BAND[0]) & (gap["w"][j] <= BAND[1])).mean()), 1) if j.sum() else None
+            under = r2 < 1.0
+            h["over_head_m"] = round(float(up[under].min()), 2) if under.any() else None
+            h["close_ok"] = bool(not under.any() or up[under].min() >= 1.0)
+            h["walked_m"] = round(float(np.hypot(np.diff(where(res["case"]["person"], tg[k])[0]), np.diff(where(res["case"]["person"], tg[k])[1])).sum()), 1)
+            h["ok"] = bool(h["still_following"] and h["first_seen_s"] is not None and h["in_band_pct"] >= 70 and 1.7 <= np.median(z) <= 2.3
+                           and h["close_ok"] and not h.get("nearer_the_other"))
+            return h
         h["ok"] = bool(h["still_following"] and 1.7 <= np.median(z) <= 2.3 and 2.0 <= np.median(r_) <= 3.0 and h["nearest_m"] >= 1.0 and not h.get("nearer_the_other"))
     return h
 

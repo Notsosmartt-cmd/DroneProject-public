@@ -77,10 +77,16 @@ def train(recipe_path, seeds, imgsz):
                                                 "val_crops": str(val_crops),
                                                 "train_overrides": recipe.get("train_overrides", {})}, indent=1))
     for s in seeds:
+        # a run that was finished before the job was started again (tools/run_watched.py) is not done twice; trained with the same list
+        done, same = out / f"seed{s}" / "finished.json", {"counts": counts, "recipe": recipe, "imgsz": imgsz}
+        if done.exists() and json.loads(done.read_text()) == json.loads(json.dumps(same)):
+            print("ALREADY TRAINED", name, s, flush=True)
+            continue
         # a recipe may change training settings by name ("train_overrides", e.g. {"hsv_h": 0.03} for candidate C14)
         YOLO(str(BASE)).train(data=str(view), imgsz=imgsz, project=str(out), name=f"seed{s}", exist_ok=True, seed=s,
                               **{**TRAIN, **recipe.get("train_overrides", {}),
                                  **({"epochs": 1} if os.environ.get("SCOREBOARD_DRY_RUN") else {})})
+        done.write_text(json.dumps(same))
         print("TRAINED", name, s, flush=True)
 
 
