@@ -70,6 +70,8 @@ Command B: the same with `duration_s=1800`, and `vcgencmd measure_temp` and `get
 - 2026-12-12 12:25: written when the Pi was unplugged. Results: `tools/audit/results/pi_overnight/` (`2026-12-12_0139`, `_1009`, `_1032`, `roll_clip_1220`, `chip_turned_2026-12-12.json`). Backup: `diff_2026-12-12_1219.tar.zst`.
 - 2026-12-12 12:27: the owner took the two tests with people in view off the list (they cannot be in frame yet). So finding a real person with the turned detector on the chip is not checked live. The Pi was shut down.
 
+- 2026-12-16: the Pi's node brought in step (first5 for the tests; first6 at 10:27, 943 checks pass there) and its card backed up (diff, 494 MB). **Test 2 done, passed:** 30 minutes of the final set-up: 14.0 looks a second to the end, the longest wait between two 72 ms, 18 ms for each ground speed, 42 to 46 C, never throttled. Nobody in view, so no shirt check in it. **Test 4 done, passed:** closed cleanly 20 of 20. New: the age of a result, 95 ms ([[projects/drone/findings/finding-216-the-camera-chips-answer-is-95|finding 216]]). Logs: `~/node_logs/owed_1216/` on the Pi. Left: 1, 3, 5 with the owner; 6 and 7 wait for parts; 8 for the owner's word.
+
 ## Links
 
 [[projects/drone/plan/turned-detector]], [[projects/drone/problems/F10-the-node-cannot-read-a-camera-rolled|F10]], [[projects/drone/problems/D11-the-cameras-own-detector-sees-people-sideways|D11]], [[projects/drone/problems/S6-the-cameras-own-detector-speed-is-not|S6]]

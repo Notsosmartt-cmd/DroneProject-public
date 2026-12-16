@@ -178,8 +178,10 @@ def fly(out, name, c):
                     "start_at_home": "false", "standby": "true", "camera_topic": f"/world/{world}/model/qav250_0/link/camera_link/sensor/camera/image",
                     "image_width": 960, "image_height": 1280, "camera_fx": 979.8, "camera_pitch_deg": -down, "camera_above_body_m": 0.045, "camera_ahead_of_body_m": 0.08,
                     "person_height_m": 1.72, "follow_standoff_m": 2.5, "hold_alt_m": 2, "engage_height": "goal", "first_look_deg_s": 20, "first_look_s": 45, "first_approach_m_s": 0.8,
-                    "vision_min_period_s": 0.07, "run_s": 0, "log_dir": d, **c.get("node", {})}
-            node = subprocess.Popen([os.environ.get("NODE_BUILD", HOME + "/build/shirt_node_first5") + "/shirt_node", REPO + "/node/config/sim.conf", *(f"{k}={v}" for k, v in keys.items())],
+                    "vision_min_period_s": 0.06, "vision_extra_delay_s": 0.15,          # measured on the Pi 2026-12-16: 95 ms old on arrival, shirt check 14-40 ms
+                    "run_s": 0, "log_dir": d, **c.get("node", {})}
+            res["node"] = {k: v for k, v in keys.items() if k != "log_dir"}
+            node = subprocess.Popen([os.environ.get("NODE_BUILD", HOME + "/build/shirt_node_first6") + "/shirt_node", REPO + "/node/config/sim.conf", *(f"{k}={v}" for k, v in keys.items())],
                                     stdout=open(d + "/node.txt", "w"), stderr=subprocess.STDOUT, env=env)
             if not r.wait(lambda: "waiting for the pilot" in open(d + "/node.txt", errors="replace").read(), 60):
                 raise RuntimeError("the Pi's program did not get ready")

@@ -33,7 +33,9 @@ void VisualHeight::update(double t, double autopilot_cam_height_m, double pictur
     const double d = autopilot_cam_height_m - picture_cam_height_m;
     if (n_ < p_.settle_samples) {
         bias_ = (bias_ * n_ + d) / (n_ + 1);  // the mean of the first frames
-        ++n_;
+        if (++n_ == p_.settle_samples) {
+            ++jumps_;
+        }
         last_t_ = t;
         return;
     }
@@ -57,6 +59,7 @@ void VisualHeight::update(double t, double autopilot_cam_height_m, double pictur
             bias_ = std::clamp(low_mean_, -p_.max_bias_m, p_.max_bias_m);
             last_t_ = t;
             low_n_ = 0;
+            ++jumps_;
         }
         return;
     }

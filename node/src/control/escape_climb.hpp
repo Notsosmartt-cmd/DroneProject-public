@@ -21,6 +21,11 @@ struct EscapeClimbParams {
     double clear_s = 1.0;
     double window_s = 0.4;    // distances the closing speed is taken from
     double late_s = 0.15;     // pictures further apart than this: look that much further ahead (what is known is older)
+    // Someone who comes nearer also gets wider in the picture, by closing speed / distance. The other measures also change when
+    // the drone tips (feet out of the picture) or its height is corrected: three climbs from a wearer who stood still, hand5,
+    // 2026-12-16. Wanted: at least this share of the widening the closing speed means. 0 = off. Nearer than wide_near_m: not asked.
+    double wide_share = 0.0;
+    double wide_near_m = 1.0;
     double lost_near_m = 1.5; // out of view with the last distance nearer than this, and closing: climb
 };
 
@@ -61,6 +66,21 @@ public:
         }
     }
 
+    // The width of the wearer's whole box in the same picture; <= 0: cut by the picture's side, not known.
+    void width(double t, double px)
+    {
+        if (!(px > 1.0) || (!wide_.empty() && t <= wide_.back().first)) {
+            if (!(px > 1.0)) {
+                wide_.clear();
+            }
+            return;
+        }
+        wide_.emplace_back(t, std::log(px));
+        while (t - wide_.front().first > 1.5) {
+            wide_.pop_front();
+        }
+    }
+
     // Once a control step; seen: the wearer is in view now. True while the drone should be up.
     bool update(double t, bool seen)
     {
@@ -72,7 +92,7 @@ public:
         const double age = t - tl;
         if (age >= 0.0 && age <= 1.0 && v > 0.3) {
             const bool soon = pts_.size() >= 3 && rl - v * (age + p_.lead_s + late()) < p_.near_m;
-            if (soon || (!seen && rl < p_.lost_near_m)) {
+            if ((soon && widens(v, rl)) || (!seen && rl < p_.lost_near_m && widens(v, rl))) {
                 active_ = true;
                 clear_since_ = -1.0;
                 return true;
@@ -104,6 +124,7 @@ public:
     void reset()
     {
         pts_.clear();
+        wide_.clear();
         active_ = false;
         clear_since_ = -1.0;
     }
@@ -140,8 +161,48 @@ public:
         return std::max(0.0, gap - p_.late_s);
     }
 
+    // Did the box widen as someone does who closes at v from r? The fastest widening over 0.55 s ending in the last second counts
+    // (arms and turning hide it for a moment). Too few widths: yes, the climb is the safe answer.
+    bool widens(double v, double r) const
+    {
+        if (p_.wide_share <= 0.0 || r <= p_.wide_near_m) {
+            return true;
+        }
+        double best = -1e9;
+        bool any = false;
+        for (std::size_t e = 0; e < wide_.size(); ++e) {
+            if (wide_.back().first - wide_[e].first > 1.0) {
+                continue;
+            }
+            double n = 0, tm = 0, wm = 0, stt = 0, stw = 0;
+            for (std::size_t i = 0; i <= e; ++i) {
+                if (wide_[e].first - wide_[i].first <= 0.55) {
+                    n += 1; tm += wide_[i].first; wm += wide_[i].second;
+                }
+            }
+            if (n < 3) {
+                continue;
+            }
+            tm /= n;
+            wm /= n;
+            for (std::size_t i = 0; i <= e; ++i) {
+                if (wide_[e].first - wide_[i].first <= 0.55) {
+                    stt += (wide_[i].first - tm) * (wide_[i].first - tm);
+                    stw += (wide_[i].first - tm) * (wide_[i].second - wm);
+                }
+            }
+            // three widths close together say little: wait for 0.25 s of them
+            if (stt > 0 && wide_[e].first - wide_.front().first >= 0.25) {
+                best = std::max(best, stw / stt);
+                any = true;
+            }
+        }
+        return !any || best >= p_.wide_share * v / r;
+    }
+
 private:
     EscapeClimbParams p_;
+    std::deque<std::pair<double, double>> wide_;
     std::deque<std::pair<double, double>> pts_;
     bool active_ = false;
     double clear_since_ = -1.0;

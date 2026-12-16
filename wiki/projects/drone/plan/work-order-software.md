@@ -70,15 +70,13 @@ Problems logged while working on something else, not yet weighed against the lis
 The chain of 2026-12-10 was evaluated on 2026-12-11 (round R024's page). Since then:
 
 - **The camera's mount** ([[projects/drone/plan/camera-mount-changes|what the mount changes]]): the page with the order of work for D11 and the next three.
+- **The lock flips between two tracks of the same person** ([[projects/drone/problems/L17-the-lock-flips-many-times-a-second|L17]], found 2026-12-16 on the real clips): 127 swaps in 20 minutes; not seen in the simulator.
 - **The camera looks a little left of the nose** ([[projects/drone/problems/F14-the-camera-looks-a-little-left-of|F14]], found 2026-12-11).
 - **The follow reads the wearer 0.3 m too close** ([[projects/drone/problems/F11-the-follow-reads-the-wearer-0-3-m|F11]], found 2026-12-11): the camera offset is a setting, not adopted; the height's 0.1 m is left.
 - **The measured camera look is not in training or in the video tests** ([[projects/drone/problems/D13-the-measured-camera-look-is-not-in|D13]], found 2026-12-15): a training setting and a second scoring, no render.
-- **The lock chain has not been run on the real clips** ([[projects/drone/problems/L16-the-lock-chain-has-not-been-run|L16]], found 2026-12-15): only single crops were scored.
-- **The flight logs and videos have one copy and no single list** ([[projects/drone/problems/P7-the-flight-logs-and-videos-have-one|P7]], found 2026-12-15): a list with hashes in git; a second copy is the owner's word.
 - **The Gazebo figure's shirt is half as bright and far more saturated than the real one** ([[projects/drone/problems/S30-the-gazebo-figures-shirt-is-half-as|S30]], found 2026-12-15): [[projects/drone/findings/finding-203-the-real-footage-shows-the-renders|finding 203]].
 - **PX4 drops GPS just after arming and the failsafe lands the simulated take-off** ([[projects/drone/problems/S31-px4-drops-gps-just-after-arming-and|S31]], found 2026-12-15): tried inside S28.
 - **In the hover the camera looks 12 degrees down, not 22** ([[projects/drone/problems/F18-in-the-hover-the-camera-looks-12|F18]], found 2026-12-16): goes with the level trim, into S28's package.
-- **In wind the hand-over once lost the wearer and climbed away by mistake** ([[projects/drone/problems/F19-in-wind-the-hand-over-once-lost|F19]], found 2026-12-16): one flight in 12, ends in a hover.
 - **Blender crashes at random in a render run** ([[projects/drone/problems/D15-blender-crashes-at-random-in-the-middle|D15]], found 2026-12-15): no stills lost, only time.
 
 ## Waiting for the owner's yes

@@ -1,5 +1,7 @@
 #include "vision/pipeline.hpp"
 
+#include <fstream>
+#include <iomanip>
 #include <opencv2/imgproc.hpp>
 
 #include <chrono>
@@ -234,12 +236,14 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
     tp.cover_min_height = cfg.num("tracker_cover_min_height", tp.cover_min_height);
     tp.cover_guard_s = cfg.num("tracker_cover_guard_s", tp.cover_guard_s);
     tp.first_miss_gate_h = cfg.num("tracker_first_miss_gate_h", tp.first_miss_gate_h);
+    load_answers(cfg.str("vision_answers", ""));
     tp.image_h = cfg.flag("tracker_cut_regain", false) ? cfg.num("image_height", 960.0) : 0.0;
     tp.frame_rate_hz = cfg.num("camera_hz", 30.0);
     tracker_ = Tracker(tp);
     LockParams lp;
     lp.drop_floor = cfg.flag("evidence_drop_floor", false);
     lp.takeover_min_empty_s = cfg.num("takeover_min_empty_s", lp.takeover_min_empty_s);
+    lp.takeover_seen_only = cfg.flag("takeover_seen_only", lp.takeover_seen_only);
     lp.doubt_clip_pos = cfg.num("doubt_clip_pos", lp.doubt_clip_pos);
     lp.doubt_window_s = cfg.num("doubt_window_s", lp.doubt_window_s);
     lp.lock_on = cfg.num("lock_on", lp.lock_on);
@@ -352,6 +356,10 @@ void VisionPipeline::stop()
 VisionOut VisionPipeline::latest(double now) const
 {
     std::lock_guard<std::mutex> lk(m_);
+    while (!held_back_.empty() && held_back_.front().first <= now) {
+        out_ = held_back_.front().second;
+        held_back_.pop_front();
+    }
     VisionOut o = out_;
     if (o.capture_s < 0 || now - o.capture_s > max_age_s_ + extra_delay_s_) {
         o.s.seen = false;
@@ -575,7 +583,16 @@ void VisionPipeline::run()
             }
 #ifdef HAVE_NCNN
             else if (detector_) {
-                dets = detect_on_pi(f.bgr);
+                const auto known = answers_path_.empty() ? answers_det_.end() : answers_det_.find(f.seq);
+                if (known != answers_det_.end()) {
+                    dets = known->second;
+                } else {
+                    dets = detect_on_pi(f.bgr);
+                    if (!answers_path_.empty()) {
+                        answers_det_[f.seq] = dets;
+                        answers_new_ = true;
+                    }
+                }
             }
 #endif
         }
@@ -624,7 +641,20 @@ void VisionPipeline::run()
                                            tr.last_box.x2 >= img_w_ - skip_edge_px_ || tr.last_box.y2 >= img_h_ - skip_edge_px_);
             const bool covered = skip_covered_ && tr.covered;
             if (tr.matched && !cut && !covered) {
-                s = identify(f.bgr, tr, figs);
+                if (answers_path_.empty()) {
+                    s = identify(f.bgr, tr, figs);
+                } else {
+                    const Box& q = tr.last_box;
+                    const std::array<long, 5> key{f.seq, std::lround(q.x1 * 4), std::lround(q.y1 * 4), std::lround(q.x2 * 4), std::lround(q.y2 * 4)};
+                    const auto known = answers_id_.find(key);
+                    if (known != answers_id_.end()) {
+                        s = known->second;
+                    } else {
+                        s = identify(f.bgr, tr, figs);
+                        answers_id_[key] = s;
+                        answers_new_ = true;
+                    }
+                }
                 lock_.add_evidence(tr.id, s, f.stamp_s);
             }
             const Box b = tr.matched ? tr.last_box : tr.predicted();
@@ -746,16 +776,16 @@ void VisionPipeline::run()
             }
         }
 
-        if (extra_delay_s_ > 0) {
-            const double wait = f.rx_s + extra_delay_s_ - now_();
-            if (wait > 0) {
-                std::this_thread::sleep_for(std::chrono::duration<double>(wait));
-            }
-        }
-        o.done_s = now_();
+        // The result is seen vision_extra_delay_s after its picture came, while the next pictures are worked on, as with the
+        // camera's chip. (Until 2026-12-16 this thread slept through the delay, so 0.15 s of it also cut 14 looks a second to 7.5.)
+        o.done_s = std::max(now_(), f.rx_s + extra_delay_s_);
         {
             std::lock_guard<std::mutex> lk(m_);
-            out_ = o;
+            if (extra_delay_s_ > 0) {
+                held_back_.emplace_back(o.done_s, o);
+            } else {
+                out_ = o;
+            }
         }
 
         std::ostringstream truth_log;
@@ -771,6 +801,65 @@ void VisionPipeline::run()
              << ',' << lock_.take_event() << ',' << rec_index << ',' << tr_log.str() << ',' << truth_log.str() << '\n';
     }
     log_.flush();
+    save_answers();
+}
+
+// The detector's and the classifier's answers of a recording kept in a file (vision_answers), so that rules of the tracker
+// and the lock can be compared on it in a minute instead of a quarter of an hour. For vision_replay on one clip with one
+// detector and one classifier; a file made with others gives their answers.
+void VisionPipeline::load_answers(const std::string& path)
+{
+    answers_path_ = path;
+    if (path.empty()) {
+        return;
+    }
+    std::ifstream in(path);
+    char kind = 0;
+    while (in >> kind) {
+        if (kind == 'd') {
+            long seq = 0;
+            std::size_t n = 0;
+            in >> seq >> n;
+            auto& v = answers_det_[seq];
+            v.resize(n);
+            for (auto& d : v) {
+                in >> d.box.x1 >> d.box.y1 >> d.box.x2 >> d.box.y2 >> d.score;
+            }
+        } else {
+            std::array<long, 5> k{};
+            for (auto& x : k) {
+                in >> x;
+            }
+            IdScores s;
+            in >> s.p_target >> s.p_not >> s.p_cant >> s.valid;
+            answers_id_[k] = s;
+        }
+    }
+}
+
+void VisionPipeline::save_answers() const
+{
+    if (answers_path_.empty() || !answers_new_) {
+        return;
+    }
+    std::ofstream out(answers_path_ + ".part");
+    out << std::setprecision(17);
+    for (const auto& [seq, v] : answers_det_) {
+        out << "d " << seq << ' ' << v.size();
+        for (const auto& d : v) {
+            out << ' ' << d.box.x1 << ' ' << d.box.y1 << ' ' << d.box.x2 << ' ' << d.box.y2 << ' ' << d.score;
+        }
+        out << '\n';
+    }
+    for (const auto& [k, s] : answers_id_) {
+        out << 'i';
+        for (const long x : k) {
+            out << ' ' << x;
+        }
+        out << ' ' << s.p_target << ' ' << s.p_not << ' ' << s.p_cant << ' ' << s.valid << '\n';
+    }
+    out.close();
+    std::rename((answers_path_ + ".part").c_str(), answers_path_.c_str());
 }
 
 GroundFlowOut VisionPipeline::ground_flow_latest() const

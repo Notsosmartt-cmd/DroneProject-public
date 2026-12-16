@@ -250,6 +250,7 @@ int main(int argc, char** argv)
     ep.climb_m = cfg.num("escape_climb_m", ep.climb_m);
     ep.speed_m_s = cfg.num("escape_speed_m_s", ep.speed_m_s);
     ep.clear_m = cfg.num("escape_clear_m", ep.clear_m);
+    ep.wide_share = cfg.num("escape_wide_share", ep.wide_share);
     EscapeClimb escape(ep);
     ap.target_m = cfg.num("hold_alt_m", cfg.num("takeoff_alt_m", ap.target_m));
     ap.gain = cfg.num("alt_gain", ap.gain);
@@ -268,6 +269,7 @@ int main(int argc, char** argv)
     const double sim_alt_err_max_m = cfg.num("sim_alt_err_max_m", 1.0);
     double alt_err = 0.0;            // what the node's height reads over PX4's
     std::atomic<double> alt_err_shared{0.0};   // alt_err for the ground-flow thread
+    int height_jumps = 0;            // the jumps of the height in use that the follow knows of
     double cam_height_pic = -1.0;    // the camera's height over the feet from the last whole box
     std::deque<double> widths;       // the person's width from frames with a good feet-row range
     if (route_mode) {
@@ -685,7 +687,14 @@ int main(int argc, char** argv)
                 }
                 // The follow works from PX4's position; the range was measured from the lens, ahead of it.
                 const double range_body = last_range.range_m > 0.0 ? last_range.range_m + cam.ahead_of_body_m : last_range.range_m;
-                escape.measure(tc, range_body, last_range.source);
+                if (visual_height && seen_height.jumps() != height_jumps) {
+                    // the height just jumped, and this distance with it: no speed of the wearer may come out of that
+                    height_jumps = seen_height.jumps();
+                    follow.reset();
+                    cut_limit.reset();
+                }
+                escape.width(tc, vo.box.x1 > rp.edge_px && vo.box.x2 < cam.width - rp.edge_px ? vo.box.x2 - vo.box.x1 : -1.0);
+                escape.measure(tc, range_body, last_range.source + (height_jumps ? "#" + std::to_string(height_jumps) : ""));
                 if (!follow.measure(tc, range_body, brg, pcap) &&
                     last_range.source == "ground") {
                     vision.doubt_lock(vo.track_id);

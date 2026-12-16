@@ -44,6 +44,8 @@
 //                                        frame before the detector (vision/sim_noise.hpp)
 #pragma once
 
+#include <array>
+#include <map>
 #include <atomic>
 #include <fstream>
 #include <functional>
@@ -213,6 +215,14 @@ private:
     std::thread th_;
     std::atomic<bool> stop_{false};
     mutable std::mutex m_;
-    VisionOut out_;
+    mutable VisionOut out_;
+    mutable std::deque<std::pair<double, VisionOut>> held_back_;  // results not yet due (vision_extra_delay_s): when, what
     long recorded_ = 0;
+    // kept answers of a recording (vision_answers; vision_replay only)
+    void load_answers(const std::string& path);
+    void save_answers() const;
+    std::string answers_path_;
+    std::map<long, std::vector<Detection>> answers_det_;
+    std::map<std::array<long, 5>, IdScores> answers_id_;
+    bool answers_new_ = false;
 };

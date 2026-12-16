@@ -225,6 +225,10 @@ run_set() {
     gt5_print)      phase6 grass_trees mpfb_print 5 125 0 ;;
     gt5_print_regain) phase6 grass_trees mpfb_print 5 125 0 regain_doubt_s=1.0 ;;
     # L13, round R029: a takeover only after the locked track has had no box for 0.5 s
+    # L17, 2026-12-16: the lock passes to another track only when that one is in view, after 0.5 s (and the same build without)
+    gt5_l17base) phase6 grass_trees mpfb 5 125 0 takeover_seen_only=false takeover_min_empty_s=0 ;;
+    gt5_l17)     phase6 grass_trees mpfb 5 125 0 takeover_seen_only=true takeover_min_empty_s=0.5 ;;
+    gt5_print_l17) phase6 grass_trees mpfb_print 5 125 0 takeover_seen_only=true takeover_min_empty_s=0.5 ;;
     # L13, round R030: "target" answers capped at 0.5 a second for 3 s after a doubt (doubt_clip_pos)
     # F9, ground-flow test 2: one hover-and-turn run over the textured ground, with the frames recorded and the true pose
     gf_follow)      FOLLOW_WORLD=shirt_follow_mpfb_textured FLIGHT_LOG=$HOME/node_logs/gf_follow_flight.json RUNG=r25 LIMITS=config follow 1 100 record_video=$HOME/node_logs/gf_follow.avi ;;

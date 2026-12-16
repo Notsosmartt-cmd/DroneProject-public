@@ -47,6 +47,9 @@ struct LockParams {
     // a second, took the lock at once. A walk-in re-detection under a new track number still takes over after this
     // wait. 0 = at once (the old behaviour).
     double takeover_min_empty_s = 0.0;
+    // The track that replaces an empty one must have a box itself in this picture (problem L17, 2026-12-16): two tracks that
+    // had both lost their person handed the lock back and forth in every picture.
+    bool takeover_seen_only = false;
     // After a doubt (a crossing, a range jump, a track regained after a gap), "target" answers count at most this much
     // a second for doubt_window_s, instead of clip (problem L13, 2026-12-11: a doubted track on the print look-alike,
     // answered "target" on some frames among the "not target" ones, hovered above the drop for 7 s). The wearer's own

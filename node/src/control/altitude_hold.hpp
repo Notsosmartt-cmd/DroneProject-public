@@ -58,6 +58,9 @@ public:
     double bias_m() const { return n_ >= p_.settle_samples ? bias_ : 0.0; }
     bool settled() const { return n_ >= p_.settle_samples; }
     int samples() const { return n_; }
+    // How often the height in use has jumped: when the first difference comes into use, and each time it is taken anew.
+    // Distances worked out from the height jump with it: no speed may be taken across such a jump (hand5, 2026-12-16).
+    int jumps() const { return jumps_; }
     void reset()
     {
         n_ = 0;
@@ -68,6 +71,7 @@ public:
 
 private:
     VisualHeightParams p_;
+    int jumps_ = 0;
     int low_n_ = 0;  // pictures in a row left out that say "lower", their mean, and when the first came
     double low_mean_ = 0.0;
     double low_t0_ = 0.0;

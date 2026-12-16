@@ -2090,6 +2090,74 @@ TEST(escape_is_not_late_after_skipped_pictures_and_two_changes_of_measure)
     CHECK(up_at >= 1.5);
 }
 
+TEST(lock_passes_only_to_a_track_in_view)
+{
+    for (const bool seen_only : {false, true}) {
+        LockParams p;
+        p.takeover_seen_only = seen_only;
+        LockManager l(p);
+        IdScores s;
+        s.p_target = 0.98; s.p_not = 0.01; s.p_cant = 0.01; s.valid = true;
+        for (int i = 0; i < 30; ++i) {
+            l.add_evidence(1, s, i * 0.1);
+            if (i == 10) {
+                l.decide({1}, i * 0.1);
+            }
+            l.add_evidence(2, s, i * 0.1);
+        }
+        CHECK(l.locked_id() == 1);
+        const std::vector<int> none;
+        l.decide({1, 2}, 3.0, &none);
+        CHECK(l.locked_id() == (seen_only ? 1 : 2));   // neither has a box
+        const std::vector<int> two{2};
+        l.decide({1, 2}, 3.1, &two);
+        CHECK(l.locked_id() == 2);
+    }
+}
+
+TEST(escape_wants_the_wearer_to_get_wider)
+{
+    EscapeClimbParams p;
+    p.near_m = 0.7;
+    p.lead_s = 0.6;
+    // widths by time; the distance closes the same way each time
+    auto climbs = [&p](double share, auto width) {
+        EscapeClimbParams q = p;
+        q.wide_share = share;
+        EscapeClimb e(q);
+        for (double t = 0; t < 1.05; t += 0.07) {
+            e.width(t, width(t));
+            e.measure(t, 3.0 - 1.6 * t, "height");
+            if (e.update(t + 0.1, true)) {
+                return 3.0 - 1.6 * t;
+            }
+        }
+        return -1.0;
+    };
+    auto comes = [](double t) { return 420.0 / (3.0 - 1.6 * t); };
+    const double plain = climbs(0.0, comes);
+    CHECK(plain > 1.4);
+    CHECK(near(climbs(0.25, comes), plain, 1e-9));                                                   // a real one: not a moment later
+    CHECK(climbs(0.25, [](double) { return 210.0; }) < 0.0);                                         // stands still, the drone tips
+    CHECK(climbs(0.0, [](double) { return 210.0; }) > 0.0);                                          // (as it was)
+    CHECK(climbs(0.25, [](double) { return -1.0; }) > 0.0);                                          // width not known: climb
+    CHECK(climbs(0.25, [&](double t) { return t > 0.7 ? 0.8 * comes(t) : comes(t); }) > 1.4);        // arms drop for a moment
+}
+
+TEST(picture_height_counts_its_jumps)
+{
+    VisualHeight vh;
+    double t = 0.0;
+    for (int i = 0; i < 14; ++i, t += 0.1) vh.update(t, 1.6, 2.2);
+    CHECK(vh.jumps() == 0);
+    vh.update(t += 0.1, 1.6, 2.2);
+    CHECK(vh.settled() && vh.jumps() == 1);
+    for (int i = 0; i < 50; ++i, t += 0.1) vh.update(t, 1.6 + 0.002 * i, 2.2);
+    CHECK(vh.jumps() == 1);
+    for (int i = 0; i < 20; ++i, t += 0.1) vh.update(t, 2.3, 1.3);
+    CHECK(vh.jumps() == 2);
+}
+
 TEST(picture_height_comes_back_after_the_autopilots_height_swings)
 {
     // Recorded, package1 pkg_hand_07: the autopilot's height drifted 1.9 m low, then came back 1.5 m in 12 s. The picture was

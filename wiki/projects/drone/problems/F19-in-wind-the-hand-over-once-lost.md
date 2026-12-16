@@ -6,13 +6,13 @@ tags: [drone, problem, follow]
 node: problem
 id: F19
 area: follow
-status: found
+status: done
 track: software
 found_in: S28
 sources:
   - "conversation"
 created: 2026-12-16T10:07:48Z
-updated: 2026-12-16T10:07:48Z
+updated: 2026-12-16T16:54:57Z
 summary: >-
   In wind the hand-over once lost the wearer and climbed away by mistake
 provenance:
@@ -46,3 +46,4 @@ Proposed, not tried: no closing speed from distances measured in the first half 
 
 - Found 2026-12-16 in the hand-over flights. One in twelve, and it ends in a hover, so it does not hold up the decision of finding 214.
 - 2026-12-16, 06:40: that flight had 14 gaps of over half a second in its pictures, the simulated camera held up by the PC (`tools/audit/picture_gaps.py`). To be judged again on flights without them before anything is changed.
+- 2026-12-16, 11:55: not seen again in the 12 hand-overs of `hand6`, at the real camera's timing and without camera freezes. The false climbs had two causes, both repaired ([[projects/drone/findings/finding-214-the-take-off-only-has-to|finding 214]]): the height's jumps read as speed, and the drone's tipping read as coming nearer.

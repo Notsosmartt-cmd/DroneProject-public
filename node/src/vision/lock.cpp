@@ -97,6 +97,9 @@ void LockManager::decide(const std::vector<int>& alive, double t, const std::vec
         if (id == replacing) {
             continue;  // the empty track does not count as a rival, nor as a candidate
         }
+        if (replacing >= 0 && p_.takeover_seen_only && std::find(matched->begin(), matched->end(), id) == matched->end()) {
+            continue;
+        }
         const double e = evidence(id);
         if (e > best_e) {
             second = best_e;

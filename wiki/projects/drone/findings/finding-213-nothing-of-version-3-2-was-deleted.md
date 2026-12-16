@@ -94,7 +94,21 @@ Taken together it is a trap: more variation makes a small pilot lose, and a lost
 
 Cut from stills already rendered, five runs each (`tools/chain_why32.sh`).
 
-TESTS
+*Finished 2026-12-16, 10:53.* Each line compares two training sets by the wearer's crops found when 2% of other people's are accepted; in brackets the range the change can be trusted to. "Module test" is version 3.6.2's own test stills (back, beside, close, covered, posed).
+
+| Suspect | Compared | Fixed rendered tests | Real photos | Module test |
+|---|---|---|---|---|
+| Far people left out | 3.2 at 422 stills, against the same with the wearer under 11 m only | **77.5 to 69.8: -7.7 (-13 to -1), worse** | -1.2 (-9 to 6) | -1.4 (-9 to 6) |
+| Too many back views | 3.6's pilot, against it without them | 0.0 (-6 to 7) | -6.4 (-14 to 1) | backs **-26.8** (-38 to -14) |
+| Tall pictures | 3.6's pilot, wide only against tall only | -1.7 (-10 to 6) | +2.6 (-4 to 10) | -0.7 (-8 to 8) |
+| The new brightness and contrast | old look only against new look only | -2.1 (-9 to 5) | +5.5 (-4 to 14) | +1.6 (-5 to 8) |
+| Version 3.6's stills are bad in themselves | 3.2 full, against 3.2 full with 3.6 added | +2.6 (-0 to 6) | +4.1 (-4 to 12) | **+12.5** (6 to 21) |
+| The same at equal size (844 stills) | all 3.2, against half 3.2 and half 3.6 | +0.4 (-8 to 8) | -1.7 (-8 to 6) | **+10.2** (2 to 18) |
+
+- **One suspect is shown: far people.** Version 3.6 has half of 3.2's share of them (27% against 58% at 11 m and over), and leaving them out of 3.2 costs 8 points. Two thirds of the judge's wearers stand at 11 m or farther.
+- **The back views, the tall pictures and the new look are not to blame**, as far as five runs can tell. The back views earn their place: without them the model finds 13% of backs instead of 40%.
+- **Version 3.6's stills are not bad. On their own they were too few and too thin.** Mixed with version 3.2's, at the same number of stills, they lose nothing on the old tests and find 10 points more of the hard cases. So the pilot of 3.6 alone was the wrong test of it ([[projects/drone/findings/finding-212-version-3-6s-pilot-fails-its-pass|finding 212]]).
+- **Watch the wrong accepts on real photos:** with the cut-off each model picks for itself, 3.2 with 3.6 added accepts 6.2% of other people there against 3.4%.
 
 ## Leads to
 

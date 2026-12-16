@@ -64,6 +64,16 @@ The twelfth went up and held still: [[projects/drone/problems/F19-in-wind-the-ha
 
 ## Decision
 
+**Adopted, 2026-12-16 11:55: the take-off only has to get the drone up; the Pi then finds the wearer and corrects distance and height. This is the standard way to start a follow.** The marks set beforehand are all met on one build (`shirt_node_first6`), at 15 looks a second and 0.15 s of delay (the real camera: 14, and 0.11 to 0.14 s), no camera freeze in any flight:
+
+| Set | Mark | Result |
+|---|---|---|
+| `hand6`, 12 hand-overs | 11 of 12, none nearer than 1 m, never the wrong person | **12 of 12**, nearest 1.58 m; height 1.85 to 2.19 m, distance 2.43 to 2.86 m |
+| `cross_first6`, 6 walk-backs | 1.0 m over the head in each | **6 of 6**, 1.37 to 1.46 m; one lost the wearer afterwards (35 s) and held, as it should |
+| `norm_first6`, 6 ordinary follows | all last, 70% in band, 1.0 m | **6 of 6**, 76 to 84% in band, nearest 1.62 m over the ground |
+
+It took four tries (`hand3` 10 of 12, `hand4` 11 but the walk-back failed, `hand5` 9 of 12); each ended in faults found and repaired, and no mark was changed. The settings are in `node/config/bench.conf` (`first_look_deg_s`, `first_look_s`, `first_approach_m_s`, `engage_height`) and on the Pi since 10:27. **Not released for the real drone:** the take-off package (`package3`) is judged by itself, and a wearer who walks during the hand-over has not been flown. The history below is kept as it was written.
+
 Pending (2026-12-16 05:15). The rule is met, and the hand-over is in `node/config/bench.conf` on the PC. It becomes the standard when the node with it also passes the two older courses: the wearer walking back at the drone (6 flights, 1.0 m or more over the head in each) and the ordinary follow (6 flights, all lasting, 70% or more in band, never nearer than 1.0 m). Until then the Pi keeps its present copy.
 
 **05:35: not passed.** In the third flight with the wearer walking back, the drone went over their head with only 0.39 m (the other two: 1.38 and 1.60 m). The cause is a change made for the hand-over: the escape climb forgot how fast the wearer was coming whenever the distance went from their feet to their head, and that happens just as somebody walks up. The climb came 0.4 s late. Now the speed is kept and only the jump is taken out (`node/src/control/escape_climb.hpp`, unit test with the recorded distances). Both courses and the 12 hand-overs are flown again from the start with it (`cross_first3`, `norm_first3`, `hand3`); the numbers above are from the build with the fault.
@@ -97,9 +107,28 @@ Both failures are faults in the node, neither flight had a camera freeze, and th
 
 Each fault has a test made from its recording, which the old code fails (933 checks pass now). Build `shirt_node_first5` takes every test from the start: `cross_first5`, `package2`, `hand5`, `norm_first5`.
 
+**09:21, build `shirt_node_first5`:** `cross_first5`, the walk-backs: 6 of 6, 1.38 to 1.52 m over the head (mark 1.0), all ran to the end. The one in the air at the PC's stop of 08:39 was flown again (`cross_first5_cut_off/`). One of the six (`place_nogps_200_250_3`) had a camera freeze of 0.55 s and is to be flown again by the rule for stalled flights, pass or not. `package2`, `hand5` and `norm_first5` follow.
+
+**10:20, `package2` and `hand5`: not standard.** `package2`: 3 of 3 take-offs safe, 3 of 3 hand-overs good (still without the camera's delay). `hand5`, the first with 0.15 s of delay: **9 of 12, not met** (11 wanted). No camera freeze in any.
+
+| Flight | What happened |
+|---|---|
+| hand_06 | came to 0.73 m: climbed from a wearer who stood still, after the feet left the picture |
+| hand_07 | the same after 31 s of good following; lost the wearer and gave up |
+| hand_09 | rushed at the wearer at 2.1 m/s, climbed, lost them |
+
+Two faults in the node and one in the test:
+
+1. **The height's jumps were read as speed.** When the picture's height first comes into use, and when it is taken anew (this morning's repair), every distance worked out from the height jumps too, by up to 1.5 m. The follow took that for a wearer walking away at 1.5 m/s and ran after them (hand_09), the climb for a wearer running up (hand_07). Now the speeds are forgotten at each jump.
+2. **The drone's tipping was read as coming nearer** (hand_06, and part of 09). With the feet out of the picture the box grows when the drone tips. Now the climb also wants the box to get wider, at least a quarter as fast as the closing speed means. Replayed over the recorded flights: all 60 real approaches of the walk-back course still start the climb at the same picture, 3 of the 4 false ones are gone, the same for any share from 0.2 to 0.4.
+3. **The test ran at half the camera's rate.** The simulated delay was slept through in the thread that does the looking, so 0.15 s of it left 7.5 looks a second, not the chip's 14. This holds for every follow flight with `vision_extra_delay_s`, also those called "at the chip's speed" (round `chip14`, finding 163): they were stricter than the real camera. Now the result is held back while the next picture is worked on; 15 looks a second (the simulated camera draws 30, so 10 or 15 are to be had).
+
+Build `shirt_node_first6` (943 checks) takes every test from the start, the same marks: `hand6`, `cross_first6`, `norm_first6`, `package3`. The follows of `norm_first5` were stopped after one flight.
+
 ## What this does not show
 
-- A wearer who walks during the hand-over. The detector's real speed on the camera's chip (the node ran at one picture each 0.07 s with no extra delay).
+- A wearer who walks during the hand-over.
+- Corrected 2026-12-16, 09:40: this list said the detector's speed on the camera's chip was not measured. It was, on 2026-12-12 ([[projects/drone/findings/finding-153-the-camera-chip-gives-14-results|finding 153]]: 14 results a second), and every flight here ran at that rate. What was missing was the age of a result, now measured ([[projects/drone/findings/finding-216-the-camera-chips-answer-is-95|finding 216]]). The hand-overs up to `hand4` and `package2` flew with no delay; from `hand5` on they have 0.15 s.
 - The simulated person and grass are easier to see than real ones.
 - The level trim and the camera's angle belong together ([[projects/drone/problems/F18-in-the-hover-the-camera-looks-12|F18]]). Neither is set on the drone.
 

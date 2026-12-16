@@ -6,13 +6,13 @@ tags: [drone, problem, lock]
 node: problem
 id: L16
 area: lock
-status: found
+status: done
 track: software
 found_in: the flight and footage review of 2026-12-15
 sources:
   - "conversation"
 created: 2026-12-15T17:06:10Z
-updated: 2026-12-15T17:06:10Z
+updated: 2026-12-16T15:36:19Z
 summary: >-
   The lock chain has not been run on the real clips
 provenance:
@@ -42,3 +42,5 @@ A table a clip: the share of the wearer's visible time with the lock on them, th
 
 - Found 2026-12-15 while the work order was checked against the flight and footage review. Not weighed against the list yet.
 - 2026-12-15, later: the wearer's box in each sampled frame is now labelled (`frames.csv` of the pool `real_2026-12-12`, [[projects/drone/findings/finding-204-the-real-footage-is-labelled-4|finding 204]]), so the lock can be scored against it.
+- 2026-12-16: taken up. `bash tools/audit/real_lock.sh NAME [BUILD]` turns each clip upright, pads it to the camera's 3:4 shape at 10 pictures a second, runs it through the node's own pipeline (`vision_replay`, `node/config/sim.conf` unchanged) and scores the lock once a second against the labels (`tools/audit/real_lock_score.py`). Picture 10 n is labelled second n; the scorer checks that on the pictures themselves. Run `first5` waits for the flight tests. It is a phone at eye level on one day: a reference, and no rule is tuned on it.
+- 2026-12-16, 10:35: done. Lock on the wearer 67% of the time they are in view (96% alone in the open, 36 to 51% in the mall), on somebody else 26 of 1,211 seconds: [[projects/drone/findings/finding-217-on-the-real-clips-the-lock|finding 217]]. New problem L17.
