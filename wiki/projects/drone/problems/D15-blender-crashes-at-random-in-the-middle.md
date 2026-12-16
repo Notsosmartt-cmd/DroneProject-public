@@ -1,0 +1,51 @@
+---
+title: >-
+  D15: Blender crashes at random in the middle of a render run
+category: projects
+tags: [drone, problem, data]
+node: problem
+id: D15
+area: data
+status: found
+track: software
+found_in: version 3.6
+sources:
+  - "conversation"
+created: 2026-12-16T00:24:56Z
+updated: 2026-12-16T00:24:56Z
+summary: >-
+  Blender crashes at random in the middle of a render run
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-16
+---
+
+# D15: Blender crashes at random in the middle of a render run
+
+## Problem and evidence
+
+A render process stops with `EXCEPTION_ACCESS_VIOLATION` after one to a few stills. The crash report of 2026-12-15 puts it inside Cycles (`BlenderSync::sync_object`, reading a property of an object that is not there), not in the project's code.
+
+| Batch | Logs with the crash |
+|---|---|
+| v3.1 a | 33 of 155 |
+| v3.3 pilot1, v3.4 pilot1, v3.5 pilot1 | 3 of 33, 2 of 14, 2 of 36 |
+| v3.6 calib | 2 of 18 |
+
+No picture is lost: the queue starts the run again and the same seeds finish. The cost is time. The stills before the crash have nothing in common (weather, shape, number of people, covered or not).
+
+## Fix
+
+None yet. Worth a look if a full batch is to run overnight: a newer Blender build, or the crash report sent to its makers by the owner.
+
+## Test and pass mark
+
+A batch of 600 stills with no crash in its logs.
+
+## History
+
+- Found 2026-12-15 while version 3.6's calibration batch was rendered. Present since version 3.1.

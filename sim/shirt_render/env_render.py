@@ -24,6 +24,7 @@ any weather) and --camera (motion blur, sensor noise, JPEG). The identification 
 (fixed 2026-12-04; check_id_pass.py).
 """
 import argparse
+import colorsys
 import json
 import math
 import os
@@ -105,7 +106,32 @@ args.add_argument("--bodies", action="store_true", help="draw the cast's height,
 args.add_argument("--val-every", type=int, default=10, help="in training scenes every Nth still is val (0: none)")
 args.add_argument("--split-all", default="", help="val: every still of a training scene is val (a validation batch of its own)")
 args.add_argument("--static-casts", action="store_true", help="the camera-spot search casts against one BVH built per process (raycast_bvh.py)")
+# ---- version 3.6 (approved by the owner 2026-12-15; wiki plan page data-version-3-6): every option draws from its own stream (stream()), so
+# with them off a seed gives exactly the still it gave before
+args.add_argument("--v36", action="store_true", help="every version 3.5 option plus version 3.6's: --portrait 12 --lead-roles target:1,print_long:1,"
+                  "blue_long_exact:1 --beside 0.25 --cover 0.30, and the look, exposure and folds its paired stills chose (V36_LOOK)")
+args.add_argument("--portrait", type=int, default=0, help="N: every second block of N stills is tall, 1008x1344 and 49-55 degrees across (row 6, C24)")
+args.add_argument("--lead-roles", default="", help="role:weight,...: in near stills, who the lead person is (row 3, C22); no target then when it is not the target")
+args.add_argument("--near-share", type=float, default=-1.0, help="share of stills with a camera place under 4 m (rows 3 and 4; -1: as the grid and the flown table give)")
+args.add_argument("--beside", type=float, default=0.0, help="share of the target's stills with a second person close in front of or beside them (row 8, C10)")
+args.add_argument("--cover", type=float, default=0.0, help="share of stills with a solid thing in front of one person, any of them alike (row 9, C19)")
+args.add_argument("--look", default="", help="AgX look, e.g. 'AgX - Medium High Contrast'; a,b draws one per still (row 7, C25)")
+args.add_argument("--fold-mm", default="", help="depth of the cloth's folds in mm, lo,hi drawn per process (row 7; 5.5 until version 3.5)")
+args.add_argument("--fold-shade-mm", default="", help="depth of folds shaded in the cloth, mm, lo,hi drawn per process (row 7)")
+args.add_argument("--cloth", default="", help="value lo,hi,saturation lo,hi of the shirt's cloth, the target's and both same-cloth look-alikes' alike (row 7)")
+args.add_argument("--cover-kind", default="", help="one prop only (paired stills)")
+args.add_argument("--cover-want", default="0.10,0.60", help="lo,hi: share of the person's points the prop should hide")
+args.add_argument("--no-beside-person", action="store_true", help="paired stills: draw the second person's place, then leave them where they were")
 args = args.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+# row 7, from the paired stills of 2026-12-15 (runs/pairs_v3.6, r7_a to r7_j): the look and exposure lift the contrast, the cloth's own
+# value and saturation bring it to the real shirt's range; under 0.7 of saturation it turned grey-purple to the eye
+V36_LOOK = {"look": "None,AgX - Medium High Contrast", "expose": "0.38,0.55", "fold_shade": "6,16", "cloth": "1.35,1.95,0.72,0.95"}
+if args.v36:
+    args.v35 = True
+    args.portrait = args.portrait or 12
+    args.lead_roles = args.lead_roles or "target:1,print_long:1,blue_long_exact:1"
+    args.beside, args.cover = args.beside or 0.25, args.cover or 0.30
+    args.look, args.fold_shade_mm, args.cloth = args.look or V36_LOOK["look"], args.fold_shade_mm or V36_LOOK["fold_shade"], args.cloth or V36_LOOK["cloth"]
 if args.v35:
     args.v34, args.near = True, True
     args.flown = args.flown or 0.5
@@ -125,7 +151,9 @@ if args.v33:
     args.wear = args.wear or 0.35
 if args.v32:
     args.grid = args.camera_model = args.wouldbe = args.expose_once = args.static_casts = True
+    asked_range = args.expose_range or (V36_LOOK["expose"] if args.v36 else "")
     args.roles, args.backlight, args.expose_range, args.fog_colour, args.res = ("v35" if args.v35 else "v32"), 0.2, "0.32,0.48", "above_trees", "1344x1008"
+    args.expose_range = asked_range if (args.v36 or args.look) and asked_range else args.expose_range
     if args.grass == 1.0:
         args.grass = random.Random(args.seed + args.start + 15485863).uniform(0.3, 0.6)
     args.cull = 0.1 if args.cull == 0.0 else args.cull
@@ -135,6 +163,13 @@ import raycast_bvh as _raycast_module  # noqa: E402
 _raycast_module.REPEAT_SHAPE = "stack" if args.v33 else "box"
 _people_module.HEAD_LEVEL = bool(args.v34)
 _people_module.OTHER_PRINT_VARIANTS = max(1, args.prints)
+if args.fold_mm:
+    _lo, _hi = (float(v) for v in (args.fold_mm.split(",") * 2)[:2])
+    _people_module.FOLD_M = random.Random(args.seed + args.start + 3600011).uniform(_lo, _hi) / 1000
+if args.fold_shade_mm:
+    _lo, _hi = (float(v) for v in (args.fold_shade_mm.split(",") * 2)[:2])
+    _people_module.FOLD_SHADE_M = random.Random(args.seed + args.start + 3600029).uniform(_lo, _hi) / 1000
+CLOTH = [float(v) for v in args.cloth.split(",")] if args.cloth else None
 if args.snow:
     import weather as _weather_module
     _weather_module.KINDS["snow"] = args.snow
@@ -153,6 +188,10 @@ META = OUT / "meta.json"
 # records in meta_part_<start>.json and rewrites meta.json as the union of every part and the old meta.json.
 PART = OUT / f"meta_part_{args.start:04d}.json"
 W, H = (int(v) for v in args.res.lower().split("x"))
+TALL = bool(args.portrait) and (args.start // args.portrait + sum(map(ord, NAME))) % 2 == 1     # row 6: one shape a process
+if TALL:
+    W, H = min(W, H), max(W, H)
+HFOV_RANGE = (49.0, 55.0) if TALL else None
 rng = random.Random(args.seed + args.start)
 random.seed(args.seed + args.start)
 start = time.time()
@@ -230,6 +269,8 @@ if args.cpu:
 scene.view_settings.view_transform, scene.view_settings.look = "AgX", "None"
 cam = new_camera("v3_cam")
 scene.camera = cam
+if TALL:
+    cam.data.sensor_fit = "HORIZONTAL"        # the view angle is the width's, also when the picture is taller than wide
 weather = None
 wrng = random.Random(args.seed + args.start + 7919)   # weather has its own random stream: the same seed gives the same scene in any weather
 if args.weather != "none" or args.camera or args.camera_model:
@@ -241,6 +282,19 @@ grid = (GridV35(args.seed) if args.near else Grid(args.seed)) if args.grid else 
 flown = Flown(HERE / "flown_v35.json", args.seed + args.start) if args.flown else None
 vrng = random.Random(args.seed + args.start + 2750159)   # version 3.5's own stream: flown places, cut-offs, prints, target states
 expose_range = [float(v) for v in args.expose_range.split(",")] if args.expose_range else None
+
+
+def stream(tag, i):
+    """Version 3.6: a random stream for one option and one still, so a paired still changes in that option alone."""
+    return random.Random(f"v36/{args.seed}/{NAME}/{i}/{tag}")
+
+
+LOOKS = [v.strip() for v in args.look.split(",")] if args.look else []
+LEAD = {k: float(v) for k, v in (x.split(":") for x in args.lead_roles.split(","))} if args.lead_roles else {}
+occluders = None
+if args.cover:
+    from occluders import Occluders
+    occluders = Occluders()
 
 
 if args.static_casts:                # the search's rays from one tree built now; the labels' rays (project) stay as they were
@@ -428,15 +482,21 @@ for i in range(args.start, args.start + args.stills):
     else:
         split = "val" if args.val_every and i % args.val_every == args.val_every - 1 else "train"
     t = time.time()
+    X = {k: stream(k, i) for k in ("near", "lead", "beside", "cover", "cut", "look")}
     cell = None
     if args.camera_model:
-        hfov = crng.uniform(*camera_model.HFOV)
+        hfov = crng.uniform(*(HFOV_RANGE or camera_model.HFOV))
         cam.data.angle = math.radians(hfov)
     if grid:
         view = None
         use_flown = flown is not None and vrng.random() < args.flown
+        want_near = None if args.near_share < 0 else X["near"].random() < args.near_share
         for k in range(6):          # a cell whose camera place cannot be found here gives way to the next cell
             cell = flown.cell(i + k * 7919) if use_flown and k < 4 else grid.cell(i + k * 7919)
+            for j in range(1, 400):     # rows 3 and 4: a near still, or not, as drawn
+                if want_near is None or (cell["distance_m"][0] < 4) == want_near:
+                    break
+                cell = flown.cell(i) if use_flown else grid.cell(i + k * 7919 + j)
             view = find_view(cell["distance_m"], cell["height_m"], tries=200)
             if view is not None:
                 break
@@ -462,7 +522,42 @@ for i in range(args.start, args.start + args.stills):
     else:
         lead = rng.choice(LONG)
         group = [lead] + rng.sample([n for n in CAST if n != lead], rng.randint(1, 5))
+    near_still = bool(cell) and cell["distance_m"][0] < 4
+    lead_role = None
+    if LEAD and near_still:                    # row 3: in near stills the lead is the wearer, another print or the plain cloth
+        lead_role = X["lead"].choices(list(LEAD), list(LEAD.values()))[0]
+        has_target = lead_role == "target"
+        if group[0] not in LONG:
+            swap = next((n for n in group if n in LONG), None) or X["lead"].choice(LONG)
+            group = [swap] + [n for n in group if n != swap]
     spots = place(group, focus, azimuth, (eye - focus).length)
+    if lead_role and group[0] in spots:        # the lead stands at the drawn distance, not somewhere in the group
+        for _ in range(60):
+            x, y = focus.x + X["lead"].uniform(-0.3, 0.3), focus.y + X["lead"].uniform(-0.3, 0.3)
+            z = standable(x, y, focus.z)
+            if z is not None and all(math.dist((x, y), s[:2]) >= 0.7 for n, s in spots.items() if n != group[0]):
+                spots[group[0]] = (x, y, z)
+                break
+    beside = None
+    multi = [n for n in group[1:] if n in spots]
+    if args.beside and has_target and group[0] in spots and multi:
+        if X["beside"].random() < args.beside * (1 - args.no_target) / max(0.05, 1 - args.no_target - 0.12):      # over the stills that hold a second person
+            tx, ty, tz = spots[group[0]]
+            flat = Vector((eye.x - tx, eye.y - ty, 0))
+            toward, across = flat.normalized(), Vector((-flat.y, flat.x, 0)).normalized()
+            mover = next((n for n in multi if n in LONG), multi[0])
+            for _ in range(60):
+                d, s = X["beside"].uniform(0.45, 1.2), X["beside"].uniform(0.0, 0.45) * X["beside"].choice((-1, 1))
+                if math.hypot(d, s) < 0.6 or flat.length - d < 1.2:
+                    continue
+                x, y = tx + toward.x * d + across.x * s, ty + toward.y * d + across.y * s
+                z = standable(x, y, tz)
+                if z is None or any(math.dist((x, y), q[:2]) < 0.6 for n, q in spots.items() if n not in (mover, group[0])):
+                    continue
+                beside = {"body": mover, "in_front_m": round(d, 2), "aside_m": round(s, 2), "lookalike": mover in LONG and X["beside"].random() < 1 / 3}
+                if not args.no_beside_person:
+                    spots[mover] = (x, y, z)
+                break
     target_body = group[0] if has_target and group[0] in spots else None
     roles, poses, looks_of = {}, {}, {}
     for name, (x, y, z) in spots.items():
@@ -480,6 +575,10 @@ for i in range(args.start, args.start + args.stills):
             role = rng.choices(["blue_long_exact", "blue_long", "navy_long", "color"], [0.30, 0.18, 0.12, 0.40])[0]
         else:
             role = rng.choices(["blue_short", "color"], [0.40, 0.60])[0]
+        if name == group[0] and lead_role not in (None, "target"):
+            role = lead_role
+        elif beside and beside["lookalike"] and name == beside["body"]:
+            role = X["beside"].choice(["print_long", "blue_long_exact"])
         person.wouldbe = args.wouldbe and role in WOULDBE_ROLES
         if role == "print_long":
             person.restyle("print_long", shirt=(rng.uniform(0.9, 1.2), rng.uniform(0.85, 1.0), 0.5),
@@ -492,11 +591,21 @@ for i in range(args.start, args.start + args.stills):
             person.restyle("color", top=rng.choice(NAVY), grain=rng.uniform(0.5, 1.0), **colours)
         elif role == "color":
             person.restyle("color", top=rng.choice(COLOURS), grain=rng.uniform(0.4, 1.0), **colours)
+        if CLOTH and role in ("target", "print_long", "blue_long_exact"):
+            c = stream(f"cloth {name}", i)
+            for k in person.controls:
+                k["shade"].inputs["Value"].default_value = c_value = c.uniform(CLOTH[0], CLOTH[1]) if k is person.controls[0] else c_value
+                k["shade"].inputs["Saturation"].default_value = c_sat = c.uniform(CLOTH[2], CLOTH[3]) if k is person.controls[0] else c_sat
+            h_, s_, v_ = colorsys.rgb_to_hsv(*(v / 255 for v in _people_module.RIB_BLUE))       # the collar and cuffs go with the cloth
+            rib = tuple(255 * v for v in colorsys.hsv_to_rgb(h_, s_ * c_sat, min(1.0, v_ * math.sqrt(c_value))))
+            person.paint["rib"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*_people_module.linear(rib), 1)
         roles[name] = role
         looks_of[name] = colours
         toward_cam = math.degrees(math.atan2(eye.y - y, eye.x - x)) + 90             # heading 0 faces -Y
         if cell and name == group[0]:      # the lead person (the target when there is one) faces as the grid cell says
             turn = rng.uniform(*cell["heading_deg"])          # heading_to_camera_deg = turn (0 faces the camera)
+            if lead_role not in (None, "target") and X["lead"].random() < 1 / 3:      # a third where the sleeve is only just readable
+                turn = X["lead"].uniform(60, 120) * X["lead"].choice((-1, 1))
         else:
             turn = rng.choices([180, 90, -90, 0], [0.45, 0.15, 0.15, 0.25])[0] + rng.uniform(-35, 35)
         kind = rng.choice(["walk", "turn", "walk", "stand"])
@@ -533,16 +642,37 @@ for i in range(args.start, args.start + args.stills):
         to_lead = lead - eye
         side = Vector((-to_lead.y, to_lead.x, 0)).normalized()
         edge = vrng.choice(["left", "right", "bottom"])
+        if args.portrait and X["cut"].random() < 0.25:
+            edge = "top"
         half_h = math.tan(cam.data.angle / 2) * to_lead.length
         half_v = half_h * H / W
         if edge == "bottom":
             shifted = lead + Vector((0, 0, 1)) * half_v * vrng.uniform(0.5, 0.9)     # the feet, then the legs off the bottom
+        elif edge == "top":
+            shifted = lead - Vector((0, 0, 1)) * half_v * X["cut"].uniform(0.5, 0.85)    # the head, then the shoulders off the top
         else:
             shifted = lead + side * (1 if edge == "left" else -1) * half_h * vrng.uniform(0.75, 1.05)   # a third to a whole side off
         if good_frame(eye, shifted):
             target_pt, cutoff = shifted, edge
         aim(cam, eye, target_pt)
     bpy.context.view_layer.update()
+    covered = None
+    if occluders:
+        occluders.hide()
+        if X["cover"].random() < args.cover:         # row 9: any person alike, so a prop is no sign of the wearer
+            who = X["cover"].choice(list(spots))
+            dg = bpy.context.evaluated_depsgraph_get()
+            pts = []
+            for ob in (people[who].top, people[who].under):
+                ev = ob.evaluated_get(dg)
+                vs = ev.data.vertices
+                pts += [ev.matrix_world @ vs[k].co for k in X["cover"].sample(range(len(vs)), 80)]
+            covered = occluders.put(X["cover"], eye, pts, ground_at, args.cover_kind or None, tuple(float(v) for v in args.cover_want.split(",")))
+            if covered:
+                covered["body"] = who
+                bpy.context.view_layer.update()
+    if LOOKS:
+        scene.view_settings.look = X["look"].choice(LOOKS)
     wkind = (weather.pick(wrng, args.weather) if args.weather != "none" else "clear") if weather else None
     light_w = [args.sun_weight, (1 - args.sun_weight) * 0.5, (1 - args.sun_weight) * 0.5] if args.sun_weight else [0.35, 0.35, 0.30]
     sky_kind = rng.choices(args.lights.split(","), light_w[:len(args.lights.split(","))])[0]
@@ -563,7 +693,7 @@ for i in range(args.start, args.start + args.stills):
     exposure = None if args.expose_once else auto_expose(OUT / f"_meter_{args.start:04d}.png", target=target_brightness)
     if args.static_casts and _static.built_ok:
         from raycast_bvh import PeopleCaster
-        _people_tree = PeopleCaster([o for n in spots for o in people[n].objects])
+        _people_tree = PeopleCaster([o for n in spots for o in people[n].objects] + ([occluders.obj[covered["prop"]]] if covered else []))
     people_meta = []
     for name in spots:
         p = project(name)
@@ -592,6 +722,16 @@ for i in range(args.start, args.start + args.stills):
         weather.clear()
     else:
         ids, area, printed = id_pass([(CODE[n], people[n]) for n in spots], OUT / f"id_{i:04d}.png", TEXTURES)
+    if covered:                                # the same pass without the prop: how much of the person it hides
+        prop = occluders.obj[covered["prop"]]
+        prop.hide_render = True
+        bare = OUT / f"_bare_{args.start:04d}.png"
+        all_ids, _, _ = id_pass([(CODE[n], people[n]) for n in spots], bare, TEXTURES)
+        bare.unlink(missing_ok=True)
+        for item in people_meta:
+            full = int((all_ids == item["code"]).sum())
+            item["cover"] = round(1 - int((ids == item["code"]).sum()) / full, 3) if full else 0.0
+            item["cover_prop"] = covered["prop"]
     for item in people_meta:
         mine = ids == item["code"]
         n = int(mine.sum())
@@ -608,7 +748,9 @@ for i in range(args.start, args.start + args.stills):
                  "camera_height_m": round(eye.z - focus.z, 2), "people": people_meta, "search_attempts": attempts,
                  "search_seconds": search, "seconds": seconds, "id_seconds": id_seconds, **({"weather": wmeta} if wmeta else {}),
                  **({"camera_model": cmeta} if cmeta else {}), **({"cell": cell} if cell else {}),
-                 "backlit": backlit, **({"cutoff": cutoff} if args.cutoff else {}), "expose_target": round(target_brightness, 3), "fov_deg": round(math.degrees(cam.data.angle), 2)})
+                 "backlit": backlit, **({"shape": "portrait" if TALL else "landscape"} if args.portrait else {}), **({"beside": beside} if beside else {}),
+                 **({"covered": covered} if covered else {}), **({"look": scene.view_settings.look} if LOOKS else {}),
+                 **({"lead_role": lead_role} if lead_role else {}), **({"cutoff": cutoff} if args.cutoff else {}), "expose_target": round(target_brightness, 3), "fov_deg": round(math.degrees(cam.data.angle), 2)})
     print("V3", NAME, stem, split, len(spots), "people", "target" if target_body else "no target", sky_name, seconds, id_seconds, flush=True)
     run = {"start": args.start, "stills": args.stills, "seed": args.seed, "rng_seed": args.seed + args.start, "pid": os.getpid(),
            "device": bpy.context.scene.get("render_device", "")}
@@ -626,6 +768,8 @@ for i in range(args.start, args.start + args.stills):
                               "v34": args.v34, "head_level": _people_module.HEAD_LEVEL},
                       "v35": {"on": args.v35, "near": args.near, "flown": args.flown, "cutoff": args.cutoff, "sun_weight": args.sun_weight,
                               "snow": args.snow, "target_states": args.target_states, "prints": args.prints},
+                      "v36": {"on": args.v36, "portrait": args.portrait, "lead_roles": args.lead_roles, "near_share": args.near_share, "beside": args.beside,
+                              "cover": args.cover, "look": args.look, "fold_mm": round(_people_module.FOLD_M * 1000, 2), "fold_shade_mm": round(_people_module.FOLD_SHADE_M * 1000, 2), "cloth": args.cloth, "expose_range": args.expose_range},
                       "v32": {"grid": args.grid, "camera_model": args.camera_model, "wouldbe": args.wouldbe, "roles": args.roles,
                               "backlight": args.backlight, "expose_range": args.expose_range, "fog_colour": args.fog_colour, "res": args.res},
                       "speed": {"grass": args.grass, "cull": args.cull, "cull_keep_m": args.cull_keep, "expose_once": args.expose_once,

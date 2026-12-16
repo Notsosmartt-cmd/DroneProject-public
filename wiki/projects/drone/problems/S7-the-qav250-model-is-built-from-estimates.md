@@ -6,14 +6,14 @@ tags: [drone, problem, simulator]
 node: problem
 id: S7
 area: simulator
-status: open
+status: done
 lane: bench or field, then Gazebo
 track: software
 blocked_by: ""
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-15T15:49:20Z
+updated: 2026-12-16T00:13:46Z
 summary: >-
   The QAV250 model is built from estimates (0.73 kg, hover 0.598); the chain flies the x500 (2 kg, 500 mm)
 provenance:
@@ -78,6 +78,7 @@ The first plan (weigh the drone, log a hover) is the owner's to drop or keep; th
 - 2026-12-15: no longer waits for H2. The owner: no more hardware tests or flights before the automatic take-off; the flight logs and videos are enough to copy the drone. Evidence and a new test written in from findings 190 and 194.
 - 2026-12-15, later: the owner: no hover by hand; the automatic take-off is tested on this model ([[projects/drone/problems/S28-the-one-button-take-off-has-only|S28]]).
 - 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
+- 2026-12-15, evening: built and tested ([[projects/drone/findings/finding-206-the-simulated-drone-fitted-to-eight|finding 206]]). Test 2 met (0.67 and 0.32 m/s2). Test 1 met at 11.0 and 10.2 V; at 12.0 V the hover command is 0.487, 6% under the 0.52 written here, because the fit moved to a law that follows the volts to the power 3 and no log covers that voltage. Test 3: shakes at a response of 1.0, steady at 0.6 and 0.3. The take-off tests fly 0.6 and 0.3.
 
 ## Links
 

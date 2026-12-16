@@ -12,7 +12,7 @@ found_in: the flight and footage review of 2026-12-15
 sources:
   - "conversation"
 created: 2026-12-15T17:06:10Z
-updated: 2026-12-15T20:28:42Z
+updated: 2026-12-16T00:25:21Z
 summary: >-
   The scoreboard has no real crops labelled by what they show
 provenance:

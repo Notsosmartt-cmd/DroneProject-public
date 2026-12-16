@@ -1,0 +1,64 @@
+{
+ "version": "v3.6_2026-12-15_real_look_and_cover",
+ "created": "2026-12-15",
+ "replaces": "nothing: versions 3.2 to 3.5 stay as rendered",
+ "scheme": "evidence3",
+ "generator": {
+  "command": "env_render.py --v36 (all of --v35 plus version 3.6's options)",
+  "changed_from_v3.5": [
+   "in near stills (camera place under 4 m) the lead person is the wearer, another print or the plain cloth, a third each, standing at the drawn distance; a third of the look-alikes turned 60-120 degrees (row 3, C22)",
+   "every second block of 12 stills is tall, 1008x1344 and 49-55 degrees across; the cut-off also uses the top edge (row 6, C24)",
+   "AgX with no look or Medium High Contrast; exposure aimed at 0.38-0.55 (0.32-0.48 before); the shirt's cloth 1.35-1.95 times as bright and 0.72-0.95 as saturated, the same for both same-cloth look-alikes; folds shaded 6-16 mm deep (row 7, C25)",
+   "in a quarter of the target's stills a second person stands close in front of or beside them, a third of those in a look-alike top (row 8, C10)",
+   "in 30% of stills a post, rail, slide edge or trunk stands in front of one person, anybody alike (row 9, C19)"
+  ],
+  "unchanged_from_v3.5": "near band, flown places, cut-offs, sun, snow, body states, prints, places and skies (row 1)"
+ },
+ "scenes": {
+  "train_and_val": [
+   "pine_ridge",
+   "grassland",
+   "city_day",
+   "grass_trees",
+   "yard",
+   "woodland",
+   "street"
+  ],
+  "test_only": [
+   "summer_garden",
+   "winter_forest",
+   "desert_highway",
+   "yard_test",
+   "street_test",
+   "woodland_test"
+  ]
+ },
+ "skies": "training and held-out skies of sky_common.LIGHT, plus sky_common.WEATHER_SKIES for weather, as version 3.1",
+ "label_rule": {
+  "min_area_128": 300,
+  "min_print_128": 30,
+  "margin_128": [
+   24,
+   36
+  ],
+  "effective_print": true,
+  "blur_scale_px": 8,
+  "max_overlap": 0.2,
+  "wouldbe_roles": [
+   "blue_long_exact",
+   "blue_long",
+   "navy_long",
+   "blue_short",
+   "print_long"
+  ],
+  "min_area_colour_128": 120,
+  "meaning": "Counts are visible pixels inside the detector box, scaled to the 128 px classifier crop. Readable print = print_128 x fog transmittance x (1 - the camera model's contrast loss) / (1 + motion blur px / blur_scale_px). The target, and the blue and navy look-alikes in wouldbe_roles (whose identification pass draws where the shirt's print would be): print-bearing area under min_area_128 -> cant_tell; readable print at least margin_128[1] -> target (the target) or not_target (a look-alike: a print would be readable and it is absent or another); under margin_128[0] -> cant_tell; between -> kept out of training and validation, labelled at min_print_128 in the test split. People in other colours: not_target from min_area_colour_128 of print-bearing area, else cant_tell. shared_crop: the target's crop is kept while the target fills more than target_min times what any one other person fills; somebody else's while they fill at least other_min times what the target fills and more than any other person; anything between is out of training and validation, kept in the test split's shared_crops/ and scored apart. (max_overlap applies only to rules without shared_crop.) Back views (back_from_deg or more from facing the camera) of the target and the would-be look-alikes need back_min_print_128 of readable print to be target or not target; below it they are cant_tell.",
+  "back_min_print_128": 30,
+  "back_from_deg": 120,
+  "shared_crop": {
+   "target_min": 1.0,
+   "other_min": 2.0
+  }
+ },
+ "label_rule_note": "version 3.5's rule with the back threshold at 30 px in place of 80, for the target and the look-alikes alike (findings 118 and 171), and shared_crop in place of the overlap drop (finding 205)."
+}

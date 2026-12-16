@@ -8,7 +8,8 @@ import math
 
 
 class Ready:
-    def __init__(self, height_m, dwell_s=2.0, max_age_s=0.5):
+    def __init__(self, height_m, dwell_s=2.0, max_age_s=0.5, tilt_deg=10):
+        self.tilt = tilt_deg        # the real drone hovers 10 degrees nose-up (finding 190): 15 for it
         self.h, self.dwell, self.age, self.since, self.at, self.why = height_m, dwell_s, max_age_s, None, None, "no data"
 
     def update(self, now, mode, armed, pos, att):
@@ -39,7 +40,7 @@ class Ready:
             return "climbing or sinking"
         if math.hypot(pos[4], pos[5]) > 0.25:
             return "moving sideways"
-        if max(abs(att[1]), abs(att[2])) > math.radians(10):
+        if max(abs(att[1]), abs(att[2])) > math.radians(self.tilt):
             return "tilted"
         return ""
 

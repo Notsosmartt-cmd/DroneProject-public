@@ -1,0 +1,175 @@
+{
+ "about": "The GPS of the second PX4 build (preset 1, open sky) with PX4's GPS drift limits as saved on the Pixhawk (0.1 and 0.2 m/s) and raised (0.3 and 0.5). The random numbers of that GPS are its own, not drawn from the seed. Written before the first one flew.",
+ "cases": {
+  "a_drift_limits_saved_1": {
+   "seed": 1,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "EKF2_HGT_REF": 1,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884
+   }
+  },
+  "b_drift_limits_raised_1": {
+   "seed": 1,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "EKF2_HGT_REF": 1,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   }
+  },
+  "a_drift_limits_saved_2": {
+   "seed": 2,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "EKF2_HGT_REF": 1,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884
+   }
+  },
+  "b_drift_limits_raised_2": {
+   "seed": 2,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "EKF2_HGT_REF": 1,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   }
+  },
+  "a_drift_limits_saved_3": {
+   "seed": 3,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "EKF2_HGT_REF": 1,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884
+   }
+  },
+  "b_drift_limits_raised_3": {
+   "seed": 3,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "EKF2_HGT_REF": 1,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   }
+  },
+  "a_drift_limits_saved_4": {
+   "seed": 4,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "EKF2_HGT_REF": 1,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884
+   }
+  },
+  "b_drift_limits_raised_4": {
+   "seed": 4,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "EKF2_HGT_REF": 1,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   }
+  },
+  "a_drift_limits_saved_5": {
+   "seed": 5,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "EKF2_HGT_REF": 1,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884
+   }
+  },
+  "b_drift_limits_raised_5": {
+   "seed": 5,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "EKF2_HGT_REF": 1,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   }
+  }
+ }
+}

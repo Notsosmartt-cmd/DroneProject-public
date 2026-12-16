@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Start the project simulation: Gazebo with sim/gazebo/worlds/shirt_lawn.sdf, then PX4 SITL with the camera quad.
 #
-#   bash sim/gazebo/run_sim.sh [--headless] [--server-gpu|--server-software] [--gpu AMD|NVIDIA] [--world NAME] [--model gz_x500_mono_cam|qav250] [--camera profile|stock] [--pi-host ADDRESS] [--no-qgc]
+#   bash sim/gazebo/run_sim.sh [--headless] [--server-gpu|--server-software] [--gpu AMD|NVIDIA] [--world NAME] [--model gz_x500_mono_cam|qav250] [--variant NAME] [--camera profile|stock] [--pi-host ADDRESS] [--no-qgc]
 #
 # What it sets up (findings from SIM_PLAN phases 1-5, see docs/SIM_SETUP.md):
 #   - the Gazebo server (physics and the drone's camera) and the window both draw on the AMD RX 6700 XT
@@ -19,6 +19,9 @@
 #     instead of PX4's x500 (2 kg, 500 mm). PX4 starts with the x500 camera airframe (4010) and the QAV250's rotor
 #     geometry, motor range and hover throttle from params/qav250.params, without changing the PX4 tree. Drone name in
 #     Gazebo: qav250_0 (camera topic /world/<world>/model/qav250_0/link/camera_link/sensor/camera/image);
+#   - --variant NAME: another build of the QAV250 from sim/gazebo/variants/NAME (its qav250/model.sdf, and px4.params loaded
+#     last), e.g. qav250_logs, fitted to the flight logs (wiki problem S7). SIM_VOLTS=11.0 sets its motor range for that
+#     pack voltage; tools/flight_model/voltage.py moves it in flight;
 #   - the drone's camera is the shared flight profile's (sim/flight_profile.json: the AI Camera's 66.3-degree lens,
 #     tilted down): sim/gazebo/camera_models/mono_cam, written by tools/flight_profile.py --sync, goes first on the
 #     model path and takes the place of PX4's mono_cam in both drones, under the same model and topic names.
@@ -38,6 +41,7 @@ SERVER_GPU=auto
 GPU_NAME=AMD
 PI_HOST=
 QGC_LINK=1
+VARIANT=
 CAMERA=${SIM_CAMERA:-profile}   # SIM_CAMERA=profile_noisy for the camera with sensor noise (problem S14)
 
 while [ $# -gt 0 ]; do
@@ -49,6 +53,7 @@ while [ $# -gt 0 ]; do
     --world) WORLD=$2; shift ;;
     --pi-host) PI_HOST=$2; shift ;;
     --model) MODEL=$2; shift ;;
+    --variant) VARIANT=$2; MODEL=gz_qav250; shift ;;
     --camera) CAMERA=$2; shift ;;
     --no-qgc) QGC_LINK=0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
@@ -71,6 +76,8 @@ export GZ_PARTITION=${GZ_PARTITION:-px4sim}
 export GZ_SIM_RESOURCE_PATH=${GZ_SIM_RESOURCE_PATH:-} GZ_SIM_SYSTEM_PLUGIN_PATH=${GZ_SIM_SYSTEM_PLUGIN_PATH:-}
 # shellcheck disable=SC1091
 . "$BUILD/rootfs/gz_env.sh"
+# SIM_SERVER_CONFIG: another list of Gazebo systems, e.g. PX4's with wind added (tools/one_button/takeoff_case.py)
+[ -z "${SIM_SERVER_CONFIG:-}" ] || export GZ_SIM_SERVER_CONFIG_PATH=$SIM_SERVER_CONFIG
 export GZ_SIM_RESOURCE_PATH="$HERE/models:$GZ_SIM_RESOURCE_PATH"
 sync_camera() {
   [ -n "${PX4_ISOLATED_WORKDIR:-}" ] || python3 -I "$HERE/../../tools/flight_profile.py" --sync > /dev/null
@@ -120,6 +127,20 @@ case "$MODEL" in
   gz_qav250) load_params "$HERE/params/qav250.params" ;;
   gz_x500*) load_params "$HERE/params/x500.params" ;;
 esac
+MODELS=$HERE/models
+if [ -n "$VARIANT" ]; then
+  MODELS=$HERE/variants/$VARIANT
+  [ -f "$MODELS/qav250/model.sdf" ] || { echo "no variant $MODELS" >&2; exit 1; }
+  load_params "$MODELS/px4.params"
+  if [ -n "${SIM_VOLTS:-}" ]; then
+    full=$(python3 -I "$HERE/../../tools/flight_model/voltage.py" --full-speed "$SIM_VOLTS" --variant "$VARIANT")
+    for i in 1 2 3 4; do export "PX4_PARAM_SIM_GZ_EC_MAX$i=$full"; done
+    echo "Drone: variant $VARIANT at $SIM_VOLTS V (full speed $full rad/s)"
+  fi
+fi
+# SIM_PARAMS="NAME=VALUE ...": settings that win over every file above (a PX4_PARAM_ variable set by the caller does not:
+# the files overwrite it)
+for kv in ${SIM_PARAMS:-}; do export "PX4_PARAM_${kv%%=*}=${kv#*=}"; done
 
 if gz topic -l 2>/dev/null | grep -q "^/world/.*/clock"; then
   echo "A Gazebo world is already running on partition $GZ_PARTITION; stop it first (bash $HERE/stop_sim.sh)." >&2
@@ -149,6 +170,13 @@ for _ in $(seq 1 60); do
   gz topic -l 2>/dev/null | grep -q "^/world/$WORLD/clock" && break
   sleep 1
 done
+# A variant whose pressure sensor publishes "baro_true" needs the relay between it and PX4, before PX4 starts (problem S27):
+# BARO_ERROR=off (default), table or trace; BARO_ARGS for --seed, --trace, --csv
+if [ -n "$VARIANT" ] && grep -q "<topic>baro_true</topic>" "$MODELS/qav250/model.sdf"; then
+  # shellcheck disable=SC2086
+  python3 "$HERE/baro_relay.py" --world "$WORLD" --mode "${BARO_ERROR:-off}" ${BARO_ARGS:-} &
+  sleep 2
+fi
 # The window starts once the world runs: started together, it aborted once on 2026-12-03.
 if [ "$HEADLESS_RUN" != 1 ]; then
   echo "Gazebo window on the $GPU_NAME card; $MESA_LABEL"
@@ -194,7 +222,7 @@ if [ "$MODEL" = gz_qav250 ]; then
   # Not a PX4 make target: start PX4 the way its gz_<model> targets do (build/px4_sitl_default/rootfs, GZ_IP), with the
   # x500 camera airframe and the model spawned from this repo's models folder (px4-rc.gzsim reads PX4_GZ_MODELS).
   cd "$BUILD/rootfs"
-  export PX4_SYS_AUTOSTART=4010 PX4_SIM_MODEL=gz_qav250 PX4_GZ_MODELS="$HERE/models" GZ_IP=127.0.0.1
+  export PX4_SYS_AUTOSTART=4010 PX4_SIM_MODEL=gz_qav250 PX4_GZ_MODELS="$MODELS" GZ_IP=127.0.0.1
   if [ ! -t 0 ]; then exec "$BUILD/bin/px4" < <(tail -f /dev/null); fi
   exec "$BUILD/bin/px4"
 fi

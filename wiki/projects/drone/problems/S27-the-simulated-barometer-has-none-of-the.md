@@ -6,14 +6,14 @@ tags: [drone, problem, simulator]
 node: problem
 id: S27
 area: simulator
-status: open
+status: done
 track: software
 found_in: the flight review of 2026-12-15
 sources:
   - "data/flight-review-2026-12-15/crossflight.txt"
   - "data/flight-review-2026-12-15/video_height34.csv"
 created: 2026-12-15T15:46:26Z
-updated: 2026-12-15T17:08:09Z
+updated: 2026-12-16T00:13:46Z
 summary: >-
   The simulated barometer has none of the thrust and ground error measured on the drone
 provenance:
@@ -85,3 +85,4 @@ Thrust comes from the motor topic and S7's law; true height from Gazebo's pose t
 - 2026-12-15, later: the error measured in nine flights and the ten-second lapse added (findings 201 and 202).
 - 2026-12-15: weighed at the owner's direction (the automatic take-off is to be tested here before it is flown): moved to the Ready list, after S7 and before [[projects/drone/problems/S28-the-one-button-take-off-has-only|S28]].
 - 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
+- 2026-12-15, evening: built ([[projects/drone/findings/finding-207-with-the-barometer-as-height-reference|finding 207]]). Test 1 met in the middle (0.8 m; single readings spread wider). Test 2 met only with a stick movement of our own: flight 34's own sticks do not lift the simulated drone. Test 3: five seeds on and off flown; the settings that keep the error smallest are compared in S28.

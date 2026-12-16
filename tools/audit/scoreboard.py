@@ -9,7 +9,9 @@ Scores, on simulated data held out from training (no step waits on new footage):
   - the version 3.1 test split (test-only scenes and held-out skies; the same crops for every model, so models trained on
     different data versions meet the same test), and the version 3.2 test split when it exists;
   - by view of the target, by look-alike kind, and the safety number (not-target and can't-tell crops called target);
-  - the 2026-12-03 phone crops as a reference line only.
+  - the 2026-12-03 phone crops as a reference line only;
+  - the real crops labelled by what they show (pools REAL_POOLS, problem D14), test only: reported, never used to pick
+    a threshold or a rule. `score` does it with the rest; `real NAME ...` does it alone.
 The video test (video_eval.py at the given detector sizes) is replayed with the node's per-frame rule and with the
 per-second rule of finding 44 (lock_search.replay), so the lock decides with the classifier's answers.
 Threshold for each model: picked on its own recipe's val split (pool labels), as train_classifier.py does.
@@ -37,10 +39,15 @@ SPLITS = {"v3.1 test": SR / "synthetic_data" / "v3.1_2026-12-04_fixed_weather" /
           "v3.2 test": SR / "synthetic_data" / "v3.2_2026-12-08_camera_grid" / "batches" / "a" / "crops",
           # version 3.3 test crops, scored when the batch has been prepared (new poses, worn things, test street and woodland)
           "v3.3 pilot test": SR / "synthetic_data" / "v3.3_2026-12-09_people_states" / "batches" / "pilot1" / "crops",
-          "v3.3 test": SR / "synthetic_data" / "v3.3_2026-12-09_people_states" / "batches" / "a" / "crops"}
+          "v3.3 test": SR / "synthetic_data" / "v3.3_2026-12-09_people_states" / "batches" / "a" / "crops",
+          "v3.6 pilot test": SR / "synthetic_data" / "v3.6_2026-12-15_real_look_and_cover" / "batches" / "pilot1" / "crops",
+          "v3.6 near test": SR / "synthetic_data" / "v3.6_2026-12-15_real_look_and_cover" / "batches" / "neartest1" / "crops"}
 LOOKALIKES = ("blue_long_exact", "blue_long", "navy_long", "blue_short", "print_long", "color")
 TRAIN = dict(epochs=25, patience=8, batch=256, device=0, workers=4, pretrained=True, amp=False, plots=False,
              hsv_h=0.008, hsv_s=0.35, hsv_v=0.45, auto_augment=None, erasing=0.2, scale=0.25, fliplr=0.5, degrees=5.0, verbose=False)
+
+REAL_POOLS = {"real 12-12": REPO / "sources" / "downloads" / "real_2026-12-12" / "crops",
+              "real 12-03": REPO / "sources" / "downloads" / "real_2026-12-03_evidence3" / "crops"}
 
 
 def models(name):
@@ -141,6 +148,50 @@ def reference(model, imgsz, thr):
     return {"all": round(float(acc.mean()), 3), **{x: round(float(acc[v == x].mean()), 3) for x in ("front", "side", "back")}}
 
 
+def real_scores(model, imgsz, thr):
+    """The real crops by label, and the groups rows 7 to 9 of version 3.6 aim at."""
+    res = {}
+    for name, crops in REAL_POOLS.items():
+        if not (crops / "index.csv").exists():
+            continue
+        rows = [r for r in csv.DictReader(open(crops / "index.csv", encoding="utf-8")) if r["file"] and r["label"] in ("target", "not_target", "cant_tell")]
+        pt, pn, pc = probs(model, [crops / r["split"] / r["label"] / r["file"] for r in rows], imgsz)
+        lab, acc = np.array([r["label"] for r in rows]), pt >= thr
+        top = np.array(["target", "not_target", "cant_tell"])[np.argmax(np.c_[pt, pn, pc], 1)]
+        hidden, over = np.array([r["hidden_by_object"] == "1" for r in rows]), np.array([float(r.get("overlap") or 0) for r in rows])
+        tgt, other = lab == "target", lab == "not_target"
+        groups = {"top-label accuracy": (lab == lab, top == lab), "targets found": (tgt, acc), "not-target called target": (other, acc),
+                  "can't tell called target": (lab == "cant_tell", acc), "targets found, hidden by a thing": (tgt & hidden, acc),
+                  "targets found, another person over 20% of the box": (tgt & (over > 0.2), acc),
+                  "not-target called target, sharing the box": (other & (over > 0.2), acc)}
+        res[name] = {k: [int(m.sum()), round(float(v[m].mean()), 3)] for k, (m, v) in groups.items() if m.any()}
+    return res
+
+
+def print_real(names, board):
+    for pool in REAL_POOLS:
+        keys = next((list(b["real"][pool]) for n in names for b in board[n].values() if pool in b.get("real", {})), [])
+        for k in keys:
+            got = {n: [b["real"][pool][k] for b in board[n].values() if pool in b.get("real", {})] for n in names}
+            count = next(v[0][0] for v in got.values() if v)
+            print(f"{f'{pool} (test only): {k} [{count}]':72s} " + " ".join(f"{fmt([x[1] for x in got[n]]):>28s}" for n in names))
+
+
+def real(names):
+    from ultralytics import YOLO
+    board = {}
+    for name in names:
+        board[name] = {}
+        for s, w, imgsz, val in models(name):
+            if w.exists():
+                m = YOLO(str(w))
+                thr = threshold(m, val, imgsz)
+                board[name][s] = {"threshold": round(thr, 2), "real": real_scores(m, imgsz, thr)}
+        (OUT / name / "real.json").write_text(json.dumps(board[name], indent=1))
+    print(f"{'real crops (mean over seeds, lowest-highest)':72s} " + " ".join(f"{n:>28s}" for n in names))
+    print_real(names, board)
+
+
 def score(names):
     from ultralytics import YOLO
     board = {}
@@ -152,7 +203,7 @@ def score(names):
             m = YOLO(str(w))
             thr = threshold(m, val, imgsz)
             board[name][s] = {"threshold": round(thr, 2), **{k: split_scores(m, c, imgsz, thr) for k, c in SPLITS.items() if (c / "index.csv").exists()},
-                              "reference clips (reference only)": reference(m, imgsz, thr)}
+                              "reference clips (reference only)": reference(m, imgsz, thr), "real": real_scores(m, imgsz, thr)}
         (OUT / name).mkdir(parents=True, exist_ok=True)
         (OUT / name / "scoreboard.json").write_text(json.dumps(board[name], indent=1))
     rows = []
@@ -182,6 +233,7 @@ def score(names):
                 print(f"{split + ': ' + key.replace('accepted / ', '') + ' (count)':72s} " + " ".join(f"{c:>28s}" for c in cells))
     for k in ("all", "front", "side", "back"):
         print(f"{'reference clips (reference only): ' + k:72s} " + " ".join(f"{fmt([b['reference clips (reference only)'][k] for b in board[n].values()]):>28s}" for n in names))
+    print_real(names, board)
 
 
 def fmt(vals, f="{:.3f}"):
@@ -227,6 +279,8 @@ def main():
         train(args[1], [int(x) for x in opt.get("--seeds", "1,2,3,4,5").split(",")], int(opt.get("--imgsz", 128)))
     elif mode == "score":
         score(args[1:])
+    elif mode == "real":
+        real(args[1:])
     elif mode == "video":
         video(args[1], [int(x) for x in opt.get("--sizes", "1280,416").split(",")])
     else:

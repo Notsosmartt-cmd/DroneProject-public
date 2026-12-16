@@ -39,6 +39,8 @@ if (TEXTURES / "base.json").exists():                     # textures from make_t
     _base = json.loads((TEXTURES / "base.json").read_text())
     SHIRT_BASE, RIB_BLUE = tuple(_base["shirt_base"]), tuple(_base["rib"])
 FLAT_HALF, TEX_LENGTH = 0.31, 0.85          # must match make_textures.py
+FOLD_SHADE_M = 0.0         # version 3.6 (C25): folds shaded in the cloth itself, this deep in metres (0: none). The mesh folds below are smoothed away
+FOLD_M = 0.0055          # how far the noise folds push the cloth in and out, in metres; version 3.6 sets it (env_render.py --fold-mm; C25)
 HEAD_LEVEL = True        # version 3.4 on; env_render.py sets False for earlier versions (their heads tip back about 20 degrees)
 ARM = ("upperarm", "lowerarm", "wrist")
 TORSO = ("spine", "clavicle", "shoulder", "breast", "root", "pelvis", "upperleg", "neck")
@@ -72,6 +74,19 @@ def material(name, rgb=None, image=None, rough=0.9, weave=0.0, sheen=0.0):
         links.new(coord.outputs["Object"], grain.inputs["Vector"])
         links.new(grain.outputs["Fac"], bump.inputs["Height"])
         links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+        if FOLD_SHADE_M:                  # long soft folds under the weave: noise stretched along the body, bent by a second noise
+            stretch, folds, deep = (nodes.new(t) for t in ("ShaderNodeMapping", "ShaderNodeTexNoise", "ShaderNodeBump"))
+            stretch.inputs["Scale"].default_value = (1.0, 1.0, 0.45)
+            stretch.inputs["Rotation"].default_value = (0.35, 0.5, 0.0)
+            folds.inputs["Scale"].default_value = 9.0
+            folds.inputs["Detail"].default_value = 2.0
+            folds.inputs["Distortion"].default_value = 0.8
+            deep.inputs["Strength"].default_value = 1.0
+            deep.inputs["Distance"].default_value = FOLD_SHADE_M
+            links.new(coord.outputs["Object"], stretch.inputs["Vector"])
+            links.new(stretch.outputs["Vector"], folds.inputs["Vector"])
+            links.new(folds.outputs["Fac"], deep.inputs["Height"])
+            links.new(deep.outputs["Normal"], bump.inputs["Normal"])
     return mat
 
 
@@ -330,7 +345,7 @@ class Person:
         for v in bm.verts:
             if not v.is_boundary:
                 fold = noise.noise(Vector((v.co.x * 13, v.co.y * 13, v.co.z * 7 + len(self.name))))
-                v.co += v.normal * fold * 0.0055 * (1.0 + 1.2 * ramp(hem_z + 0.2 - v.co.z, 0.0, 0.2))
+                v.co += v.normal * fold * FOLD_M * (1.0 + 1.2 * ramp(hem_z + 0.2 - v.co.z, 0.0, 0.2))
         bmesh.ops.smooth_vert(bm, verts=[v for v in bm.verts if not v.is_boundary], factor=0.35,
                               use_axis_x=True, use_axis_y=True, use_axis_z=True)
         elbow_zone = [v for v in bm.verts if not v.is_boundary and any(f[arm_layer] for f in v.link_faces)

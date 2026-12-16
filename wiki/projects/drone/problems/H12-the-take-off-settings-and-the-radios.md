@@ -36,7 +36,7 @@ The owner's hands, with an agent at QGroundControl:
 
 1. Save the Pixhawk's settings, load the package's settings file, read every one back and compare (as on 2026-12-13).
 2. Faster logging for this flight (`SDLOG_PROFILE`), so the next fit of the drone's model is not held to 50 samples a second ([[projects/drone/findings/finding-194-the-simulated-qav250-turns-more-sharply|finding 194]]).
-3. The radio's file onto the Pocket ([[projects/drone/problems/S29-the-radios-take-off-logic-exists-only|S29]]). Then the Pocket in USB joystick mode: it sends its real channels 1 to 8 to the PC, so every case is tried on the real radio, and one press flies the simulated drone, before the Pixhawk is involved.
+3. First a checked backup of the radio's card (`tools/radio_backup/README.md`). Then the radio's file onto the Pocket as a second model, the present one left as it is ([[projects/drone/problems/S29-the-radios-take-off-logic-exists-only|S29]]). Then the Pocket in USB joystick mode: it sends its real channels 1 to 8 to the PC, so every case is tried on the real radio, and one press flies the simulated drone, before the Pixhawk is involved.
 4. Propellers off: every switch, every wrong press, the radio switched on with the button held, the radio switched off, the kill. This is the props-off part of [[projects/drone/problems/H4-failsafe-and-range-checks-are-owed|H4]].
 5. Outdoors under open sky, GPS accepted before the press ([[projects/drone/findings/finding-193-gps-position-was-accepted-in-2|finding 193]]), nobody within 10 m, the radio in hand, a phone standing still and filming so the height can be read from the video. One press.
 

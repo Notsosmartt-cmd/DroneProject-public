@@ -1,6 +1,6 @@
 """Make crops and three-way labels (and detector labels) for one batch of a version 3 pool.
 
-    python prepare_v3.py BATCH_DIR DETECTOR [--calibrate]
+    python prepare_v3.py BATCH_DIR DETECTOR [--calibrate] [--rule RULE.json] [--out FOLDER]
 
 Reads BATCH_DIR/frames/<scene>/meta.json, still_*.png and id_*.png (env_render.py) and the label rule in the pool's
 pool.json. For every frame the stock person detector (1280 input, batches of 16) finds people, as in flight; each
@@ -21,7 +21,10 @@ all measures and the reason when dropped), BATCH_DIR/det/<split>/images (hard li
 BATCH_DIR/prepare_summary.json. Stills listed in BATCH_DIR/excluded_stills.json ({"reason": ..., "stills": {scene: [still_NNNN,
 ...]}}, a rendering fault found after the batch was made) are left out of crops, detector labels and the index, and counted in
 the summary. --calibrate writes only calibration.json (the measures for every matched person) for
-setting the rule.
+setting the rule. --rule takes another label rule than the pool's and --out writes crops, det and the summary into another
+folder (version 3.6, row 2: the same stills prepared two ways), so neither run deletes the other's.
+
+shared_crop (version 3.6 on, row 8; wiki problem C10) replaces the max_overlap drop: see shared_crop().
 """
 import csv
 import json
@@ -71,6 +74,28 @@ def measures(box, code, ids, area, printed):
             "print_128": round(float((printed[y0:y1, x0:x1] & mine).sum() * s), 1),
             "overlap": round(float(((sub >= 0) & ~mine).sum() / max(1, sub.size)), 3), "own_share": round(float(mine.mean()), 3)}
 
+
+def others(box, code, ids, target_code):
+    """Shares of the box filled by the one other person who fills most of it, and by the target (row 8)."""
+    x0, y0, x1, y1 = (max(0, int(round(v))) for v in box)
+    sub = ids[y0:y1, x0:x1]
+    n = np.bincount(sub[sub >= 0].ravel(), minlength=16)
+    rest = n.copy()
+    rest[code] = 0
+    size = max(1, sub.size)
+    return {"top_other_share": round(float(rest.max() / size), 3),
+            "target_share": round(float(n[target_code] / size), 3) if target_code is not None else 0.0}
+
+
+def shared_crop(m, is_target, rule):
+    """May this crop carry a label of its own? (label_rule "shared_crop": {"target_min": 1.0, "other_min": 2.0})
+    The target's crop: while the target fills more than target_min times what any one other person fills. Somebody else's:
+    while they fill at least other_min times what the target fills, and more than any one other person. Anything between is
+    one box round two people: out of training and validation, kept from the test split in shared_crops/ with "shared_label" in the index, and scored apart."""
+    r = rule["shared_crop"]
+    if is_target:
+        return m["own_share"] > r["target_min"] * m["top_other_share"]
+    return m["own_share"] >= r["other_min"] * m["target_share"] and m["own_share"] > m["top_other_share"]
 
 def native(m, rule):
     """With native_pixels in the rule (proposed 2026-12-09, audit finding 58): area_128 and print_128 count no more pixels than
@@ -136,18 +161,29 @@ def main():
     argv = sys.argv[1:]
     calibrate = "--calibrate" in argv
     argv = [a for a in argv if a != "--calibrate"]
+    given = {}
+    for k in ("--rule", "--out"):
+        if k in argv:
+            i = argv.index(k)
+            given[k] = Path(argv[i + 1]).resolve()
+            del argv[i:i + 2]
     batch, detector_path = Path(argv[0]).resolve(), argv[1]
     pool_json = batch.parent.parent / "pool.json"
     rule = json.loads(pool_json.read_text())["label_rule"] if pool_json.exists() and not calibrate else None
+    if "--rule" in given:
+        rule = json.loads(given["--rule"].read_text())
+        rule = rule.get("label_rule", rule)
+    dest = given.get("--out", batch)
+    dest.mkdir(parents=True, exist_ok=True)
     from ultralytics import YOLO
     det = YOLO(detector_path)
     rows, calib = [], []
     ex_file = batch / "excluded_stills.json"
     excluded = json.loads(ex_file.read_text()) if ex_file.exists() else {"stills": {}}
     if not calibrate:
-        for d in ("crops", "det"):
-            if (batch / d).exists():
-                shutil.rmtree(batch / d)
+        for d in ("crops", "det", "shared_crops"):
+            if (dest / d).exists():
+                shutil.rmtree(dest / d)
     for meta_file in sorted((batch / "frames").glob("*/meta.json")):
         meta = json.loads(meta_file.read_text())
         folder = meta_file.parent
@@ -191,6 +227,12 @@ def main():
                             "body": p["body"], "role": p["role"], "target": p["target"], "heading_to_camera_deg": p["heading_to_camera_deg"],
                             "distance_m": p["distance_m"], "camera_height_m": m["camera_height_m"], "visible_raycast": p["visible_raycast"],
                             "pixels": p["pixels"], "state": p.get("kind", ""), "worn": "+".join(p.get("worn", []))}
+                    if "shape" in m:            # version 3.6: what a recipe can take out again
+                        near = m.get("beside") or {}
+                        base |= {"shape": m["shape"], "cutoff": m.get("cutoff") or "", "look": m.get("look", ""), "lead_role": m.get("lead_role", ""),
+                                 "beside": "yes" if near else "no", "beside_me": int(bool(near) and (p["target"] or near["body"] == p["body"])),
+                                 "cover": p.get("cover", 0.0), "cover_prop": p.get("cover_prop", "none"),
+                                 "covered": int(p.get("cover", 0.0) >= 0.05)}
                     if j not in match:
                         rows.append({**base, "file": "", "label": "", "reason": "missed by the detector"})
                         continue
@@ -200,7 +242,15 @@ def main():
                     if calibrate:
                         calib.append({**base, **mm, "box": [round(float(v), 1) for v in box]})
                         continue
-                    if mm["overlap"] > rule["max_overlap"]:
+                    shared = False
+                    if rule.get("shared_crop"):
+                        code = next((q["code"] for q in m["people"] if q["target"]), None)
+                        mm |= others(box, p["code"], ids, code)
+                        shared = not shared_crop(mm, p["target"], rule)
+                        if shared and split != "test":
+                            rows.append({**base, **mm, "file": "", "label": "", "reason": "shared crop"})
+                            continue
+                    elif mm["overlap"] > rule["max_overlap"]:
                         rows.append({**base, **mm, "file": "", "label": "", "reason": "two people in the crop"})
                         continue
                     mc = {**mm, "transmittance": p.get("transmittance", 1.0), "blur_px": base["blur_px"], "contrast_loss": base["contrast_loss"],
@@ -213,14 +263,14 @@ def main():
                     if in_band:
                         cls = at_threshold(mc, p["target"], rule)
                     name = f"{meta['scene']}__{m['file']}__{p['body']}.jpg"
-                    out = batch / "crops" / split / cls / name
+                    out = dest / "crops" / split / cls / name if not shared else dest / "shared_crops" / name     # outside crops/: no recipe reads it
                     out.parent.mkdir(parents=True, exist_ok=True)
                     x0, y0, x1, y1 = box.astype(int)
                     cv2.imwrite(str(out), square(frame[max(0, y0):y1, max(0, x0):x1]), [cv2.IMWRITE_JPEG_QUALITY, 95])
-                    rows.append({**base, **mm, "file": name, "label": cls, "det_conf": round(float(confs[d]), 3), "reason": "", "in_band": in_band,
+                    rows.append({**base, **mm, "file": "" if shared else name, "label": "" if shared else cls, **({"shared_label": cls} if rule.get("shared_crop") else {}), "det_conf": round(float(confs[d]), 3), "reason": "shared crop" if shared else "", "in_band": in_band,
                                  "readable_128": round(readable(mc, rule), 1)})
                 if rule:
-                    img_dir, lab_dir = batch / "det" / split / "images", batch / "det" / split / "labels"
+                    img_dir, lab_dir = dest / "det" / split / "images", dest / "det" / split / "labels"
                     img_dir.mkdir(parents=True, exist_ok=True)
                     lab_dir.mkdir(parents=True, exist_ok=True)
                     stem = f"{meta['scene']}__{m['file']}"
@@ -233,7 +283,7 @@ def main():
         print("CALIBRATION", len(calib), "matched people")
         return
     keys = sorted({k for r in rows for k in r})
-    with open(batch / "crops" / "index.csv", "w", newline="") as f:
+    with open(dest / "crops" / "index.csv", "w", newline="") as f:
         w = csv.DictWriter(f, keys)
         w.writeheader()
         w.writerows(rows)
@@ -241,7 +291,7 @@ def main():
                "excluded stills": {"reason": excluded.get("reason"), "count": sum(len(v) for v in excluded["stills"].values())},
                "by split and label": {s: dict(Counter(r["label"] or r["reason"] for r in rows if r["split"] == s)) for s in ("train", "val", "test")},
                "labels by role": {role: dict(Counter(r["label"] or r["reason"] for r in rows if r["role"] == role)) for role in sorted({r["role"] for r in rows})}}
-    (batch / "prepare_summary.json").write_text(json.dumps(summary, indent=1))
+    (dest / "prepare_summary.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary, indent=1))
 
 

@@ -1,0 +1,77 @@
+{
+ "name": "cls_v3.6_pilot1_nobeside",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Version 3.6's pilot (approved 2026-12-15): training stills of pilot1, validation from val1, test split of pilot1. Without the stills with somebody placed beside the wearer (row 8).",
+ "train": [
+  {
+   "pool": "v3.6",
+   "split": "train",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6",
+   "split": "test",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.6",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "beside": [
+     "yes"
+    ]
+   },
+   "why": "row 8 out",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "beside": [
+     "yes"
+    ]
+   },
+   "why": "row 8 out",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "beside": [
+     "yes"
+    ]
+   },
+   "why": "row 8 out",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

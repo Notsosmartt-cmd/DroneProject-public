@@ -6,12 +6,12 @@ tags: [drone, problem, simulator]
 node: problem
 id: S28
 area: simulator
-status: open
+status: in-progress
 track: software
 sources:
   - "conversation"
 created: 2026-12-15T17:06:09Z
-updated: 2026-12-15T17:06:09Z
+updated: 2026-12-16T00:25:20Z
 summary: >-
   The one-button take-off has only flown on the stock drone with ideal sensors
 provenance:
@@ -89,3 +89,4 @@ Proposed marks; the owner sets the final ones.
 
 - 2026-12-15: opened at the owner's direction (automatic take-off and hover tested here, then flown). After S7 and S27.
 - 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
+- 2026-12-15, evening: the test tool is built (`tools/one_button/takeoff_case.py`, `takeoff_set.sh`, `cases/`): the Pixhawk's saved settings, the radio's button, and each fault by itself or together. Two plain take-offs: height within 0.21 m, but 2.1 m sideways (mark 1.0). The slide starts before the drone is off the floor, because the rotors lean 10 degrees forward; a 5 degree nose-up start made it worse (3.4 m). Settings are being compared (`cases/settings1.json`, 24 take-offs; `cases/gps1.json`, 10).

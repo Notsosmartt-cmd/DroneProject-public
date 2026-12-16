@@ -33,7 +33,7 @@ from ready import Ready  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HOME = os.path.expanduser("~")
-BUILD = HOME + "/PX4-Autopilot/build/px4_sitl_default"
+BUILD = os.environ.get("PX4_DIR", HOME + "/PX4-Autopilot") + "/build/px4_sitl_default"
 ROOT = BUILD + "/rootfs"
 NODE = os.environ.get("BUILD", HOME + "/build/shirt_node_places10") + "/shirt_node"
 REAL = {"COM_RCL_EXCEPT": 0, "NAV_RCL_ACT": 3, "COM_RC_LOSS_T": 0.5, "COM_FAIL_ACT_T": 5, "NAV_DLL_ACT": 0, "COM_OBL_RC_ACT": 5,
@@ -42,7 +42,7 @@ REAL = {"COM_RCL_EXCEPT": 0, "NAV_RCL_ACT": 3, "COM_RC_LOSS_T": 0.5, "COM_FAIL_A
         "RC_CHAN_CNT": 8, "RC_MAP_ROLL": 1, "RC_MAP_PITCH": 2, "RC_MAP_THROTTLE": 3, "RC_MAP_YAW": 4, "RC_MAP_KILL_SW": 5, "RC_MAP_FLTMODE": 6,
         "COM_FLTMODE1": 8, "COM_FLTMODE4": 1, "COM_FLTMODE6": 2}
 ADDED = {"COM_FLTMODE2": 10, "COM_FLTMODE3": 4, "RC_MAP_ARM_SW": 7, "RC_MAP_OFFB_SW": 8, "MIS_TAKEOFF_ALT": 2.0}
-SLOT = {"stab": 1083, "takeoff": 1250, "hold": 1417, "alt": 1750 - 167, "pos": 1917}
+SLOT = {"stab": 1083, "takeoff": 1250, "hold": 1417, "alt": 1750 - 167, "land": 1750, "pos": 1917}
 MODES = {(1, 0): "Manual", (2, 0): "Altitude", (3, 0): "Position", (4, 2): "Takeoff", (4, 3): "Hold", (4, 4): "Mission", (4, 5): "Return",
          (4, 6): "Land", (5, 0): "Acro", (6, 0): "Offboard", (7, 0): "Stabilized"}
 
@@ -485,4 +485,5 @@ def main():
     print("saved", out, flush=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

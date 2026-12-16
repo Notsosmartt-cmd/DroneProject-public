@@ -1,0 +1,25 @@
+{
+ "about": "Does the take-off test itself work: two plain take-offs, wind, a slope, the second GPS build",
+ "cases": {
+  "plain1": {
+   "seed": 1
+  },
+  "plain2": {
+   "seed": 2
+  },
+  "wind5": {
+   "seed": 1,
+   "wind": 5,
+   "gust": 0.3
+  },
+  "slope_up": {
+   "seed": 1,
+   "slope": 5,
+   "slope_dir": "nose_up"
+  },
+  "zone1": {
+   "seed": 1,
+   "gps_zone": 1
+  }
+ }
+}

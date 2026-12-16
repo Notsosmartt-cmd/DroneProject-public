@@ -305,6 +305,30 @@
     "test"
    ],
    "note": "Every person the stock detector found in 1,215 frames of six phone clips of 2026-12-12 (park, playground, parking lot, mall), labelled by what the crop shows and by who it is; crops/index.csv carries who, hidden_by_object, overlap, edge and height for filtering; frames.csv has the wearer's box in each frame. One recording day and a phone, so a reference set: test only, never train on it, and tune no rule on it without saying so. Record: its MANIFEST.md and wiki finding 204."
+  },
+  "v3.6": {
+   "path": "synthetic_data/v3.6_2026-12-15_real_look_and_cover",
+   "kind": "synthetic",
+   "scheme": "evidence3",
+   "status": "being rendered: approved by the owner 2026-12-15",
+   "crops": "batches/{batch}/crops/{split}/{class}",
+   "frames": "batches/{batch}/frames/{scene}",
+   "det": "batches/{batch}/det/{split}/images",
+   "splits": [
+    "train",
+    "val",
+    "test"
+   ],
+   "allowed": [
+    "train",
+    "val",
+    "test"
+   ],
+   "test_only_batches": [
+    "calib",
+    "neartest1"
+   ],
+   "note": "Version 3.5 plus close look-alikes, tall pictures, the cloth and contrast of the real footage, a second person beside the wearer and solid things in front of people (env_render.py --v36); all nine rows approved by the owner 2026-12-15. Back views labelled at 30 px of readable print; shared crops have a rule of their own. Batches calib and neartest1 are not for training."
   }
  }
 }

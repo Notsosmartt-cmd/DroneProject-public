@@ -20,6 +20,7 @@ Sizes and what each one answers:
   coverage  the plan's 30 target crops in every grid cell     ~22,000 in several batches (a, b, c, ...), ~45 h, ~45 GB;
             only for a version the scoreboard has accepted, rendered a batch at a time
   val       a validation split from runs of its own           ~540 from the training places, every still val, ~1.1 h
+  near      more close look-alikes to test on (3.6 on)        ~144 from the test-only places, 80% of them near
 """
 import json
 import subprocess
@@ -36,15 +37,23 @@ SIZES = {
     "full": (150, 110, 25, "--val-every 0"),
     "coverage": (1500, 0, 50, "--val-every 0"),
     "val": (60, 0, 25, "--split-all val"),
+    "near": (0, 24, 12, ""),
 }
 # --no-persistent from version 3.3 on: with people's worn things shown and hidden per still, Blender crashed in 8 of about
 # 32 runs on the afternoon of 2026-12-09 with Cycles' persistent data on (same images without it; the flight-playback
 # renders crashed the same way until it was turned off)
 GEN = {"v3.2": "--v32 --weather mix --no-target 0.25", "v3.3": "--v33 --weather mix --no-target 0.25 --no-persistent",
        "v3.4": "--v34 --weather mix --no-target 0.25 --no-persistent",
-       "v3.5": "--v35 --weather mix --no-target 0.25 --no-persistent"}
+       "v3.5": "--v35 --weather mix --no-target 0.25 --no-persistent",
+       "v3.6": "--v36 --weather mix --no-target 0.25 --no-persistent"}
 # version 3.5 (row 10, C17): the woodland, where the later checkpoints fly, gets a double share as well
-HEAVY_BY_VERSION = {"v3.5": {"woodland": 2.0}}
+HEAVY_BY_VERSION = {"v3.5": {"woodland": 2.0}, "v3.6": {"woodland": 2.0}}
+# version 3.6: 12 stills a Blender run, because every second block of 12 is tall (row 6), and more near stills in the
+# batches that set and test the cut-off (rows 3 and 4)
+CHUNK_BY_VERSION = {"v3.6": 12}
+# the pilot: the wearer leads half of the near stills, so at least a quarter of the wearer's crops stay at 2-4 m (row 1)
+EXTRA_BY_VERSION = {**{("v3.6", s): "--near-share 0.45 --lead-roles target:2,print_long:1,blue_long_exact:1" for s in ("pilot", "full")},
+                    ("v3.6", "val"): "--near-share 0.6", ("v3.6", "near"): "--near-share 0.8"}
 
 
 def plan(version, size, batch, seed, hip=0):
@@ -52,8 +61,10 @@ def plan(version, size, batch, seed, hip=0):
     pool_dir = HERE / reg["pools"][version]["path"]
     scenes = json.loads((pool_dir / "pool.json").read_text(encoding="utf-8"))["scenes"]
     per_train, per_test, chunk, extra = SIZES[size]
+    chunk = min(chunk, CHUNK_BY_VERSION.get(version, chunk))
+    extra = f"{extra} {EXTRA_BY_VERSION.get((version, size), '')}".strip()
     jobs, k = [], 0
-    for name in scenes["train_and_val"]:
+    for name in scenes["train_and_val"] if per_train else []:
         n = int(round(per_train * {**TRAIN_HEAVY, **HEAVY_BY_VERSION.get(version, {})}.get(name, 1.0)))
         jobs.append(f"{name}:{n}:{seed + k}")
         k += 1
