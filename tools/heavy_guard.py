@@ -41,6 +41,26 @@ LOCK_DIR = Path(__file__).resolve().parents[1]
 LOCK = LOCK_DIR / ".heavy_lock"          # set per lane in main()
 
 
+def end_children_with_me():
+    """Put this process and everything it starts into a Windows job that ends with it: a guard that was killed left its job
+    running while the lane looked free, and two trainings wrote the same models (2026-12-16 00:18)."""
+    class Basic(ctypes.Structure):
+        _fields_ = [("t1", ctypes.c_int64), ("t2", ctypes.c_int64), ("flags", ctypes.c_uint32), ("w1", ctypes.c_size_t), ("w2", ctypes.c_size_t),
+                    ("n", ctypes.c_uint32), ("aff", ctypes.c_size_t), ("prio", ctypes.c_uint32), ("sched", ctypes.c_uint32)]
+
+    class Ext(ctypes.Structure):
+        _fields_ = [("basic", Basic), ("io", ctypes.c_uint64 * 6), ("m", ctypes.c_size_t * 4)]
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.CreateJobObjectW.restype = k.GetCurrentProcess.restype = ctypes.c_void_p
+    k.SetInformationJobObject.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_uint32]
+    k.AssignProcessToJobObject.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    job, e = k.CreateJobObjectW(None, None), Ext()
+    e.basic.flags = 0x2000                                            # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+    if not (job and k.SetInformationJobObject(job, 9, ctypes.byref(e), ctypes.sizeof(e)) and k.AssignProcessToJobObject(job, k.GetCurrentProcess())):
+        sys.exit(f"heavy_guard: could not tie the job to this process (error {ctypes.get_last_error()}); not started")
+    return job                                                        # the handle stays open as long as this process lives
+
+
 def free_gb():
     class MS(ctypes.Structure):
         _fields_ = [("len", ctypes.c_ulong), ("load", ctypes.c_ulong), ("total", ctypes.c_ulonglong), ("avail", ctypes.c_ulonglong),
@@ -165,6 +185,7 @@ def main():
             said = time.time()
         time.sleep(2)      # short, so a job that starts again at once does not always win the lane
     print(f"heavy_guard: {name} starts {time.strftime('%H:%M:%S')}" + (f" (holds {' and '.join(lanes)})" if len(lanes) > 1 else ""), flush=True)
+    job = end_children_with_me()  # noqa: F841
     try:
         code = subprocess.call(cmd)
     finally:

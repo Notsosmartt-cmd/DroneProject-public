@@ -11,8 +11,15 @@ The drone flies the Pixhawk's own saved settings (real_params.py) plus ADDED, an
   baro, seed       the barometer's measured error (baro_error.json), drawn from the seed
   gps_zone         1 open sky, 2 forest edge (the second PX4 build); gps_late: seconds without GPS after the start
   wind, gust       steady wind in m/s from a direction drawn from the seed; gust: the share it swings by
+  recording        a file in radio/: its channels are played in place of the program that acts as the radio (one press)
   slope            tilt of the ground under the drone in degrees, its direction drawn from the seed (or slope_dir: nose_up ...)
+  trim             the autopilot's level turned to the hover attitude, 10.4 degrees nose-up; on the real drone
+                   that is the Pixhawk's board pitch setting and rotor axes pointing straight up
   alt, set         take-off height (1.5); other settings {NAME: VALUE}
+  person           {"bearing": deg from the nose, "away": m, "turned": deg from facing the drone}: the wearer stands there; "other": the same
+                   for somebody in another top. With exit "handover": Follow is switched on in the hover and the Pi's program looks
+                   round, finds the wearer and goes to the follow's distance and height (control/first_look.hpp)
+  node             other settings of the Pi's program {key: value}
   exit             land (default: SB out of Position and back, throttle down), landmode, hold, radio, gps_hover, gps_climb, kill
 """
 import glob
@@ -37,10 +44,22 @@ DRAG = 0.063        # wind force per kg and m/s: an estimate (0.015 m2 of drag a
 def world_file(c, rnd):
     """The lawn without its walking figures, with the case's wind and tilted ground."""
     import re
-    t = open(REPO + "/sim/gazebo/worlds/shirt_lawn.sdf", encoding="utf-8").read()
-    t = re.sub(r"<actor .*?</actor>", "", t, flags=re.S)
+    base = "shirt_follow_mpfb" if c.get("person") else "shirt_lawn"
+    t = open(f"{REPO}/sim/gazebo/worlds/{base}.sdf", encoding="utf-8").read()
+    if c.get("person"):
+        for actor, who in (("target_blue", c["person"]), ("crosser_green", c.get("other") or {"bearing": 180, "away": 60, "turned": 0})):
+            b = math.radians(-who["bearing"])                    # the nose is +x, bearings run clockwise, the world's angles do not
+            x, y = who["away"] * math.cos(b), who["away"] * math.sin(b)
+            spot = f"{x:.3f} {y:.3f} 1.000 0 0 {math.atan2(-y, -x) + math.radians(who.get('turned', 0)):.4f}"
+            still = ('<script><loop>true</loop><delay_start>0</delay_start><auto_start>true</auto_start><trajectory id="0" type="standing">'
+                     f"<waypoint><time>0</time><pose>{spot}</pose></waypoint><waypoint><time>60</time><pose>{spot}</pose></waypoint></trajectory></script>")
+            t, n = re.subn(rf'(<actor name="{actor}">.*?)<script>.*?</script>', lambda m: m[1] + still, t, count=1, flags=re.S)
+            assert n == 1, actor
+        t = re.sub(r'<model name="hide_box">.*?</model>', "", t, flags=re.S)
+    else:
+        t = re.sub(r"<actor .*?</actor>", "", t, flags=re.S)
     name, pose, extra = "takeoff_case", None, ""
-    t = t.replace('<world name="shirt_lawn">', f'<world name="{name}">')
+    t = t.replace(f'<world name="{base}">', f'<world name="{name}">')
     if c.get("wind"):
         a = rnd.uniform(0, 2 * math.pi)
         extra += f"<wind><linear_velocity>{c['wind'] * math.cos(a):.3f} {c['wind'] * math.sin(a):.3f} 0</linear_velocity></wind>"
@@ -50,9 +69,10 @@ def world_file(c, rnd):
         s = math.radians(c["slope"])
         roll, pitch = s * math.sin(a), s * math.cos(a)          # pitch > 0: nose down
         c["slope_nose_down_deg"], c["slope_right_down_deg"] = round(math.degrees(pitch), 1), round(math.degrees(roll), 1)
+        # 16 m wide: until 2026-12-16 it was 4 m, and mix_50 of the sixty landed on its edge and fell off (57 degrees)
         extra += (f'<model name="slope"><static>true</static><pose>0 0 0.2 {roll:.4f} {pitch:.4f} 0</pose><link name="link">'
-                  '<collision name="c"><geometry><box><size>4 4 0.02</size></box></geometry></collision>'
-                  '<visual name="v"><geometry><box><size>4 4 0.02</size></box></geometry></visual></link></model>')
+                  '<collision name="c"><geometry><box><size>16 16 0.02</size></box></geometry></collision>'
+                  '<visual name="v"><geometry><box><size>16 16 0.02</size></box></geometry></visual></link></model>')
         pose = f"0,0,0.23,{roll:.4f},{pitch:.4f},0"
     t = t.replace("</world>", extra + "</world>")
     open(f"{REPO}/sim/gazebo/worlds/{name}.sdf", "w", encoding="utf-8").write(t)
@@ -72,7 +92,7 @@ def server_config(c, out, px4):
 
 
 def fly(out, name, c):
-    px4 = HOME + ("/PX4-gpsnoise" if c.get("gps_zone") else "/PX4-Autopilot")
+    px4 = HOME + ("/PX4-gpsnoise" if c.get("gps_zone") or c.get("noise_build") else "/PX4-Autopilot")
     os.environ["PX4_DIR"] = px4
     sys.path.insert(0, HERE)
     import one_button_test as ob
@@ -82,7 +102,7 @@ def fly(out, name, c):
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
     rnd, alt = random.Random(c.get("seed", 1)), c.get("alt", 1.5)
-    variant = VARIANT[c.get("turn", 0.6)]
+    variant = VARIANT[c.get("turn", 0.6)] + ("_trim" if c.get("trim") else "")
     world, pose = world_file(c, rnd)
     late = c.get("gps_late", 0)
     px = {**load(), **ADDED, "EKF2_EV_CTRL": 0, "MIS_TAKEOFF_ALT": alt, "SIM_GPS_USED": 0 if late else 10, **c.get("set", {})}
@@ -95,6 +115,10 @@ def fly(out, name, c):
         env["PX4_GZ_MODEL_POSE"] = pose
     if c.get("wind"):
         env["SIM_SERVER_CONFIG"] = server_config(c, d, px4)
+    # a case left over from a session that was stopped would fly against this one (2026-12-16 00:21)
+    for p in subprocess.run(["pgrep", "-f", "^(timeout .*)?python3 -P .*takeoff_case.py"], capture_output=True, text=True).stdout.split():
+        if int(p) not in (os.getpid(), os.getppid()):
+            subprocess.run(["kill", "-9", p])
     subprocess.run(["bash", REPO + "/sim/gazebo/stop_sim.sh"], capture_output=True)
     # PX4's own saved settings, kept on disk during the flight: a flight that was cut off leaves them for the next one to put back
     keep = ob.ROOT + "/takeoff_case_saved"
@@ -104,10 +128,15 @@ def fly(out, name, c):
     os.makedirs(keep, exist_ok=True)
     for f in saved:
         shutil.copy(f, keep)
+    # the missions and fence stored by earlier work (the house's fence, uploaded for the patrol) stand aside during the flight: with
+    # GPS height left out PX4 loads the fence before it knows where it is, keeps it, and refuses to arm out here (2026-12-16)
+    store, aside = ob.ROOT + "/dataman", ob.ROOT + "/dataman_aside"
+    if os.path.exists(store) and not os.path.exists(aside):
+        os.rename(store, aside)
     t_start = time.time()
-    sim = subprocess.Popen(["bash", REPO + "/sim/gazebo/run_sim.sh", "--world", world, "--variant", variant, "--headless", "--no-qgc"],
+    sim = subprocess.Popen(["bash", REPO + "/sim/gazebo/run_sim.sh", "--world", world, "--variant", variant, "--headless", "--no-qgc", *(["--camera", "asbuilt"] if c.get("person") else [])],
                            stdout=open(d + "/sim.log", "w"), stderr=subprocess.STDOUT, env=env, start_new_session=True)
-    r, pack, res = None, None, {"name": name, "case": c}
+    r, pack, node, res = None, None, None, {"name": name, "case": c}
     try:
         for _ in range(90):
             s = open(d + "/sim.log", errors="replace").read()
@@ -127,9 +156,33 @@ def fly(out, name, c):
         r = ob.Radio(d)
         r.on = True
         time.sleep(8)
+        if c.get("recording"):                      # the channels the radio's own firmware made of the pilot's switches (radio/test_model.sh)
+            rows = [[float(x) for x in ln.split(",")] for ln in open(f"{REPO}/tools/one_button/radio/{c['recording']}")]
+            time.sleep(c.get("wait", 30))
+            r.note("radio: the recording starts")
+            t_rec, t_rec0 = time.time(), rows[0][0]
+            for row in rows:
+                time.sleep(max(0.0, t_rec + row[0] - t_rec0 - time.time()))
+                r.ch[:] = [int(v) for v in row[1:9]]
+                res["armed"] = res.get("armed", False) or r.armed
+            res.update(presses=1, ready="not looked at", motors_off=not r.armed)
+            raise StopIteration
         logic = ob.RadioLogic(r)
         time.sleep(1)
         presses, kind = 0, c.get("exit", "land")
+        if kind == "handover":
+            # the camera as mounted is 22 degrees down from the frame; the autopilot's level is the hover attitude when trimmed, so
+            # against that the camera looks 22 - 10.4 degrees down, and the node must be told so
+            down = 22.0 - (10.38 if c.get("trim") or "SENS_BOARD_Y_OFF" in c.get("set", {}) else 0.0)
+            keys = {"source": "vision", "component": "groundstation", "world": world, "forward_enabled": "true", "auto_takeoff": "false", "start_offboard": "false",
+                    "start_at_home": "false", "standby": "true", "camera_topic": f"/world/{world}/model/qav250_0/link/camera_link/sensor/camera/image",
+                    "image_width": 960, "image_height": 1280, "camera_fx": 979.8, "camera_pitch_deg": -down, "camera_above_body_m": 0.045, "camera_ahead_of_body_m": 0.08,
+                    "person_height_m": 1.72, "follow_standoff_m": 2.5, "hold_alt_m": 2, "engage_height": "goal", "first_look_deg_s": 20, "first_look_s": 45, "first_approach_m_s": 0.8,
+                    "vision_min_period_s": 0.07, "run_s": 0, "log_dir": d, **c.get("node", {})}
+            node = subprocess.Popen([os.environ.get("NODE_BUILD", HOME + "/build/shirt_node_first5") + "/shirt_node", REPO + "/node/config/sim.conf", *(f"{k}={v}" for k, v in keys.items())],
+                                    stdout=open(d + "/node.txt", "w"), stderr=subprocess.STDOUT, env=env)
+            if not r.wait(lambda: "waiting for the pilot" in open(d + "/node.txt", errors="replace").read(), 60):
+                raise RuntimeError("the Pi's program did not get ready")
         while not r.armed and presses < 8:          # no take-off: let the latch go, wait, press again, as a pilot would
             if presses:
                 logic.move("alt")
@@ -156,6 +209,14 @@ def fly(out, name, c):
                 r.note("test: hovering" if ok else "test: NO STEADY HOVER: " + q.why)
                 res["ready"] = "yes" if ok else q.why
                 time.sleep(c.get("hover_s", 30))
+            if kind == "handover":
+                logic.set_follow(True)
+                res["follow_taken"] = r.wait(lambda: r.mode == "Offboard", 25)          # the radio lets it through when its 20 s are over
+                time.sleep(c.get("follow_s", 75))
+                res["still_following"] = r.mode == "Offboard"
+                logic.set_follow(False)
+                time.sleep(3)
+                kind = "land"
             r.note("test: way out: " + kind)
             if kind == "land":
                 logic.move("alt")
@@ -172,11 +233,15 @@ def fly(out, name, c):
                 ob.px("param", "set", "SIM_GPS_USED", 0)
             res["motors_off"] = r.wait(lambda: not r.armed, 45)
             time.sleep(2)
+    except StopIteration:
+        pass
     except Exception as e:  # noqa: BLE001
         res["error"] = str(e)
     finally:
         if pack:
             pack.terminate()
+        if node:
+            node.kill()
         if r:
             r.stop = True
         subprocess.run(["bash", REPO + "/sim/gazebo/stop_sim.sh"], capture_output=True)
@@ -187,6 +252,8 @@ def fly(out, name, c):
         for f, b in saved.items():
             open(f, "wb").write(b)
         shutil.rmtree(keep, ignore_errors=True)
+        if os.path.exists(aside):
+            os.replace(aside, store)
     logs = [f for f in glob.glob(ob.ROOT + "/log/**/*.ulg", recursive=True) if os.path.getmtime(f) > t_start]
     if logs:
         shutil.copy(max(logs, key=os.path.getmtime), d + "/flight.ulg")
@@ -230,8 +297,44 @@ def score(d):
     ok = {n: r.get(n) is not None and r[n] <= lim for n, lim in MARKS.items()}
     ok["landed"] = r["motors_stopped"] and r["tilt_at_end_deg"] < 20 and abs(r["height_at_motors_off_m"]) < 0.45
     r["missed"] = [n for n, v in ok.items() if not v]
+    if res["case"].get("exit") == "handover":
+        r["handover"] = handover(d, res, t(g) , g, s, q)
+    # the marks since 2026-12-16 (the owner: up in the air and able to scan is enough, the Pi corrects from there)
+    lohi = r.get("height_min_max")
+    safe = {"height": lohi is not None and lohi[0] >= 1.0 and lohi[1] <= 3.0, "place": r["sideways_m"] <= 3.0, "tilt": r["tilt_deg"] <= 25.0, "landed": ok["landed"]}
+    r["safe_missed"] = [n for n, v in safe.items() if not v]
     res["score"] = r
     return res
+
+
+def handover(d, res, tg, g, s, q):
+    """What the Pi's program made of it: when it saw the wearer, and the true distance and height from then on."""
+    import re
+
+    import numpy as np
+    ts, off = s["timestamp"] / 1e6, np.where(s["nav_state"] == 14)[0]
+    txt = open(d + "/node.txt", errors="replace").read()
+    h = {"taken": bool(res.get("follow_taken")), "still_following": bool(res.get("still_following"))}
+    if not len(off):
+        return h
+    a, b = ts[off[0]], ts[off[-1]]
+    start = np.median(g["z"][:50])
+    # the wearer in PX4's frame: the simulator's x is east, y is north; the drone starts at the origin with its nose along +x
+    w, o = ({"x": p["away"] * np.sin(np.radians(-p["bearing"])), "y": p["away"] * np.cos(np.radians(-p["bearing"]))} if p else None
+            for p in (res["case"]["person"], res["case"].get("other")))
+    gx, gy = g["x"] - g["x"][0], g["y"] - g["y"][0]
+    to = lambda p: np.hypot(gx - p["x"], gy - p["y"])  # noqa: E731
+    m = re.search(r"\[ *([\d.]+)\].*tracking engaged", txt), re.search(r"\[ *([\d.]+)\].*-> tracking", txt)
+    k, last = (tg > a) & (tg < b), (tg > b - 20) & (tg < b)
+    h |= {"first_seen_s": round(float(m[1][1]) - float(m[0][1]), 1) if all(m) else None, "height_at_start_m": round(float(start - np.interp(a, tg, g["z"])), 2),
+          "away_at_start_m": round(float(np.interp(a, tg, to(w))), 2), "nearest_m": round(float(to(w)[k].min()), 2), "followed_s": round(float(b - a), 1)}
+    if last.sum() > 50:
+        z, r_ = start - g["z"][last], to(w)[last]
+        h |= {"height_m": [round(float(v), 2) for v in (z.min(), np.median(z), z.max())], "distance_m": [round(float(v), 2) for v in (r_.min(), np.median(r_), r_.max())]}
+        if o:
+            h["nearer_the_other"] = bool(np.median(to(o)[last]) < np.median(r_))
+        h["ok"] = bool(h["still_following"] and 1.7 <= np.median(z) <= 2.3 and 2.0 <= np.median(r_) <= 3.0 and h["nearest_m"] >= 1.0 and not h.get("nearer_the_other"))
+    return h
 
 
 def main():
@@ -243,8 +346,8 @@ def main():
         res = score(f"{out}/{n}")
         json.dump(res, open(f"{out}/{n}/result.json", "w"), indent=1)
         s = res["score"]
-        print(f"{n:24s}", "PASS" if s.get("missed") == [] else "miss " + ",".join(s.get("missed", [s.get("outcome", "?")])), json.dumps({k: s.get(k) for k in (
-            "height_m", "height_off_m", "sideways_m", "tilt_deg", "hover_command", "height_at_motors_off_m", "tilt_at_end_deg")}), res.get("ready", ""), "presses", res.get("presses"), res.get("error", ""), flush=True)
+        print(f"{n:24s}", "safe" if s.get("safe_missed") == [] else "NOT SAFE " + ",".join(s.get("safe_missed", ["?"])), "|", "PASS" if s.get("missed") == [] else "miss " + ",".join(s.get("missed", [s.get("outcome", "?")])), json.dumps({k: s.get(k) for k in (
+            "handover", "height_m", "height_off_m", "sideways_m", "tilt_deg", "hover_command", "height_at_motors_off_m", "tilt_at_end_deg")}), res.get("ready", ""), "presses", res.get("presses"), res.get("error", ""), flush=True)
 
 
 if __name__ == "__main__":

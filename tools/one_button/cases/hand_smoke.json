@@ -1,0 +1,158 @@
+{
+ "about": "Does the hand-over test itself work: one with perfect sensors, the wearer ahead; three with the barometer's error and the wandering GPS, the wearer ahead, behind and to the left, somebody in another top elsewhere",
+ "cases": {
+  "ideal": {
+   "seed": 1,
+   "trim": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "bearing": 0,
+    "away": 6,
+    "turned": 20
+   }
+  },
+  "real_1": {
+   "seed": 1,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "bearing": 0,
+    "away": 7.4,
+    "turned": -19
+   },
+   "other": {
+    "bearing": 150,
+    "away": 6,
+    "turned": 0
+   }
+  },
+  "real_2": {
+   "seed": 2,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "bearing": 120,
+    "away": 5.6,
+    "turned": -36
+   },
+   "other": {
+    "bearing": 270,
+    "away": 6,
+    "turned": 0
+   }
+  },
+  "real_3": {
+   "seed": 3,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "bearing": -90,
+    "away": 7.5,
+    "turned": -46
+   },
+   "other": {
+    "bearing": 60,
+    "away": 6,
+    "turned": 0
+   }
+  }
+ }
+}

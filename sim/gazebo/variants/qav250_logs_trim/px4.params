@@ -1,0 +1,24 @@
+# PX4 settings for the QAV250 fitted to the flight logs, loaded last by run_sim.sh --variant (wiki problem S7).
+# Motor range: full speed at 11.5 V; tools/flight_model/voltage.py moves it with the pack in flight, or set SIM_VOLTS.
+# The rotor axes are the real Pixhawk's, 10 degrees forward.
+SIM_GZ_EC_MIN1 0
+SIM_GZ_EC_MAX1 2258
+SIM_GZ_EC_MIN2 0
+SIM_GZ_EC_MAX2 2258
+SIM_GZ_EC_MIN3 0
+SIM_GZ_EC_MAX3 2258
+SIM_GZ_EC_MIN4 0
+SIM_GZ_EC_MAX4 2258
+CA_ROTOR0_AX 0
+CA_ROTOR0_AY 0
+CA_ROTOR0_AZ -1
+CA_ROTOR1_AX 0
+CA_ROTOR1_AY 0
+CA_ROTOR1_AZ -1
+CA_ROTOR2_AX 0
+CA_ROTOR2_AY 0
+CA_ROTOR2_AZ -1
+CA_ROTOR3_AX 0
+CA_ROTOR3_AY 0
+CA_ROTOR3_AZ -1
+MPC_THR_HOVER 0.5

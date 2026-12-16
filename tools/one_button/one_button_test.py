@@ -193,7 +193,9 @@ class RadioLogic:
             s = None if self.t_go is None else time.time() - self.t_go
             self.r.ch[5] = SLOT[self.sb] if s is None else SLOT["takeoff"] if s < 20 else SLOT["hold"]
             self.r.ch[6] = 2000 if s is not None and 0.2 < s < 20 else 1000
-            self.r.ch[7] = 2000 if self.follow else 1000
+            # Follow waits for the 20 s to be over: the mode channel going from Takeoff to Hold is a new mode choice to PX4 and
+            # ended a Follow switched on before it (found 2026-12-16, round of the hand-over)
+            self.r.ch[7] = 2000 if self.follow and (s is None or s > 20.5) else 1000
             time.sleep(0.01)
 
 

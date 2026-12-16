@@ -49,3 +49,4 @@ A batch of 600 stills with no crash in its logs.
 ## History
 
 - Found 2026-12-15 while version 3.6's calibration batch was rendered. Present since version 3.1.
+- 2026-12-15, later: seven crashes in version 3.6's pilot; and one run stopped on a name that changed between two reads, which points at the PC's memory ([[projects/drone/problems/S9-programs-crash-on-this-pc-under-load|S9]]) more than at Blender.

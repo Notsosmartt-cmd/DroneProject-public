@@ -1,0 +1,34 @@
+{
+ "name": "cls_v3.2_a_s422",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Version 3.2 batch a cut to version 3.6's pilot size (the owner, 2026-12-15): 43.8% of its training stills by the fixed hash, 422 stills with a usable crop, as version 3.6's pilot1 has (version 3.5's pilot1: 416). Validation: all of batch a's val split. For comparing versions at the same amount of data.",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ],
+   "share": 0.438
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.2",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ]
+}

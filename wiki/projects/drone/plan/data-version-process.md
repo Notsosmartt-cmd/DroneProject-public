@@ -1,0 +1,106 @@
+---
+title: >-
+  How a data version is built and tested: the process
+category: projects
+tags: [drone, plan, data]
+node: plan
+id: data-version-process
+status: current
+sources:
+  - "conversation: the owner, 2026-12-16: fix the small-pilot trap with better practices"
+  - "wiki findings 209 to 213"
+created: 2026-12-16T05:23:35Z
+updated: 2026-12-16T05:23:35Z
+summary: >-
+  Add to the best training set in small steps with a same-size control, instead of testing each version alone at pilot size.
+provenance:
+  extracted: 0.6
+  inferred: 0.35
+  ambiguous: 0.05
+base_confidence: 0.6
+lifecycle: draft
+lifecycle_changed: 2026-12-16
+---
+
+# How a data version is built and tested: the process
+
+**Status:** current; approved by the owner 2026-12-16 with a first batch of 2,500 stills and no render quota, and version 3.6 to be rendered again this way (version 3.6.2). Nothing here changes version 3.6's own result.
+
+## The trap
+
+More variation makes a small pilot lose, and a lost pilot keeps the training set small ([[projects/drone/findings/finding-213-nothing-of-version-3-2-was-deleted|finding 213]]). The old test asks "are 600 stills of many new things better than 600 plain ones?" The question that matters is "does adding these stills make the best model better than adding the same number of plain ones?"
+
+## What the numbers say
+
+| From version 3.6's pilot (650 stills rendered) | Firm target crops for training | Stills to render for 100 |
+|---|---|---|
+| Plain (upright, nothing worn, front or side, uncovered) | 31 | 2,100 |
+| Bent or sitting | 39 | 1,700 |
+| Something worn | 48 | 1,400 |
+| Back view | 48 | 1,400 |
+| Nearer than 4 m | 27 | 2,400 |
+| Somebody beside | 22 | 3,000 |
+| Covered by a thing | 12 | 5,400 |
+
+- A full batch of 2,000 stills of version 3.6 as it is would hold about 95 plain target crops. Version 3.2's batch holds 385. It would take about 8,000 stills to reach that. **So a full batch alone does not cure the trap.**
+- Versions 3.2 and 3.6 can be trained together: the same label scheme, and version 3.6's rule changes none of version 3.2's 2,600 training labels. Version 3.6 only keeps some back views (24 to 36 px of print) that version 3.2 left out.
+
+**Where the stills go**, training part only for the wearer:
+
+| Step | Version 3.2 | Version 3.6's pilot |
+|---|---|---|
+| Rendered | 1,680 | 650 |
+| In the training part | 1,079 (64%) | 450 (69%) |
+| The wearer is in them | 803 (74%) | 275 (61%) |
+| Found by the detector | 649 (81%) | 218 (79%) |
+| Clear enough for a firm label | 431 (66%) | 139 (64%) |
+| and upright | 431 (100%) | 100 (72%) |
+| and nothing worn | 431 (100%) | 65 (65%) |
+| and not from behind | 385 (89%) | 37 (57%) |
+| and not covered, nobody beside | 385 (100%) | 31 (84%) |
+| **Plain for each 100 rendered** | **22.9** | **4.8** |
+
+Up to the firm label the two do about as well (26 and 21 for each 100 rendered). The plain ones go in the last steps: every variation is drawn by itself for every still, so most stills carry two or three at once, and the shares multiply (0.72 x 0.65 x 0.57 x 0.84 = 0.22). More stills of the same mix keep the same 22%.
+
+## The rules
+
+1. **Build on the best set.** A new version is the best training set so far plus new stills. Nothing in the base is replaced or thinned.
+2. **A fixed plain core.** At least 60% of the wearer's training crops are plain (a starting value: version 3.2 has 89%, version 3.6 had 22%). Checked by a count before training.
+3. **One module a step.** A module is one kind of variation, or two that belong together, switched on in stills that are plain in everything else. No step brings in nine.
+4. **Size by what it must teach, not by render time.** At least 100 firm target crops of the new kind for training and 150 for its test (starting values; 60 was the first idea, but a share near 80% is then uncertain by 10 points, against 6 at 150). Stills are aimed at the new kind, so that most of them hold it; the table's last column is what happens when they are not.
+5. **A same-size control decides.** Base + module against base + the same number of plain stills. This takes out "more data is better", which the old comparison mixed in.
+6. **Two questions, both written down first:** is the module's own test better (by 7 points or more), and has the plain test not become worse (by 3 points or more)? A module that helps its own case and costs nothing joins the base.
+7. **Look at the growth curve before dropping anything.** Train at a quarter, half and all of the new stills. Still rising at the end: "needs more", not "failed". Flat or falling: drop it.
+8. **A count before any render or training:** plain share, firm crops for each module, distance and view mix against the best set. A miss stops the run. Version 3.6's 22% would have been caught here.
+
+9. **Deal the variations out, do not draw them.** Each still is given its job before it is rendered: core (plain), or one named module. No still carries two modules, except a small set made to test mixtures. This is the change that turns 4.8 plain crops for each 100 stills back into about 23.
+10. **The wearer in 85% of the training stills** (61% in version 3.6's pilot). Other people still appear in nearly all of them. ^[inferred]
+11. **No test part in a training batch.** A third of each pilot goes into a test of about 50 targets that can decide nothing. Two fixed sets instead, rendered once: the judge (versions 3.1 to 3.3, as now) and a module test with at least 150 firm targets for each kind, close range included.
+12. **One fixed validation set for every version**, half core and half modules, at least 200 firm targets. Today each version stops its training and picks its cut-off on its own set (48 targets in version 3.2, 160 in 3.6), which adds differences that are not the training stills'.
+
+**What 2,000 stills give:** as version 3.6 drew them, about 430 firm targets, 95 of them plain. Dealt out on top of version 3.2's 385 plain ones: about 420 firm targets in four modules of about 100 (at 21 to each 100 stills). ^[inferred]
+
+The judge, the 2% rate and the ranges of `sim/shirt_render/compare_rules.json` stay.
+
+## What it costs
+
+Sizes are set by firm target crops, not by stills, so the stills are a range.
+
+| | Training stills | Checking stills | Together |
+|---|---|---|---|
+| First round | 1,000 (500 aimed at the module, 500 plain for the control) | 950 to 1,500 (200 firm targets for the shared validation set, 150 for the first module's test) | about 2,000 to 2,500, 4 to 5 h |
+| Each later module | 500 (the control is used again) | 400 to 750 (its own 150 firm test targets, rendered once) | about 900 to 1,250, 2 to 2.5 h |
+
+The low end is 37 firm targets for each 100 stills, expected with the wearer in 85% of them ^[inferred]; the high end is today's yield (27 in version 3.6's validation batch, about 20 in its near test). A trial of 100 stills measures it first; rendering stops when the count is reached. Version 3.6's pilot was 650 stills for nine ideas.
+
+## Version 3.6 under this process
+
+The owner's choice: all of it at once, 2,500 stills, in place of one module after another. The stills carry their job, so each module is still trained and judged by itself against the same number of core stills (`cls_p_close`, `_back`, `_beside`, `_cover`, `_pose` against `cls_p_control`). Changes, pass marks and results: the `MANIFEST.md` of `sim/shirt_render/synthetic_data/v3.6.2_2026-12-16_one_job_a_still/`.
+
+## Being tested now, without rendering
+
+RESULTS
+
+## Links
+
+[[projects/drone/plan/data-version-3-6|Version 3.6's nine rows]] · [[projects/drone/findings/finding-212-version-3-6s-pilot-fails-its-pass|finding 212]] · [[projects/drone/problems/D1-the-next-data-version-3-5-is-not|D1]]

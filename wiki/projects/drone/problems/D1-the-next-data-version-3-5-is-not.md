@@ -56,3 +56,4 @@ The loop's stations 2 to 6 against version 3.2's figures
 ## Links
 
 - Index: [[projects/drone/problems/problems|all problems]] · order of work: [[projects/drone/plan/work-order|the work order]]
+- 2026-12-16: version 3.6's pilot rendered, trained and compared: failed its pass mark ([[projects/drone/findings/finding-212-version-3-6s-pilot-fails-its-pass|finding 212]]). No full batch of it. What comes next is the owner's.

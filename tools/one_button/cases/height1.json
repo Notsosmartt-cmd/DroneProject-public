@@ -1,0 +1,260 @@
+{
+ "about": "Height with a wandering GPS (preset 1) and the barometer's error: both heights used with the barometer as reference, the barometer alone (EKF2_GPS_CTRL 5 leaves GPS height out, keeps its place and speed), and the latter at 2.5 m. Written before the first one flew.",
+ "cases": {
+  "a_both_heights_1": {
+   "seed": 1,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0
+   }
+  },
+  "b_baro_only_1": {
+   "seed": 1,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5
+   }
+  },
+  "c_baro_only_2m5_1": {
+   "seed": 1,
+   "gps_zone": 1,
+   "baro": true,
+   "alt": 2.5,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5
+   }
+  },
+  "a_both_heights_2": {
+   "seed": 2,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0
+   }
+  },
+  "b_baro_only_2": {
+   "seed": 2,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5
+   }
+  },
+  "c_baro_only_2m5_2": {
+   "seed": 2,
+   "gps_zone": 1,
+   "baro": true,
+   "alt": 2.5,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5
+   }
+  },
+  "a_both_heights_3": {
+   "seed": 3,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0
+   }
+  },
+  "b_baro_only_3": {
+   "seed": 3,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5
+   }
+  },
+  "c_baro_only_2m5_3": {
+   "seed": 3,
+   "gps_zone": 1,
+   "baro": true,
+   "alt": 2.5,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5
+   }
+  },
+  "a_both_heights_4": {
+   "seed": 4,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0
+   }
+  },
+  "b_baro_only_4": {
+   "seed": 4,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5
+   }
+  },
+  "c_baro_only_2m5_4": {
+   "seed": 4,
+   "gps_zone": 1,
+   "baro": true,
+   "alt": 2.5,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5
+   }
+  },
+  "a_both_heights_5": {
+   "seed": 5,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0
+   }
+  },
+  "b_baro_only_5": {
+   "seed": 5,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5
+   }
+  },
+  "c_baro_only_2m5_5": {
+   "seed": 5,
+   "gps_zone": 1,
+   "baro": true,
+   "alt": 2.5,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5
+   }
+  }
+ }
+}

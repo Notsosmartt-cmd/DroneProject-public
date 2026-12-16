@@ -1,0 +1,77 @@
+{
+ "name": "cls_v3.6_pilot1_onlytall",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "The tall half of version 3.6's pilot; its partner is cls_v3.6_pilot1_notall, the landscape half of the same size.",
+ "train": [
+  {
+   "pool": "v3.6",
+   "split": "train",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.2",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.6",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "shape": [
+     "landscape"
+    ]
+   },
+   "why": "landscape half out",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "shape": [
+     "landscape"
+    ]
+   },
+   "why": "landscape half out",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "shape": [
+     "landscape"
+    ]
+   },
+   "why": "landscape half out",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

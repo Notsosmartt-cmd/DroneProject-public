@@ -1,0 +1,48 @@
+{
+ "name": "cls_p_all_s25",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Version 3.6 rendered again, one job a still (the owner, 2026-12-16), added to version 3.2's batch a. Validation shared by every recipe of the new process (208 firm targets). A quarter of the first batch: the growth curve.",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "first"
+   ],
+   "share": 0.25
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ]
+}

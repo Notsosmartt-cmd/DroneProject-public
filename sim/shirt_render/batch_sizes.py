@@ -20,6 +20,8 @@ Sizes and what each one answers:
   coverage  the plan's 30 target crops in every grid cell     ~22,000 in several batches (a, b, c, ...), ~45 h, ~45 GB;
             only for a version the scoreboard has accepted, rendered a batch at a time
   val       a validation split from runs of its own           ~540 from the training places, every still val, ~1.1 h
+  first     the first batch of an idea or a version (the owner, 2026-12-16: 2,500 stills in all): ~1,750 training stills, ~3.6 h
+  modtest   its other part: ~750 test stills from the test-only places, ~1.6 h; rendered once, used by every later version
   near      more close look-alikes to test on (3.6 on)        ~144 from the test-only places, 80% of them near
 """
 import json
@@ -38,6 +40,9 @@ SIZES = {
     "coverage": (1500, 0, 50, "--val-every 0"),
     "val": (60, 0, 25, "--split-all val"),
     "near": (0, 24, 12, ""),
+    # 2,500 together. One job a still, from a shuffled deck (wiki plan page data-version-process): 30% core in training, 14% each other job
+    "first": (194.4, 0, 12, "--split-all train --jobs core:15,close:7,back:7,beside:7,cover:7,pose:7"),
+    "modtest": (0, 125, 12, "--jobs close:5,back:5,beside:5,cover:5,pose:5"),
 }
 # --no-persistent from version 3.3 on: with people's worn things shown and hidden per still, Blender crashed in 8 of about
 # 32 runs on the afternoon of 2026-12-09 with Cycles' persistent data on (same images without it; the flight-playback
@@ -45,12 +50,13 @@ SIZES = {
 GEN = {"v3.2": "--v32 --weather mix --no-target 0.25", "v3.3": "--v33 --weather mix --no-target 0.25 --no-persistent",
        "v3.4": "--v34 --weather mix --no-target 0.25 --no-persistent",
        "v3.5": "--v35 --weather mix --no-target 0.25 --no-persistent",
-       "v3.6": "--v36 --weather mix --no-target 0.25 --no-persistent"}
+       "v3.6": "--v36 --weather mix --no-target 0.25 --no-persistent",
+       "v3.6.2": "--v36 --weather mix --no-target 0.15 --no-persistent"}
 # version 3.5 (row 10, C17): the woodland, where the later checkpoints fly, gets a double share as well
 HEAVY_BY_VERSION = {"v3.5": {"woodland": 2.0}, "v3.6": {"woodland": 2.0}}
 # version 3.6: 12 stills a Blender run, because every second block of 12 is tall (row 6), and more near stills in the
 # batches that set and test the cut-off (rows 3 and 4)
-CHUNK_BY_VERSION = {"v3.6": 12}
+CHUNK_BY_VERSION = {"v3.6": 12, "v3.6.2": 12}
 # the pilot: the wearer leads half of the near stills, so at least a quarter of the wearer's crops stay at 2-4 m (row 1)
 EXTRA_BY_VERSION = {**{("v3.6", s): "--near-share 0.45 --lead-roles target:2,print_long:1,blue_long_exact:1" for s in ("pilot", "full")},
                     ("v3.6", "val"): "--near-share 0.6", ("v3.6", "near"): "--near-share 0.8"}

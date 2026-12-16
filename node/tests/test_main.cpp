@@ -21,6 +21,7 @@
 #include "control/altitude_hold.hpp"
 #include "control/controller.hpp"
 #include "control/follow.hpp"
+#include "control/first_look.hpp"
 #include "control/lost_turn.hpp"
 #include "control/pose_history.hpp"
 #include "control/target_geometry.hpp"
@@ -2023,6 +2024,96 @@ TEST(lost_turn_looks_behind_after_a_pass_underneath)
     CHECK(l.towards(0.5) == 0.0);
 }
 
+TEST(escape_does_not_take_a_change_of_method_for_a_run)
+{
+    EscapeClimbParams p;
+    p.near_m = 0.7;
+    p.lead_s = 0.6;
+    auto fly = [&p](bool told, bool running) {
+        EscapeClimb e(p);
+        bool up = false;
+        for (int i = 0; i < 40; ++i) {
+            const double t = 0.07 * i;
+            const bool feet = i < 20;                                      // then the feet are out of the picture
+            const double r = (running ? 4.5 - 2.4 * t : 2.6 - 0.2 * t) - (feet ? 0.0 : 0.5);      // as recorded: 2.4 drifting in slowly
+            e.measure(t, r, told ? (feet ? "ground" : "head") : "");
+            if (r > 0.3 && e.update(t, true)) {
+                up = true;
+            }
+        }
+        return up;
+    };
+    CHECK(fly(false, false));      // as it was: up from somebody standing still
+    CHECK(!fly(true, false));
+    CHECK(fly(true, true));        // somebody really coming is still seen, the change of method in the middle of it
+}
+
+TEST(escape_is_not_late_when_the_feet_leave_the_picture)
+{
+    // Recorded, round cross_first2: the wearer walks up at 1.7 m/s and the distance goes from the feet to the head at 1.66 m.
+    // With the speed forgotten at the change the climb came at 0.9 m, and left 0.39 m over their head.
+    EscapeClimbParams p;
+    p.near_m = 0.7;
+    p.lead_s = 0.6;
+    EscapeClimb e(p);
+    const double r[] = {3.14, 2.94, 2.78, 2.59, 2.39, 2.20, 2.04, 1.66, 1.36, 1.09, 0.91, 0.71};
+    double up_at = -1.0;
+    for (int i = 0; i < 12 && up_at < 0.0; ++i) {
+        const double t = 0.13 * i;
+        e.measure(t, r[i], i < 7 ? "ground" : "head");
+        if (e.update(t + 0.2, true)) {
+            up_at = r[i];
+        }
+    }
+    CHECK(up_at >= 1.3);
+}
+
+TEST(escape_is_not_late_after_skipped_pictures_and_two_changes_of_measure)
+{
+    // Recorded, round cross_first4, place_gps_200_250_1 at 63 s: two pictures skipped, then the distance went from the feet to
+    // the height and to the head within two pictures. Too few distances were left to take a speed from: the climb came with
+    // the wearer at 1.08 m (measured) and left 0.33 m over their head.
+    EscapeClimbParams p;
+    p.near_m = 0.7;
+    p.lead_s = 0.6;
+    EscapeClimb e(p);
+    const double t[] = {88.24, 88.37, 88.50, 88.64, 88.77, 88.90, 89.24, 89.37, 89.50, 89.64, 89.77};
+    const double r[] = {3.14, 3.21, 3.00, 2.79, 2.64, 2.48, 1.76, 1.61, 1.40, 1.08, 0.86};
+    const char* how[] = {"ground", "ground", "ground", "ground", "ground", "ground", "height", "head", "head", "head", "head"};
+    double up_at = -1.0;
+    for (int i = 0; i < 11 && up_at < 0.0; ++i) {
+        e.measure(t[i], r[i] + 0.08, how[i]);
+        if (e.update(t[i] + 0.2, true)) {  // as late as the pictures come, like the tests beside it
+            up_at = r[i];
+        }
+    }
+    CHECK(up_at >= 1.5);
+}
+
+TEST(picture_height_comes_back_after_the_autopilots_height_swings)
+{
+    // Recorded, package1 pkg_hand_07: the autopilot's height drifted 1.9 m low, then came back 1.5 m in 12 s. The picture was
+    // right all along, but once the two were more than max_step_m apart every picture was left out for good: 1.0 m instead of 2.
+    VisualHeight vh;
+    double t = 0.0;
+    for (; t < 3.0; t += 0.1) vh.update(t, 0.5, 2.2);
+    CHECK(near(vh.bias_m(), -1.7, 0.02));
+    // a few odd boxes are still left out, both ways
+    for (int i = 0; i < 5; ++i, t += 0.1) vh.update(t, 0.5, 1.2);
+    CHECK(near(vh.bias_m(), -1.7, 0.02));
+    for (int i = 0; i < 5; ++i, t += 0.1) vh.update(t, 0.5, 2.2);
+    // the picture says lower than believed, and keeps saying so: taken over (the drone goes up, away from the wearer)
+    for (int i = 0; i < 20; ++i, t += 0.1) vh.update(t, 1.0, 1.1 + 0.05 * (i % 2));
+    CHECK(near(vh.bias_m(), -0.125, 0.1));
+    // the picture says much higher than believed (a wearer who crouches looks like that): never taken over, it would go down on them
+    const double b = vh.bias_m();
+    for (int i = 0; i < 60; ++i, t += 0.1) vh.update(t, 2.1, 3.6);
+    CHECK(near(vh.bias_m(), b, 1e-9));
+    // low readings that do not agree with each other are not a height
+    for (int i = 0; i < 60; ++i, t += 0.1) vh.update(t, 2.1, i % 2 ? 1.3 : 0.5);
+    CHECK(near(vh.bias_m(), b, 1e-9));
+}
+
 TEST(escape_climbs_only_from_someone_coming_at_the_drone)
 {
     EscapeClimbParams p;
@@ -2350,6 +2441,85 @@ TEST(ground_flow_solves_the_camera_move_exactly)
     // Body frame: flying north at 1 m/s while facing east reads as moving left (-y) in FRD.
     const Vec3 vb = gf_ned_to_body(Vec3{1.0, 0.0, 0.0}, GfAttitude{90.0, 0.0, 0.0});
     CHECK(near(vb[0], 0.0, 1e-9) && near(vb[1], -1.0, 1e-9));
+}
+
+TEST(first_look_turns_until_somebody_is_seen)
+{
+    FirstLookParams p;
+    p.rate_deg_s = 20.0;
+    p.max_turn_deg = 400.0;
+    FirstLook f(p);
+    CHECK(f.rate(0.05) == 0.0);           // not engaged yet: nothing to look for
+    f.engaged();
+    double turned = 0.0;
+    for (int i = 0; i < 1000; ++i) {
+        turned += f.rate(0.05) * 0.05;
+    }
+    CHECK(near(turned, 400.0, 1.5));      // once round and a bit, then it stays where it is
+    f.engaged();
+    CHECK(f.rate(0.05) == 20.0);
+    CHECK(near(f.towards(0.5), 15.0, 1e-9) && f.towards(-9.0) == -20.0);
+    f.seen();
+    CHECK(!f.looking() && f.rate(0.05) == 0.0 && f.towards(0.5) == 0.0);   // a later loss is LostTurn's
+    FirstLook off;
+    off.engaged();
+    CHECK(off.rate(0.05) == 0.0);
+}
+
+TEST(first_look_has_its_own_time_limit_and_a_loss_keeps_the_old_one)
+{
+    SafetyParams p = standby_params();
+    p.lost_stop_s = 6.0;
+    p.first_look_s = 45.0;
+    StateMachine sm(p);
+    sm.update(0.0, false, false, true);
+    CHECK(sm.update(1.0, false, true, true) == State::Holding);
+    CHECK(sm.update(40.0, false, true, true) == State::Holding);      // still looking
+    CHECK(sm.update(41.0, true, true, true) == State::Tracking);
+    CHECK(sm.update(42.0, false, true, true) == State::Lost);
+    CHECK(sm.update(47.0, false, true, true) == State::Holding);
+    CHECK(sm.update(48.1, false, true, true) == State::Idle);         // seen once: 6 s, as before
+    sm.update(49.0, false, false, true);
+    CHECK(sm.update(50.0, false, true, true) == State::Holding);      // engaged again: the long limit again
+    CHECK(sm.update(94.0, false, true, true) == State::Holding);
+    CHECK(sm.update(95.1, false, true, true) == State::Idle);
+    CHECK(sm.dropped_for_target_loss());                              // PX4 is asked for Hold
+    CHECK(sm.update(96.0, true, false, true) == State::Idle);
+    StateMachine q(p);
+    q.update(0.0, false, false, true);
+    q.update(1.0, false, true, true);
+    CHECK(q.update(2.0, false, false, true) == State::Idle);          // the pilot ends the looking at once
+}
+
+TEST(first_approach_is_slow_until_it_has_arrived_once)
+{
+    FirstApproach a(0.8);
+    CHECK(a.limit(2.5, 7.0, 2.5, 0.0) == 2.5);                // not engaged: the follow's own speed
+    a.engaged();
+    CHECK(near(a.limit(2.5, 7.0, 2.5, 0.0), 0.8, 1e-9));
+    CHECK(near(a.limit(2.5, 7.0, 2.5, 1.4), 2.2, 1e-9));      // they walk away: their speed on top
+    CHECK(near(a.limit(2.5, 7.0, 2.5, -1.4), 0.8, 1e-9));     // they walk up: no slower than the approach itself
+    CHECK(a.limit(0.3, 7.0, 2.5, 0.0) == 0.3 && a.limit(-1.0, 7.0, 2.5, 0.0) == -1.0);   // never faster, backing untouched
+    CHECK(near(a.limit(2.5, -1.0, 2.5, 0.0), 0.8, 1e-9));     // no range: still slow
+    CHECK(!a.arrived() && a.limit(2.0, 2.9, 2.5, 0.0) == 2.0 && a.arrived());
+    CHECK(a.limit(2.5, 6.0, 2.5, 0.0) == 2.5);                // later the follow may catch up as it did
+    FirstApproach off;
+    off.engaged();
+    CHECK(off.limit(2.5, 7.0, 2.5, 0.0) == 2.5);
+}
+
+TEST(goal_height_waits_for_the_picture)
+{
+    GoalHeight g(true, 2.0);
+    CHECK(!g.take(true));                 // not engaged
+    g.engaged();
+    CHECK(!g.take(false));
+    CHECK(g.take(true) && !g.take(true)); // once
+    g.engaged();
+    CHECK(g.take(true));
+    GoalHeight off(false, 2.0);
+    off.engaged();
+    CHECK(!off.take(true));
 }
 
 int main()

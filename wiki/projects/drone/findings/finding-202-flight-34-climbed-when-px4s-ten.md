@@ -46,7 +46,7 @@ lifecycle_changed: 2026-12-15
 
 - The land detector reports "in ground effect" during the take-off ramp, below `EKF2_GND_MAX_HGT` when a distance sensor is fitted, or in a straight descent (`MulticopterLandDetector::_get_ground_effect_state`).
 - The estimator keeps the protection for 10 s after the last such report (`GNDEFFECT_TIMEOUT` in `src/modules/ekf2/EKF/common.h`; fixed in the source, not a setting). While it is on, a barometer reading low by less than `EKF2_GND_EFF_DZ` (4 m) is left out (`baro_height_control.cpp`).
-- There is no correction of the barometer for thrust. `EKF2_PCOEF_*` corrects for air speed only. PX4's own page on this (`docs/en/advanced_config/static_pressure_buildup.md` in the checkout) puts foam over the openings first.
+- There is no correction of the barometer for thrust. `EKF2_PCOEF_*` corrects for air speed only. PX4's page on static pressure (`docs/en/advanced_config/static_pressure_buildup.md` in the checkout) speaks of foam-filled vent holes in a closed hull, against pressure from flying speed; it does not speak of foam over the sensor or of thrust. (Corrected 2026-12-16: this page first said that PX4 puts foam over the openings first.)
 
 ## What could be changed
 
@@ -56,7 +56,7 @@ None of these is tried.
 |---|---|---|
 | GPS height and vertical speed in the estimate | already set (`EKF2_GPS_CTRL` 7) | works only once GPS is accepted, so outdoors ([[projects/drone/findings/finding-193-gps-position-was-accepted-in-2|finding 193]]) |
 | GPS as the height reference (`EKF2_HGT_REF` 1) | a setting | the barometer's offset is then estimated against GPS. PX4's guide advises against dropping the barometer altogether |
-| Foam over the Pixhawk's barometer openings | a piece of open foam | PX4's first advice for this |
+| Foam over the Pixhawk's barometer openings | a piece of dark open-cell foam | ArduPilot: the case should hold foam over the barometer. No measured gain found (search of 2026-12-16; forum reports go both ways). It slows gusts and keeps light off; a steady pressure rise under the frame passes through it ^[inferred] |
 | A thrust correction for the barometer | a change to PX4's source and our own firmware build | on the ground the error follows the thrust closely ([[projects/drone/findings/finding-192-the-barometer-reads-1-to-3|finding 192]]); in the air it scatters by 0.5 m |
 | A distance sensor | a part | keeps the protection on for as long as the drone is low; no sensors are to be added |
 | Trusting the barometer less (`EKF2_BARO_NOISE`, now 3.5 m) | a setting | already wide |

@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cmath>
 #include <deque>
+#include <string>
 
 struct EscapeClimbParams {
     double near_m = 0.0;      // 0 = off
@@ -19,6 +20,7 @@ struct EscapeClimbParams {
     double clear_m = 2.0;
     double clear_s = 1.0;
     double window_s = 0.4;    // distances the closing speed is taken from
+    double late_s = 0.15;     // pictures further apart than this: look that much further ahead (what is known is older)
     double lost_near_m = 1.5; // out of view with the last distance nearer than this, and closing: climb
 };
 
@@ -26,17 +28,35 @@ class EscapeClimb {
 public:
     explicit EscapeClimb(const EscapeClimbParams& p) : p_(p) {}
 
-    // A distance measured by the camera at time t.
-    void measure(double t, double range_m)
+    // A distance measured by the camera at time t, and how (the feet row, the head row, the width ...). Two ways of measuring
+    // can differ by half a metre: the moment the feet went out of the picture the distance fell from 2.39 to 1.89 m between two
+    // frames and the drone shot up from a wearer who stood still (hand-over flights, 2026-12-16). So when the way changes, the
+    // earlier distances are moved onto the new one, as if the wearer had gone on at the speed they had: the jump is no speed,
+    // and the speed is not forgotten. (Forgetting it cost 0.4 s with a wearer walking up, whose feet leave the picture just
+    // then: 0.39 m over the head instead of 1.3, round cross_first2.) how empty: not told, as before.
+    void measure(double t, double range_m, const std::string& how = "")
     {
         if (!(range_m > 0.0)) {
             return;
+        }
+        if (how != how_) {
+            if (pts_.size() >= 3 && t > pts_.back().first) {
+                const double jump = range_m - (pts_.back().second - closing() * (t - pts_.back().first));
+                for (auto& p : pts_) {
+                    p.second += jump;
+                }
+            } else {
+                pts_.clear();
+            }
+            how_ = how;
         }
         if (!pts_.empty() && (t <= pts_.back().first || t - pts_.back().first > 0.5)) {
             pts_.clear();
         }
         pts_.emplace_back(t, range_m);
-        while (pts_.back().first - pts_.front().first > p_.window_s) {
+        // never fewer than three: after skipped pictures the window alone held two, no speed could be taken from them, and a
+        // second change of measure then threw those away too (cross_first4, 2026-12-16: 0.33 m over the head)
+        while (pts_.size() > 3 && pts_.back().first - pts_.front().first > p_.window_s) {
             pts_.pop_front();
         }
     }
@@ -51,7 +71,7 @@ public:
         const double v = closing();
         const double age = t - tl;
         if (age >= 0.0 && age <= 1.0 && v > 0.3) {
-            const bool soon = pts_.size() >= 3 && rl - v * (age + p_.lead_s) < p_.near_m;
+            const bool soon = pts_.size() >= 3 && rl - v * (age + p_.lead_s + late()) < p_.near_m;
             if (soon || (!seen && rl < p_.lost_near_m)) {
                 active_ = true;
                 clear_since_ = -1.0;
@@ -109,9 +129,21 @@ public:
         return stt > 0 ? -str / stt : 0.0;
     }
 
+    // How much longer than late_s one of the last two waits for a picture was.
+    double late() const
+    {
+        const std::size_t n = pts_.size();
+        if (n < 3) {
+            return 0.0;
+        }
+        const double gap = std::max(pts_[n - 1].first - pts_[n - 2].first, pts_[n - 2].first - pts_[n - 3].first);
+        return std::max(0.0, gap - p_.late_s);
+    }
+
 private:
     EscapeClimbParams p_;
     std::deque<std::pair<double, double>> pts_;
     bool active_ = false;
     double clear_since_ = -1.0;
+    std::string how_;
 };

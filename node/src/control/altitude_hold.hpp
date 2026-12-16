@@ -35,6 +35,14 @@ struct VisualHeightParams {
     double max_step_m = 0.6;       // once settled, a picture height this far from the estimate is left out
     int settle_samples = 15;       // frames averaged before the difference is used
     double max_bias_m = 2.0;
+    // Left out, but always the same: when the autopilot's own height swings by more than max_step_m, every picture after it
+    // would be left out for good (package1, 2026-12-16: the rest of the flight at 1.0 m instead of 2). Pictures that agree
+    // with each other within again_spread_m for again_s, again_samples of them, are the height after all. Only when they say
+    // the drone is LOWER than believed, so that it goes up: a wearer who crouches or is half hidden looks like a drone that
+    // is too high, and going down on them is the one thing this must not do.
+    double again_s = 1.0;
+    int again_samples = 8;
+    double again_spread_m = 0.3;
 };
 
 class VisualHeight {
@@ -48,16 +56,22 @@ public:
     void update(double t, double autopilot_cam_height_m, double picture_cam_height_m);
     // The autopilot's height minus the picture's; 0 until settled.
     double bias_m() const { return n_ >= p_.settle_samples ? bias_ : 0.0; }
+    bool settled() const { return n_ >= p_.settle_samples; }
     int samples() const { return n_; }
     void reset()
     {
         n_ = 0;
         bias_ = 0.0;
         last_t_ = -1.0;
+        low_n_ = 0;
     }
 
 private:
     VisualHeightParams p_;
+    int low_n_ = 0;  // pictures in a row left out that say "lower", their mean, and when the first came
+    double low_mean_ = 0.0;
+    double low_t0_ = 0.0;
+    double low_t_ = 0.0;
     int n_ = 0;
     double bias_ = 0.0;
     double last_t_ = -1.0;

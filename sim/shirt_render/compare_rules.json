@@ -1,0 +1,27 @@
+{
+ "about": "How one trained version is compared with another (agreed by the owner 2026-12-15). Read by tools/audit/compare_versions.py. Fixed before version 3.6 was trained; a change to it after a result is seen needs the owner's word and a note here.",
+ "fixed_tests": {
+  "v3.1 test": "sim/shirt_render/synthetic_data/v3.1_2026-12-04_fixed_weather/batches/a/crops",
+  "v3.2 test": "sim/shirt_render/synthetic_data/v3.2_2026-12-08_camera_grid/batches/a/crops",
+  "v3.3 pilot test": "sim/shirt_render/synthetic_data/v3.3_2026-12-09_people_states/batches/pilot1/crops"
+ },
+ "real_tests": {
+  "real 12-12": "sources/downloads/real_2026-12-12/crops",
+  "real 12-03": "sources/downloads/real_2026-12-03_evidence3/crops"
+ },
+ "wrong_accept_rate": 0.02,
+ "least_gain_pilot": 0.07,
+ "least_gain_full": 0.03,
+ "close_call": 0.03,
+ "seeds": 5,
+ "seeds_close_call": 10,
+ "full_batch_stills": 2000,
+ "confidence": 0.95,
+ "bootstrap": 4000,
+ "module_tests": {
+  "module test": "sim/shirt_render/synthetic_data/v3.6.2_2026-12-16_one_job_a_still/batches/modtest/crops"
+ },
+ "notes": [
+  "2026-12-16: module_tests added with the owner's new process (wiki plan page data-version-process); the judge and its marks are unchanged."
+ ]
+}

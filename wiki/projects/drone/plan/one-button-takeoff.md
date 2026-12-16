@@ -56,17 +56,23 @@ Pixhawk (not applied): `COM_FLTMODE2` 10 (Takeoff), `COM_FLTMODE3` 4 (Hold), `RC
 
 **`RC_MAP_ARM_SW` switches off arming by the sticks,** so these settings come only after the manual flights are done.
 
-Radio (a draft for EdgeTX, not tried on a radio):
+Radio: the file is `tools/one_button/radio/takeoff_model.yml`, tested on the radio's own firmware code ([[projects/drone/findings/finding-215-the-drafted-radio-logic-would-have|finding 215]]); not on the radio yet. The first draft of this table had the 20 s as a duration, which would have locked the pilot out of SB during the climb.
 
 | Logical switch | Function | Meaning |
 |---|---|---|
-| L1 | throttle below -95, AND SB on Position | ready |
-| L2 | AND: L1, Follow off | may press |
-| L3 | AND: the button, L2 | a good press |
-| L4 | Sticky: set by L3, reset by SB not on Position | latched |
-| L5 | AND: L4, L4; duration 20 s | the 20 s of take-off |
+| L1 | throttle below -95 | at the bottom |
+| L2 | Sticky: set by the button being up | it has been seen released |
+| L3 | AND: L1, SB on Position; and Follow off | ready |
+| L4 | AND: L3, L2 | a press would count |
+| L5 | Edge: the button going down; and L4 | a good press |
+| L6 | Sticky: set by L5, reset by SB not on Position | latched |
+| L7 | AND: L6, L6; delay 20 s | the take-off is over |
+| L8 | AND: L6, not L7 | taking off |
+| L9 | AND: L8, L8; delay 0.2 s | arm, just after the mode |
+| L10 | AND: L6, L6; delay 20.5 s | Follow may start |
+| L11 | AND: L6, not L10 | Follow held back |
 
-Channel 6: SB; replaced by -16% while L4; replaced by -49% while L5. Channel 7: -100%, +100% while L5. Channel 8: the Follow switch. Check each on QGroundControl's radio page, propellers off.
+Channel 6: SB; replaced by -17% (Hold) while L6; replaced by -50% (Takeoff) while L8. Channel 7: -100%, +100% while L9. Channel 8: the Follow switch, -100% while L11. Check each on QGroundControl's radio page, propellers off.
 
 ## What the flights of 11 to 14 December add
 

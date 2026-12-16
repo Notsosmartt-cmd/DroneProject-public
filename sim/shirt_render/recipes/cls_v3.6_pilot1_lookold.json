@@ -1,0 +1,77 @@
+{
+ "name": "cls_v3.6_pilot1_lookold",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "The half of version 3.6's pilot with the old picture contrast; the other half is its partner.",
+ "train": [
+  {
+   "pool": "v3.6",
+   "split": "train",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.2",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.6",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "look": [
+     "AgX - Medium High Contrast"
+    ]
+   },
+   "why": "the other look out",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "look": [
+     "AgX - Medium High Contrast"
+    ]
+   },
+   "why": "the other look out",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "look": [
+     "AgX - Medium High Contrast"
+    ]
+   },
+   "why": "the other look out",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

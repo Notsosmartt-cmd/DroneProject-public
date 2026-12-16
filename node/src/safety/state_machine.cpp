@@ -51,6 +51,7 @@ State StateMachine::update(double now_s, bool target_seen, bool offboard_active,
             return state_;  // still the Offboard we just left (or a mode change in flight): do not re-engage
         }
         ++engagements_;
+        seen_yet_ = target_seen;
         if (target_seen) {
             state_ = State::Tracking;
         } else {
@@ -65,6 +66,7 @@ State StateMachine::update(double now_s, bool target_seen, bool offboard_active,
     }
 
     if (target_seen) {
+        seen_yet_ = true;
         state_ = State::Tracking;
         return state_;
     }
@@ -73,8 +75,9 @@ State StateMachine::update(double now_s, bool target_seen, bool offboard_active,
         lost_since_ = now_s;
     }
     const double unseen = now_s - lost_since_;
-    if (unseen >= p_.lost_stop_s) {
-        drop("target lost for " + std::to_string(p_.lost_stop_s) + " s", true);
+    const double limit = seen_yet_ || p_.first_look_s < p_.lost_stop_s ? p_.lost_stop_s : p_.first_look_s;
+    if (unseen >= limit) {
+        drop("target lost for " + std::to_string(limit) + " s", true);
     } else if (unseen >= p_.lost_coast_s) {
         state_ = State::Holding;
     }

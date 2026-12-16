@@ -1,0 +1,29 @@
+# The one-button take-off as flown in the simulator (wiki: S28). Only what differs from the settings saved on 2026-12-13.
+# Save the Pixhawk's settings first. After loading: restart, read every line back, then the flight card's checks, propellers off.
+1	1	CA_ROTOR0_AX	0	9
+1	1	CA_ROTOR0_AZ	-1	9
+1	1	CA_ROTOR0_PX	0.0884	9
+1	1	CA_ROTOR0_PY	0.0884	9
+1	1	CA_ROTOR1_AX	0	9
+1	1	CA_ROTOR1_AZ	-1	9
+1	1	CA_ROTOR1_PX	-0.0884	9
+1	1	CA_ROTOR1_PY	-0.0884	9
+1	1	CA_ROTOR2_AX	0	9
+1	1	CA_ROTOR2_AZ	-1	9
+1	1	CA_ROTOR2_PX	0.0884	9
+1	1	CA_ROTOR2_PY	-0.0884	9
+1	1	CA_ROTOR3_AX	0	9
+1	1	CA_ROTOR3_AZ	-1	9
+1	1	CA_ROTOR3_PX	-0.0884	9
+1	1	CA_ROTOR3_PY	0.0884	9
+1	1	COM_FLTMODE2	10	6
+1	1	COM_FLTMODE3	4	6
+1	1	COM_FLTMODE5	11	6
+1	1	EKF2_GPS_CTRL	5	6
+1	1	EKF2_HGT_REF	0	6
+1	1	EKF2_REQ_HDRIFT	0.3	9
+1	1	EKF2_REQ_VDRIFT	0.5	9
+1	1	MIS_TAKEOFF_ALT	1.5	9
+1	1	RC_MAP_ARM_SW	7	6
+1	1	RC_MAP_OFFB_SW	8	6
+1	1	SENS_BOARD_Y_OFF	9.874	9

@@ -1,0 +1,48 @@
+{
+ "name": "cls_v3.2_s422_plus_v3.6",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "How should a version be tested? (the owner, 2026-12-16) Half version 3.2 (422 stills), half version 3.6's pilot (422): at one size, do its stills do more than 422 more of version 3.2's?",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ],
+   "share": 0.438
+  },
+  {
+   "pool": "v3.6",
+   "split": "train",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.2",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ]
+}

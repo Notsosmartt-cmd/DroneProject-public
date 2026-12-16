@@ -1,0 +1,47 @@
+{
+ "name": "cls_v3.2_a_plus_v3.6",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Version 3.2's full batch and version 3.6's pilot together (one label scheme): do the new stills add anything to the best model?",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6",
+   "split": "train",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.2",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ]
+}

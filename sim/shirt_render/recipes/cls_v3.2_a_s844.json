@@ -1,0 +1,34 @@
+{
+ "name": "cls_v3.2_a_s844",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "How should a version be tested? (the owner, 2026-12-16) Version 3.2 cut to 844 training stills: the same-size control for cls_v3.2_s422_plus_v3.6.",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ],
+   "share": 0.885
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.2",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ]
+}

@@ -227,6 +227,8 @@ def main():
                             "body": p["body"], "role": p["role"], "target": p["target"], "heading_to_camera_deg": p["heading_to_camera_deg"],
                             "distance_m": p["distance_m"], "camera_height_m": m["camera_height_m"], "visible_raycast": p["visible_raycast"],
                             "pixels": p["pixels"], "state": p.get("kind", ""), "worn": "+".join(p.get("worn", []))}
+                    if "job" in m:              # version 3.6.2: the one thing this still was dealt
+                        base["job"] = m["job"]
                     if "shape" in m:            # version 3.6: what a recipe can take out again
                         near = m.get("beside") or {}
                         base |= {"shape": m["shape"], "cutoff": m.get("cutoff") or "", "look": m.get("look", ""), "lead_role": m.get("lead_role", ""),

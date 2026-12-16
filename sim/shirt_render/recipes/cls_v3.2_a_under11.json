@@ -1,0 +1,71 @@
+{
+ "name": "cls_v3.2_a_under11",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Why is version 3.2 better (2026-12-16): version 3.2 with every crop from 11 m and farther left out. If far people are what version 3.6 is missing, this falls like it.",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.2",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.2",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "distance_m_min": 11.0
+   },
+   "why": "far crops out",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "distance_m_min": 11.0
+   },
+   "why": "far crops out",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "distance_m_min": 11.0
+   },
+   "why": "far crops out",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

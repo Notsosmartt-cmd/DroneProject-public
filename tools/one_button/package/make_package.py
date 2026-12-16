@@ -1,0 +1,50 @@
+"""The take-off package for the real drone, made from what was flown in the simulator (wiki problems S28 and H12).
+
+    python -I tools/one_button/package/make_package.py            writes pixhawk-takeoff.params, takeoff_model.yml, SHA256SUMS
+    python -I tools/one_button/package/make_package.py --check    the files are still what the tested cases and the saved settings give
+
+pixhawk-takeoff.params holds only what differs from the Pixhawk's last saved settings (QGroundControl: Parameters, Tools, Load from
+file). It is made from the settings every one of the 60 take-offs flew (cases/sixty.json) and from takeoff_case.py's own additions.
+Nothing here is on the drone or the radio, and nothing here writes to them.
+"""
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+TOOLS, REPO = HERE.parent, HERE.parents[2]
+SAVED = REPO / "data/flight-review-2026-12-12-1333/pixhawk-after-tilt10-post-reboot-2026-12-13.params"
+HOVER_PITCH = 10.38      # the drone hovers this far nose-up (finding 206); the model with its level turned (..._trim) holds the same
+
+saved = {}
+for ln in SAVED.read_text(encoding="utf-8").splitlines():
+    p = ln.split()
+    if len(p) >= 5 and not ln.startswith("#"):
+        saved[p[2]] = (p[3], int(p[4]))
+cases = json.loads((TOOLS / "cases/sixty.json").read_text(encoding="utf-8"))["cases"]
+sets = {json.dumps(c["set"], sort_keys=True) for c in cases.values()}
+assert len(sets) == 1 and all(c.get("trim") and c.get("alt", 1.5) == 1.5 for c in cases.values()), "the 60 did not all fly the same settings"
+added = eval(re.search(r"^ADDED = (\{.*?\})", (TOOLS / "takeoff_case.py").read_text(encoding="utf-8"), re.M)[1])  # noqa: S307 (our own file)
+want = {**added, **json.loads(sets.pop()), "MIS_TAKEOFF_ALT": 1.5, "EKF2_HGT_REF": 0,
+        "SENS_BOARD_Y_OFF": round(float(saved["SENS_BOARD_Y_OFF"][0]) + HOVER_PITCH, 3)}
+want.pop("RC_CHAN_CNT")            # the simulator's; on the drone it comes from the radio calibration
+lines = ["# The one-button take-off as flown in the simulator (wiki: S28). Only what differs from the settings saved on 2026-12-13.",
+         "# Save the Pixhawk's settings first. After loading: restart, read every line back, then the flight card's checks, propellers off."]
+for k in sorted(want):
+    old, kind = saved[k]
+    if abs(float(old) - float(want[k])) > 1e-4:
+        lines.append(f"1\t1\t{k}\t{want[k]}\t{kind}")
+files = {"pixhawk-takeoff.params": "\n".join(lines) + "\n", "takeoff_model.yml": (TOOLS / "radio/takeoff_model.yml").read_bytes().decode()}
+card = HERE / "FLIGHT_CARD.md"
+data = {n: t.encode() for n, t in files.items()} | ({card.name: card.read_bytes()} if card.exists() else {})
+data["SHA256SUMS"] = "".join(f"{hashlib.sha256(b).hexdigest()}  {n}\n" for n, b in sorted(data.items())).encode()
+if "--check" in sys.argv:
+    bad = [n for n, b in data.items() if not (HERE / n).exists() or (HERE / n).read_bytes() != b]
+    print("differs: " + ", ".join(bad) if bad else "the package is what was tested")
+    sys.exit(bool(bad))
+for n, b in data.items():
+    (HERE / n).write_bytes(b)
+print("\n".join(lines[2:]))
+print(data["SHA256SUMS"].decode())

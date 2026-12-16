@@ -22,6 +22,7 @@ const char* to_string(State s);
 struct SafetyParams {
     double lost_coast_s = 0.5;
     double lost_stop_s = 3.0;
+    double first_look_s = 0.0;  // nobody seen yet since engaging: this long in place of lost_stop_s when longer (control/first_look.hpp)
     bool standby = false;  // return to Idle instead of Stopped when the pilot takes over or the target is lost
 };
 
@@ -52,6 +53,7 @@ private:
     State state_ = State::Idle;
     bool wait_for_offboard_off_ = false;
     double lost_since_ = 0.0;
+    bool seen_yet_ = false;  // since the last engagement
     int engagements_ = 0;
     std::string reason_;
 };

@@ -32,6 +32,7 @@
 #include "control/controller.hpp"
 #include "control/escape_climb.hpp"
 #include "control/follow.hpp"
+#include "control/first_look.hpp"
 #include "control/lost_turn.hpp"
 #include "control/pose_history.hpp"
 #include "control/ground_flow_geom.hpp"
@@ -101,6 +102,7 @@ int main(int argc, char** argv)
     sp.lost_coast_s = cfg.num("lost_coast_s", sp.lost_coast_s);
     sp.lost_stop_s = cfg.num("lost_stop_s", sp.lost_stop_s);
     sp.standby = cfg.flag("standby", sp.standby);
+    sp.first_look_s = cfg.num("first_look_s", sp.first_look_s);
     const bool lost_asks_hold = cfg.str("on_lost_stop", "hold") == "hold";
 
     Controller controller(cp);
@@ -156,6 +158,14 @@ int main(int argc, char** argv)
     ltp.max_turn_deg = cfg.num("lost_turn_max_deg", ltp.max_turn_deg);
     ltp.min_error = cfg.num("lost_turn_min_error", ltp.min_error);
     LostTurn lost_turn(ltp);
+    FirstLookParams flp;
+    flp.rate_deg_s = cfg.num("first_look_deg_s", flp.rate_deg_s);
+    flp.max_turn_deg = cfg.num("first_look_max_deg", flp.max_turn_deg);
+    FirstLook first_look(flp);
+    FirstApproach first_approach(cfg.num("first_approach_m_s", 0.0));
+    // engage: hold the height the drone was at when Follow came on (until 2026-12-16); goal: hold_alt_m, once the picture has
+    // shown the true height
+    GoalHeight goal_height(cfg.str("engage_height", "engage") == "goal", cfg.num("hold_alt_m", 2.5));
     fp.max_age_s = cfg.num("follow_max_age_s", fp.max_age_s);      // must be longer than a picture's delay plus its period
     fp.gate_reset_s = cfg.num("follow_gate_reset_s", fp.gate_reset_s);
     fp.ff_fade_m = cfg.num("follow_ff_fade_m", fp.ff_fade_m);
@@ -325,6 +335,14 @@ int main(int argc, char** argv)
             p.down_m -= alt_err;  // a simulated height error reaches everything that uses the pose's height
             poses.add(p);
         }
+    };
+    // The height the hold works with. With the height from the picture it must be the very one the picture is compared with, the
+    // pose's: the autopilot's other height, over "home", differs from it by a fixed amount each flight (home is set at arming, the
+    // barometer drifts), and correcting one by what was measured on the other left the drone 0.2 m too low or too high (wiki
+    // finding 214, flights hand3).
+    auto read_alt_m = [&] {
+        Pose p;
+        return visual_height && poses.latest(p) ? -p.down_m : px4.relative_alt_m() + alt_err;
     };
 #ifdef HAVE_VISION
     struct GfJoin {
@@ -545,6 +563,9 @@ int main(int argc, char** argv)
         }
         if (prev == State::Idle && safety.sends_setpoints()) {
             say(t, "tracking engaged (" + std::to_string(safety.engagements()) + ")");
+            first_look.engaged();
+            goal_height.engaged();
+            first_approach.engaged();
             Pose pe;
             if (route_mode && poses.latest(pe)) {
                 route.engage(pe.north_m, pe.east_m, pe.yaw_deg);
@@ -552,7 +573,7 @@ int main(int argc, char** argv)
                            " m, height " + std::to_string(route.height_m()) + " m");
             }
             if (sp.standby && hold_alt && !route_mode) {
-                altitude.set_target(px4.relative_alt_m());
+                altitude.set_target(read_alt_m());
                 say(t, "holding " + std::to_string(altitude.target()) + " m");
             }
         }
@@ -664,7 +685,7 @@ int main(int argc, char** argv)
                 }
                 // The follow works from PX4's position; the range was measured from the lens, ahead of it.
                 const double range_body = last_range.range_m > 0.0 ? last_range.range_m + cam.ahead_of_body_m : last_range.range_m;
-                escape.measure(tc, range_body);
+                escape.measure(tc, range_body, last_range.source);
                 if (!follow.measure(tc, range_body, brg, pcap) &&
                     last_range.source == "ground") {
                     vision.doubt_lock(vo.track_id);
@@ -675,9 +696,20 @@ int main(int argc, char** argv)
 #endif
         if (cp.forward_enabled && forward_mode == "range" && have_now && !vo.held) {
             fo = follow.command(t, pnow, ex, escape.closing());  // no recent range: 0; held (L3): turn only
+            if (fo.active) {
+                fo.forward_m_s = first_approach.limit(fo.forward_m_s, fo.range_now_m, fp.standoff_m, fo.target_along_m_s);
+            }
         }
 
         auto search_turn = [&]() {
+            if (first_look.looking()) {
+#ifdef HAVE_VISION
+                if (source_kind == "vision" && vo.maybe) {
+                    return first_look.towards(vo.maybe_x);
+                }
+#endif
+                return first_look.rate(dt);
+            }
 #ifdef HAVE_VISION
             if (source_kind == "vision" && vo.maybe) {
                 return lost_turn.towards(vo.maybe_x);
@@ -690,6 +722,10 @@ int main(int argc, char** argv)
             const double fwd = fo.forward_m_s;
             cmd = controller.update(ex, s.error_h, dt, forward_mode == "range" ? &fwd : nullptr);
             lost_turn.seen(ex);
+            if (first_look.looking()) {
+                say(t, "seen after " + std::to_string(static_cast<int>(first_look.turned_deg())) + " degrees of looking round");
+            }
+            first_look.seen();
             if (yaw_ff_gain > 0.0) {
                 cmd.yaw_rate_deg_s = std::clamp(cmd.yaw_rate_deg_s + yaw_ff, -cp.max_yaw_rate_deg_s, cp.max_yaw_rate_deg_s);
             }
@@ -753,7 +789,12 @@ int main(int argc, char** argv)
                 row.true_py = l.v;
             }
         }
-        const double alt_used = px4.relative_alt_m() + alt_err - (visual_height ? seen_height.bias_m() : 0.0);
+        if (hold_alt && st == State::Tracking && goal_height.take(visual_height && seen_height.settled())) {
+            altitude.set_target(goal_height.goal_m());
+            say(t, "the picture puts the autopilot's height " + std::to_string(seen_height.bias_m()) + " m too high: going to " +
+                       std::to_string(altitude.target()) + " m");
+        }
+        const double alt_used = read_alt_m() - (visual_height ? seen_height.bias_m() : 0.0);
         double down = hold_alt ? altitude.down_speed(alt_used) : 0.0;
         if (ep.near_m > 0.0) {
             const bool was = escape.active();

@@ -310,7 +310,7 @@
    "path": "synthetic_data/v3.6_2026-12-15_real_look_and_cover",
    "kind": "synthetic",
    "scheme": "evidence3",
-   "status": "being rendered: approved by the owner 2026-12-15",
+   "status": "rendered 2026-12-15; the pilot failed its pass mark (finding 212)",
    "crops": "batches/{batch}/crops/{split}/{class}",
    "frames": "batches/{batch}/frames/{scene}",
    "det": "batches/{batch}/det/{split}/images",
@@ -329,6 +329,30 @@
     "neartest1"
    ],
    "note": "Version 3.5 plus close look-alikes, tall pictures, the cloth and contrast of the real footage, a second person beside the wearer and solid things in front of people (env_render.py --v36); all nine rows approved by the owner 2026-12-15. Back views labelled at 30 px of readable print; shared crops have a rule of their own. Batches calib and neartest1 are not for training."
+  },
+  "v3.6.2": {
+   "path": "synthetic_data/v3.6.2_2026-12-16_one_job_a_still",
+   "kind": "synthetic",
+   "scheme": "evidence3",
+   "status": "being rendered: the owner, 2026-12-16 (re-render version 3.6 with the improvements)",
+   "crops": "batches/{batch}/crops/{split}/{class}",
+   "frames": "batches/{batch}/frames/{scene}",
+   "det": "batches/{batch}/det/{split}/images",
+   "splits": [
+    "train",
+    "val",
+    "test"
+   ],
+   "allowed": [
+    "train",
+    "val",
+    "test"
+   ],
+   "test_only_batches": [
+    "modtest",
+    "smoke"
+   ],
+   "note": "Version 3.6's ideas dealt out one to a still (env_render.py --jobs), added to version 3.2's stills in training instead of standing alone. Batch first: training only; modtest: the test of each job, from the test-only places. Validation for every recipe: version 3.2 a's val split and version 3.6's val1. Plan: wiki page data-version-process."
   }
  }
 }

@@ -16,6 +16,40 @@ Approved by the owner on 2026-12-15, all nine rows. Generator: `env_render.py --
 | 8 | **A second person in front of or beside the wearer**: people placed so that somebody else covers over 20% of the wearer's box in about a quarter of the wearer's stills, some of them in look-alike tops; the crops are kept, with a label rule of their own (C10), instead of dropped. Every such crop tagged; at least 60 each of the wearer and of the person beside them in validation and in test | wrong accepts of whoever stands beside the wearer, and the lock at crossings | finding 205: 23% of the wearer's real sightings; by the same box measure 15-18% of the rendered ones, and the most covered are dropped. The person beside the wearer is called target in 7 of 194 real crops (3.6%), people elsewhere in 26 of 3,525 (0.7%). finding 79: 30 of 111 crossings had a "not target" drop | wrong accepts beside the wearer at or under 2% on the rendered test; crossings with a drop in the Gazebo sets under 5 in 100; the real crops reported beside them (reference only); the tagged crops taken out by recipe to read their share |
 | 9 | **A solid thing in front of the person**: a post, a rail, the edge of a slide and a trunk as props between camera and person, in about 15% of the stills, hiding 10-60% of the body; the wearer and other people alike; every such still tagged | the detector on half-hidden people, and labels that follow what still shows | C19; finding 205: an object hides part of the wearer in 10% of real sightings, 15% at the playground, and the detector missed the wearer altogether in 12 playground frames | a fully covered print leaves no print pixel in the mask; people found by the tuned detector on the tagged test stills within 10 points of clear ones; targets found on them within 10 points of clear ones; the tagged stills taken out by recipe |
 
+## Pass mark (written 2026-12-15, before any training on this version)
+
+The rules are `sim/shirt_render/compare_rules.json`, agreed by the owner; the tool is `tools/audit/compare_versions.py`.
+
+- **Against:** `cls_v3.3_pilot1_192`, the best pilot so far, and `cls_v3.5_pilot1_192`, the version before. Five training runs each.
+- **Judge:** the fixed rendered tests together (versions 3.1, 3.2 and 3.3): the share of the wearer's crops found when 2% of other people's are accepted.
+- **Passes** if the change against version 3.3's pilot is at least +7 points and its 95% range leaves out zero. Under that: "not proven". 3 points or more without getting there: ten runs a side before anything is said. At -7 or worse with the range clear of zero: failed.
+- Kept unchanged by the owner on 2026-12-15, after finding 209 showed that the rendered tests and the real photos can disagree about one model.
+- **Beside it, never deciding:** the two real pools; version 3.6's own test and close-up test, for its new situations (tall pictures, somebody beside, covered).
+- The recipes with one row taken out are read the same way: they can show a row that matters a lot, not rank small ones.
+- A small gain (3 points) is claimed only from a full batch of about 2,000 stills with ten runs a side (`--full`).
+
 ## Results
 
-Not rendered yet.
+### Rendered 2026-12-15
+
+No separate smoke test: the calibration batch covers all 13 places and took its part. Labels of both batches looked at by eye on one sheet each.
+
+| | calib | pilot1 | version 3.5's pilot1 |
+|---|---|---|---|
+| Stills | 168 | 650 | |
+| Training crops: target / not target / can't tell | test only | 139 / 738 / 315 | 110 / 578 / 470 |
+| Validation split of the batch | | 21 / 88 / 31 | 14 / 84 / 56 |
+| Test split | 47 / 287 / 102 (all splits) | 52 / 254 / 83 | 46 / 198 / 165 |
+| Tall stills | | 321 of 650 | 0 |
+| Somebody placed beside the wearer | 22 of 98 wearer stills | 108 of 403 (27%) | |
+| A thing in front of somebody | 50 | 176 (27%; planned about 15%) | |
+
+- **Row 1, missed:** 27 of the 139 training targets (19%) are at 2-4 m; the plan says at least a quarter. Raise the near share before a full batch.
+- **Row 2:** 48 training targets are back views. At 30 px of print the wearer's back and the plain cloth's back look much alike on the sheet, so the two controls matter.
+- **Row 7:** cloth brightness in the calibration crops 38% (real 43%, version 3.5 27%), saturation 51% (real 57%), light to dark 19 (real 27).
+
+### Trained and compared 2026-12-15/16: **failed the pass mark**
+
+-19 points (-26 to -12) against version 3.3's pilot on the fixed rendered tests; -20 against version 3.2 cut to the same 422 stills; +12 (6 to 19) against version 3.5's pilot on the real photos. None of rows 2, 6, 8 and 9 explains it when taken out. No full batch. Details: wiki finding 212. Not done: row 5 (torso crops), the video test set, row 2's second control (the older 24-36 px margin).
+
+Validation batch: 600 stills, 160 targets; 38 of them at 2-4 m (60 wanted). Near test: 144 stills, 11 firm targets at 2-4 m (60 wanted): too few to use.

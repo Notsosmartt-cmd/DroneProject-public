@@ -38,8 +38,29 @@ void VisualHeight::update(double t, double autopilot_cam_height_m, double pictur
         return;
     }
     if (std::fabs(d - bias_) > p_.max_step_m) {
-        return;  // a box that slid or lost a part: not the height
+        // a box that slid or lost a part: not the height; unless they all keep saying the same, and it is "lower"
+        if (d < bias_) {
+            low_n_ = 0;
+            return;
+        }
+        if (low_n_ > 0 && (std::fabs(d - low_mean_) > p_.again_spread_m || t - low_t_ > 1.0)) {
+            low_n_ = 0;
+        }
+        if (low_n_ == 0) {
+            low_t0_ = t;
+            low_mean_ = 0.0;
+        }
+        low_mean_ = (low_mean_ * low_n_ + d) / (low_n_ + 1);
+        ++low_n_;
+        low_t_ = t;
+        if (low_n_ >= p_.again_samples && t - low_t0_ >= p_.again_s) {
+            bias_ = std::clamp(low_mean_, -p_.max_bias_m, p_.max_bias_m);
+            last_t_ = t;
+            low_n_ = 0;
+        }
+        return;
     }
+    low_n_ = 0;
     const double dt = last_t_ >= 0.0 ? std::clamp(t - last_t_, 0.0, 0.5) : 0.0;
     last_t_ = t;
     bias_ += dt / (p_.tau_s + dt) * (d - bias_);

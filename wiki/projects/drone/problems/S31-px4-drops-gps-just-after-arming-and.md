@@ -47,3 +47,5 @@ Ten take-offs, `tools/one_button/cases/gps1.json`: five with the saved limits, f
 ## History
 
 - Found 2026-12-15 in the trial flights of S28; part of S28's GPS fault.
+- 2026-12-15, 21:10: ten take-offs flown ([[projects/drone/findings/finding-208-with-a-gps-that-wanders-like|finding 208]]). With the raised limits all five armed at the second press and none ended in the failsafe; with the saved ones two of five needed seven or eight presses, and one of those hit the failsafe at once. The height failed in all ten, which is another fault (S28).
+- 2026-12-15, 22:40: with the raised limits 18 of 18 take-offs armed by the second press and none met the failsafe ([[projects/drone/findings/finding-210-three-settings-stop-the-slide-and|finding 210]]). With the saved limits 3 of 15 were lost to it.

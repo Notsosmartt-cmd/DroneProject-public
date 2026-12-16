@@ -1,0 +1,47 @@
+{
+ "name": "cls_v3.6_pilot1_nobacks",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Why is version 3.6 worse (2026-12-16): the wearer's back views \"can't tell\" instead of \"target\" in training (35% of its targets, 11% of version 3.2's).",
+ "train": [
+  {
+   "pool": "v3.6",
+   "split": "train",
+   "batches": [
+    "pilot1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.2",
+   "split": "test",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.6",
+   "from": "target",
+   "to": "cant_tell",
+   "where": {
+    "abs_heading_min": 120
+   },
+   "why": "back views out of the target class",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

@@ -72,9 +72,12 @@ Every render uses one of these sizes; nothing is rendered at an ad hoc size. Cho
 | calib | what does the label rule do on this version? | ~150 | ~25 min | batch `calib`, test only |
 | pilot | does this change help a model, by a lot? | ~600 | ~1.2 h | batch `pilot<N>` |
 | full | the training set for a version that won its pilot | ~2,000 | ~4 h | batch `a`, `b`, ... |
+| **first** | the first batch of an idea or a version (the owner, 2026-12-16) | **2,500 in all**: ~1,750 training, ~750 for the test of each job | ~5.2 h | batches `first` and `modtest` |
 | val | a validation split from runs of its own | ~540 | ~1.1 h | batch `val`, every still val |
 | coverage | 30 target crops in every viewpoint grid cell | ~22,000 over several batches | ~45 h | batches `a`, `b`, ... |
 
+- **How two versions are compared** (the owner, 2026-12-15): `python -I tools/audit/compare_versions.py OLD NEW`, through a lane of `tools/heavy_guard.py`; the rules are `sim/shirt_render/compare_rules.json`. The fixed tests of versions 3.1 to 3.3 together are the judge, at the same 2% of wrong accepts for both versions; every number has a 95% range; a pilot needs 7 points to count as better, anything less is "not proven"; a close call gets ten training runs a side; a small gain needs a full batch. The pass mark is written in the version's `MANIFEST.md` before it is trained. A version's own pilot test is too small (about 50 targets: plus or minus 11 points) to compare versions.
+- **From 2026-12-16 a version or an idea starts with a first batch of 2,500 stills, not a pilot** (the owner; the process: wiki page `wiki/projects/drone/plan/data-version-process.md`). Its stills are added to the best training set so far, each still carries one job (`env_render.py --jobs`), the mix is counted before training (`python -I tools/audit/mix_check.py RECIPE`), every recipe uses the same validation set, and an idea is compared with the same number of plain stills. No render quota. The pilot rows below are how versions 3.3 to 3.6 were judged.
 - A pilot is compared over five seeds with the previous version's crops cut to the same number of stills: a recipe source may carry
   `"share": 0.3` (a fixed share of the batch's stills, chosen by a hash of each still's name). On ~130 target crops only large effects
   show (the seed spread is wide); a change that wins its pilot gets a full batch.
