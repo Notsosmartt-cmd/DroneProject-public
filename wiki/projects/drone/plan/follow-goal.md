@@ -60,3 +60,5 @@ lifecycle_changed: 2026-12-10
 
 - How others hold distance and height, with sources: [[references/drone-close-follow-height-and-distance-research|the close-follow research page]].
 - Camera distance in the training data, tracked for every data version: [[projects/drone/plan/data-camera-distance|the page]].
+
+**The owner, 2026-12-17: the walking flights are judged on recovery, not on the share of time in range** (back within 5 s after too near and within 10 s after too far, at least 1.0 m over the head whenever the wearer passes under, never able to touch, still following; [[projects/drone/findings/finding-221-with-a-wearer-who-walks-the|finding 221]]). The share in range is still reported.

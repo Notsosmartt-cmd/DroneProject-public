@@ -94,3 +94,8 @@ The twelve walking paths, the marks of `tools/one_button/cases/walk1.json` (11 o
 | 05 away and back | 48%, 3 | 63%, 2 |
 
 - 05: the wearer stopped, the drone came to 1.05 m and read 2.6 m, and they walked under it, 0.47 m over the head. With the feet out of view they were taken to walk on as before, and their width was not believed just then. Now they are taken to come to a stand within 0.5 s (`range_carry_slowing_s`), and the head's row counts again, by how near they are (`range_carry_head_err_m` 0.15). On the recordings, the wearer at 0.6 to 1.3 m: too far by up to 1.5 m in the worst tenth before, 0.7 m now; far readings hardly change. `shirt_node_first19`, 1,024 checks; flying: `walk14`, `join4`, `cross_first19`, `norm_first19`.
+- 2026-12-17, 00:20: **`walk14`: 9 of 12 good under the owner's new mark (recovery), 3 of 12 under the old one.** Losses 33 (`walk8`) to 11. Left:
+  - 06: the wearer stopped, the drone braked, then crept up again (the distance carried on read 2.2 for 1.7), and they came back: 0.24 m over the head. Now no speed towards them once the feet have been out of view for 0.5 s (`approach_needs_feet`); out of view they are nearer than the set distance anyway.
+  - 09: a turn-round that began only after the feet had left the picture: the width said 1.4 m for 2.2, it climbed, and the turn after the loss went 330 degrees away from them (it took the climb to mean they had passed under). The full turn is now only for a wearer last read within 1 m (`lost_under_within_m`). The widening itself, unseen with the feet out of view, is not solved.
+  - 12: 10.6 s too far, against 10.
+- Build `shirt_node_first20`, 1,024 checks. Queued after `join4` and the two courses: `walk15`, `join5`, `cross_first20`, `norm_first20`.

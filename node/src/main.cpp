@@ -170,6 +170,13 @@ int main(int argc, char** argv)
     apr.turn_back_m_s = cfg.num("approach_turn_back_m_s", apr.turn_back_m_s);
     apr.turn_keep_s = cfg.num("approach_turn_keep_s", apr.turn_keep_s);
     double wearer_bearing_deg = 0.0, wearer_bearing_t = -1e9;  // where the wearer was last seen, clockwise from north
+    // Feet out of the picture: they are nearer than the set distance, and the distance carried on may read long (walk14, flight 6: 2.2 m
+    // read for 1.7, and the drone crept up to them again just before they turned and came). No speed towards them until the feet are back.
+    const bool feet_before_approach = cfg.flag("approach_needs_feet", false);
+    bool feet_now = true;
+    double feet_gone_t = 0.0;
+    const double feet_gone_s = cfg.num("approach_needs_feet_s", 0.5);  // braking tips the nose up and hides the feet for a moment
+    const double under_within_m = cfg.num("lost_under_within_m", 0.0);
     const double approach_min_height = cfg.num("approach_min_height_m", 0.0);  // 0 = off
     const bool announce = cfg.flag("announce", false);  // a sound and a message: the Pi is ready, the wearer is seen (on the ground only)
     double announced_seen_t = -1e9;
@@ -737,6 +744,10 @@ int main(int argc, char** argv)
                 }
                 if (crp.on) {
                     const bool cut = vo.box.y2 >= cam.height - rp.edge_px;
+                    if (cut && feet_now) {
+                        feet_gone_t = tc;
+                    }
+                    feet_now = !cut;
                     const bool from_feet = last_range.source == "ground" || last_range.source == "ground_only";
                     const bool sides = vo.box.x1 > rp.edge_px && vo.box.x2 < cam.width - rp.edge_px;
                     if (cut || from_feet) {
@@ -821,10 +832,13 @@ int main(int argc, char** argv)
             }
         }
 
+        // "Under the drone" for the turn after a loss: the climb is on and they were last read near. Farther, the climb may have been for a
+        // turn-round (walk14, flight 9: 2.1 m in front, it turned 330 degrees away from them, 13 s lost). 0 = whenever it climbed, as before.
+        const bool under_now = escape.active() && (under_within_m <= 0.0 || (last_range.range_m > 0.0 && last_range.range_m < under_within_m));
         auto search_turn = [&]() {
             // Lost, and the quick turn after them has not found them: look slowly right round, as after the take-off, and come up to them
             // gently again (walking wearer, 2026-12-16)
-            if (sp.find_again_s > 0.0 && st == State::Holding && !first_look.looking() && lost_turn.done(escape.active())) {
+            if (sp.find_again_s > 0.0 && st == State::Holding && !first_look.looking() && lost_turn.done(under_now)) {
                 first_look.engaged();
                 first_approach.engaged();
                 say(t, "not found yet: looking round for them");
@@ -845,7 +859,7 @@ int main(int argc, char** argv)
                 return lost_turn.towards(vo.maybe_x);
             }
 #endif
-            return lost_turn.rate(dt, escape.active());
+            return lost_turn.rate(dt, under_now);
         };
         Command cmd;
         if (st == State::Tracking) {
@@ -853,6 +867,9 @@ int main(int argc, char** argv)
             cmd = controller.update(ex, s.error_h, dt, forward_mode == "range" ? &fwd : nullptr);
             if (fo.active) {
                 cmd.forward_m_s = lag_lead(apr, cmd.forward_m_s, own_speed(t, 0.0), cp.max_backward_m_s);
+            }
+            if (feet_before_approach && !feet_now && t - camera_delay_s - feet_gone_t >= feet_gone_s) {
+                cmd.forward_m_s = std::min(0.0, cmd.forward_m_s);
             }
             cmd.forward_m_s = not_while_low(cmd.forward_m_s, approach_min_height, !visual_height || seen_height.settled(),
                                             read_alt_m() - (visual_height ? seen_height.bias_m() : 0.0));

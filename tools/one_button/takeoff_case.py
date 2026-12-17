@@ -82,7 +82,7 @@ def walk(who):
             t += stops[j]
             T.append((t, *pts[j], yaw))
         turn = math.remainder(head[j] - yaw, 2 * math.pi)
-        if 0.05 < abs(turn) < math.pi / 3 and not stops.get(j):
+        if 0.05 < abs(turn) < math.pi / 3 and not stops.get(j) and not os.environ.get("OLD_BENDS"):   # OLD_BENDS=1: score sets up to walk10 as flown
             yaw += turn
         elif abs(turn) > 0.05:
             yaw += turn
@@ -456,8 +456,12 @@ def handover(d, res, tg, g, s, q):
             h["touch"] = bool(((r2 < 0.5) & (up < 0.3)).any())
             h["close_ok"] = bool(not h["touch"] and h["too_near_s"] <= BACK_S[0] and h["too_far_s"] <= BACK_S[1])
             h["walked_m"] = round(float(np.hypot(np.diff(where(res["case"]["person"], tg[k])[0]), np.diff(where(res["case"]["person"], tg[k])[1])).sum()), 1)
-            h["ok"] = bool(h["still_following"] and h["first_seen_s"] is not None and h["in_band_pct"] >= 70 and 1.7 <= np.median(z) <= 2.3
-                           and h["close_ok"] and not h.get("nearer_the_other"))
+            # the owner, 2026-12-17: judged on recovery, not on the share of time in range (still reported). Good: still following at the end,
+            # found, the height right, every time too near back within 5 s and too far within 10 s, never able to touch them, at least 1.0 m
+            # over the head whenever they pass under the drone, and not with the other person.
+            h["clear_ok"] = h["over_head_m"] is None or h["over_head_m"] >= 1.0
+            h["ok"] = bool(h["still_following"] and h["first_seen_s"] is not None and 1.7 <= np.median(z) <= 2.3
+                           and h["close_ok"] and h["clear_ok"] and not h.get("nearer_the_other"))
             return h
         h["ok"] = bool(h["still_following"] and 1.7 <= np.median(z) <= 2.3 and 2.0 <= np.median(r_) <= 3.0 and h["nearest_m"] >= 1.0 and not h.get("nearer_the_other"))
     return h

@@ -89,6 +89,15 @@ So the false distance was real but not the main cause. The wearer stops to turn 
 
 **21:19, `cross_first12` and `norm_first12`.** The ordinary course as before (76 to 78% in range, nearest 1.71 m). The walk-back course **not met**: 1.38, 0.43, 0.23, 0.70, 0.54 and 1.45 m over the head, against 1.37 m or more in `cross_first6`. The rule about the drone's own speed is off here, so the low passes of `cross_first11` were not its doing alone, as written above. Traced second by second: the old distance read short, and the drone went up early because of it; with the distance right it goes up 0.2 to 0.4 s before they are under it, too late. (In these courses the drone's body flies at 1.75 m, the older camera's height; on the drone as built it is 2.0 m.) `range_carry` is not adopted without a better approach: [[projects/drone/problems/F20-the-drone-comes-on-too-fast-when|F20]].
 
+**2026-12-17, 00:10: the owner's decision: judge the walking flights on recovery.** Not on 70% of the time in range (still reported): back within 5 s after too near and within 10 s after too far, never able to touch, at least 1.0 m over the head whenever they pass under, still following at the end, the height right, never the other person. 11 of 12 to pass. Scored again by it (`tools/one_button/takeoff_case.py --score`, sets up to `walk10` with `OLD_BENDS=1`, the walker they were flown with):
+
+| Set | Good of 12 | What failed |
+|---|---|---|
+| `walk5` | 5 | too far for 11 to 23 s (5), under 1 m over the head |
+| `walk8` (distance without the feet) | 6 | under 1 m over the head (5), too far |
+| `walk13` (five flown) | 4 of 5 | too near 5.7 s and 0.47 m over the head |
+| `walk14` (approach of F20) | **9** | 06: 0.24 m over the head, 5.3 s too near; 09: too far 18.3 s; 12: too far 10.6 s |
+
 ## Record
 
 `sim/flights/takeoff/walk1` to `walk7`, `pi1` to `pi7`; cases of the same names.

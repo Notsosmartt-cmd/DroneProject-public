@@ -54,6 +54,8 @@ static Out fly(const Keys& k, int kind, double speed, double turn_s, unsigned se
     struct Pic { double t, x, v, d, pitch, off, w, bulge; };
     std::deque<double> tips;                                                // the pitch of the last 0.1 s
     std::deque<Pic> air;
+    bool last_cut = false;
+    double cut_since = 0.0;
     double next_pic = 0.0, last_seen = 0.0, cmd_now = 0.0, up_now = 0.0;
     Out o;
     const double t_turn = 8.0;
@@ -103,6 +105,8 @@ static Out fly(const Keys& k, int kind, double speed, double turn_s, unsigned se
             bias += 0.02 * (0.1 * n01(g) * 7 - bias) ;
             const double edge = lens / std::tan(bottom);
             const bool cut = p.d - 0.15 < edge;
+            if (cut && !last_cut) cut_since = p.t;
+            last_cut = cut;
             low += 0.04 * (get(k, "sink", 0.15) * std::clamp(-p.v / 2.0, 0.0, 1.0) - low);       // flying backwards the height reads low, and the distance short
             // the nearest foot swings to and fro with the steps (0.77 s each in walk8), and what is left hangs together for some 0.3 s
             slow += -slow * 0.2 + get(k, "slow", 0.035) * n01(g);
@@ -126,6 +130,7 @@ static Out fly(const Keys& k, int kind, double speed, double turn_s, unsigned se
         if (seen_now) f = back_away(ap, f, esc.theirs(), follow_read, 2.5, fp.gain);
         Command c = ctl.update(0.0, 0.0, dt, &f);
         double send = c.forward_m_s;
+        if (get(k, "feet", 0) > 0 && last_cut && now - cut_since >= get(k, "feet_s", 0.0) && follow_read < get(k, "feet_in", 9.0)) send = std::min(0.0, send);
         if (seen_now) send = lag_lead(ap, send, v, cp.max_backward_m_s);
         if (!seen_now) send = cmd_now * 0.9;
         cmd_now = send;
