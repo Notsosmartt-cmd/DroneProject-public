@@ -1,0 +1,46 @@
+---
+title: >-
+  Finding 237: The straight-line follow and the Land switch work in the simulator
+category: projects
+tags: [drone, finding, audit]
+node: finding
+id: 237
+number: 237
+status: recorded
+sources:
+  - "conversation"
+created: 2026-12-17T21:07:12Z
+updated: 2026-12-17T21:07:12Z
+summary: >-
+  The straight-line follow and the Land switch work in the simulator
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-17
+---
+
+# Finding 237: The straight-line follow and the Land switch work in the simulator
+
+## What was found
+
+The owner's first real follow, flown in the simulator as it is to be flown (2026-12-17): the wearer stands about 6 m ahead facing the drone, one press takes off with detection on (the early radio file), the drone finds them, they walk 30 m in a straight line (0.8 to 1.4 m/s, up to 25 degrees off the nose, wind and GPS error as in join6, another person aside), the drone follows, and SC down lands it where it is.
+
+- **line4: 12 of 12** with the box height's range taking over from the feet's row between 6 and 9 m (`range_far_height_from_m` 6, `range_far_height_to_m` 9; off by default until walk27). Seen on the ground before the press in all twelve, never over the head, never with the other person.
+- **The Land switch:** 36 of 36 landings from the follow (line2 to line4) stopped upright, 6.5 to 7.9 s from the switch, median 0.25 to 0.40 m from where SC went down, 1.28 m at most (in wind, moving 0.66 m/s at the switch). The radio file's own recorded channels flew it 3 of 3 (S29).
+- **Facing matters:** with their back to the drone the wearer was found in 4 of 12 (line2, L18); facing it, 12 of 12.
+- **Far off the feet's row rocks the chase:** 12 m behind, the feet's-row range swung 0.5 m with a pitch of +-14 degrees while the box height's swung 0.11 m; the gap held at 12 m for 12 s (line3 line_03). With the box height from 6 m on, the same flight was too far 4.5 s.
+
+Not shown here: the real Pi on the drone, the real camera, the real radio (H3, H12, H4).
+
+## Record
+
+- 11:57: **the straight-line follow (the owner's first real follow) and the Land switch.** The radio file now lands on SC down (Land over every mode, Follow off, no press counts, the arm channel untouched; SC up again: Hold, never a new climb): both radio files pass 28 of 28 cases on the radio's firmware code (`tools/one_button/radio/`). line1 was set up wrong (the walk began before the take-off; GPS zone 2 never let PX4 arm). line2: 4 of 12. In the four the drone took off with detection on, followed the full 30 m (90 to 97% of the time in range, nearest 1.59 to 1.78 m, never over the head) and landed on the Land switch. In the other eight the wearer stood with their back to the drone and the shirt check said "can't tell" throughout: no lock (logged as [[projects/drone/problems/L18-a-wearer-standing-with-their-back-to|L18]]). All twelve landed on the switch, motors stopped, upright. line3 flies them facing the drone until the walk begins, as on the flight card.
+- 13:05: **line3: 11 of 12**, the wearer facing the drone until the walk began (flight card). All twelve saw them on the ground before the press (first seen 0.0 s), took off, followed the 30 m (70 to 95% of the time in range, nearest 1.50 to 2.09 m, never over the head, never with the other person) and landed on SC: motors stopped, upright, 7.2 to 7.9 s from the switch, median 0.28 m from where SC went down, 1.20 m at most (line_11, 0.43 m/s at the switch). line2's 12 landings: median 0.23 m, 0.56 m at most. The miss, line_03: the wearer walked off while the drone was still climbing, and 12 m behind the chase rocked: pitch +-14 degrees every 1.5 s, the feet's-row range swinging 0.5 m with it (correlation with the pitch -0.42) while the box height's range swung 0.11 m, so the wearer's estimated speed and the command swung 0 to 2.3 m/s and the gap held at 12 m for 12 s: too far 10.1 s, over the 10 s mark. Change, off by default: `range_far_height_from_m` / `range_far_height_to_m`, the box height's range taking over from the feet's row between them (`target_geometry.cpp`, build `shirt_node_first24`, 1,044 checks). `line4` (line3 with 6 to 9 m) and `walk26` (walk17 with it) are queued. walk24 (chase limited to 1.8 m/s): 9 of 12 against walk17's 11, though 5 losses against 12.
+- 16:05: **line4 (the box height's range from 6 to 9 m): 12 of 12**, once the scorer was put right: after the Land switch PX4 shows Offboard again on the ground, so the time sitting landed 1.6 m from the wearer counted as too near (line_08, 5.4 s). The follow now ends where Land begins (`takeoff_case.py`); line3 re-scored so is still 11 of 12 (line_03, too far 10.1 s), and line4's line_03 was too far only 4.5 s. line4's landings: median 0.40 m from where SC went down, 1.28 m at most (0.66 m/s at the switch). `land.csv` from the radio file flew 3 of 3 in PX4 (S29). walk26 (walk17 with the setting): 9 of 12 against 11, but the setting was in use in none of the 10 s before any near pass, and walk_04 never had the wearer beyond 6 m (so flew as the defaults); walk27 flies the same set again before it is adopted.
+
+## Leads to
+
+[[projects/drone/problems/L18-a-wearer-standing-with-their-back-to|L18]], [[projects/drone/problems/S29-the-radios-take-off-logic-exists-only|S29]], [[projects/drone/problems/S28-the-one-button-take-off-has-only|S28]], [[projects/drone/problems/H12-the-take-off-settings-and-the-radios|H12]], [[projects/drone/findings/finding-229-the-approach-settings-of-walk15-hold|finding 229]] (the walking sets).

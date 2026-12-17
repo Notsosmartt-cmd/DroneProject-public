@@ -12,7 +12,7 @@ found_in: F18
 sources:
   - "conversation"
 created: 2026-12-17T01:44:03Z
-updated: 2026-12-17T01:44:03Z
+updated: 2026-12-17T18:40:00Z
 summary: >-
   The drone comes on too fast when the wearer stops, and climbs away
 provenance:
@@ -103,3 +103,4 @@ The twelve walking paths, the marks of `tools/one_button/cases/walk1.json` (11 o
 - 2026-12-17, 05:05: with the noise on, walk16 10 of 12, join6 12 of 12. walk16 flight 4 (brisk to and fro) passed 0.66 m over the head: the climb was asked at 1.15 m while the carried distance read 0.5 m long. walk18 tries `escape_lead_s` 0.6 on the six nearest paths ([[projects/drone/findings/finding-229-the-approach-settings-of-walk15-hold|finding 229]]).
 - 2026-12-17, 06:55: walk17 11 of 12 with the look-round keys, cross_first22 never over the wearer: `look_on_after_turn` and `find_again_deg_s` 40 adopted. `escape_lead_s` 0.6 (walk18) moved the fault, not fixed it: stays 0.4. The late climbs come from the carried distance (F18); walk19 tests the fix ([[projects/drone/findings/finding-229-the-approach-settings-of-walk15-hold|finding 229]]).
 - 2026-12-17, 07:50: the defaults now hold walk17's keys (11 of 12). The keep-coming idea for the late climbs failed (walk19, 9 of 12); F18 keeps it ([[projects/drone/findings/finding-229-the-approach-settings-of-walk15-hold|finding 229]]).
+- 2026-12-17, 13:40: the chase limited (walk24 1.8 m/s: 9 of 12; walk25 2.1 m/s: 11 of 12, as walk17): not adopted. The near-trigger tries before it (walk20 to walk23, 7 to 9 of 12) were rejected too ([[projects/drone/findings/finding-229-the-approach-settings-of-walk15-hold|finding 229]]). walk_06, the wearer walking straight back at the drone, is the one that still fails.

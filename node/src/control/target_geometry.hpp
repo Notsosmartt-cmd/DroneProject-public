@@ -81,6 +81,12 @@ struct RangeParams {
     // the next and the drone braked for it (round grid2, 2026-12-11).
     double cut_width_frac = 1.0;
     double body_mid_frac = 0.55;    // height of the body's middle as a share of person_height_m (for the width range)
+    // Far off, the feet's row sits a few degrees under the horizon and every degree of the drone's pitch moves it metres:
+    // at 10-14 m it swung 0.5 m with the pitch while the box height's range swung 0.11 m (line3, 2026-12-17), and the
+    // swing fed the chase. From far_height_from_m on the box height's range takes over, wholly at far_height_to_m.
+    // 0 = the feet's row at every distance.
+    double far_height_from_m = 0.0;
+    double far_height_to_m = 0.0;
 };
 
 // With the feet cut off nothing in the box says how far a person is who turns side-on: they look half as wide and read

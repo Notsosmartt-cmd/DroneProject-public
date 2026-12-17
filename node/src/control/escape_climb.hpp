@@ -38,6 +38,10 @@ struct EscapeClimbParams {
     double own_brake_m_s2 = 0.0;
     double own_react_s = 0.25;
     double lost_near_m = 1.5; // out of view with the last distance nearer than this, and closing: climb
+    // With the feet out of the picture the distance is carried on (carried_range.hpp) and reads long for a wearer who comes on: the climb
+    // was asked 0.2 to 0.4 s before they were within 1 m (walk16 flight 4, walk17 flight 6, 2026-12-17). Widening near_m everywhere made
+    // it climb far too often (walk20, walk21: 7 of 12). This widens it only while the distance is the carried one. 0 = as near_m.
+    double carried_near_m = 0.0;
 };
 
 class EscapeClimb {
@@ -123,7 +127,8 @@ public:
                 ahead = std::min(ahead, theirs * (age + p_.lead_s + late()) + std::max(0.0, own) * age + mine * p_.own_react_s +
                                             mine * mine / (2.0 * p_.own_brake_m_s2));
             }
-            const bool soon = pts_.size() >= 3 && rl - ahead < p_.near_m;
+            const double near = how_.rfind("carried", 0) == 0 ? std::max(p_.near_m, p_.carried_near_m) : p_.near_m;
+            const bool soon = pts_.size() >= 3 && rl - ahead < near;
             if ((soon && widens(v, rl)) || (!seen && rl < p_.lost_near_m && widens(v, rl))) {
                 active_ = true;
                 clear_since_ = -1.0;

@@ -15,6 +15,9 @@
 | Move SB during the 20 s | channel 6 follows SB at once, channel 7 drops |
 | Hold SE, then bring the throttle down | nothing |
 | Hold SE while switching the radio on | nothing |
+| SC down, at any point above | channel 6 about 1756 (Land), channel 8 (Follow) down, channel 7 as it was |
+| SC up again | channel 6 about 1413 (Hold); moving SB gives SB's mode |
+| SC down, then press SE | nothing |
 | SA | the motors stop (kill) |
 | Radio off | the Pixhawk reports the loss and what it does |
 
@@ -26,14 +29,14 @@
 1. Throttle at the **bottom**, SB **down** (Position), SD **up** (Follow off).
 2. Press SE once. It arms, climbs and hovers in about 10 s. Nothing happens: wait for GPS, SB up and down again, press once more.
 3. First flight: no Follow. Let it hover 20 s.
-4. Down: SB to the middle and back down, throttle still at the bottom. It lands and stops the motors.
+4. Down: **SC down.** It lands where it is and stops the motors: in the simulator 6 to 8 s from 2 m, 0.3 m from where it was (1.2 m at most, in wind). Then SC up.
 
 ## If something is wrong
 
 | What | Do |
 |---|---|
 | It drifts towards something | throttle to the **middle**, SB to the middle, fly or land by hand |
-| It must come down now | SB to the middle and back, throttle at the bottom |
+| It must come down now | **SC down**: it lands where it is, also while following |
 | It is about to hit a person | **SA: kill.** It falls (from 1.4 m it reached the ground at 5 m/s) |
 
-A press while it flies does nothing. Moving SB always gives the modes back to the pilot.
+A press while it flies does nothing, and while SC is down. Moving SB always gives the modes back to the pilot; SC down takes them for the landing.

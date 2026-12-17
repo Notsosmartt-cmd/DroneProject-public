@@ -2102,6 +2102,63 @@ TEST(escape_is_not_late_when_the_feet_leave_the_picture)
     CHECK(up_at >= 1.3);
 }
 
+TEST(far_off_the_box_height_gives_the_range)
+{
+    // line3, 2026-12-17: 12 m off, the feet's row swung metres with the pitch and the chase rocked with it. A 1.80 m person
+    // seen from 2 m up by a level lens, the pitch read 1 degree wrong: the feet's row is far out, the box height hardly.
+    const double pi = 3.14159265358979323846;
+    CameraModel cam;
+    cam.fx = cam.fy = 979.89;
+    cam.mount_pitch_deg = 0.0;
+    const double h = 2.0, person = 1.8;
+    auto rows = [&](double d, double pitch_deg, double& y1, double& y2) {
+        auto row = [&](double below) { return cam.cy + cam.fy * std::tan((std::atan(below / d) * 180.0 / pi + pitch_deg) * pi / 180.0); };
+        y2 = row(h);
+        y1 = row(h - person);
+    };
+    RangeParams rp;
+    rp.person_height_m = person;
+    double y1, y2;
+    rows(12.0, 1.0, y1, y2);                                         // the picture as it is with the nose 1 degree down ...
+    RangeEstimate off = estimate_range(600, y1, 640, y2, h, 0.0, cam, rp);   // ... read as level
+    CHECK(off.source == "ground");
+    CHECK(std::fabs(off.range_m - 12.0) > 1.0);                      // the feet's row: over a metre out (10.8 m)
+    CHECK(std::fabs(off.height_m - 12.0) < 0.3);                     // the box height: close
+    rp.far_height_from_m = 6.0;
+    rp.far_height_to_m = 9.0;
+    RangeEstimate on = estimate_range(600, y1, 640, y2, h, 0.0, cam, rp);
+    CHECK(on.source == "ground");
+    CHECK(near(on.range_m, on.height_m, 1e-9));                       // wholly the box height beyond 9 m
+    rows(3.0, 0.0, y1, y2);                                          // near, all well: the feet's row as before
+    RangeEstimate nearby = estimate_range(600, y1, 640, y2, h, 0.0, cam, rp);
+    CHECK(near(nearby.range_m, 3.0, 1e-6));
+    rows(7.5, 0.0, y1, y2);                                          // half way: the two agree, so the range is right
+    CHECK(near(estimate_range(600, y1, 640, y2, h, 0.0, cam, rp).range_m, 7.5, 1e-6));
+}
+
+TEST(escape_widened_only_for_the_carried_distance)
+{
+    // A wearer comes on with the feet out of the picture; the carried distance falls slowly (walk17 flight 6: 1.94 m read, 1.28 true).
+    auto up_at = [](double carried_near, const char* how) {
+        EscapeClimbParams p;
+        p.near_m = 0.7;
+        p.lead_s = 0.4;
+        p.carried_near_m = carried_near;
+        EscapeClimb e(p);
+        for (int i = 0; i < 40; ++i) {
+            const double t = 0.07 * i, r = 2.6 - 0.05 * i;   // 0.7 m/s as read
+            e.measure(t, r, how);
+            if (e.update(t + 0.1, true)) {
+                return r;
+            }
+        }
+        return -1.0;
+    };
+    CHECK(up_at(1.4, "carried") > up_at(0.0, "carried") + 0.5);         // up 0.7 m sooner
+    CHECK(near(up_at(1.4, "ground"), up_at(0.0, "ground"), 1e-9));      // with the feet in view: as before
+    CHECK(near(up_at(1.4, "carried#2"), up_at(1.4, "carried"), 1e-9));  // a height jump mark does not hide it
+}
+
 TEST(escape_is_not_late_after_skipped_pictures_and_two_changes_of_measure)
 {
     // Recorded, round cross_first4, place_gps_200_250_1 at 63 s: two pictures skipped, then the distance went from the feet to

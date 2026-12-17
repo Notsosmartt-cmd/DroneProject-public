@@ -12,7 +12,7 @@ blocked_by: "S28"
 sources:
   - "conversation"
 created: 2026-12-15T17:06:10Z
-updated: 2026-12-15T17:06:10Z
+updated: 2026-12-17T18:07:10Z
 summary: >-
   The take-off settings and the radio's logic are not on the drone
 provenance:
@@ -47,4 +47,4 @@ The settings read back equal the package's, hash for hash. Propellers off, every
 ## History
 
 - 2026-12-15: opened. Waits for S28 (and S29). Replaces "a steady hover by hand" as the step before the automatic take-off.
-
+- 2026-12-17, 13:05: the radio file now also has **SC down: Land** ([[projects/drone/problems/S29-the-radios-take-off-logic-exists-only|S29]]). Propellers off, check the flight card's three SC lines on QGroundControl's radio page: SC down gives channel 6 about 1756 and channel 8 down, SC up gives Hold, and a press with SC down does nothing. On the Pixhawk `COM_FLTMODE5` must read 11 (Land); it is in `pixhawk-takeoff.params`.

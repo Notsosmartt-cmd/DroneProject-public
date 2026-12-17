@@ -27,6 +27,7 @@ The drone flies the Pixhawk's own saved settings (real_params.py) plus ADDED, an
                    settings in PI_ONLY changed. The PC plays the AI Camera: the person detector's boxes go with each picture, turned as
                    the mounted camera is, 15 a second, 95 ms old on arrival (finding 216); the shirt checks take what they take there
   exit             land (default: SB out of Position and back, throttle down), landmode, hold, radio, gps_hover, gps_climb, kill
+  then             after a hand-over: land (default) or landmode (the Land switch, SC down, straight from Follow)
 """
 import glob
 import json
@@ -65,7 +66,8 @@ def longest(t, bad):
 
 
 def walk(who):
-    """(times, x, y, yaw) of a walker in the simulator's frame (x ahead of the drone at the start, y to its left), one lap. A corner
+    """(times, x, y, yaw) of a walker in the simulator's frame (x ahead of the drone at the start, y to its left), one lap. face_drone: they
+    stand at the first point facing the drone (2026-12-17, the straight-line set). A corner
     takes a second, as people turn; a bend of less than 60 degrees is walked round without stopping. (Until walk10, 2026-12-16, the walker stood
     still for 0.3 s at every point of a circle, every 1.6 s, and the drone rocked after them.)"""
     pts = [(float(a), -float(b)) for a, b in who["path"]]
@@ -73,6 +75,8 @@ def walk(who):
     n = len(pts)
     head = [math.atan2(pts[(i + 1) % n][1] - pts[i][1], pts[(i + 1) % n][0] - pts[i][0]) for i in range(n)]
     T, t, yaw = [], 0.0, head[0]
+    if who.get("face_drone"):           # standing at the first point facing the drone, as on the flight card; turned away when the walk begins
+        yaw = math.atan2(-pts[0][1], -pts[0][0])
     for i in range(n + 1):
         j = i % n
         T.append((t, *pts[j], yaw))
@@ -316,14 +320,17 @@ def fly(out, name, c):
                 res["follow_taken"] = r.wait(lambda: r.mode == "Offboard", 25)          # the radio lets it through when its 20 s are over
                 time.sleep(c.get("follow_s", 75))
                 res["still_following"] = r.mode == "Offboard"
-                logic.set_follow(False)
-                time.sleep(3)
-                kind = "land"
+                logic.set_follow(False) if c.get("then") != "landmode" else None   # the Land switch puts Follow off itself
+                time.sleep(0 if c.get("then") == "landmode" else 3)
+                kind = c.get("then", "land")
             r.note("test: way out: " + kind)
             if kind == "land":
                 logic.move("alt")
                 time.sleep(0.5)
                 logic.move("pos")
+            elif kind == "landmode" and c.get("then") == "landmode":
+                logic.land = True                    # the Land switch of the radio file (SC down), straight from Follow
+                r.note("pilot: Land switch (SC down)")
             elif kind == "landmode":
                 logic.sb, logic.t_go = "land", None
                 r.note("pilot: Land")
@@ -426,6 +433,10 @@ def handover(d, res, tg, g, s, q):
     if not len(off):
         return h
     a, b = ts[off[0]], ts[off[-1]]
+    # the Land switch ends the follow: after the landing PX4 shows Offboard again (disarmed), and the time on the ground beside the
+    # wearer counted as too near (line4 line_08, 2026-12-17)
+    land = np.where((s["nav_state"] == 18) & (ts > a))[0]
+    b = min(b, ts[land[0]]) if len(land) else b
     start = np.median(g["z"][:50])
     # everybody's true place in PX4's frame, from the same description the world was made from
     people = {k: p for k, p in (("w", res["case"]["person"]), ("o", res["case"].get("other"))) if p}

@@ -12,7 +12,7 @@ found_in: S28
 sources:
   - "conversation"
 created: 2026-12-16T06:52:24Z
-updated: 2026-12-16T06:52:24Z
+updated: 2026-12-17T18:40:00Z
 summary: >-
   In the hover the camera looks 12 degrees down, not the 22 measured on the bench
 provenance:
@@ -55,3 +55,6 @@ The hand-over flights of S28 with the trimmed drone and -11.6: true distance and
 - 2026-12-16, 20:37: `walk8` with it: 5 of 12, as before. The distance at a climb is off by 0.11 m in place of 0.36; what is left is [[projects/drone/problems/F20-the-drone-comes-on-too-fast-when|F20]]. Adopted or not after `cross_first12` and `norm_first12`.
 - 2026-12-17, 06:55: with a wearer coming at the drone and the feet out of the picture, the carried distance read 0.5 to 0.7 m long (walk16 flight 4, walk17 flight 6), because out of sight they are taken to stop. Build first22: `range_carry_keep_coming` (off by default) keeps the part of their walk towards the drone. Tested in walk19 and both courses ([[projects/drone/findings/finding-229-the-approach-settings-of-walk15-hold|finding 229]]).
 - 2026-12-17, 07:50: `range_carry_keep_coming` **rejected**: walk19 9 of 12 against 11, 30 losses against 12, one pass 0.08 m over the head. Off by default and in no config. The late climb when the wearer comes with the feet out of the picture is still open ([[projects/drone/findings/finding-229-the-approach-settings-of-walk15-hold|finding 229]]).
+- 2026-12-17, 09:37: the climb's trigger widened everywhere (walk20, walk21) is rejected: 7 of 12 each. Build first23's `escape_carried_near_m` widens it only for the carried distance; walk22 and walk23 test it ([[projects/drone/findings/finding-229-the-approach-settings-of-walk15-hold|finding 229]]).
+- 2026-12-17, 10:58: `escape_carried_near_m` rejected (walk22, walk23: 9 of 12 each). The chase speed limit is tried next (walk24, walk25; [[projects/drone/findings/finding-229-the-approach-settings-of-walk15-hold|finding 229]]).
+- 2026-12-17, 13:40: no late-climb fix found: a wider climb trigger (walk20 to walk23) and a chase limit (walk24, walk25) were all no better than walk17 ([[projects/drone/findings/finding-229-the-approach-settings-of-walk15-hold|finding 229]]).

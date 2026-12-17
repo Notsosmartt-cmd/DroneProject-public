@@ -36,6 +36,7 @@ The Pixhawk does it alone: it arms, climbs and holds still with its own sensors 
 | SB (as now) | 6 | Stabilized / Altitude / Position |
 | **Take-off: the button that springs back** | 6 and 7 | see the rule below |
 | **Follow: a two-position switch** | 8 | on: the Pi steers; off: Hold |
+| **SC down: Land** (2026-12-17) | 6 and 8 | lands where it is (PX4's Land, no flying home), Follow off; over everything but the kill |
 
 **The rule for the button.** A press counts only when the throttle is at the bottom, SB is on Position and Follow is off, and only once. After it the radio sends Takeoff on channel 6 and "arm" on channel 7 for 20 s, then Hold on channel 6. Moving SB off Position gives the modes back to SB and frees the button for the next flight.
 
@@ -46,7 +47,8 @@ The Pixhawk does it alone: it arms, climbs and holds still with its own sensors 
 1. Throttle at the bottom, SB on Position, Follow off. Press. About 10 s later it hovers at 2 m.
 2. Follow on. Follow off: it stays where it is.
 3. To take over: move a stick quickly, or put **the throttle in the middle first** and then move SB. With the throttle at the bottom Position mode starts to land.
-4. Kill only in an emergency: it drops.
+4. Down: **SC down.** It lands where it is and stops the motors (simulator: 6 to 8 s from 2 m, median 0.25 m from where SC went down, 1.2 m at most in wind; 24 of 24 upright, motors stopped). SC up again gives Hold; a press counts only with SC up.
+5. Kill only in an emergency: it drops.
 
 If the follow has ended by itself (the wearer lost), switch Follow off and on again.
 
@@ -63,16 +65,17 @@ Radio: the file is `tools/one_button/radio/takeoff_model.yml`, tested on the rad
 | L1 | throttle below -95 | at the bottom |
 | L2 | Sticky: set by the button being up | it has been seen released |
 | L3 | AND: L1, SB on Position; and Follow off | ready |
-| L4 | AND: L3, L2 | a press would count |
+| L4 | AND: L3, L2; and SC up | a press would count |
 | L5 | Edge: the button going down; and L4 | a good press |
 | L6 | Sticky: set by L5, reset by SB not on Position | latched |
 | L7 | AND: L6, L6; delay 20 s | the take-off is over |
-| L8 | AND: L6, not L7 | taking off |
-| L9 | AND: L8, L8; delay 0.2 s | arm, just after the mode |
+| L8 | AND: L6, not L7; and not L12 | taking off (Takeoff mode) |
+| L9 | AND: L6, not L7; delay 0.2 s | arm, just after the mode, the full 20 s whatever the mode |
 | L10 | AND: L6, L6; delay 20.5 s | Follow may start |
 | L11 | AND: L6, not L10 | Follow held back |
+| L12 | Sticky: set by SC down, reset by L5 | Land asked since the press: no Takeoff mode again until a new press |
 
-Channel 6: SB; replaced by -17% (Hold) while L6; replaced by -50% (Takeoff) while L8. Channel 7: -100%, +100% while L9. Channel 8: the Follow switch, -100% while L11. Check each on QGroundControl's radio page, propellers off.
+Channel 6: SB; replaced by -17% (Hold) while L6; replaced by -50% (Takeoff) while L8. Channel 7: -100%, +100% while L9. Channel 6 replaced by +50% (Land, 1756 us) while SC is down, over the others. Channel 8: the Follow switch, -100% while L11 or SC down. Check each on QGroundControl's radio page, propellers off.
 
 ## What the flights of 11 to 14 December add
 

@@ -152,6 +152,21 @@ mixData:
    speedDown: 0
    name: ""
  -
+   weight: 50
+   destCh: 5
+   srcRaw: MAX
+   carryTrim: 0
+   mixWarn: 0
+   mltpx: REPL
+   offset: 0
+   swtch: "SC2"
+   flightModes: 000000000
+   delayUp: 0
+   delayDown: 0
+   speedUp: 0
+   speedDown: 0
+   name: ""
+ -
    weight: -100
    destCh: 6
    srcRaw: MAX
@@ -205,6 +220,21 @@ mixData:
    mltpx: REPL
    offset: 0
    swtch: "L11"
+   flightModes: 000000000
+   delayUp: 0
+   delayDown: 0
+   speedUp: 0
+   speedDown: 0
+   name: ""
+ -
+   weight: -100
+   destCh: 7
+   srcRaw: MAX
+   carryTrim: 0
+   mixWarn: 0
+   mltpx: REPL
+   offset: 0
+   swtch: "SC2"
    flightModes: 000000000
    delayUp: 0
    delayDown: 0
@@ -363,7 +393,7 @@ logicalSw:
    3:
       func: FUNC_AND
       def: "L3,L2"
-      andsw: "NONE"
+      andsw: "!SC2"
       delay: 0
       duration: 0
    4:
@@ -387,12 +417,12 @@ logicalSw:
    7:
       func: FUNC_AND
       def: "L6,!L7"
-      andsw: "NONE"
+      andsw: "!L12"
       delay: 0
       duration: 0
    8:
       func: FUNC_AND
-      def: "L8,L8"
+      def: "L6,!L7"
       andsw: "NONE"
       delay: 2
       duration: 0
@@ -405,6 +435,12 @@ logicalSw:
    10:
       func: FUNC_AND
       def: "L6,!L10"
+      andsw: "NONE"
+      delay: 0
+      duration: 0
+   11:
+      func: FUNC_STICKY
+      def: "SC2,L5"
       andsw: "NONE"
       delay: 0
       duration: 0

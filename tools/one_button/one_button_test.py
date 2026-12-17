@@ -169,6 +169,7 @@ class RadioLogic:
     with 1 the drone armed and took off by itself then (boot_on, 3 of 3)."""
 
     early = False       # the second radio file (make_model.py --early): Follow may begin 6 s after the press, see run()
+    land = False        # SC down (2026-12-17): Land over every mode and Follow off; the arm channel as it was (make_model.py)
 
     def __init__(self, r):
         self.r, self.sb, self.follow, self.t_go, self.t_join = r, "pos", False, None, None
@@ -203,6 +204,8 @@ class RadioLogic:
             # Follow waits for the 20 s to be over: the mode channel going from Takeoff to Hold is a new mode choice to PX4 and
             # ended a Follow switched on before it (found 2026-12-16, round of the hand-over)
             self.r.ch[7] = 2000 if self.follow and (s is None or s > 20.5 or (joined is not None and joined > 0.5)) else 1000
+            if self.land:
+                self.r.ch[5], self.r.ch[7] = SLOT["land"], 1000
             time.sleep(0.01)
 
 

@@ -11,7 +11,7 @@
 #include "storage/yaml/yaml_parser.h"
 #include "storage/yaml/yaml_tree_walker.h"
 
-static const int STAB = 988, POS = 2012, TAKEOFF = 1244, HOLD = 1413, LOW = 988, HIGH = 2012;
+static const int STAB = 988, POS = 2012, TAKEOFF = 1244, HOLD = 1413, LAND = 1756, LOW = 988, HIGH = 2012;
 
 class TakeoffModel : public OpenTxTest
 {
@@ -176,6 +176,55 @@ TEST_F(TakeoffModel, kill_works_in_every_phase)
 {
   ready(); int safe = us(5); press(); run(3); sw(SA, 1); run(0.1); EXPECT_NEAR(us(5), HIGH, 4); sw(SA, -1); run(0.1); EXPECT_NEAR(us(5), safe, 2);
   run(25); sw(SA, 1); run(0.1); EXPECT_NEAR(us(5), HIGH, 4);
+}
+// SC down: land where it is (2026-12-17). Over everything but the kill; Follow off; the arm channel untouched.
+TEST_F(TakeoffModel, land_from_the_hover)
+{
+  ready(); press(); run(25); is(HOLD, LOW, LOW, "hover");
+  sw(SC, 1); run(0.1); is(LAND, LOW, LOW, "SC down: Land");
+  run(30); is(LAND, LOW, LOW, "stays Land");
+  sw(SC, -1); run(0.2); is(HOLD, LOW, LOW, "SC up again: Hold");
+  sw(SB, 0); run(0.15); EXPECT_NEAR(us(6), 1500, 4) << "SB gives the modes back";
+  sw(SB, 1); run(0.5); is(POS, LOW, LOW, "free again");
+}
+TEST_F(TakeoffModel, land_in_the_climb_keeps_the_arm_channel)
+{
+  ready(); press(); run(5); is(TAKEOFF, HIGH, LOW, "climb");
+  sw(SC, 1); run(0.1); is(LAND, HIGH, LOW, "Land, the arm channel still up");
+  sw(SC, -1); run(0.2); is(HOLD, HIGH, LOW, "SC up in the climb: Hold, no climb again");
+  run(16); is(HOLD, LOW, LOW, "20 s on: the arm channel down by itself");
+}
+TEST_F(TakeoffModel, land_while_following)
+{
+  ready(); press(); run(25); sw(SD, 1); run(0.3); is(HOLD, LOW, HIGH, "following");
+  sw(SC, 1); run(0.1); is(LAND, LOW, LOW, "Land and Follow off together");
+}
+TEST_F(TakeoffModel, land_flying_by_hand)
+{
+  ready(); sw(SB, -1); thr(20); run(1); is(STAB, LOW, LOW, "by hand");
+  sw(SC, 1); run(0.1); is(LAND, LOW, LOW, "SC down: Land");
+  sw(SC, -1); run(0.1); is(STAB, LOW, LOW, "SC up: Stabilized again");
+}
+TEST_F(TakeoffModel, land_does_not_stop_the_kill)
+{
+  ready(); press(); run(25); sw(SC, 1); run(0.1); sw(SA, 1); run(0.1); EXPECT_NEAR(us(5), HIGH, 4);
+}
+TEST_F(TakeoffModel, a_new_press_after_a_landing_is_whole)
+{
+  ready(); press(); run(25); sw(SC, 1); run(30); sw(SC, -1); sw(SB, 0); run(1); sw(SB, 1); run(1); is(POS, LOW, LOW, "landed, SB through");
+  press(); run(5); is(TAKEOFF, HIGH, LOW, "the next take-off"); run(16); is(HOLD, LOW, LOW, "hover");
+}
+TEST_F(TakeoffModel, land_on_the_ground_starts_nothing)
+{
+  ready(); sw(SC, 1); run(1); is(LAND, LOW, LOW, "on the ground"); press(); run(2); EXPECT_NEAR(us(7), LOW, 4) << "a press with SC down does not arm";
+}
+TEST_F(TakeoffModel, land_recorded)                        // played into PX4 by takeoff_case.py (cases/radio_land.json)
+{
+  ready();
+  if (getenv("TAKEOFF_LAND_CSV")) csv = fopen(getenv("TAKEOFF_LAND_CSV"), "w");
+  press(); run(30); sw(SC, 1); run(45);
+  if (csv) fclose(csv);
+  csv = nullptr;
 }
 TEST_F(TakeoffModel, whole_flight_recorded)                 // played into PX4 by takeoff_case.py (cases/radio1.json)
 {

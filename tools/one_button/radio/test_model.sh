@@ -13,5 +13,5 @@ sed -i 's|^  add_subdirectory(${COMPANION_SRC_DIRECTORY})|  #&|' "$S/cmake/Nativ
 [ -f "$B/build.ninja" ] || cmake -S "$S" -B "$B" -G Ninja -DPYTHON_EXECUTABLE="$S/venv/bin/python3" -DPCB=X7 -DPCBREV=POCKET -DDEFAULT_MODE=2 -DEdgeTX_SUPERBUILD=OFF -DNATIVE_BUILD=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 > "$B.cmake.log" 2>&1 || { tail -30 "$B.cmake.log"; exit 1; }
 nice ninja -C "$B" -j4 gtests-radio > "$B.build.log" 2>&1 || { grep -m12 -A4 "error" "$B.build.log"; tail -5 "$B.build.log"; exit 1; }
 export ASAN_OPTIONS=detect_leaks=0 QT_QPA_PLATFORM=offscreen TAKEOFF_MODEL=${1:-$R/takeoff_model.yml}
-[ -n "${1:-}" ] || export TAKEOFF_CSV=$R/good_press.csv TAKEOFF_FLIGHT_CSV=$R/flight.csv
+[ -n "${1:-}" ] || export TAKEOFF_CSV=$R/good_press.csv TAKEOFF_FLIGHT_CSV=$R/flight.csv TAKEOFF_LAND_CSV=$R/land.csv
 "$(find "$B" -name gtests-radio -type f | head -1)" --gtest_filter='TakeoffModel.*' 2>&1 | grep -avE "^(TRACE|\[ RUN)|not found|WIZARD" | tail -120

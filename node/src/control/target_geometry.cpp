@@ -162,6 +162,10 @@ RangeEstimate estimate_range(double x1, double y1, double x2, double y2, double 
         const double d = std::fabs(r.ground_m - r.height_m) / r.ground_m;
         if (d <= p.max_disagree && !side_cut) {
             r.range_m = r.ground_m + p.feet_offset_m;
+            if (p.far_height_to_m > p.far_height_from_m && p.far_height_from_m > 0.0) {
+                const double w = std::clamp((r.ground_m - p.far_height_from_m) / (p.far_height_to_m - p.far_height_from_m), 0.0, 1.0);
+                r.range_m = (1.0 - w) * r.range_m + w * r.height_m;
+            }
             r.source = "ground";
         } else {
             r.source = "disagree";

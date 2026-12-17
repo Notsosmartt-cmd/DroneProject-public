@@ -145,6 +145,8 @@ int main(int argc, char** argv)
     rp.head_above_min_m = cfg.num("range_head_above_min_m", rp.head_above_min_m);
     rp.cut_nearest = cfg.flag("range_cut_nearest", rp.cut_nearest);
     rp.cut_width_frac = cfg.num("range_cut_width_frac", rp.cut_width_frac);
+    rp.far_height_from_m = cfg.num("range_far_height_from_m", rp.far_height_from_m);
+    rp.far_height_to_m = cfg.num("range_far_height_to_m", rp.far_height_to_m);
     CutRangeLimit cut_limit(cfg.num("range_cut_rate_m_s", 0.0));  // 0 = off
     // The cut-off-feet rules only brake: the follow keeps the plain reading, and when the corrected one is this much nearer
     // the forward speed is kept to what stops short of that (0 = the rules' distance is the follow's own, as in round grid2)
@@ -305,6 +307,7 @@ int main(int argc, char** argv)
     ep.unseen_s = cfg.num("escape_unseen_s", ep.unseen_s);
     ep.own_brake_m_s2 = cfg.num("escape_own_brake_m_s2", ep.own_brake_m_s2);
     ep.unseen_climb_m = cfg.num("escape_unseen_climb_m", ep.unseen_climb_m);
+    ep.carried_near_m = cfg.num("escape_carried_near_m", ep.carried_near_m);
     EscapeClimb escape(ep);
     ap.target_m = cfg.num("hold_alt_m", cfg.num("takeoff_alt_m", ap.target_m));
     ap.gain = cfg.num("alt_gain", ap.gain);
