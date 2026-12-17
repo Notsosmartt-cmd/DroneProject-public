@@ -60,3 +60,37 @@ The twelve walking paths, the marks of `tools/one_button/cases/walk1.json` (11 o
 - 2026-12-16, 21:37: `walk9` stopped after three flights. Flight 1: the height locked up, not this change ([[projects/drone/problems/F21-the-height-from-the-picture-locks-up|F21]]). Flight 2: **the drone rocked**, its speed swinging by 0.55 m/s (0.32 in `walk8`), 54% in range against 94%. Cause: the nearest foot swings with the steps, the distance with it (0.08 m every 0.77 s), and the firm braking answered each step. The bench had no steps; with them it shows the same ratio.
 - Now differences under 0.4 m/s are left alone and the wearer's speed is taken over whole steps. Bench, with steps: low passes 72% to 20%, needless climbs at a stop 21% to 3%, rocking 0.13 to 0.15. Flying: `walk10`, `cross_first14`, `norm_first14`.
 - 2026-12-16, 21:48: `walk10` stopped after two flights, still rocking (0.55 to 0.57 m/s). **The test was at fault:** since `walk1` the simulated walker stood still for 0.3 s at every point of a circle, every 1.6 s, and the drone followed the stops. It now walks round bends under 60 degrees without stopping. The circles, the figure of eight and the wandering of `walk1` to `walk8` were flown with the stops, so their shares in range are not comparable with later ones. Flying: `walk11` (the new settings), `walk11_base` (those of `walk8`) with the same walker, and the two courses.
+- 2026-12-16, 22:17: **`walk11` stopped, 2 of 6: the circles good, every path with a turn-round not.** `walk_04` traced against the truth: 1 s after the wearer stopped the drone had braked 1.9 m away and was starting to back off, and then it climbed, lost them, and they walked under it. Backing away would have held about 1.8 m.
+- **What set the climb off: a person turning round looks much wider for a moment** (0.95 m for 0.55, arms and stride from the side). The width said 1.2 m for 2.2, the distance carried on with it read 0.4 m short, and the climb's own check asks for widening too, so all of it said "rushing". The bench had no such thing; with it, it shows the flight: 98% climbs at a turn of 1.5 s.
+- Four changes, build `shirt_node_first16`, 1,015 checks:
+  1. A sudden widening while the feet still show means they are turning round, and comes before they have stopped: brake firmly (`approach_turn_wider` 0.3, 1 m/s backwards asked for 0.7 s).
+  2. The width is not believed for 1 s after it was off (`range_carry_mistrust`). Alone this made the low passes worse (21% to 47%): the false alarm had also made the drone brake.
+  3. The climb counts the wearer's own speed, 0.4 s ahead, after the backing away (`escape_own_brake_m_s2` 4, `escape_lead_s` 0.4).
+  4. Seen again from the lower height it stays there (`escape_stay_low`); it went up from 2.6 to 3.5 m first.
+
+| Bench, with the widening | Before | With the four |
+|---|---|---|
+| Turns in 1.5 s and walks back: climbs, in range | 98%, 52% | **1%, 88%** |
+| Turns in 0.6 to 1.5 s: climbs, under 1 m over the head | 86%, 21% | **32%, 1%** |
+| The same if a person looks no wider when turning | 61%, 17% | 53%, 21% |
+| Only stops: climbs | 51% | 0% |
+
+- The third line is the caution: how much a real person widens is not measured. Without the widening the gain at a turn-round is gone, and it is no worse than before.
+- Queued behind `join1`: `walk12`, `cross_first16`, `norm_first16`.
+- 2026-12-16, 22:45: **`walk12` stopped after four flights.** The two circles good (88 and 93% in range). On the two paths with turn-rounds the climbs fell from 5 and 7 (`walk8`) to 1 and 2, and from 64 s on `walk_04` never lost the wearer again. In range only 41 and 42%: now the drone backed away too far, to 5.5 m. Traced:
+  1. A retreat could only be ended at 2 m/s2, while a forward speed is braked at 4; with the drone's lag it ran on for some 2 m.
+  2. Flying back, the distance reads up to 0.7 m short (the distance carried on lags, and the height sinks).
+  3. In every recorded set the feet read 0.10 to 0.28 m short in the middle (over 50,000 pictures), so the drone stands that much too far off ([[projects/drone/problems/F11-the-follow-reads-the-wearer-0-3-m|F11]]).
+- Changed (`shirt_node_first18`, 1,022 checks): `max_unback_accel_m_s2` 4, `approach_lead_out` 1, `approach_back_away` 0.8, `approach_turn_keep_s` 1.0, `range_feet_offset_m` 0.30 for 0.15. The bench with effects 2 and 3 in it: a turn in 1.5 s and back, 82% in range, 1% climbs, no low pass; turns of 0.6 to 1.5 s together 29% climbs, 1% low.
+- `range_feet_offset_m` is fitted on the simulated figure and the detector's boxes of it. To be checked on the real drone before it is believed there.
+- Flying: `walk13`, then `join3`, `cross_first18`, `norm_first18`.
+- 2026-12-16, 23:05: **`walk13`, five flights scored before it was stopped:**
+
+| Path | `walk8`: in range, climbs | `walk13`: in range, climbs |
+|---|---|---|
+| 01, 02 circles (the walker changed in between) | 96 and 94%, 0 | 94 and 91%, 0 |
+| 03 to and fro across the front | 52%, 5 | **76%, 1: good for the first time** |
+| 04 to and fro across the back, brisk | 26%, 7 | 69.3% (mark 70), 3 |
+| 05 away and back | 48%, 3 | 63%, 2 |
+
+- 05: the wearer stopped, the drone came to 1.05 m and read 2.6 m, and they walked under it, 0.47 m over the head. With the feet out of view they were taken to walk on as before, and their width was not believed just then. Now they are taken to come to a stand within 0.5 s (`range_carry_slowing_s`), and the head's row counts again, by how near they are (`range_carry_head_err_m` 0.15). On the recordings, the wearer at 0.6 to 1.3 m: too far by up to 1.5 m in the worst tenth before, 0.7 m now; far readings hardly change. `shirt_node_first19`, 1,024 checks; flying: `walk14`, `join4`, `cross_first19`, `norm_first19`.

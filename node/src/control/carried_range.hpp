@@ -13,12 +13,25 @@
 
 #include <algorithm>
 #include <cmath>
+#include <deque>
+#include <utility>
 
 struct CarriedRangeParams {
     bool on = false;
     double accel_m_s2 = 1.5;    // how fast a person changes their walk
     double width_share = 0.15;  // the width's distance is trusted to this share of it ...
     double width_min_m = 0.2;
+    // Turning round, with arms and stride seen from the side, a person is for a moment much wider (0.95 m for 0.55, walk11) and the width
+    // says they rush at the drone. While the feet still show, both distances are known: by how much the width was off in the last
+    // mistrust_s is added to its error. 0 = off. Longer, or stronger, and somebody really near is read too far.
+    double mistrust = 0.0;
+    double mistrust_s = 1.0;
+    // Near the drone the head's row does tell: at 1 m, with the lens half a metre above it, 0.15 m of height error are 0.3 m of distance;
+    // at 2.5 m they are 0.75. Weighed by that. Without it a wearer 1.05 m away read 2.6 m (walk13). 0 = off.
+    double head_err_m = 0.0;
+    // Out of the feet's sight they are taken to come to a stand within about this time, not to walk on as before: somebody who does walk on
+    // is seen with their feet again soon, somebody who stopped is not. 0 = walk on.
+    double slowing_s = 0.0;
     double alike = 8.0;         // ... and neighbouring pictures err alike: so many count as one
     double edge_slack_m = 0.2;  // beyond the ground at the bottom edge, at most
     double max_speed_m_s = 2.0;
@@ -28,22 +41,48 @@ struct CarriedRangeParams {
 class CarriedRange {
 public:
     explicit CarriedRange(const CarriedRangeParams& p = CarriedRangeParams{}) : p_(p) {}
-    void reset() { have_ = false; }
+    // Much wider than their distance explains, while the feet still showed, within the last keep_s: they are turning round. It comes
+    // before they have stopped, and well before the distance says so: time to stop going towards them (approach.hpp).
+    bool turning(double t, double wider, double keep_s) const
+    {
+        for (const auto& o : off_) {
+            if (t - o.first <= keep_s && o.second >= wider) {
+                return true;
+            }
+        }
+        return false;
+    }
+    void reset()
+    {
+        have_ = false;
+        off_.clear();
+    }
 
     // One picture taken at t from north, east; bearing_deg of the wearer clockwise from north. feet_m: the distance from the feet's
-    // row; with the feet out of the picture feet_m <= 0 and width_m is the distance the width gives, edge_m the ground at the
-    // bottom edge (each <= 0: not known). Returns the distance along the bearing, or -1 when nothing is known.
-    double update(double t, double feet_m, double width_m, double edge_m, double bearing_deg, double north, double east)
+    // row; with the feet out of the picture feet_m <= 0; width_m is the distance the width gives, edge_m the ground at the
+    // bottom edge, head_m what the head's row gives with the head head_drop_m below the lens (each <= 0: not known). Returns the distance along the bearing, or -1 when nothing is known.
+    double update(double t, double feet_m, double width_m, double edge_m, double bearing_deg, double north, double east, double head_m = -1.0,
+                  double head_drop_m = 0.0)
     {
         const double b = bearing_deg * 3.14159265358979323846 / 180.0;
         const double un = std::cos(b), ue = std::sin(b), o = un * north + ue * east;
         const bool feet = feet_m > 0.0;
         double z = feet ? feet_m : width_m;
+        if (feet && width_m > 0.0 && p_.mistrust > 0.0) {
+            off_.emplace_back(t, std::log(feet_m / width_m));   // > 0: wider than it should be
+        }
+        double off = 0.0;
+        while (!off_.empty() && (t - off_.front().first > p_.mistrust_s || t < off_.front().first)) {
+            off_.pop_front();
+        }
+        for (const auto& o : off_) {
+            off = std::max(off, std::fabs(o.second));
+        }
         if (!feet && z > 0.0 && edge_m > 0.0) {
             z = std::min(z, edge_m + p_.edge_slack_m);
         }
         const double sd = feet ? std::hypot(0.12, 0.06 * z) * std::sqrt(2.0)
-                               : std::max(p_.width_min_m, p_.width_share * z) * std::sqrt(p_.alike);
+                               : std::max(p_.width_min_m, std::hypot(p_.width_share, p_.mistrust * off) * z) * std::sqrt(p_.alike);
         if (!have_ || t < t_ || t - t_ > p_.max_gap_s) {
             have_ = false;
             if (!(z > 0.0)) {
@@ -62,11 +101,20 @@ public:
             return z;
         }
         step(t - t_);
+        if (!feet && p_.slowing_s > 0.0) {
+            const double k = std::exp(-(t - t_) / p_.slowing_s);
+            x_[2] *= k;
+            x_[3] *= k;
+        }
         t_ = t;
         const double r0 = along(un, ue) - o;
         correct(-ue, un, -ue * north + un * east, 0.05 * std::max(0.5, r0));  // the bearing is known to about 3 degrees
         if (z > 0.0) {
             correct(un, ue, o + z, sd);
+        }
+        if (!feet && p_.head_err_m > 0.0 && head_m > 0.0 && head_drop_m > 0.15) {
+            const double h = edge_m > 0.0 ? std::min(head_m, edge_m + p_.edge_slack_m) : head_m;
+            correct(un, ue, o + h, std::max(0.15, h * p_.head_err_m / head_drop_m) * std::sqrt(p_.alike));
         }
         if (!feet && edge_m > 0.0 && along(un, ue) - o > edge_m + p_.edge_slack_m) {
             correct(un, ue, o + edge_m + p_.edge_slack_m, 0.15);
@@ -126,5 +174,6 @@ private:
 
     CarriedRangeParams p_;
     bool have_ = false;
+    std::deque<std::pair<double, double>> off_;  // how far the width was off, while the feet showed
     double t_ = 0.0, x_[4] = {0, 0, 0, 0}, P_[4][4] = {};
 };

@@ -2207,6 +2207,56 @@ TEST(escape_knows_the_drones_own_speed)
     CHECK(near(climbs(3.0, 0.0, 1.3, 3.5), climbs(0.0, 0.0, 1.3, 3.5), 1e-9));
 }
 
+TEST(the_width_is_not_believed_while_they_turn_round)
+{
+    auto nearest = [](double mistrust) {
+        CarriedRangeParams p;
+        p.mistrust = mistrust;
+        CarriedRange c(p);
+        double r = 9.0;
+        // standing 2.3 m away and turning: the width says 1.3 m, first beside the feet, then alone
+        for (int i = 0; i < 10; ++i) {
+            c.update(0.07 * i, 2.3, i < 5 ? 2.3 : 1.3, -1.0, 0.0, 0.0, 0.0);
+        }
+        for (int i = 10; i < 20; ++i) {
+            r = std::min(r, c.update(0.07 * i, -1.0, 1.3, 2.6, 0.0, 0.0, 0.0));
+        }
+        return r;
+    };
+    CHECK(nearest(1.0) > nearest(0.0) + 0.15);
+    CarriedRangeParams p;
+    p.mistrust = 1.0;
+    CarriedRange c(p);
+    c.update(0.0, 2.6, 2.5, -1.0, 0.0, 0.0, 0.0);
+    CHECK(!c.turning(0.1, 0.35, 0.7));
+    c.update(0.07, 2.6, 1.6, -1.0, 0.0, 0.0, 0.0);
+    CHECK(c.turning(0.1, 0.35, 0.7) && c.turning(0.7, 0.35, 0.7) && !c.turning(0.9, 0.35, 0.7));
+    c.update(1.5, 2.6, 4.5, -1.0, 0.0, 0.0, 0.0);                        // narrower, side-on: not that
+    CHECK(!c.turning(1.6, 0.35, 0.7));
+}
+
+TEST(somebody_who_stops_near_is_not_read_as_walking_on)
+{
+    auto last = [](double head_err, double slowing) {
+        CarriedRangeParams p;
+        p.mistrust = 1.0;
+        p.head_err_m = head_err;
+        p.slowing_s = slowing;
+        CarriedRange c(p);
+        double r = 0.0, north = 0.0, d = 2.6, t = 0.0;
+        for (int i = 0; i < 20; ++i, t += 0.07, north += 0.07) {         // both at 1 m/s, the feet in view; at the end they look wide
+            c.update(t, d, i < 16 ? d : 0.6 * d, -1.0, 0.0, north, 0.0);
+        }
+        for (int i = 0; i < 18; ++i, t += 0.07, north += 0.07) {         // they stand, the drone flies on: 1.34 m at the end
+            d -= 0.07;
+            r = c.update(t, -1.0, 1.4 * d, 2.6, 0.0, north, 0.0, d, 0.5);
+        }
+        return r - d;
+    };
+    CHECK(last(0.0, 0.0) > 0.65);                                        // 0.76 m too far, with a width that misleads as well
+    CHECK(last(0.15, 0.5) < 0.45);                                       // 0.36
+}
+
 TEST(no_approach_while_low)
 {
     CHECK(near(not_while_low(0.8, 0.0, false, 0.5), 0.8, 1e-9));         // off
@@ -2234,6 +2284,33 @@ TEST(visual_height_goes_up_again_only_when_the_width_agrees)
     CHECK(near(after(true, 4.0), -1.2, 0.05));
 }
 
+TEST(a_retreat_ends_as_fast_as_it_began)
+{
+    auto steps = [](double unback) {
+        ControllerParams p;
+        p.forward_enabled = true;
+        p.max_forward_m_s = 2.5;
+        p.max_backward_m_s = 2.0;
+        p.max_forward_accel_m_s2 = 2.0;
+        p.max_brake_accel_m_s2 = 4.0;
+        p.max_unback_accel_m_s2 = unback;
+        p.filter_tau_s = 0.0;
+        Controller c(p);
+        double want = -2.0, v = 0.0;
+        for (int i = 0; i < 40; ++i) {
+            c.update(0.0, 0.0, 0.05, &want);
+        }
+        want = 1.0;
+        int n = 0;
+        while (v = c.update(0.0, 0.0, 0.05, &want).forward_m_s, v < -1e-6 && n < 100) {
+            ++n;
+        }
+        return n;
+    };
+    CHECK(steps(0.0) >= 18 && steps(0.0) <= 20);                         // 1 s at 2 m/s2
+    CHECK(steps(4.0) >= 8 && steps(4.0) <= 10);                          // half that
+}
+
 TEST(approach_slows_in_time_and_backs_away)
 {
     ApproachParams off;
@@ -2246,6 +2323,10 @@ TEST(approach_slows_in_time_and_backs_away)
     p.lead_from_m_s = 0.4;
     CHECK(near(lag_lead(p, 0.5, 0.8, 2.0), 0.5, 1e-9));                  // a little too fast, as with every step: left alone
     CHECK(near(lag_lead(p, 0.0, 1.0, 2.0), -0.9, 1e-9));
+    p.lead_out = 1.0;
+    CHECK(near(lag_lead(p, 0.0, -2.0, 2.0), 0.0, 1e-9));                 // ending a retreat: never forwards for it
+    CHECK(near(lag_lead(p, -0.8, -2.0, 2.0), 0.0, 1e-9));                // -0.8 + (1.2 - 0.4), and no further than standing
+    p.lead_out = 0.0;
     p.lead_from_m_s = 0.0;
     CHECK(near(lag_lead(p, 1.0, 0.4, 2.0), 1.0, 1e-9));                  // gathering speed: as asked
     CHECK(near(lag_lead(p, -1.0, -1.0, 2.0), -1.0, 1e-9));               // already there
@@ -2773,6 +2854,19 @@ TEST(first_look_turns_until_somebody_is_seen)
     FirstLook off;
     off.engaged();
     CHECK(off.rate(0.05) == 0.0);
+}
+
+TEST(first_look_begins_where_they_were_last_seen)
+{
+    FirstLookParams p;
+    p.rate_deg_s = 20.0;
+    FirstLook f(p);
+    f.engaged(-35.0);
+    CHECK(f.rate(0.05) < 0.0 && f.turned_deg() > 0.0);                   // to the left, and it counts how far all the same
+    f.engaged(35.0);
+    CHECK(f.rate(0.05) > 0.0);
+    f.engaged();
+    CHECK(f.rate(0.05) > 0.0);                                           // not known: right, as before
 }
 
 TEST(first_look_has_its_own_time_limit_and_a_loss_keeps_the_old_one)

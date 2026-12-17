@@ -1,5 +1,6 @@
 #include "control/controller.hpp"
 
+#include <algorithm>
 #include <cmath>
 
 double Controller::apply_deadband(double e, double band)
@@ -28,7 +29,13 @@ Command Controller::update(double error_x, double error_h, double dt_s, const do
             const double step = p_.max_forward_accel_m_s2 * dt_s;
             const double down = p_.max_brake_accel_m_s2 > 0.0 ? p_.max_brake_accel_m_s2 * dt_s : step;
             // harder only away from the person: slowing a forward speed or gathering a backward one
-            ramped_forward_ += clamp(raw.forward_m_s - ramped_forward_, -down, step);
+            if (p_.max_unback_accel_m_s2 > 0.0 && ramped_forward_ < 0.0 && raw.forward_m_s > ramped_forward_) {
+                // a retreat ends as fast as a forward speed does: held to the gentle limit it ran on for 2 m (walk12, 2026-12-16)
+                ramped_forward_ = raw.forward_m_s < 0.0 ? std::min(raw.forward_m_s, ramped_forward_ + p_.max_unback_accel_m_s2 * dt_s)
+                                                       : std::min(0.0, ramped_forward_ + p_.max_unback_accel_m_s2 * dt_s);
+            } else {
+                ramped_forward_ += clamp(raw.forward_m_s - ramped_forward_, -down, step);
+            }
             raw.forward_m_s = ramped_forward_;
         }
     }

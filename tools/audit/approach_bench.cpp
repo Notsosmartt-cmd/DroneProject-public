@@ -36,6 +36,7 @@ static Out fly(const Keys& k, int kind, double speed, double turn_s, unsigned se
     Follow follow(fp);
     ControllerParams cp;
     cp.forward_enabled = true; cp.max_forward_m_s = 2.5; cp.max_backward_m_s = fp.max_backward_m_s; cp.max_forward_accel_m_s2 = 2.0;
+    cp.max_unback_accel_m_s2 = get(k, "unback", 0.0);
     cp.max_brake_accel_m_s2 = get(k, "brake", 4.0); cp.brake_filter_tau_s = 0.0; cp.filter_tau_s = 0.2;
     Controller ctl(cp);
     EscapeClimbParams ep;
@@ -43,13 +44,14 @@ static Out fly(const Keys& k, int kind, double speed, double turn_s, unsigned se
     ep.own_brake_m_s2 = get(k, "own_brake", 0.0); ep.own_react_s = get(k, "own_react", 0.25);
     EscapeClimb esc(ep);
     CarriedRangeParams crp;
+    crp.mistrust = get(k, "mis", 0.0); crp.head_err_m = get(k, "head", 0.0); crp.slowing_s = get(k, "slowing", 0.0);
     CarriedRange car(crp);
     ApproachParams ap;
-    ap.lead = get(k, "lead_k", 0.0); ap.back_away = get(k, "quick", 0.0); ap.lead_from_m_s = get(k, "from", 0.0); ap.back_from_m_s = get(k, "quick_from", 0.3);
+    ap.lead = get(k, "lead_k", 0.0); ap.lead_out = get(k, "out", 0.0); ap.back_away = get(k, "quick", 0.0); ap.lead_from_m_s = get(k, "from", 0.0); ap.back_from_m_s = get(k, "quick_from", 0.3);
     const double dt = 0.05, sub = 0.01;
-    double x = -2.5, v = 0.0, z = 2.0, vz = 0.0, w = 0.0, bias = 0.1 * n01(g), wbias = 1.0 + 0.05 * n01(g), vprev = 0.0, acc = 0.0, slow = 0.0, phase = 3.0 * n01(g);
+    double x = -2.5, v = 0.0, z = 2.0, vz = 0.0, w = 0.0, bias = 0.1 * n01(g), wbias = 1.0 + 0.05 * n01(g), vprev = 0.0, acc = 0.0, slow = 0.0, low = 0.0, phase = 3.0 * n01(g);
     std::deque<std::pair<double, double>> cmds, ups;                         // (time given, speed)
-    struct Pic { double t, x, v, d, pitch, off, w; };
+    struct Pic { double t, x, v, d, pitch, off, w, bulge; };
     std::deque<double> tips;                                                // the pitch of the last 0.1 s
     std::deque<Pic> air;
     double next_pic = 0.0, last_seen = 0.0, cmd_now = 0.0, up_now = 0.0;
@@ -78,7 +80,7 @@ static Out fly(const Keys& k, int kind, double speed, double turn_s, unsigned se
             x += v * sub; z += vz * sub;
             acc += 0.1 * ((v - vprev) / sub - acc); vprev = v;
             const double gap = w - x;
-            if (T > 4.0) {
+            if (T > 4.0 && !(get(k, "to_climb", 0) > 0 && o.climb)) {
                 ++all; in += gap >= 1.8 && gap <= 3.2;
                 o.near = std::min(o.near, std::fabs(gap));
                 if (std::fabs(gap) < 0.7) o.head = std::min(o.head, z - 1.72);
@@ -87,7 +89,7 @@ static Out fly(const Keys& k, int kind, double speed, double turn_s, unsigned se
             tips.push_back(tip);
             if (tips.size() > 10) tips.pop_front();
             // the pitch the node has for a picture is a little old: 1 degree of it is 0.09 m at 2.5 m
-            if (T >= next_pic) { air.push_back({T, x, v, gap, tip, tip - tips[tips.size() - 1 - std::min<std::size_t>(tips.size() - 1, (std::size_t)(get(k, "pitch_late", 0.0) * 100 + 0.5))], std::fabs(vw)}); next_pic += 1.0 / 15; }
+            if (T >= next_pic) { air.push_back({T, x, v, gap, tip, tip - tips[tips.size() - 1 - std::min<std::size_t>(tips.size() - 1, (std::size_t)(get(k, "pitch_late", 0.0) * 100 + 0.5))], std::fabs(vw), 1.0 + (kind <= 2 && after > 0.0 && after < turn_s ? get(k, "bulge", 0.7) * std::sin(3.1416 * after / turn_s) : 0.0)}); next_pic += 1.0 / 15; }
         }
         while (cmds.size() > 60) cmds.pop_front();
         while (ups.size() > 60) ups.pop_front();
@@ -101,14 +103,15 @@ static Out fly(const Keys& k, int kind, double speed, double turn_s, unsigned se
             bias += 0.02 * (0.1 * n01(g) * 7 - bias) ;
             const double edge = lens / std::tan(bottom);
             const bool cut = p.d - 0.15 < edge;
+            low += 0.04 * (get(k, "sink", 0.15) * std::clamp(-p.v / 2.0, 0.0, 1.0) - low);       // flying backwards the height reads low, and the distance short
             // the nearest foot swings to and fro with the steps (0.77 s each in walk8), and what is left hangs together for some 0.3 s
             slow += -slow * 0.2 + get(k, "slow", 0.035) * n01(g);
-            const double meas = p.d + bias * 0.5 + slow + 0.02 * n01(g) + get(k, "stride", 0.08) * std::min(1.0, p.w / 0.8) * std::sin(6.2832 * p.t / 0.77 + phase) + get(k, "pitch_sign", 1) * p.off * (p.d * p.d + lens * lens) / lens / 57.3;
-            double r = car.update(p.t, cut ? -1.0 : meas, cut ? p.d * wbias * (1 + 0.04 * n01(g)) : -1.0, cut ? edge : -1.0, 0.0, p.x, 0.0);
+            const double meas = p.d * (1.0 - low) - 0.17 + get(k, "offset", 0.0) + bias * 0.5 + slow + 0.02 * n01(g) + get(k, "stride", 0.08) * std::min(1.0, p.w / 0.8) * std::sin(6.2832 * p.t / 0.77 + phase) + get(k, "pitch_sign", 1) * p.off * (p.d * p.d + lens * lens) / lens / 57.3;
+            double r = car.update(p.t, cut ? -1.0 : meas, p.d * wbias * (1 + 0.04 * n01(g)) / p.bulge, cut ? edge : -1.0, 0.0, p.x, 0.0, cut ? p.d * std::max(0.2, 1.0 + bias / 0.35) : -1.0, lens - 1.72);
             if (!cut) r = meas;
             if (get(k, "short", 0) > 0 && cut) r = p.d - 0.35;                // as it was: the nearest guess, reading short
             Pose at; at.t = p.t; at.north_m = p.x; at.east_m = 0; at.yaw_deg = 0;
-            esc.width(p.t, 300.0 / std::max(0.3, p.d));
+            esc.width(p.t, 300.0 / std::max(0.3, p.d) * p.bulge);
             esc.measure(p.t, r, cut ? "carried" : "ground", p.v);
             follow.measure(p.t, r, 0.0, at);
         }
@@ -119,6 +122,7 @@ static Out fly(const Keys& k, int kind, double speed, double turn_s, unsigned se
         double f = 0.0;
         double follow_read = -1, follow_along = 0;
         if (seen_now) { const FollowOut fo = follow.command(now, pn, 0.0, esc.closing()); f = fo.forward_m_s; follow_read = fo.range_now_m; follow_along = fo.target_along_m_s; }
+        if (seen_now && get(k, "cue", 0) > 0 && follow_read < 4.0 && car.turning(now, get(k, "cue", 0), get(k, "cue_keep", 0.7))) f = std::min(f, -get(k, "cue_back", 0.0));
         if (seen_now) f = back_away(ap, f, esc.theirs(), follow_read, 2.5, fp.gain);
         Command c = ctl.update(0.0, 0.0, dt, &f);
         double send = c.forward_m_s;

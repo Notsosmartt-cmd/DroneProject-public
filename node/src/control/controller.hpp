@@ -23,6 +23,7 @@ struct ControllerParams {
     // forward camera tips with it: a 1.5 m/s step tipped the picture about 150 px between two of the Pi's frames
     // and the tracker lost the target (slow follow, 2026-12-08).
     double max_forward_accel_m_s2 = 0.0;
+    double max_unback_accel_m_s2 = 0.0; // ending a backward speed: the same limit up to a standstill; 0: as gathering forward speed (F20)
     double max_brake_accel_m_s2 = 0.0;  // the same limit when slowing down or backing away; 0: as above
 };
 

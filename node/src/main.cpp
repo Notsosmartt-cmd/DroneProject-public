@@ -100,6 +100,7 @@ int main(int argc, char** argv)
     cp.forward_enabled = cfg.flag("forward_enabled", cp.forward_enabled);
     cp.max_forward_accel_m_s2 = cfg.num("max_forward_accel_m_s2", cp.max_forward_accel_m_s2);
     cp.brake_filter_tau_s = cfg.num("brake_filter_tau_s", cp.brake_filter_tau_s);
+    cp.max_unback_accel_m_s2 = cfg.num("max_unback_accel_m_s2", cp.max_unback_accel_m_s2);
     cp.max_brake_accel_m_s2 = cfg.num("max_brake_accel_m_s2", cp.max_brake_accel_m_s2);
     SafetyParams sp;
     sp.lost_coast_s = cfg.num("lost_coast_s", sp.lost_coast_s);
@@ -156,11 +157,19 @@ int main(int argc, char** argv)
     crp.on = cfg.flag("range_carry", crp.on);
     crp.accel_m_s2 = cfg.num("range_carry_accel_m_s2", crp.accel_m_s2);
     crp.width_share = cfg.num("range_carry_width_share", crp.width_share);
+    crp.head_err_m = cfg.num("range_carry_head_err_m", crp.head_err_m);
+    crp.slowing_s = cfg.num("range_carry_slowing_s", crp.slowing_s);
+    crp.mistrust = cfg.num("range_carry_mistrust", crp.mistrust);
     CarriedRange carried(crp);
     // Slowing down in time and backing away from a wearer who comes (F20, control/approach.hpp)
     ApproachParams apr;
     apr.lead = cfg.num("approach_lead", apr.lead);
+    apr.lead_out = cfg.num("approach_lead_out", apr.lead_out);
     apr.lead_from_m_s = cfg.num("approach_lead_from_m_s", apr.lead_from_m_s);
+    apr.turn_wider = cfg.num("approach_turn_wider", apr.turn_wider);
+    apr.turn_back_m_s = cfg.num("approach_turn_back_m_s", apr.turn_back_m_s);
+    apr.turn_keep_s = cfg.num("approach_turn_keep_s", apr.turn_keep_s);
+    double wearer_bearing_deg = 0.0, wearer_bearing_t = -1e9;  // where the wearer was last seen, clockwise from north
     const double approach_min_height = cfg.num("approach_min_height_m", 0.0);  // 0 = off
     const bool announce = cfg.flag("announce", false);  // a sound and a message: the Pi is ready, the wearer is seen (on the ground only)
     double announced_seen_t = -1e9;
@@ -280,6 +289,7 @@ int main(int argc, char** argv)
     ep.speed_m_s = cfg.num("escape_speed_m_s", ep.speed_m_s);
     ep.clear_m = cfg.num("escape_clear_m", ep.clear_m);
     ep.wide_share = cfg.num("escape_wide_share", ep.wide_share);
+    ep.stay_low = cfg.flag("escape_stay_low", false);
     ep.unseen_s = cfg.num("escape_unseen_s", ep.unseen_s);
     ep.own_brake_m_s2 = cfg.num("escape_own_brake_m_s2", ep.own_brake_m_s2);
     ep.unseen_climb_m = cfg.num("escape_unseen_climb_m", ep.unseen_climb_m);
@@ -606,7 +616,11 @@ int main(int argc, char** argv)
         }
         if (prev == State::Idle && safety.sends_setpoints()) {
             say(t, "tracking engaged (" + std::to_string(safety.engagements()) + ")");
-            first_look.engaged();
+            {   // seen on the ground or in the climb, and just gone out of the picture: look to that side first
+                Pose p;
+                const bool known = t - wearer_bearing_t < 15.0 && poses.latest(p);
+                first_look.engaged(known ? std::remainder(wearer_bearing_deg - p.yaw_deg, 360.0) : 0.0);
+            }
             find_again.reset();
             goal_height.engaged();
             first_approach.engaged();
@@ -697,6 +711,8 @@ int main(int argc, char** argv)
                 // A position no walking person could reach from the last ones: the track has probably slid onto
                 // someone else. Left out of the follow, and the lock is told to doubt the track.
                 const double brg = yaw_tilt ? bearing_deg(s.error_x, cam, vo.box.cy(), pcap.pitch_deg) : bearing_deg(s.error_x, cam);
+                wearer_bearing_deg = pcap.yaw_deg + brg;
+                wearer_bearing_t = t;
                 if (yaw_ff_gain > 0.0) {
                     world_bearings.emplace_back(tc, pcap.yaw_deg + brg);
                     while (!world_bearings.empty() && tc - world_bearings.front().first > yaw_ff_window_s) {
@@ -724,10 +740,12 @@ int main(int argc, char** argv)
                     const bool from_feet = last_range.source == "ground" || last_range.source == "ground_only";
                     const bool sides = vo.box.x1 > rp.edge_px && vo.box.x2 < cam.width - rp.edge_px;
                     if (cut || from_feet) {
-                        const double wide = cut && sides ? width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, cam_h, pcap.pitch_deg, cam,
+                        const double wide = (cut || crp.mistrust > 0.0) && sides ? width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, cam_h, pcap.pitch_deg, cam,
                                                                          rp.body_mid_frac * rp.person_height_m) : -1.0;
+                        const double drop = cam_h - rp.person_height_m;
+                        const double head = cut && vo.box.y1 > rp.edge_px && drop > 0.15 ? ground_range_m(vo.box.y1, drop, pcap.pitch_deg, cam, 2.0) : -1.0;
                         const double edge = cut ? ground_range_m(cam.height, cam_h, pcap.pitch_deg, cam) : -1.0;
-                        const double r = carried.update(tc, from_feet ? last_range.range_m : -1.0, wide, edge, pcap.yaw_deg + brg, pcap.north_m, pcap.east_m);
+                        const double r = carried.update(tc, from_feet ? last_range.range_m : -1.0, wide, edge, pcap.yaw_deg + brg, pcap.north_m, pcap.east_m, head, drop);
                         if (cut && r > 0.0) {
                             last_range.range_m = r;
                             last_range.source = "carried";
@@ -796,6 +814,9 @@ int main(int argc, char** argv)
             fo = follow.command(t, pnow, ex, escape.closing());  // no recent range: 0; held (L3): turn only
             if (fo.active) {
                 fo.forward_m_s = first_approach.limit(fo.forward_m_s, fo.range_now_m, fp.standoff_m, fo.target_along_m_s);
+                if (apr.turn_wider > 0.0 && fo.range_now_m < apr.turn_within_m && carried.turning(t - camera_delay_s, apr.turn_wider, apr.turn_keep_s)) {
+                    fo.forward_m_s = std::min(fo.forward_m_s, -apr.turn_back_m_s);
+                }
                 fo.forward_m_s = back_away(apr, fo.forward_m_s, escape.theirs(), fo.range_now_m, fp.standoff_m, fp.gain);
             }
         }

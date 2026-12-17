@@ -23,10 +23,13 @@ struct FirstLookParams {
 class FirstLook {
 public:
     explicit FirstLook(const FirstLookParams& p = FirstLookParams{}) : p_(p) {}
-    void engaged()
+    // bearing_deg: where the wearer was last seen, against the nose now (clockwise +), if that was not long ago. The look begins to that
+    // side: in join1 (2026-12-16) they had slid out to the left in the climb, and it turned right, 280 degrees, before it had them.
+    void engaged(double bearing_deg = 0.0)
     {
         seen_ = false;
         turned_ = 0.0;
+        side_ = bearing_deg < 0.0 ? -1.0 : 1.0;
     }
     void seen() { seen_ = true; }
     bool looking() const { return p_.rate_deg_s > 0.0 && !seen_; }
@@ -38,7 +41,7 @@ public:
             return 0.0;
         }
         turned_ += p_.rate_deg_s * dt;
-        return p_.rate_deg_s;
+        return side_ * p_.rate_deg_s;
     }
     double towards(double error_x) const
     {
@@ -49,6 +52,7 @@ private:
     FirstLookParams p_;
     bool seen_ = true;             // before the first engagement there is nothing to look for
     double turned_ = 0.0;
+    double side_ = 1.0;
 };
 
 class FirstApproach {

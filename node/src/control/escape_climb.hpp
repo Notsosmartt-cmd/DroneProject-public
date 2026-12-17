@@ -23,6 +23,7 @@ struct EscapeClimbParams {
     // from there (walking wearer, 2026-12-16: the drone turned round at 3.5 m until it gave up). 0.6: 0.9 m over a head. 0 = stay up.
     double unseen_s = 0.0;
     double unseen_climb_m = 0.6;
+    bool stay_low = false;
     double window_s = 0.4;    // distances the closing speed is taken from
     double late_s = 0.15;     // pictures further apart than this: look that much further ahead (what is known is older)
     // Someone who comes nearer also gets wider in the picture, by closing speed / distance. The other measures also change when
@@ -105,7 +106,9 @@ public:
         if (seen || seen_t_ < 0.0) {
             seen_t_ = t;
         }
-        low_ = active_ && p_.unseen_s > 0.0 && t - seen_t_ >= p_.unseen_s;
+        // come down to look from there: it stays there when they are seen again and not near; going up again first (walk11, from 2.6 to 3.5 m)
+        // cost two seconds and the view
+        low_ = active_ && p_.unseen_s > 0.0 && (t - seen_t_ >= p_.unseen_s || (p_.stay_low && low_ && pts_.back().second >= p_.clear_m));
         const auto [tl, rl] = pts_.back();
         const double v = closing();
         const double age = t - tl;

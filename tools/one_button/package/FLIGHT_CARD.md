@@ -20,7 +20,7 @@
 
 ## The flight
 
-- Open sky, no trees above, flat ground, nobody within 10 m. Expect it up to **3 m from the start and 1 to 3 m high**.
+- Open sky, no trees above, flat ground. Stand in front of the drone, facing it: put it down, then walk **8 big steps** straight ahead of its nose and turn round. Anyone else stands behind you. Expect it up to **3 m from the start and 1 to 3 m high**.
 - Battery full. GPS accepted: QGroundControl shows "Ready to fly". Phone filming from a fixed place.
 
 1. Throttle at the **bottom**, SB **down** (Position), SD **up** (Follow off).

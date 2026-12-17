@@ -53,3 +53,5 @@ The height itself stays the autopilot's during the take-off. The picture's corre
 ## History
 
 - 2026-12-16, 22:15: built (`shirt_node_first15`, 1,011 checks). Flying: `join1`.
+- 22:27: **`join1` stopped after three flights.** 02 and 03 good: the wearer seen on the ground before the press, Follow taken at about 0.75 m, 1.92 and 1.98 m high in the middle afterwards, never nearer than 2.03 m. 01 did not start (the simulator, left over from a set stopped just before). In 03 the wearer slid out of the picture to the left in the climb, and the look round began to the right: 280 degrees and 15 s. It now begins on the side where they were last seen. `join4` (`shirt_node_first19`) with the settings of `walk14` follows that set.
+- The owner, 22:20: "nobody within 10 m" is taken off the flight card; the owner stands 8 big steps ahead of the nose. It was in no program.

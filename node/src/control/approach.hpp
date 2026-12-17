@@ -16,9 +16,14 @@ struct ApproachParams {
     double lead = 0.0;           // 0 = off
     double lead_from_m_s = 0.0;  // so much too fast is left alone: the feet's row swings with the steps, the follow's speed with it, and
                                  // answered in full the drone rocked to and fro, 0.55 m/s in place of 0.32 (walk9, 2026-12-16)
+    double lead_out = 0.0;       // the same for ending a retreat: flying back faster than wanted. 0 = off
     double back_away = 0.0;      // share of their speed at the drone answered at once; 0 = off
     double back_from_m_s = 0.3;  // slower than this: noise
     double back_within_m = 3.0;  // farther away: no need
+    double turn_wider = 0.0;     // they look this much wider (the logarithm): turning round; not towards them for turn_keep_s. 0 = off
+    double turn_keep_s = 0.7;
+    double turn_back_m_s = 0.0;  // ask for this much backwards meanwhile: with the drone's lag it is a firm brake, not a retreat
+    double turn_within_m = 4.0;
 };
 
 // Follow switched on while the take-off still climbs (the owner, 2026-12-16): the drone may be at 0.7 m, below the wearer's head, and the
@@ -40,6 +45,10 @@ inline double back_away(const ApproachParams& p, double forward_m_s, double thei
 // What to ask of PX4 so that the drone, now at own_m_s, gets to wanted_m_s soon.
 inline double lag_lead(const ApproachParams& p, double wanted_m_s, double own_m_s, double max_backward_m_s)
 {
+    const double under = std::min(0.0, wanted_m_s) - own_m_s - p.lead_from_m_s;  // backwards faster than wanted
+    if (p.lead_out > 0.0 && own_m_s < 0.0 && under > 0.0) {
+        return std::min(std::max(0.0, wanted_m_s), wanted_m_s + p.lead_out * under);  // never forwards for that
+    }
     const double over = own_m_s - wanted_m_s - p.lead_from_m_s;
     if (p.lead <= 0.0 || over <= 0.0) {
         return wanted_m_s;
