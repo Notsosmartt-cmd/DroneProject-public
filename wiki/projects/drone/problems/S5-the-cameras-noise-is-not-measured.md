@@ -6,7 +6,7 @@ tags: [drone, problem, simulator]
 node: problem
 id: S5
 area: simulator
-status: in-progress
+status: done
 lane: bench or field, then Gazebo
 track: software
 blocked_by: ""
@@ -46,6 +46,8 @@ The node's noise at mid-grey within 20% of the measured figure
 - Entered 2026-12-09 from the roadmap's register (state then: waits on the camera (candidate 12)).
 - 2026-12-12 11:40 ([[projects/drone/findings/finding-156-the-real-cameras-look-measured-and|finding 156]]): measured: 0.6 to 2.2 levels of 255 at mid-grey, gain 1 to 16. Left: use it in the simulator (`sim_noise_sd`, about 1 by day, 2 in dim light).
 - 2026-12-15: no longer waits for H5; the camera has been here since 2026-12-11 and its noise is measured. What is left is software and is on the Ready list. Training and the video tests: [[projects/drone/problems/D13-the-measured-camera-look-is-not-in|D13]].
+- 2026-12-17, 02:35: **on in the simulator as standard**: `sim_noise_sd = 1.5` in `node/config/sim.conf` (the Pi's own reading, 1.2 to 1.7 at mid-grey). Never in `bench.conf`. First sets with it: the S26 pair, `walk16`, `join6`, `cross_first21`, `norm_first21` ([[projects/drone/findings/finding-229-the-approach-settings-of-walk15-hold|finding 229]]). Closed once they show no new loss that the noise explains.
+- 2026-12-17, 05:05: **closed.** With the noise on, walk16 10 of 12 (walk15 9 of 12), join6 12 of 12 (11), the courses as before; neither walk16 miss is explained by the noise ([[projects/drone/findings/finding-229-the-approach-settings-of-walk15-hold|finding 229]]).
 
 ## Links
 

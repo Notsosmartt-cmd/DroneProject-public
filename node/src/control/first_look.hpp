@@ -25,11 +25,14 @@ public:
     explicit FirstLook(const FirstLookParams& p = FirstLookParams{}) : p_(p) {}
     // bearing_deg: where the wearer was last seen, against the nose now (clockwise +), if that was not long ago. The look begins to that
     // side: in join1 (2026-12-16) they had slid out to the left in the climb, and it turned right, 280 degrees, before it had them.
-    void engaged(double bearing_deg = 0.0)
+    // rate_deg_s: this look's own speed (0: the set one). The look after a loss in the follow goes faster than the first look after the
+    // take-off: the wearer is near and walking, and at 20 deg/s half a turn took 8 s (walk15, flight 6, 2026-12-17).
+    void engaged(double bearing_deg = 0.0, double rate_deg_s = 0.0)
     {
         seen_ = false;
         turned_ = 0.0;
         side_ = bearing_deg < 0.0 ? -1.0 : 1.0;
+        rate_ = rate_deg_s > 0.0 ? rate_deg_s : p_.rate_deg_s;
     }
     void seen() { seen_ = true; }
     bool looking() const { return p_.rate_deg_s > 0.0 && !seen_; }
@@ -40,12 +43,12 @@ public:
         if (!looking() || turned_ >= p_.max_turn_deg) {
             return 0.0;
         }
-        turned_ += p_.rate_deg_s * dt;
-        return side_ * p_.rate_deg_s;
+        turned_ += rate_ * dt;
+        return side_ * rate_;
     }
     double towards(double error_x) const
     {
-        return looking() ? std::clamp(p_.towards_gain * error_x, -p_.rate_deg_s, p_.rate_deg_s) : 0.0;
+        return looking() ? std::clamp(p_.towards_gain * error_x, -rate_, rate_) : 0.0;
     }
 
 private:
@@ -53,6 +56,7 @@ private:
     bool seen_ = true;             // before the first engagement there is nothing to look for
     double turned_ = 0.0;
     double side_ = 1.0;
+    double rate_ = 0.0;
 };
 
 class FirstApproach {

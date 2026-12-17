@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "case": "crossing",
+  "seed": 16,
+  "units": "SI",
+  "frame": "gazebo_world",
+  "world": "shirt_visibility_foreground",
+  "vehicle": "gz_x500_mono_cam",
+  "camera": "asbuilt",
+  "actor": "target_blue",
+  "rung": "r25",
+  "tracking_seconds": 60,
+  "sensor_perturbations": "baseline",
+  "expected_events": [
+    "px4_ready",
+    "follow_test_finished"
+  ]
+}

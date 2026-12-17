@@ -159,6 +159,7 @@ int main(int argc, char** argv)
     crp.width_share = cfg.num("range_carry_width_share", crp.width_share);
     crp.head_err_m = cfg.num("range_carry_head_err_m", crp.head_err_m);
     crp.slowing_s = cfg.num("range_carry_slowing_s", crp.slowing_s);
+    crp.keep_coming = cfg.flag("range_carry_keep_coming", crp.keep_coming);
     crp.mistrust = cfg.num("range_carry_mistrust", crp.mistrust);
     CarriedRange carried(crp);
     // Slowing down in time and backing away from a wearer who comes (F20, control/approach.hpp)
@@ -196,6 +197,8 @@ int main(int argc, char** argv)
     LostTurn lost_turn(ltp);
     // the slow look after a quick turn that did not find them goes on the same way (F20, walk15 flight 8); false: clockwise, as before
     const bool look_on_after_turn = cfg.flag("look_on_after_turn", false);
+    // the slow look after a loss in the follow at this speed (0: first_look_deg_s, as before; walk15 flight 6)
+    const double find_again_deg_s = cfg.num("find_again_deg_s", 0.0);
     FirstLookParams flp;
     flp.rate_deg_s = cfg.num("first_look_deg_s", flp.rate_deg_s);
     flp.max_turn_deg = cfg.num("first_look_max_deg", flp.max_turn_deg);
@@ -841,7 +844,7 @@ int main(int argc, char** argv)
             // Lost, and the quick turn after them has not found them: look slowly right round, as after the take-off, and come up to them
             // gently again (walking wearer, 2026-12-16)
             if (sp.find_again_s > 0.0 && st == State::Holding && !first_look.looking() && lost_turn.done(under_now)) {
-                first_look.engaged(look_on_after_turn ? lost_turn.side() : 0.0);
+                first_look.engaged(look_on_after_turn ? lost_turn.side() : 0.0, find_again_deg_s);
                 first_approach.engaged();
                 say(t, "not found yet: looking round for them");
             }

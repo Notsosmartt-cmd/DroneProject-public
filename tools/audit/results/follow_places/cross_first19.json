@@ -1,0 +1,18 @@
+[
+ {
+  "name": "cross_first19",
+  "started": "2026-12-17 00:19",
+  "places": "200x250",
+  "modes": "gps,nogps",
+  "reps": 3,
+  "tilt_down_deg": 22.0,
+  "node_args": "detector_model=/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_640_ncnn_model detector_size=640 detector_resize=squeeze vision_min_period_s=0.06 vision_extra_delay_s=0.15 gf_min_period_s=0.066 camera_roll_deg=90 camera_sim_roll=true first_look_deg_s=20 first_look_s=45 first_approach_m_s=0.8 engage_height=goal find_again_s=30 escape_unseen_s=3 visual_height_tau_s=1.0 find_by_place_s=20 range_carry=true approach_lead=1.5 approach_back_away=0.8 follow_gain=1.2 approach_lead_from_m_s=0.4 follow_fast_window_s=0.77 follow_window_s=1.54 visual_height_up_by_width=true range_carry_mistrust=1 approach_turn_wider=0.3 approach_turn_back_m_s=1 approach_turn_keep_s=1.0 range_feet_offset_m=0.3 max_unback_accel_m_s2=4 approach_lead_out=1 range_carry_head_err_m=0.15 range_carry_slowing_s=0.5 escape_own_brake_m_s2=4 escape_lead_s=0.4 escape_stay_low=true",
+  "world": "shirt_course_cross",
+  "secs": 60,
+  "build": "/home/user/build/shirt_node_first19",
+  "node_md5": "9ca1488c97c2",
+  "leg_sha1": "d70dd029fa8b",
+  "sim_conf_sha1": "86e309ca2785",
+  "commit": "c660b8f with uncommitted changes"
+ }
+]

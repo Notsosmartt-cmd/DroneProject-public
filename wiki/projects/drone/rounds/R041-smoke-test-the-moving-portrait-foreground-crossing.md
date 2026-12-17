@@ -54,3 +54,7 @@ Needs data. Closed on 2026-12-15 so that later rounds can open; the smoke pair i
 ## Outputs
 
 Control in `sim/flights/s20_asbuilt_seeds11_15/crossing_15/`. Candidate and run log in `sim/flights/s26_foreground_seed15/`.
+
+## Later
+
+- 2026-12-17: the pair was flown at last; the overlap is verified and the lock stayed on the wearer (S26, history).

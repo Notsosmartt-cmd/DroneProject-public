@@ -2047,6 +2047,10 @@ TEST(lost_turn_tells_which_way_it_turned)
     FirstLook f(fp);
     f.engaged(l.side());
     CHECK(f.rate(0.05) == -20.0);
+    f.engaged(l.side(), 40.0);           // the look after a loss in the follow, faster
+    CHECK(f.rate(0.05) == -40.0 && near(f.towards(0.9), 27.0, 1e-9) && f.towards(-5.0) == -40.0);
+    f.engaged();
+    CHECK(f.rate(0.05) == 20.0);         // the next look after the take-off: its own speed again
     l.seen(0.4);
     l.rate(0.05);
     CHECK(l.side() == 1.0);
@@ -2279,6 +2283,28 @@ TEST(somebody_who_stops_near_is_not_read_as_walking_on)
     };
     CHECK(last(0.0, 0.0) > 0.65);                                        // 0.76 m too far, with a width that misleads as well
     CHECK(last(0.15, 0.5) < 0.45);                                       // 0.36
+}
+
+TEST(somebody_who_comes_on_is_carried_on)
+{
+    auto err = [](bool keep) {
+        CarriedRangeParams p;
+        p.mistrust = 1.0;
+        p.head_err_m = 0.15;
+        p.slowing_s = 0.5;
+        p.keep_coming = keep;
+        CarriedRange c(p);
+        double r = 0.0, d = 4.0, t = 0.0;
+        for (int i = 0; i < 20; ++i, t += 0.07, d -= 0.084) {             // the drone stands, they come at 1.2 m/s, the feet in view
+            c.update(t, d, d, -1.0, 0.0, 0.0, 0.0);
+        }
+        for (int i = 0; i < 12; ++i, t += 0.07, d -= 0.084) {             // the feet out of the picture; the width a little long
+            r = c.update(t, -1.0, 1.15 * d, d + 0.6, 0.0, 0.0, 0.0);
+        }
+        return r - d;
+    };
+    CHECK(err(false) > 0.3);                                             // taken as stopping: read long
+    CHECK(err(true) < err(false) - 0.12);                                // 0.40 m long, 0.23 with it (the width pulls long too)
 }
 
 TEST(no_approach_while_low)

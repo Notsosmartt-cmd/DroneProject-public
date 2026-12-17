@@ -32,6 +32,10 @@ struct CarriedRangeParams {
     // Out of the feet's sight they are taken to come to a stand within about this time, not to walk on as before: somebody who does walk on
     // is seen with their feet again soon, somebody who stopped is not. 0 = walk on.
     double slowing_s = 0.0;
+    // ... but not one who comes at the drone: their feet go further out of the picture the nearer they come, so they are never seen
+    // again to say they walk on. Taken as stopping, they read 0.5 to 0.7 m too far and the climb came late (walk16 flight 4: 0.66 m
+    // over the head; walk17 flight 6: 0.52 m, 2026-12-17). On: only the part of their walk that is not towards the drone slows.
+    bool keep_coming = false;
     double alike = 8.0;         // ... and neighbouring pictures err alike: so many count as one
     double edge_slack_m = 0.2;  // beyond the ground at the bottom edge, at most
     double max_speed_m_s = 2.0;
@@ -103,8 +107,14 @@ public:
         step(t - t_);
         if (!feet && p_.slowing_s > 0.0) {
             const double k = std::exp(-(t - t_) / p_.slowing_s);
-            x_[2] *= k;
-            x_[3] *= k;
+            const double vr = un * x_[2] + ue * x_[3];   // < 0: coming nearer
+            if (p_.keep_coming && vr < 0.0) {
+                x_[2] = vr * un + (x_[2] - vr * un) * k;
+                x_[3] = vr * ue + (x_[3] - vr * ue) * k;
+            } else {
+                x_[2] *= k;
+                x_[3] *= k;
+            }
         }
         t_ = t;
         const double r0 = along(un, ue) - o;
