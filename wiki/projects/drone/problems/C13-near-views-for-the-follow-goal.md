@@ -43,6 +43,7 @@ Found 2026-12-09 22:10. finding 81: the owner's goal is a follow 2 m behind at 2
 ## Tested so far
 
 not yet: a fifth distance band in `viewpoints.py`, and near clips in the second video test set (candidate 6)
+- 2026-12-17 ([[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]): version 3.6's close stills raised the real-photo score (69.1% against 60.8% for the same number of plain stills), the small crops too (58% against 43% under 150 px). Row 5 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]] adds 350 more; the follow's own view, close and from behind, is [[projects/drone/problems/C26-no-close-views-of-the-wearer-from|C26]].
 
 ## History
 

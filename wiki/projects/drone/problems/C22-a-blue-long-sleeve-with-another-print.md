@@ -40,6 +40,7 @@ Version 3.2's 128 px classifier, five seeds, the test crops of version 3.2 and t
 ## Tested so far
 
 The existing v3.5 checkpoints' validation cap still accepts 46.5% of definite broad-test alternate-print negatives and 10.0% in the pilot test. The 2–4 m pilot slice has only five definite alternate-print test crops. The proposed v3.6 render remains pending. [[projects/drone/findings/finding-180-the-validation-cap-leaves-the-broad|180]].
+- 2026-12-17 ([[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]]): with version 3.6 added, people in another print are let in less on the real photos at equal strictness (blue tops 1.6% against 5.8%). The look-alike test in Gazebo ([[projects/drone/problems/L13-a-walk-in-takeover-during-the-print|L13]]) with version 3.6's models is still to fly.
 
 ## Plan
 

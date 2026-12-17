@@ -47,6 +47,7 @@ D1's look-alikes and validation batch, then the operating point chosen at 2%
 
 - Entered 2026-12-09 from the roadmap's register (state then: in D1).
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
+- 2026-12-17 ([[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]]): version 3.6's 7.0% of real strangers let in is its cut-off (0.11 to 0.17), set on crops of its own generator, not a weakness for look-alikes: strangers of every colour of top get through alike. Averaging the runs brings it to 5.1%. Tests: T1 and T5 of [[projects/drone/plan/training-tests|the training tests]].
 
 ## Links
 

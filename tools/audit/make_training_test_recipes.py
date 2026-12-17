@@ -1,6 +1,6 @@
 """Recipes for training tests T5 and T6 (wiki plan page training-tests), with the training settings that won step 1.
     python -I tools/audit/make_training_test_recipes.py '{"epochs": 12, "patience": 100}'     ('{}' for today's recipe)
-Writes sim/shirt_render/recipes/cls_t_valout.json (T5) and cls_t_core*.json (T6). Pools are only read: rules and file lists in the
+Writes sim/shirt_render/recipes/cls_t_valout.json (T5), cls_t_core*.json (T6), cls_t_bright, _dark, _both (T7) and cls_t_cam (T8). Pools are only read: rules and file lists in the
 recipe decide what a training sees, nothing is copied or changed."""
 import csv, json, sys, zlib
 from pathlib import Path
@@ -64,6 +64,17 @@ dark = [r["file"] for r, x in zip(tg, v) if x <= med]; bright = [r["file"] for r
 for name, gone, kept, word in (("cls_t_core_dark", bright, dark, "darker"), ("cls_t_core_bright", dark, bright, "brighter")):
     recipe(name, f"T6d/e, as cls_t_core with only the {word} half of the plain stills' wearer crops ({len(kept)}; cloth brightness split at {med:.1f}%)",
            C, relabel=C["relabel"] + [{"pool": "v3.6.2", "from": "target", "to": "drop", "where": {"file": gone}, "why": f"only the {word} half of the cloth (T6d/e)", "roles": ["train"]}])
+# T7: the training pictures brighter and darker, as the real crops are (finding 227); T8: the drone camera's look. On version 3.2's stills.
+# Ranges set 2026-12-17 on 300 crops each: cloth gain 1.2-1.9 with shade 1.0-1.2 moves the rendered cloth from 27.5% (23-36) to 41.2%
+# (30-53) bright, the real is 43.5% (30-51), and its spread from 16.9% to 28.6%, the real 29.0%; darkening a third of the crops by
+# 0.6-0.9 puts their 10th and 33rd percentile of brightness at 32.0 and 36.2%, the real 32.8 and 38.0%.
+CLOTH = {"step": "cloth", "share": 1.0, "gain": [1.2, 1.9], "shade": [1.0, 1.2]}
+DARK = {"step": "dark", "share": 0.3, "gain": [0.6, 0.9]}
+recipe("cls_t_bright", "T7, version 3.2's stills as cls_p_base, the blue cloth brightened to the real range in training (view_steps.py)", B, view_steps=[CLOTH])
+recipe("cls_t_dark", "T7, version 3.2's stills as cls_p_base, a third of the training crops darkened to the real darkest third", B, view_steps=[DARK])
+recipe("cls_t_both", "T7, version 3.2's stills as cls_p_base, both of the above", B, view_steps=[CLOTH, DARK])
+recipe("cls_t_cam", "T8, version 3.2's stills as cls_p_base, half the training crops through the drone camera's look (tools/camera_look.py, gain 1-8)",
+       B, view_steps=[{"step": "camera", "share": 0.5, "gain": [1, 8]}])
 for n, d in out.items():
     (R / f"{n}.json").write_text(json.dumps(d, indent=1), encoding="utf-8")
 print(f"{len(out)} recipes; look-alike strangers in the plain stills {len(look)}, plain-coloured {colour}, left out in T6c {len(drop)}; cloth split at {med:.1f}% ({len(dark)} / {len(bright)})")

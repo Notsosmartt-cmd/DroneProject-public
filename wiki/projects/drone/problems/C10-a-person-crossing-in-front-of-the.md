@@ -53,6 +53,7 @@ The factor of two is a first guess; a calibration batch looked at by eye sets it
 ## Tested so far
 
 not yet: count the training crops with a second person over the target's box
+- 2026-12-17 ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]): on the real photos a wearer overlapped by somebody over 20% of the box is found as often as one who is not (68% against 67%, 243 crops). Overlap is not where the real misses are. Version 3.6's beside stills still helped on the real photos (68.0% against 60.8% for plain ones, [[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]), so row 6 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]] adds 280 more of them, not wider kinds.
 
 ## Plan
 

@@ -40,6 +40,7 @@ The same scores by the share of the person visible: under 0.5 visible 60% target
 ## Tested so far
 
 Not yet.
+- 2026-12-17 ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]): on the real photos neither being cut by the picture's edge (70% found against 67%, 33 crops) nor hidden in part by an object (64% against 68%, 67 crops) goes with a miss. Version 3.6's cover stills: 59.0% on the real photos, under plain stills of the same number ([[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]). No more of them in [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]] until a larger test can judge them.
 
 ## Plan
 

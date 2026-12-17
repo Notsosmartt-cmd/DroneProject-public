@@ -46,6 +46,10 @@ public:
         return !has_ || (!under && std::fabs(last_) < p_.min_error) || turned_ >= (under ? p_.behind_deg : p_.max_turn_deg);
     }
     void reset() { has_ = false; }
+    // The way it turned (+1 clockwise, -1 the other way), 0 when it has not turned. The slow look that follows goes on that way:
+    // they were walking that way. In walk15's flight 8 (2026-12-17) it turned 146 degrees left after them, then looked round to
+    // the right and went 290 degrees before it had them again, 61 degrees past where the quick turn had stopped.
+    double side() const { return has_ && turned_ > 0.0 ? (last_ > 0.0 ? 1.0 : -1.0) : 0.0; }
 
 private:
     LostTurnParams p_;

@@ -42,3 +42,4 @@ Five seeds at 192 px with and without the augmentation, the same recipe otherwis
 
 - Found 2026-12-15 while the work order was checked against the flight and footage review. Not weighed against the list yet.
 - 2026-12-17: row A5 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], written at the owner's request; not approved yet.
+- 2026-12-17: the tests scored through the drone camera's look for the first time (`tools/audit/score_through_look.py`, version 3.2's stills, five runs): v3.1 test 89.0% -> 83.9%, v3.2 test 83.7% -> 71.4%, v3.3 pilot test 77.1% -> 64.8%, the real photos 61.2% -> 60.7%. The look costs 5 to 12 points on renders. T8 of [[projects/drone/plan/training-tests|the training tests]] trains through it.

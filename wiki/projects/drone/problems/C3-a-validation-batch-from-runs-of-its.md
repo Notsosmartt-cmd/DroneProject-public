@@ -43,6 +43,7 @@ Found 2026-12-09 15:20. finding 69: thresholds picked on 25-48 validation target
 ## Tested so far
 
 the `val` size in `batch_sizes.py`
+- 2026-12-17 ([[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]], [[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]): the cut-off taken from rendered validation crops runs from 0.13 to 0.89 over 44 models and lets through 0.5 to 7.0% of the real strangers; with half the validation crops from the trained version's own generator it lands low. Proposed instead (row A3 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], test T5 of [[projects/drone/plan/training-tests|the training tests]]): stop, pick and cut off on versions left out of training.
 
 ## Plan
 

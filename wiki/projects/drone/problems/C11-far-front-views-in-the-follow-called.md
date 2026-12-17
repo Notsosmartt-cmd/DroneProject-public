@@ -46,6 +46,7 @@ Found 2026-12-09 18:08. finding 79: in the camera-model follow runs, over 15 m t
 ## Tested so far
 
 not yet: fly the follow again with the profile camera (synced 2026-12-09) before anything else
+- 2026-12-17 ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]): on the real photos the size of the wearer goes with misses (63 / 63 / 75% found by thirds); far views were not measured apart, the real photos have few (6% under 100 px).
 
 ## History
 

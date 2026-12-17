@@ -1,0 +1,50 @@
+{
+ "name": "cls_t_dark",
+ "about": "Training tests (wiki plan page training-tests): T7, version 3.2's stills as cls_p_base, a third of the training crops darkened to the real darkest third. Training settings: as today.",
+ "task": "classify",
+ "scheme": "evidence3",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "view_steps": [
+  {
+   "step": "dark",
+   "share": 0.3,
+   "gain": [
+    0.6,
+    0.9
+   ]
+  }
+ ]
+}

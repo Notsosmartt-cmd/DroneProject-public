@@ -1,0 +1,50 @@
+{
+ "name": "cls_t_cam",
+ "about": "Training tests (wiki plan page training-tests): T8, version 3.2's stills as cls_p_base, half the training crops through the drone camera's look (tools/camera_look.py, gain 1-8). Training settings: as today.",
+ "task": "classify",
+ "scheme": "evidence3",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "view_steps": [
+  {
+   "step": "camera",
+   "share": 0.5,
+   "gain": [
+    1,
+    8
+   ]
+  }
+ ]
+}

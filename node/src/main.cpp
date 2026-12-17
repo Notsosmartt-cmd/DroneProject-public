@@ -194,6 +194,8 @@ int main(int argc, char** argv)
     ltp.max_turn_deg = cfg.num("lost_turn_max_deg", ltp.max_turn_deg);
     ltp.min_error = cfg.num("lost_turn_min_error", ltp.min_error);
     LostTurn lost_turn(ltp);
+    // the slow look after a quick turn that did not find them goes on the same way (F20, walk15 flight 8); false: clockwise, as before
+    const bool look_on_after_turn = cfg.flag("look_on_after_turn", false);
     FirstLookParams flp;
     flp.rate_deg_s = cfg.num("first_look_deg_s", flp.rate_deg_s);
     flp.max_turn_deg = cfg.num("first_look_max_deg", flp.max_turn_deg);
@@ -839,7 +841,7 @@ int main(int argc, char** argv)
             // Lost, and the quick turn after them has not found them: look slowly right round, as after the take-off, and come up to them
             // gently again (walking wearer, 2026-12-16)
             if (sp.find_again_s > 0.0 && st == State::Holding && !first_look.looking() && lost_turn.done(under_now)) {
-                first_look.engaged();
+                first_look.engaged(look_on_after_turn ? lost_turn.side() : 0.0);
                 first_approach.engaged();
                 say(t, "not found yet: looking round for them");
             }

@@ -69,3 +69,4 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 - 2026-12-15: weighed at the owner's request ("add to the open data version as needed"): row 6 of [[projects/drone/plan/data-version-3-6|the version 3.6 proposal]], half the stills, all four edges. Waits for the owner's yes to the version.
 - 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
 - 2026-12-15: version 3.6 approved by the owner, with this in it.
+- 2026-12-17 ([[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]): the tall shape is not what loses on the real photos: version 3.6's pilot, tall half 54.4%, wide half 51.8%, both at half size. The tall stills stay in [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]].

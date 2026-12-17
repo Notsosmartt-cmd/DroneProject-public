@@ -33,7 +33,8 @@ rend = {}
 for n, p in (("3.2", R / "v3.2_2026-12-08_camera_grid/batches/a/crops/train/target"), ("3.6", R / "v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target")):
     fs = sorted(glob.glob(str(p / "*.jpg"))); rng = np.random.default_rng(1); fs = [fs[i] for i in rng.choice(len(fs), min(400, len(fs)), replace=False)]
     rend[n] = np.array([look(x) for x in fs])
-for model in ("cls_p_base_soup4", "cls_p_all_soup4"):
+MODELS = [sys.argv[sys.argv.index("--model") + 1]] if "--model" in sys.argv else ["cls_p_base_soup4", "cls_p_all_soup4"]
+for model in MODELS:
     P = np.mean([np.load(S / f"{model}_192/answers_seed{i}.npz")["real 12-12"] for i in range(1, 6)], 0)
     cut = np.sort(P[O])[::-1][int(0.02 * O.sum())]; hit = P[iw] > cut
     print(f"\n== {model}: finds {100 * hit.mean():.0f}% of {len(iw)} real crops of the wearer (2% of the real others let through)")

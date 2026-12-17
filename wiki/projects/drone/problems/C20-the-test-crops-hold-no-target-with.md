@@ -40,6 +40,7 @@ The test crops of version 3.2 and the version 3.3 pilot (`tools/audit/slice_scor
 ## Tested so far
 
 The slices above. Goes with [[projects/drone/problems/C6-a-second-video-test-set-with-the|C6]] (the second video test set).
+- 2026-12-17 ([[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]): version 3.6's pose stills (bent, sitting, things worn) gave 58.2% on the real photos, against 60.8% for the same number of plain stills, with the widest spread between runs of all (44 to 67). No more of them in [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]]; the real photos hold too few such crops to say where they miss.
 
 ## History
 

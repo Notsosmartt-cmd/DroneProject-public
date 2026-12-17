@@ -43,6 +43,7 @@ Found 2026-12-09 16:20. finding 70
 ## Tested so far
 
 relabel recipe `cls_v3.2_a_backs80` on version 3.2: target backs called "not target" 19 to 12; worst back-view lock share 0-41% to 47-83% on the video test
+- 2026-12-17 ([[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]): how back views are labelled moved the real-photo score more than anything else, three times (version 3.5's pilot 48.5% with the 80 px rule, 64.2% without; version 3.6's pilot 60.7%, 54.4% with the wearer's backs 'can't tell'). In version 3.6's plain stills the wearer is never seen from behind, and look-alikes from behind are 'not target' three times as often as in version 3.2. Carried on in [[projects/drone/problems/C29-the-plain-stills-never-show-the-wearer|C29]] (one rule for every back view, 30 px) and in T6a of [[projects/drone/plan/training-tests|the training tests]].
 
 ## Plan
 

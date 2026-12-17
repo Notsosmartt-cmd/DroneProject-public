@@ -45,6 +45,7 @@ Found 2026-12-09 (findings 54, 59). the spread follows a threshold picked on 48 
 ## Tested so far
 
 not yet: after a validation batch exists, count these look-alikes by view and distance and add them where they are accepted
+- 2026-12-17 ([[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]]): on the real photos version 3.6's model lets in blue-topped strangers less often than version 3.2's (1.6% against 5.8% at equal strictness) and dark-topped ones more (2.3% against 1.4%). Real blue tops are 3% of the strangers; in the renders 30 to 42% ([[projects/drone/problems/C28-other-people-in-the-stills-wear-blue|C28]]).
 
 ## History
 

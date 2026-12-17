@@ -44,6 +44,9 @@ def pool_root(name):
 
 
 def check(recipe):
+    if recipe.get("view_steps"):
+        import view_steps
+        view_steps.check(recipe["view_steps"])
     reg = registry()
     scheme = recipe["scheme"]
     if scheme not in reg["label_schemes"]:
@@ -198,6 +201,13 @@ def build(recipe_path):
     if recipe.get("task", "classify") == "classify":
         view, record = build_classifier_view(recipe, out)
         print(json.dumps(record["counts"], indent=1))
+        if recipe.get("view_steps"):
+            # changes to this view's training pictures only (training tests T7, T8); see view_steps.py
+            import view_steps
+            changed = view_steps.apply(view, recipe["view_steps"])
+            record["view_steps"] = {"steps": recipe["view_steps"], "changed": changed}
+            (out / "view.json").write_text(json.dumps(record, indent=1))
+            print("view steps:", json.dumps(changed))
         return view
     return build_detector_yaml(recipe, out)
 

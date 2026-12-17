@@ -50,6 +50,7 @@ The Gazebo figure test and the test split, five seeds
 - Entered 2026-12-09 from the roadmap's register (state then: idea).
 - 2026-12-10: [[projects/drone/findings/finding-095-wider-hue-jitter-in-training-gives|finding 95]]: the reference clips' backs accepted 45% -> 64% with a wider hue jitter, the renders' tests 2-4 points; the classifier is somewhat sensitive to the exact shade.
 - 2026-12-15: measured on the real reviewed crops: the cloth's hue matches the renders within 4 degrees, but the rendered cloth is a third darker and flatter ([[projects/drone/findings/finding-200-in-the-real-crops-the-shirts|finding 200]]).
+- 2026-12-17 ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]): on the real photos the cloth's hue shows no effect on misses, its brightness the strongest; read the other way, the model may be reading the rendered cloth's brightness more than its shade. T7 of [[projects/drone/plan/training-tests|the training tests]] tests it.
 
 ## Links
 

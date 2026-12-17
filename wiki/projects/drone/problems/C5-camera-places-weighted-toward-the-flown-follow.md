@@ -45,6 +45,7 @@ Found 2026-12-09 18:10. finding 75: 9% of version 3.2's crops are from that geom
 ## Tested so far
 
 export written and run (`tools/flown_viewpoints.py`, finding 79): on the 17 earlier follow runs, 7.1-11.6 m (5-95%), camera 4.7-5.6 m up, the back 80% of the time; `tools/audit/results/2026-12-09/flown_viewpoints_*.json`. The closed-loop runs with the classifier never followed long enough (0-31 s) to add to it
+- 2026-12-17 ([[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]]): the real wearer is mostly 200 to 550 px; 17% of version 3.6's crops are and 26% of version 3.2's. Carried on as [[projects/drone/problems/C27-wearer-crops-between-200-and-550-px|C27]] (row 3 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]]).
 
 ## History
 

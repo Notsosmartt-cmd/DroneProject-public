@@ -2030,6 +2030,30 @@ TEST(lost_turn_looks_behind_after_a_pass_underneath)
     CHECK(l.towards(0.5) == 0.0);
 }
 
+TEST(lost_turn_tells_which_way_it_turned)
+{
+    LostTurnParams p;
+    p.rate_deg_s = 45.0;
+    LostTurn l(p);
+    CHECK(l.side() == 0.0);              // never seen
+    l.seen(-0.3);                        // left the picture on the left
+    CHECK(l.side() == 0.0);              // not turned yet
+    for (int i = 0; i < 80; ++i) {
+        l.rate(0.05);
+    }
+    CHECK(l.done() && l.side() == -1.0); // the quick turn is over: the slow look goes on to the left
+    FirstLookParams fp;
+    fp.rate_deg_s = 20.0;
+    FirstLook f(fp);
+    f.engaged(l.side());
+    CHECK(f.rate(0.05) == -20.0);
+    l.seen(0.4);
+    l.rate(0.05);
+    CHECK(l.side() == 1.0);
+    l.reset();
+    CHECK(l.side() == 0.0);
+}
+
 TEST(escape_does_not_take_a_change_of_method_for_a_run)
 {
     EscapeClimbParams p;
