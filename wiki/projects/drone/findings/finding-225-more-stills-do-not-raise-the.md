@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-17
 
 ## What was found
 
-*2026-12-17, 02:00-02:40. The owner asked whether version 3.6's loss on the real photos comes from having less to train on. Every trained model with saved answers scored one way (`tools/audit/variants_table.py`): the wearer's crops found when 2% of other people's are let through, five runs each, single runs averaged. Nothing trained.*
+*2026-12-17, finished by 01:52 (commit 54ea2a9). The owner asked whether version 3.6's loss on the real photos comes from having less to train on. Every trained model with saved answers scored one way (`tools/audit/variants_table.py`): the wearer's crops found when 2% of other people's are let through, five runs each, single runs averaged. Nothing trained.*
 
 **1. It is not the amount.** Version 3.6's set is version 3.2's with 1,747 stills added: 936 firm crops of the wearer against 431. And on the real photos more of version 3.2's own stills stopped helping early, while the rendered score went on rising:
 

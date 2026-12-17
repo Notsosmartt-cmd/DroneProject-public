@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-17
 
 ## What was found
 
-*2026-12-17, 03:00-03:40. The owner asked: are better ways of making data and training being put in, or only more variation and noise? Read from the versions' records, the training settings and `tools/audit/variants_table.py`; eight web searches for published practice. Nothing trained.*
+*2026-12-17, finished by 02:04 (commit c7bc15d). The owner asked: are better ways of making data and training being put in, or only more variation and noise? Read from the versions' records, the training settings and `tools/audit/variants_table.py`; eight web searches for published practice. Nothing trained.*
 
 **1. The real-photo score has not risen since version 3.2.** Wearer's crops found when 2% of others are let through, five runs:
 

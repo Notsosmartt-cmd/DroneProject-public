@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-17
 
 ## What was found
 
-*2026-12-17, 01:10-01:50. Asked by the owner: for each fault of version 3.6 (rendered again, 3.6.2), why? Nothing trained or rendered: the saved answers of the trained models on the real photos of 2026-12-12 (729 crops of the wearer, 3,739 of others), and the crops of both versions measured. Real crops read, not copied.*
+*2026-12-17, finished by 01:52 (commit 54ea2a9). Asked by the owner: for each fault of version 3.6 (rendered again, 3.6.2), why? Nothing trained or rendered: the saved answers of the trained models on the real photos of 2026-12-12 (729 crops of the wearer, 3,739 of others), and the crops of both versions measured. Real crops read, not copied.*
 
 **1. "It accepts 7.0% of other people" is the cut-off, not the people.** Each model takes its cut-off from the rendered validation crops (2% of other people there). Half of that set comes from version 3.6's own generator, so the new model tells it apart almost perfectly and its cut-off lands low:
 

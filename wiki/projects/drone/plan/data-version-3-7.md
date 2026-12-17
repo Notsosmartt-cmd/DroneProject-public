@@ -9,8 +9,8 @@ status: current
 sources:
   - "conversation: the owner, 2026-12-17: write every proposal into the plan for data version 3.7"
   - "wiki findings 220, 223, 224, 225"
-created: 2026-12-17T07:10:00Z
-updated: 2026-12-17T09:40:00Z
+created: 2026-12-17T06:50:00Z
+updated: 2026-12-17T07:04:00Z
 summary: >-
   A proposed next data version: find what in version 3.6's plain stills lowers the real-photo score, then add plain stills that show the wearer from every side at the sizes real pictures have, a job for the follow's own view (close, from behind), more close stills, and strangers dressed as real ones; judged on averaged models, with the real photos as a guard.
 provenance:

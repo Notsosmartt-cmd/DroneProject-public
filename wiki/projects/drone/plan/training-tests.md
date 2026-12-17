@@ -10,8 +10,8 @@ sources:
   - "conversation: the owner, 2026-12-17: save the training tests locally as a plan"
   - "wiki findings 223 to 227"
   - "tools/audit/scoreboard.py"
-created: 2026-12-17T09:30:00Z
-updated: 2026-12-17T09:30:00Z
+created: 2026-12-17T07:00:00Z
+updated: 2026-12-17T07:28:00Z
 summary: >-
   Nine tests of how the shirt model is trained and picked, on the rendered stills there are, no render and no real picture in training; written, not run.
 provenance:
@@ -25,7 +25,7 @@ lifecycle_changed: 2026-12-17
 
 # Training tests on the stills there are: the plan
 
-**Status:** written 2026-12-17 at the owner's request; **the owner said go at 02:00 the same day.** Step 1 (T2, T3, T4) is training; steps 2 on wait for its result. It is Part A of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]] in full. No render, no new data version, no real picture in any training or validation split, nothing on the Pi.
+**Status:** written 2026-12-17 at the owner's request; **the owner said go at about 02:03 the same day.** Step 1 (T2, T3, T4) is training; steps 2 on wait for its result. It is Part A of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]] in full. No render, no new data version, no real picture in any training or validation split, nothing on the Pi.
 
 ## Why these and not more stills
 
@@ -85,9 +85,9 @@ About 150 runs, 6 to 8 hours of the NVIDIA card in all; it can share the PC with
 
 ## Log
 
-- 2026-12-17, 02:00: the owner: "run the training tests". Fourteen recipes written (`sim/shirt_render/recipes/cls_t_*.json`): `cls_t_ref` (today's recipe again, ten runs, the reference for ten-run comparisons), `cls_t_e8`/`e12`/`e16` (ten runs each), `cls_t_head`, `cls_t_lpft`, `cls_t_fr4`, `cls_t_fr6`, `cls_t_lr3`, `cls_t_lr10`, `cls_t_ra`, `cls_t_am`, `cls_t_aa`, `cls_t_er4` (five each). `tools/audit/scoreboard.py` trains a recipe's `first_stage` before its main training (T3b).
+- 2026-12-17, about 02:03: the owner: "commit this and run the training tests". Fourteen recipes written (`sim/shirt_render/recipes/cls_t_*.json`): `cls_t_ref` (today's recipe again, ten runs, the reference for ten-run comparisons), `cls_t_e8`/`e12`/`e16` (ten runs each), `cls_t_head`, `cls_t_lpft`, `cls_t_fr4`, `cls_t_fr6`, `cls_t_lr3`, `cls_t_lr10`, `cls_t_ra`, `cls_t_am`, `cls_t_aa`, `cls_t_er4` (five each). `tools/audit/scoreboard.py` trains a recipe's `first_stage` before its main training (T3b).
 - Checked on one epoch each before the set: `cls_t_lpft` holds layers 0 to 9 in its first step, then trains every layer from the first step's weights (236 of 236 taken over) at AdamW 0.000143; `cls_t_head` holds 0 to 9; `cls_t_am` runs with AugMix; `cls_t_lr10` with AdamW 0.000143. Today's runs had AdamW 0.001429, chosen by the library.
 - T5 and T6 recipes come from `tools/audit/make_training_test_recipes.py` with the settings that hold after step 2. Their views checked: T5 validation 182 targets from versions 3.5 and 3.3; T6a moves 135 look-alikes seen from behind to "can't tell"; T6b adds the back stills (861 targets); T6c leaves out 124 of 495 look-alike strangers; T6d/e the plain stills' wearer crops split at a cloth brightness of 39.8% (166 and 167 left out).
-- The chain: `bash tools/chain_training_tests.sh step1`, then `step2` (the winner, seeds 6 to 10), then `t5t6`. Step 1 started 02:08, restarted 02:20 (the script had been edited while it ran; no run was lost).
-- 03:40: **T7 to T9 written and tried** (the owner: "write the code for T7 to T9 while it runs"); nothing of them trained yet. `sim/shirt_render/view_steps.py`: steps a recipe may name in `view_steps` (cloth brighter, crop darker, camera look), done on its view's training pictures only after `pools.py` builds it; a changed picture goes to a new file that replaces the hard link, so the pool's file is never written (its own test checks the bytes; 50 pool files checked unchanged after three views were built). Ranges set on 300 crops: cloth gain 1.2-1.9 and shade 1.0-1.2 bring the rendered cloth to 41.2% bright (real 43.5%) and a spread of 28.6% (real 29.0%); darkening a third by 0.6-0.9 matches the real darkest third. Recipes `cls_t_bright`, `cls_t_dark`, `cls_t_both`, `cls_t_cam` come from `make_training_test_recipes.py` with the settings that hold; chain `tools/chain_training_tests_t7t8.sh`. T8's scoring: `tools/audit/score_through_look.py`. T9: `tools/audit/render_gap.py`, run: [[projects/drone/findings/finding-228-rendered-crops-are-told-from-real|finding 228]].
+- The chain: `bash tools/chain_training_tests.sh step1`, then `step2` (the winner, seeds 6 to 10), then `t5t6`. Step 1 started 02:08, restarted 02:10 (the script had been edited while it ran; no run was lost).
+- 02:28: **T7 to T9 written and tried** (the owner: "write the code for T7 to T9 while it runs"); nothing of them trained yet. `sim/shirt_render/view_steps.py`: steps a recipe may name in `view_steps` (cloth brighter, crop darker, camera look), done on its view's training pictures only after `pools.py` builds it; a changed picture goes to a new file that replaces the hard link, so the pool's file is never written (its own test checks the bytes; 50 pool files checked unchanged after three views were built). Ranges set on 300 crops: cloth gain 1.2-1.9 and shade 1.0-1.2 bring the rendered cloth to 41.2% bright (real 43.5%) and a spread of 28.6% (real 29.0%); darkening a third by 0.6-0.9 matches the real darkest third. Recipes `cls_t_bright`, `cls_t_dark`, `cls_t_both`, `cls_t_cam` come from `make_training_test_recipes.py` with the settings that hold; chain `tools/chain_training_tests_t7t8.sh`. T8's scoring: `tools/audit/score_through_look.py`. T9: `tools/audit/render_gap.py`, run: [[projects/drone/findings/finding-228-rendered-crops-are-told-from-real|finding 228]].
 

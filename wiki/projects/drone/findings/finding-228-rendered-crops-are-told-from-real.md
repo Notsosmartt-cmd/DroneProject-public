@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-17
 
 ## What was found
 
-*2026-12-17, 03:00-03:40, while step 1 of [[projects/drone/plan/training-tests|the training tests]] trained. Two measures written for tests T8 and T9; nothing trained for them. Real crops read, not copied; their camera-look copies are in `sim/shirt_render/runs/audit/look_tests/` (git-ignored).*
+*2026-12-17, 02:12 to 02:28, while step 1 of [[projects/drone/plan/training-tests|the training tests]] trained. Two measures written for tests T8 and T9; nothing trained for them. Real crops read, not copied; their camera-look copies are in `sim/shirt_render/runs/audit/look_tests/` (git-ignored).*
 
 **1. How far rendered crops of the wearer are from the real ones** (`tools/audit/render_gap.py`): 256 numbers per crop from the general pretrained classifier, then the distance between the two clouds and how often a crop's five nearest neighbours mostly come from its own side (50% = cannot be told apart).
 

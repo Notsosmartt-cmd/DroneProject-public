@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-17
 
 ## What was found
 
-*2026-12-17, 04:00-04:40. The owner asked how the rendered data can do better on real photos without ever more variation. The 729 real crops of the wearer labelled target (2026-12-12; read, not copied), the saved answers of the averaged version 3.2 model, found = over the cut-off that lets through 2% of the real others (67% found). Six web searches. Nothing trained.*
+*2026-12-17, finished by 02:04 (commit c7bc15d). The owner asked how the rendered data can do better on real photos without ever more variation. The 729 real crops of the wearer labelled target (2026-12-12; read, not copied), the saved answers of the averaged version 3.2 model, found = over the cut-off that lets through 2% of the real others (67% found). Six web searches. Nothing trained.*
 
 **1. What goes with a miss, and where the rendered crops sit:**
 
