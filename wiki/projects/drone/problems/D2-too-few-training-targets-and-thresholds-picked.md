@@ -52,8 +52,10 @@ The threshold's spread over five seeds under 0.05
 
 - Entered 2026-12-09 from the roadmap's register (state then: in D1).
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
+- 2026-12-17: row A3 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], written at the owner's request; not approved yet.
 
 ## Links
 
 - Index: [[projects/drone/problems/problems|all problems]] · order of work: [[projects/drone/plan/work-order|the work order]]
 - Evidence: [[projects/drone/findings/finding-059-at-192-px-version-3-2-is|finding 59]], [[projects/drone/findings/finding-069-version-3-3s-pilot-does-not-beat|finding 69]]
+- 2026-12-17 ([[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]]): the cut-off taken from rendered validation crops does not carry over to real pictures once half of them come from the trained version's own generator: 0.11 to 0.17 with version 3.6 against 0.53 to 0.95, and 7.0% of real strangers above it against 0.9%. A cut-off wants validation crops the model was not made from (an older version's, or the fixed tests' share), and a look at the real crops beside it.

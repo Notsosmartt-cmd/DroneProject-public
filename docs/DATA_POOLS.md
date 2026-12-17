@@ -50,6 +50,8 @@ The folder `v3.4_2026-12-09_level_head_back_rule` was started before this rule a
 
 **Version 3.6 was approved by the owner on 2026-12-15, all nine rows.** The table is the wiki page `wiki/projects/drone/plan/data-version-3-6.md`, the order of work `wiki/projects/drone/plan/data-version-3-6-build.md`. Nothing is rendered or registered yet.
 
+**Version 3.7 is proposed (2026-12-17), not approved.** The table is the wiki page `wiki/projects/drone/plan/data-version-3-7.md`. Nothing is built, rendered or registered; its Part A (trainings on the stills there are) needs no new version.
+
 ## Before a new version: write what it is expected to improve (the owner's rule, 2026-12-09)
 Before anything of a new version is rendered beyond its smoke test, its `MANIFEST.md` gets a section "Proposed improvements over version <previous>": one row per change with what it is expected to improve, the evidence behind that (a measured fault with its audit finding, a plan step, or "assumption"), and how it will be judged (which test, against which numbers of the previous version). It also lists every known problem the version does not address, each with where it will be fixed (the next version, a roadmap step, a change outside the data such as the model's input size) or what stands in the way; a known problem is never listed without one of the two. After the pilot or batch is scored, a "Result" column is filled in beside each row, so each version shows what was expected and what happened.
 

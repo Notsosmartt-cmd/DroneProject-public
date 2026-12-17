@@ -1,0 +1,43 @@
+---
+title: >-
+  C26: No close views of the wearer from behind, the follow's own view
+category: projects
+tags: [drone, problem, data-candidate]
+node: problem
+id: C26
+area: data-candidate
+status: open
+track: software
+sources:
+  - "conversation"
+created: 2026-12-17T06:18:20Z
+updated: 2026-12-17T06:18:20Z
+summary: >-
+  No close views of the wearer from behind, the follow's own view
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-17
+---
+
+# C26: No close views of the wearer from behind, the follow's own view
+
+## Candidate
+
+In the next version: a job of its own, close and from behind (1.5 to 3.5 m, the camera 1.5 to 2.6 m up, looking down 15 to 35 degrees), labelled by the sleeve lettering and what else shows, as the back rule has it. Waits for a version the owner agrees to.
+
+## Evidence
+
+Following 2.5 m behind at 2 m up, the drone sees the wearer from behind, about 535 px tall. Version 3.6's training holds 1 such crop in 1,425 of the wearer (over 400 px, from behind), with no firm label; version 3.2 holds 5 in 803 ([[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]]). The close job faces the wearer; the back job is at 111 px. No still carries two jobs.
+
+## Tested so far
+
+Nothing trained or rendered for it. The test, when a version takes it up: its own part of the module test (150 firm targets), +7 points against the same number of plain stills; and the follow in Gazebo with the Pi's models: no drop of the lock while the wearer walks straight on.
+
+## History
+
+- 2026-12-17: entered from [[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]].
+- 2026-12-17: row 2 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], written at the owner's request; not approved yet.

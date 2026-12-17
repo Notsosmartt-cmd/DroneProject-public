@@ -1,0 +1,37 @@
+
+== version 3.2: 1079 training stills; crops: target 431, not target 1616, cannot tell 553; a still: 3.4 people
+  wearer (target label): size 132 (90-203) px; under 100 px 33%, over 400 px 3% | distance 12 (8-17) m; under 4 m 0%, over 11 m 58% | camera 5.72 (3.62-8.88) m up | front/side/back 51/39/11%
+  wearer: state {'walk': 226, 'turn': 107, 'stand': 98} | worn {'nothing': 431}
+  print in the crop at 128 px: readable 89 (59-131) px2; target crops with under 30: 0%, with none: 0%
+  all people: weather {'clear': 45, 'haze': 16, 'rain': 11, 'fog': 9, 'high_sun': 7, 'dawn_dusk': 7, 'snow': 5} | light {'overcast': 48, 'low_sun': 27, 'sun': 25}
+  drawn on the picture: blur 0.79 (0.24-1.44) px, noise 1.65 (1.16-2.83) levels, JPEG quality 55 (0-73), air clearness 1.00 (0.92-1.00); under 0.85: 15%
+  other people (not target): role {'color': 50, 'blue_long_exact': 17, 'navy_long': 13, 'blue_long': 9, 'print_long': 7, 'blue_short': 4}
+  other people, top colour seen: {'blue': 30, 'grey or white': 26, 'dark': 22, 'another colour': 22}
+  wearer crops, all                  n  431 | cloth found in  82% | hue 218 (214-220) sat 60 (44-73)% bright 29 (23-36)% shade 17 (11-24)% | whole crop: contrast 11 (8-14)% brightness 40 (37-42)% sharpness 121 (60-216)
+  wearer crops, 150-400 px           n  158 | cloth found in  85% | hue 218 (216-220) sat 64 (43-81)% bright 30 (24-38)% shade 17 (11-23)% | whole crop: contrast 11 (8-14)% brightness 40 (37-42)% sharpness 166 (84-341)
+  other people, 150-400 px           n  500 | cloth found in  62% | hue 216 (212-220) sat 54 (37-76)% bright 33 (25-43)% shade 16 (9-26)% | whole crop: contrast 11 (8-13)% brightness 39 (37-42)% sharpness 111 (50-228)
+
+== version 3.6: 1747 training stills; crops: target 936, not target 2935, cannot tell 869; a still: 3.5 people
+  wearer (target label): size 132 (94-229) px; under 100 px 28%, over 400 px 17% | distance 12 (8-17) m; under 4 m 16%, over 11 m 60% | camera 4.80 (2.62-8.01) m up | front/side/back 49/40/10%
+  wearer: state {'walk': 436, 'stand': 218, 'turn': 211, 'sit': 19, 'bend': 18, 'crouch': 17} | worn {'nothing': 854, 'backpack': 20, 'cap': 14, 'handbag': 14}
+  print in the crop at 128 px: readable 95 (62-137) px2; target crops with under 30: 0%, with none: 0%
+  all people: weather {'clear': 42, 'haze': 16, 'rain': 10, 'fog': 9, 'high_sun': 8, 'dawn_dusk': 8, 'snow': 7} | light {'overcast': 49, 'low_sun': 26, 'sun': 25}
+  drawn on the picture: blur 0.75 (0.26-1.41) px, noise 1.67 (1.20-2.83) levels, JPEG quality 54 (0-72), air clearness 1.00 (0.92-1.00); under 0.85: 14% | look {'None': 52, 'AgX - Medium High Contrast': 48} | shape {'landscape': 51, 'portrait': 49}
+  other people (not target): role {'color': 42, 'blue_long_exact': 20, 'navy_long': 13, 'blue_long': 11, 'print_long': 10, 'blue_short': 4}
+  other people, top colour seen: {'blue': 42, 'grey or white': 22, 'another colour': 18, 'dark': 18}
+  wearer crops, all                  n  500 | cloth found in  85% | hue 218 (216-222) sat 52 (41-67)% bright 38 (27-48)% shade 21 (15-30)% | whole crop: contrast 11 (8-14)% brightness 42 (40-45)% sharpness 156 (76-306)
+  wearer crops, 150-400 px           n  233 | cloth found in  85% | hue 218 (216-222) sat 53 (39-68)% bright 35 (28-47)% shade 21 (15-31)% | whole crop: contrast 11 (8-14)% brightness 42 (39-44)% sharpness 212 (101-316)
+  other people, 150-400 px           n  500 | cloth found in  67% | hue 216 (214-220) sat 56 (40-74)% bright 38 (27-48)% shade 19 (13-30)% | whole crop: contrast 11 (7-13)% brightness 42 (39-44)% sharpness 120 (57-224)
+   job core  : stills 522, wearer crops with a firm label 333, size 125 (92-167) px
+   job close : stills 250, wearer crops with a firm label 156, size 630 (544-681) px
+   job back  : stills 246, wearer crops with a firm label 97, size 111 (89-154) px
+   job beside: stills 240, wearer crops with a firm label 86, size 116 (88-148) px
+   job cover : stills 246, wearer crops with a firm label 111, size 120 (92-192) px
+   job pose  : stills 243, wearer crops with a firm label 153, size 113 (79-151) px
+
+== real (reference only, read, not copied)
+  real 12-12 wearer, labelled target, all n  500 | cloth found in  99% | hue 224 (222-228) sat 56 (50-69)% bright 44 (31-51)% shade 28 (16-39)% | whole crop: contrast 15 (13-17)% brightness 40 (37-42)% sharpness 672 (250-1184)
+  real 12-12 wearer, labelled target, 150-400 px n  332 | cloth found in 100% | hue 224 (222-224) sat 54 (50-58)% bright 48 (39-58)% shade 31 (18-41)% | whole crop: contrast 14 (13-17)% brightness 41 (38-44)% sharpness 787 (449-1175)
+  real 12-12 other people, all       n  500 | cloth found in  36% | hue 216 (208-230) sat 39 (33-48)% bright 32 (21-49)% shade 20 (9-35)% | whole crop: contrast 14 (12-15)% brightness 40 (36-44)% sharpness 81 (51-138)
+  real 12-12 other people, 150-400 px n  500 | cloth found in  49% | hue 214 (206-226) sat 37 (33-44)% bright 28 (21-49)% shade 22 (11-41)% | whole crop: contrast 14 (12-15)% brightness 41 (37-46)% sharpness 81 (40-238)
+  real wearer size 329 (203-587) px; under 100 px 6%, over 400 px 38%

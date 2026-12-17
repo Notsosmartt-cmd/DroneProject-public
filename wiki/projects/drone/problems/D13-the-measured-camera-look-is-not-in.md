@@ -41,4 +41,4 @@ Five seeds at 192 px with and without the augmentation, the same recipe otherwis
 ## History
 
 - Found 2026-12-15 while the work order was checked against the flight and footage review. Not weighed against the list yet.
-
+- 2026-12-17: row A5 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], written at the owner's request; not approved yet.

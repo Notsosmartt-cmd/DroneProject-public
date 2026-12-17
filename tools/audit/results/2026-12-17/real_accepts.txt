@@ -1,0 +1,39 @@
+real 12-12: wearer 729 other 3739 | others by top: {np.str_('dark'): 1630, np.str_('another colour'): 1536, np.str_('blue'): 97, np.str_('grey or white'): 476}
+
+version 3.2 (cls_p_base): own cut-off (2% of validation others): finds 53% of the wearer, accepts 0.9% of others | answers of the wearer: median 0.85; of others over 0.5: 1.9%
+   others accepted, by their top: blue 2.1% of 97; dark 0.6% of 1630; grey or white 1.0% of 476; another colour 1.2% of 1536
+   others accepted, by place: mall 0.4% of 3261; park 5.3% of 372; playground 1.7% of 106
+   others accepted: box overlaps another person by over 20%: 1.3% of 1196; not: 0.8%
+   wearer found, by place: mall 64% of 182; park 53% of 332; playground 34% of 156; parking lot 63% of 59
+   wearer found, by size: 0-150 px 44% of 109; 150-400 px 53% of 340; 400-9999 px 56% of 280
+   wearer found: overlapped by somebody 54% of 243, hidden by an object 49% of 67, cut by the edge 47% of 33, none of these 53%
+
+with 3.6 (cls_p_all): own cut-off (2% of validation others): finds 67% of the wearer, accepts 7.0% of others | answers of the wearer: median 0.89; of others over 0.5: 3.7%
+   others accepted, by their top: blue 6.8% of 97; dark 7.8% of 1630; grey or white 6.2% of 476; another colour 6.4% of 1536
+   others accepted, by place: mall 6.2% of 3261; park 12.4% of 372; playground 13.6% of 106
+   others accepted: box overlaps another person by over 20%: 8.2% of 1196; not: 6.4%
+   wearer found, by place: mall 73% of 182; park 68% of 332; playground 55% of 156; parking lot 76% of 59
+   wearer found, by size: 0-150 px 62% of 109; 150-400 px 64% of 340; 400-9999 px 74% of 280
+   wearer found: overlapped by somebody 68% of 243, hidden by an object 66% of 67, cut by the edge 58% of 33, none of these 67%
+
+with 3.6, averaged: own cut-off (2% of validation others): finds 73% of the wearer, accepts 5.1% of others | answers of the wearer: median 0.64; of others over 0.5: 1.2%
+   others accepted, by their top: blue 7.6% of 97; dark 6.8% of 1630; grey or white 4.6% of 476; another colour 3.3% of 1536
+   others accepted, by place: mall 4.3% of 3261; park 11.6% of 372; playground 5.3% of 106
+   others accepted: box overlaps another person by over 20%: 6.1% of 1196; not: 4.6%
+   wearer found, by place: mall 77% of 182; park 75% of 332; playground 60% of 156; parking lot 85% of 59
+   wearer found, by size: 0-150 px 65% of 109; 150-400 px 70% of 340; 400-9999 px 80% of 280
+   wearer found: overlapped by somebody 72% of 243, hidden by an object 70% of 67, cut by the edge 72% of 33, none of these 73%
+
+3.2 averaged: own cut-off (2% of validation others): finds 55% of the wearer, accepts 0.7% of others | answers of the wearer: median 0.54; of others over 0.5: 0.4%
+   others accepted, by their top: blue 1.0% of 97; dark 0.3% of 1630; grey or white 0.5% of 476; another colour 1.1% of 1536
+   others accepted, by place: mall 0.2% of 3261; park 5.1% of 372; playground 0.8% of 106
+   others accepted: box overlaps another person by over 20%: 1.1% of 1196; not: 0.4%
+   wearer found, by place: mall 65% of 182; park 56% of 332; playground 36% of 156; parking lot 74% of 59
+   wearer found, by size: 0-150 px 41% of 109; 150-400 px 54% of 340; 400-9999 px 62% of 280
+   wearer found: overlapped by somebody 55% of 243, hidden by an object 53% of 67, cut by the edge 53% of 33, none of these 55%
+
+at equal wrong accepts (2% of the REAL others), found by size:
+  version 3.2 (cls_p_base)   all 61% | 0-150 px 52%; 150-400 px 60%; 400-9999 px 66% | mall 70%; park 64%; playground 42%; parking lot 71% | others let in, by top: blue 5.8%; dark 1.4%; grey or white 1.9%; another colour 2.4%
+  with 3.6 (cls_p_all)       all 54% | 0-150 px 48%; 150-400 px 51%; 400-9999 px 60% | mall 63%; park 54%; playground 41%; parking lot 64% | others let in, by top: blue 1.6%; dark 2.3%; grey or white 2.1%; another colour 1.6%
+  with 3.6, averaged         all 64% | 0-150 px 55%; 150-400 px 61%; 400-9999 px 72% | mall 70%; park 65%; playground 51%; parking lot 79% | others let in, by top: blue 2.5%; dark 2.7%; grey or white 2.0%; another colour 1.2%
+  3.2 averaged               all 66% | 0-150 px 50%; 150-400 px 66%; 400-9999 px 72% | mall 72%; park 70%; playground 45%; parking lot 78% | others let in, by top: blue 3.9%; dark 1.2%; grey or white 1.1%; another colour 3.0%

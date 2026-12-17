@@ -1,0 +1,43 @@
+---
+title: >-
+  C28: Other people in the stills wear blue far more often and dark far less often than real people
+category: projects
+tags: [drone, problem, data-candidate]
+node: problem
+id: C28
+area: data-candidate
+status: open
+track: software
+sources:
+  - "conversation"
+created: 2026-12-17T06:18:20Z
+updated: 2026-12-17T06:18:20Z
+summary: >-
+  Other people in the stills wear blue far more often and dark far less often than real people
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-17
+---
+
+# C28: Other people in the stills wear blue far more often and dark far less often than real people
+
+## Candidate
+
+In the next version: the look-alikes kept in number, and plain strangers added round them, half of them in dark tops, until blue is under a quarter. No look-alike is taken out.
+
+## Evidence
+
+A blue top: 42% of the other people in version 3.6's training crops (30% in version 3.2), 3% of the 3,739 real ones. A dark top: 18% (22%), 44% of the real ones. With version 3.6 the model lets in fewer blue-topped strangers and more dark-topped ones ([[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]]).
+
+## Tested so far
+
+Nothing trained or rendered for it. The test, when a version takes it up: wrong accepts on the real crops by colour of top, at the same strictness: dark tops no worse than version 3.2's 1.4%, blue no worse than 3.6's.
+
+## History
+
+- 2026-12-17: entered from [[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]].
+- 2026-12-17: row 4 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], written at the owner's request; not approved yet.
