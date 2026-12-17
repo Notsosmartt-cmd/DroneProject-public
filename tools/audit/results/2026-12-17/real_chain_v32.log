@@ -1,0 +1,62 @@
+heavy_guard: real_chain_models waiting (gazebo: {'name': 'takeoff_line4', 'pid': 61888, 'since': '2026-12-17 14:18:58'}; free memory 15.2 GB, needs 12)
+heavy_guard: real_chain_models waiting (gazebo: {'name': 'takeoff_line4', 'pid': 61888, 'since': '2026-12-17 14:18:58'}; free memory 13.9 GB, needs 12)
+heavy_guard: real_chain_models waiting (gazebo: {'name': 'takeoff_line4', 'pid': 61888, 'since': '2026-12-17 14:18:58'}; free memory 15.3 GB, needs 12)
+heavy_guard: real_chain_models waiting (gazebo: {'name': 'takeoff_line4', 'pid': 61888, 'since': '2026-12-17 14:18:58'}; free memory 18.8 GB, needs 12)
+heavy_guard: real_chain_models waiting (gazebo: {'name': 'takeoff_line4', 'pid': 61888, 'since': '2026-12-17 14:18:58'}; free memory 8.7 GB, needs 12)
+heavy_guard: real_chain_models waiting (gazebo: {'name': 'takeoff_line4', 'pid': 61888, 'since': '2026-12-17 14:18:58'}; free memory 4.4 GB, needs 12)
+heavy_guard: real_chain_models starts 14:49:18
+15:00 x done
+== now_1217b
+IMG_2575: 53 s, wearer visible 0 (print in view 0); locked on them 0 (0%), on somebody else 0, on nobody labelled 0, held unseen 0; 0 events; frames differ 2.4 (a second off: 50.2)
+IMG_2642: 577 s, wearer visible 365 (print in view 306); locked on them 281 (77%), on somebody else 8, on nobody labelled 6, held unseen 74; 81 events; frames differ 2.6 (a second off: 19.9)
+     on somebody else at [50, 58, 59, 101, 121, 148, 299, 446]
+IMG_2643: 228 s, wearer visible 158 (print in view 146); locked on them 106 (67%), on somebody else 5, on nobody labelled 1, held unseen 39; 26 events; frames differ 3.2 (a second off: 5.4)
+     on somebody else at [91, 92, 187, 188, 218]
+IMG_2645: 67 s, wearer visible 54 (print in view 54); locked on them 52 (96%), on somebody else 0, on nobody labelled 0, held unseen 7; 3 events; frames differ 1.5 (a second off: 29.1)
+IMG_2646: 120 s, wearer visible 96 (print in view 86); locked on them 41 (43%), on somebody else 5, on nobody labelled 3, held unseen 37; 34 events; frames differ 1.4 (a second off: 38.6)
+     on somebody else at [20, 26, 27, 38, 48]
+IMG_2647: 100 s, wearer visible 49 (print in view 41); locked on them 20 (41%), on somebody else 2, on nobody labelled 0, held unseen 11; 16 events; frames differ 1.6 (a second off: 28.2)
+     on somebody else at [25, 70]
+IMG_2648: 66 s, wearer visible 36 (print in view 33); locked on them 13 (36%), on somebody else 9, on nobody labelled 0, held unseen 10; 10 events; frames differ 1.7 (a second off: 35.0)
+     on somebody else at [11, 12, 27, 28, 29, 30, 31, 32, 33]
+15:10 x done
+== v32_single192
+IMG_2575: 53 s, wearer visible 0 (print in view 0); locked on them 0 (0%), on somebody else 0, on nobody labelled 0, held unseen 0; 0 events; frames differ 2.4 (a second off: 50.2)
+IMG_2642: 577 s, wearer visible 365 (print in view 306); locked on them 283 (78%), on somebody else 11, on nobody labelled 9, held unseen 73; 88 events; frames differ 2.6 (a second off: 19.9)
+     on somebody else at [50, 101, 121, 122, 148, 299, 432, 435, 437, 440, 446]
+IMG_2643: 228 s, wearer visible 158 (print in view 146); locked on them 112 (71%), on somebody else 7, on nobody labelled 2, held unseen 47; 28 events; frames differ 3.2 (a second off: 5.4)
+     on somebody else at [91, 92, 126, 132, 187, 188, 218]
+IMG_2645: 67 s, wearer visible 54 (print in view 54); locked on them 51 (94%), on somebody else 0, on nobody labelled 0, held unseen 7; 3 events; frames differ 1.5 (a second off: 29.1)
+IMG_2646: 120 s, wearer visible 96 (print in view 86); locked on them 56 (58%), on somebody else 3, on nobody labelled 5, held unseen 28; 33 events; frames differ 1.4 (a second off: 38.6)
+     on somebody else at [38, 46, 47]
+IMG_2647: 100 s, wearer visible 49 (print in view 41); locked on them 25 (51%), on somebody else 3, on nobody labelled 1, held unseen 17; 15 events; frames differ 1.6 (a second off: 28.2)
+     on somebody else at [25, 59, 77]
+IMG_2648: 66 s, wearer visible 36 (print in view 33); locked on them 10 (28%), on somebody else 10, on nobody labelled 0, held unseen 4; 9 events; frames differ 1.7 (a second off: 35.0)
+     on somebody else at [27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+15:18 x done
+== v32_soup5
+IMG_2575: 53 s, wearer visible 0 (print in view 0); locked on them 0 (0%), on somebody else 0, on nobody labelled 0, held unseen 0; 0 events; frames differ 2.4 (a second off: 50.2)
+IMG_2642: 577 s, wearer visible 365 (print in view 306); locked on them 153 (42%), on somebody else 5, on nobody labelled 2, held unseen 55; 62 events; frames differ 2.6 (a second off: 19.9)
+     on somebody else at [50, 101, 121, 148, 299]
+IMG_2643: 228 s, wearer visible 158 (print in view 146); locked on them 67 (42%), on somebody else 2, on nobody labelled 1, held unseen 36; 13 events; frames differ 3.2 (a second off: 5.4)
+     on somebody else at [91, 92]
+IMG_2645: 67 s, wearer visible 54 (print in view 54); locked on them 48 (89%), on somebody else 0, on nobody labelled 0, held unseen 7; 2 events; frames differ 1.5 (a second off: 29.1)
+IMG_2646: 120 s, wearer visible 96 (print in view 86); locked on them 31 (32%), on somebody else 1, on nobody labelled 3, held unseen 20; 23 events; frames differ 1.4 (a second off: 38.6)
+     on somebody else at [38]
+IMG_2647: 100 s, wearer visible 49 (print in view 41); locked on them 11 (22%), on somebody else 0, on nobody labelled 0, held unseen 2; 6 events; frames differ 1.6 (a second off: 28.2)
+IMG_2648: 66 s, wearer visible 36 (print in view 33); locked on them 7 (19%), on somebody else 0, on nobody labelled 0, held unseen 6; 4 events; frames differ 1.7 (a second off: 35.0)
+15:25 x done
+== v32_soup5_scaled
+IMG_2575: 53 s, wearer visible 0 (print in view 0); locked on them 0 (0%), on somebody else 0, on nobody labelled 0, held unseen 0; 0 events; frames differ 2.4 (a second off: 50.2)
+IMG_2642: 577 s, wearer visible 365 (print in view 306); locked on them 221 (61%), on somebody else 177, on nobody labelled 18, held unseen 73; 97 events; frames differ 2.6 (a second off: 19.9)
+     on somebody else at [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 50, 51, 52, 53, 54, 55, 56, 71, 72, 73, 75, 76, 83, 95, 96, 97, 98, 99, 100, 121, 122, 123, 124, 125, 126, 128, 129, 130, 131, 132, 133, 160, 161, 162, 163, 195, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 289, 292, 293, 294, 295, 296, 299, 301, 302, 307, 308, 315, 316, 318, 383, 385, 386, 387, 388, 391, 392, 393, 394, 395, 396, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 413, 414, 416, 417, 418, 420, 421, 422, 423, 424, 440, 442, 444, 445, 448, 449, 472, 473, 477, 514, 518, 519, 532, 533, 570, 571, 572, 573]
+IMG_2643: 228 s, wearer visible 158 (print in view 146); locked on them 105 (66%), on somebody else 34, on nobody labelled 2, held unseen 51; 25 events; frames differ 3.2 (a second off: 5.4)
+     on somebody else at [86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 122, 126, 132, 163, 164, 166, 167, 187, 188, 218, 219]
+IMG_2645: 67 s, wearer visible 54 (print in view 54); locked on them 52 (96%), on somebody else 0, on nobody labelled 0, held unseen 7; 3 events; frames differ 1.5 (a second off: 29.1)
+IMG_2646: 120 s, wearer visible 96 (print in view 86); locked on them 51 (53%), on somebody else 16, on nobody labelled 6, held unseen 28; 30 events; frames differ 1.4 (a second off: 38.6)
+     on somebody else at [18, 19, 38, 46, 47, 58, 59, 60, 61, 62, 63, 64, 65, 66, 88, 89]
+IMG_2647: 100 s, wearer visible 49 (print in view 41); locked on them 14 (29%), on somebody else 17, on nobody labelled 1, held unseen 19; 20 events; frames differ 1.6 (a second off: 28.2)
+     on somebody else at [10, 11, 12, 13, 14, 25, 26, 27, 29, 30, 31, 32, 33, 39, 40, 59, 62]
+IMG_2648: 66 s, wearer visible 36 (print in view 33); locked on them 10 (28%), on somebody else 6, on nobody labelled 29, held unseen 10; 12 events; frames differ 1.7 (a second off: 35.0)
+     on somebody else at [14, 15, 16, 29, 61, 62]
+heavy_guard: real_chain_models ended 15:25:22 (exit 0)

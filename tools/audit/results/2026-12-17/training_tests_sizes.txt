@@ -1,0 +1,47 @@
+
+cls_p_all_192 -> cls_t_all_nosmall_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       89.5% (85 to 93) ->  84.8% (80 to 89)   change -4.7 points (-8 to -1)
+      own cut-off, cls_p_all_192: found  87.8% (85 to 90 between runs), wrong accepts   1.7% (1.4 to 2.3)
+      own cut-off, cls_t_all_nosmall_192: found  84.4% (82 to 88 between runs), wrong accepts   1.9% (1.4 to 3.0)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       58.3% (50 to 65) ->  62.1% (53 to 70)   change +3.7 points (-2 to 9)
+      own cut-off, cls_p_all_192: found  71.1% (66 to 75 between runs), wrong accepts   7.0% (3.7 to 9.7)
+      own cut-off, cls_t_all_nosmall_192: found  73.4% (72 to 76 between runs), wrong accepts   6.6% (3.5 to 9.7)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   92.6% ->  88.9%   change -3.7 points (-7 to -1)
+      back      65 wearer   68.3% ->  56.9%   change -11.4 points (-23 to -0)
+      beside    69 wearer   99.1% ->  95.7%   change -3.5 points (-9 to 1)
+      close     97 wearer   98.4% ->  97.3%   change -1.0 points (-3 to 1)
+      cover     81 wearer   96.3% ->  95.3%   change -1.0 points (-5 to 4)
+      pose     102 wearer   95.3% ->  91.6%   change -3.7 points (-9 to 2)
+  VERDICT: not proven, a close call: train 10 runs a side
+
+cls_p_all_soup4_192 -> cls_t_all_nosmall_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       91.9% (89 to 95) ->  87.6% (84 to 92)   change -4.3 points (-7 to -2)
+      own cut-off, cls_p_all_soup4_192: found  91.7% (91 to 92 between runs), wrong accepts   1.9% (1.7 to 2.1)
+      own cut-off, cls_t_all_nosmall_soup4_192: found  87.7% (87 to 88 between runs), wrong accepts   1.9% (1.7 to 2.1)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       69.0% (59 to 77) ->  69.0% (61 to 76)   change -0.0 points (-5 to 5)
+      own cut-off, cls_p_all_soup4_192: found  77.1% (75 to 79 between runs), wrong accepts   5.1% (3.6 to 7.1)
+      own cut-off, cls_t_all_nosmall_soup4_192: found  78.0% (77 to 80 between runs), wrong accepts   5.2% (4.7 to 6.8)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   95.5% ->  91.4%   change -4.1 points (-6 to -1)
+      back      65 wearer   77.2% ->  63.1%   change -14.2 points (-23 to -4)
+      beside    69 wearer  100.0% ->  98.0%   change -2.0 points (-7 to 0)
+      close     97 wearer   99.0% ->  99.0%   change +0.0 points (0 to 1)
+      cover     81 wearer   99.3% ->  97.3%   change -2.0 points (-6 to 2)
+      pose     102 wearer   97.8% ->  93.3%   change -4.5 points (-9 to -0)
+  VERDICT: not proven, a close call: train 10 runs a side
+== on the real photos, by size and the other properties
+== cls_p_all_soup4: finds 64% of 729 real crops of the wearer (2% of the real others let through)
+size, px                           59% (to 232.0)    60% (to 448.0)    72% (over 449.2)  | 329.0 (203.0-587.0)  133.0 ( 91.0-203.2)  127.5 ( 93.0-233.5)
+width over height                  64% (to   1.0)         -                  -           |   1.0 (  1.0-  1.0)    1.0 (  1.0-  1.0)    1.0 (  1.0-  1.0)
+     size, px                         x1.25 (0.99 to 1.57)   not clear of none
+     width over height                x1.00 (0.00 to 2932207911104817097850486784.00)   not clear of none
+== cls_t_all_nosmall_soup4: finds 65% of 729 real crops of the wearer (2% of the real others let through)
+size, px                           58% (to 232.0)    59% (to 448.0)    77% (over 449.2)  | 329.0 (203.0-587.0)  133.0 ( 91.0-203.2)  127.5 ( 93.0-233.5)
+width over height                  65% (to   1.0)         -                  -           |   1.0 (  1.0-  1.0)    1.0 (  1.0-  1.0)    1.0 (  1.0-  1.0)
+     size, px                         x1.53 (1.18 to 1.97)
+     width over height                x1.00 (0.00 to 2932207911104817097850486784.00)   not clear of none

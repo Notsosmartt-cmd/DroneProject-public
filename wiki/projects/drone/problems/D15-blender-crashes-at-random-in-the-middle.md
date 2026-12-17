@@ -6,13 +6,14 @@ tags: [drone, problem, data]
 node: problem
 id: D15
 area: data
-status: found
+status: waiting
 track: software
 found_in: version 3.6
+blocked_by: "D1"
 sources:
   - "conversation"
 created: 2026-12-16T00:24:56Z
-updated: 2026-12-16T00:24:56Z
+updated: 2026-12-17T17:54:44Z
 summary: >-
   Blender crashes at random in the middle of a render run
 provenance:
@@ -25,6 +26,8 @@ lifecycle_changed: 2026-12-16
 ---
 
 # D15: Blender crashes at random in the middle of a render run
+
+**Status:** waiting for the owner's review of data version 3.7 (D1).
 
 ## Problem and evidence
 
@@ -50,3 +53,4 @@ A batch of 600 stills with no crash in its logs.
 
 - Found 2026-12-15 while version 3.6's calibration batch was rendered. Present since version 3.1.
 - 2026-12-15, later: seven crashes in version 3.6's pilot; and one run stopped on a name that changed between two reads, which points at the PC's memory ([[projects/drone/problems/S9-programs-crash-on-this-pc-under-load|S9]]) more than at Blender.
+- 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).

@@ -6,16 +6,16 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C25
 area: data-candidate
-status: open
+status: waiting
 track: software
 found_in: the flight and footage review of 2026-12-15
-blocked_by: ""
+blocked_by: "D1"
 taken_into: "3.6"
 verdict_for: "3.6"
 sources:
   - "data/real-footage-review-2026-12-15/cloth_look.csv"
 created: 2026-12-15T17:06:10Z
-updated: 2026-12-17T15:29:21Z
+updated: 2026-12-17T17:54:40Z
 summary: >-
   The rendered shirt is a third darker and flatter than in the real crops
 provenance:
@@ -28,6 +28,8 @@ lifecycle_changed: 2026-12-15
 ---
 
 # C25: The rendered shirt is a third darker and flatter than in the real crops
+
+**Status:** waiting for the owner's review of data version 3.7 (D1).
 
 ## Candidate
 
@@ -80,3 +82,4 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 - 2026-12-17 ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]): on the real photos the cloth's brightness is the strongest sign of a miss (found 72 / 67 / 62% by thirds); the hue shows none. Row 7 of version 3.7 rewritten: brightness and shade, not hue.
 - 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Kept, as [[projects/drone/plan/data-version-3-7|3.7]] row 7, after training test T7.** Version 3.6 brought the cloth half way to the real brightness ([[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]), and rendered crops are still told from real ones 93 to 98% of the time ([[projects/drone/findings/finding-228-rendered-crops-are-told-from-real|finding 228]]). The cloth's brightness is the strongest sign of a real miss ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]); T7 tries it as a tone step on the stills there are before anything is rendered.
 - 2026-12-17, 11:18: training test T7 ([[projects/drone/findings/finding-232-brighter-shirt-in-training-lifts-the|finding 232]]): the cloth brought up to the real brightness on the training pictures lifts the brightest real cloth third from 62% to 67% with no loss on the fixed tests (+0.4 averaged); the whole real score stays (67%). Rendering the cloth as bright as the real one (3.7 row 7) is supported; the step itself goes into step 6 on base36.
+- 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).

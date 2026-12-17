@@ -1,0 +1,30 @@
+heavy_guard: cutoff_source waiting (rtx: {'name': 'training_tests_step6', 'pid': 82872, 'since': '2026-12-17 11:20:20'}; free memory 4.4 GB, needs 12)
+heavy_guard: cutoff_source waiting (rtx: {'name': 'training_tests_step6', 'pid': 82872, 'since': '2026-12-17 11:20:20'}; free memory 10.0 GB, needs 12)
+heavy_guard: cutoff_source waiting (rtx: {'name': 'training_tests_step6', 'pid': 82872, 'since': '2026-12-17 11:20:20'}; free memory 10.5 GB, needs 12)
+heavy_guard: cutoff_source waiting (rtx: {'name': 'training_tests_step6', 'pid': 82872, 'since': '2026-12-17 11:20:20'}; free memory 9.3 GB, needs 12)
+heavy_guard: cutoff_source waiting (rtx: {'name': 'training_tests_step6', 'pid': 82872, 'since': '2026-12-17 11:20:20'}; free memory 15.9 GB, needs 12)
+heavy_guard: cutoff_source waiting (rtx: {'name': 'training_tests_step6', 'pid': 82872, 'since': '2026-12-17 11:20:20'}; free memory 6.9 GB, needs 12)
+heavy_guard: cutoff_source waiting (rtx: {'name': 'training_tests_step6', 'pid': 82872, 'since': '2026-12-17 11:20:20'}; free memory 20.8 GB, needs 12)
+heavy_guard: cutoff_source waiting (rtx: {'name': 'training_tests_step6', 'pid': 82872, 'since': '2026-12-17 11:20:20'}; free memory 20.8 GB, needs 12)
+heavy_guard: cutoff_source waiting (rtx: {'name': 'training_tests_step6', 'pid': 82872, 'since': '2026-12-17 11:20:20'}; free memory 16.8 GB, needs 12)
+heavy_guard: cutoff_source waiting (rtx: {'name': 'training_tests_step6', 'pid': 82872, 'since': '2026-12-17 11:20:20'}; free memory 15.6 GB, needs 12)
+heavy_guard: cutoff_source starts 12:45:40
+cut-off at 2% of other people's crops, picked on each source; real photos 2026-12-12: 729 wearer, 3739 other
+model                          source    targets       cut-off (runs) spread real found real others
+cls_p_base_192                 own           160     0.73 (0.53-0.95)   0.42      52.7%        0.9%
+cls_p_base_192                 v3.2 val       48     0.24 (0.19-0.28)   0.09      67.1%        3.3%
+cls_p_base_192                 v3.6 val      160     0.73 (0.53-0.95)   0.42      52.7%        0.9%
+cls_p_base_192                 others        182     0.78 (0.68-0.84)   0.16      52.1%        0.9%
+cls_p_base_soup4_192           own           160     0.45 (0.40-0.49)   0.08      55.2%        0.7%
+cls_p_base_soup4_192           v3.2 val       48     0.34 (0.31-0.37)   0.06      63.5%        1.6%
+cls_p_base_soup4_192           v3.6 val      160     0.45 (0.40-0.49)   0.08      55.2%        0.7%
+cls_p_base_soup4_192           others        182     0.45 (0.43-0.49)   0.06      54.8%        0.6%
+cls_p_all_192                  own           160     0.15 (0.11-0.17)   0.06      67.2%        7.0%
+cls_p_all_192                  v3.2 val       48     0.38 (0.10-0.74)   0.64      62.6%        5.1%
+cls_p_all_192                  v3.6 val      160     0.15 (0.11-0.17)   0.06      67.2%        7.0%
+cls_p_all_192                  others        182     0.10 (0.05-0.16)   0.11      69.8%        8.7%
+cls_p_all_soup4_192            own           160     0.27 (0.25-0.30)   0.05      72.8%        5.1%
+cls_p_all_soup4_192            v3.2 val       48     0.44 (0.40-0.47)   0.07      62.6%        1.8%
+cls_p_all_soup4_192            v3.6 val      160     0.27 (0.25-0.30)   0.05      72.8%        5.1%
+cls_p_all_soup4_192            others        182     0.26 (0.25-0.28)   0.03      73.6%        5.4%
+heavy_guard: cutoff_source ended 12:49:55 (exit 0)

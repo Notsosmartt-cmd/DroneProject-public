@@ -6,12 +6,13 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C28
 area: data-candidate
-status: open
+status: waiting
 track: software
+blocked_by: "D1"
 sources:
   - "conversation"
 created: 2026-12-17T06:18:20Z
-updated: 2026-12-17T06:18:20Z
+updated: 2026-12-17T17:54:41Z
 summary: >-
   Other people in the stills wear blue far more often and dark far less often than real people
 provenance:
@@ -24,6 +25,8 @@ lifecycle_changed: 2026-12-17
 ---
 
 # C28: Other people in the stills wear blue far more often and dark far less often than real people
+
+**Status:** waiting for the owner's review of data version 3.7 (D1).
 
 ## Candidate
 
@@ -42,3 +45,4 @@ Nothing trained or rendered for it. The test, when a version takes it up: wrong 
 - 2026-12-17: entered from [[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]].
 - 2026-12-17: row 4 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], written at the owner's request; not approved yet.
 - 2026-12-17, 09:52: training test T6 ([[projects/drone/findings/finding-231-version-3-6s-plain-stills-make-real|finding 231]]): with version 3.6's plain stills 6.4% of real strangers score over the cut-off (0.9% without); leaving out 124 of the 495 look-alike strangers lowers that to 3.6% (averaged) but the wearer is not found more (+0.2). Strangers have to change in kind (real clothing), not only in number; it stays a candidate for data version 3.7 row 4.
+- 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).

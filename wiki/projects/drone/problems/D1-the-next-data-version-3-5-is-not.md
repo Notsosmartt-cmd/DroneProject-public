@@ -6,14 +6,14 @@ tags: [drone, problem, data]
 node: problem
 id: D1
 area: data
-status: in-progress
+status: waiting
 lane: a data version
 track: software
-blocked_by: ""
+blocked_by: "the owner's yes on data version 3.7"
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T08:01:13Z
+updated: 2026-12-17T17:54:47Z
 summary: >-
   The next data version is not agreed. Waiting for it: the level head (candidate 1), the back-view label rule (2), a validation batch (3), camera places weighted by what was flown (5), a second video test set (6), crossings in the crop (10), near views for the goal (13), the same c
 provenance:
@@ -27,7 +27,7 @@ lifecycle_changed: 2026-12-10
 
 # D1: The next data version (3.5) is not agreed
 
-**Status:** in progress (version 3.5 lost its pilot; version 3.6 approved 2026-12-15) · **Area:** data · **Tested first in:** a data version · **Who:** software (an agent can close it)
+**Status:** waiting for the owner's review of data version 3.7 (D1); (version 3.5 lost its pilot; version 3.6 approved 2026-12-15) · **Area:** data · **Tested first in:** a data version · **Who:** software (an agent can close it)
 
 ## Problem and evidence
 
@@ -53,6 +53,7 @@ The loop's stations 2 to 6 against version 3.2's figures
 - 2026-12-15, later: the nine rows of version 3.6 have build plans ([[projects/drone/plan/data-version-3-6-build|the order of work]]). Still waits for the yes to render.
 - 2026-12-15: the owner: "set data version 3.6 as approved". All nine rows. Nothing built or rendered yet; the next step is step 1 of [[projects/drone/plan/data-version-3-6-build|the order of work]].
 - 2026-12-17: what goes with a real miss measured ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]); the training tests saved as a plan, not run ([[projects/drone/plan/training-tests|the training tests]]).
+- 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 
 ## Links
 

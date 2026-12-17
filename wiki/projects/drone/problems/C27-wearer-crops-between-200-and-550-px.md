@@ -6,12 +6,13 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C27
 area: data-candidate
-status: open
+status: waiting
 track: software
+blocked_by: "D1"
 sources:
   - "conversation"
 created: 2026-12-17T06:18:20Z
-updated: 2026-12-17T06:18:20Z
+updated: 2026-12-17T17:54:41Z
 summary: >-
   Wearer crops between 200 and 550 px are thin, where half the real ones are
 provenance:
@@ -25,6 +26,8 @@ lifecycle_changed: 2026-12-17
 
 # C27: Wearer crops between 200 and 550 px are thin, where half the real ones are
 
+**Status:** waiting for the owner's review of data version 3.7 (D1).
+
 ## Candidate
 
 In the next version: the core stills' camera places spread so that the wearer's size is even from 100 to 650 px, not in two heaps. Goes with [[projects/drone/problems/C13-near-views-for-the-follow-goal|C13]].
@@ -37,8 +40,11 @@ Half of the real wearer crops are 200 to 550 px tall (3.5 to 9 m from the drone)
 
 Nothing trained or rendered for it. The test, when a version takes it up: `tools/audit/version_mix.py`: at least 35% of the firm target crops between 200 and 550 px; the fixed tests not worse.
 - 2026-12-17, a test before any render (triage of the candidates; not run): a recipe on the stills there are (versions 3.2 and 3.6) that leaves out wearer crops under 100 px down to the real share (6% against 28%), so the 200 to 550 px ones weigh more; five runs, averaged, against `cls_p_all`. Pass: the real photos' middle size third (now 63%) up with the range clear of zero, the fixed tests no loss. If it passes, rendering the sizes (3.7 row 3) is worth its stills; if not, the sizes are not the cause.
+- 2026-12-17, 14:37 to 15:16: **run, and it fails** ([[projects/drone/findings/finding-236-leaving-the-small-crops-out-of|finding 236]]): every crop of 100 px or less left out of training; the real middle size third 60% to 59%, the fixed tests −4.3 (−7 to −2) averaged. The sizes are not the cause; the candidate is proposed dropped from version 3.7.
 
 ## History
 
 - 2026-12-17: entered from [[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]].
 - 2026-12-17: row 3 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], written at the owner's request; not approved yet.
+- 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
+- 2026-12-17, 15:16: the test before any render ran and failed (finding 236); proposed dropped, for the owner's review with version 3.7.

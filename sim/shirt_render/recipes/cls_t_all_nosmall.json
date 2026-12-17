@@ -1,0 +1,121 @@
+{
+ "name": "cls_t_all_nosmall",
+ "about": "Training tests (wiki plan page training-tests), C27's test: base36 (cls_p_all, today's settings) with every crop under 100 px left out of training; validation and tests unchanged.",
+ "task": "classify",
+ "scheme": "evidence3",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.2",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "side_px_max": 100
+   },
+   "roles": [
+    "train"
+   ],
+   "why": "C27's test before a render: people under 100 px left out of training, so the sizes the real wearer has (half 200-550 px, 6% under 100) weigh more"
+  },
+  {
+   "pool": "v3.2",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "side_px_max": 100
+   },
+   "roles": [
+    "train"
+   ],
+   "why": "C27's test before a render: people under 100 px left out of training, so the sizes the real wearer has (half 200-550 px, 6% under 100) weigh more"
+  },
+  {
+   "pool": "v3.2",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "side_px_max": 100
+   },
+   "roles": [
+    "train"
+   ],
+   "why": "C27's test before a render: people under 100 px left out of training, so the sizes the real wearer has (half 200-550 px, 6% under 100) weigh more"
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "side_px_max": 100
+   },
+   "roles": [
+    "train"
+   ],
+   "why": "C27's test before a render: people under 100 px left out of training, so the sizes the real wearer has (half 200-550 px, 6% under 100) weigh more"
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "side_px_max": 100
+   },
+   "roles": [
+    "train"
+   ],
+   "why": "C27's test before a render: people under 100 px left out of training, so the sizes the real wearer has (half 200-550 px, 6% under 100) weigh more"
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "side_px_max": 100
+   },
+   "roles": [
+    "train"
+   ],
+   "why": "C27's test before a render: people under 100 px left out of training, so the sizes the real wearer has (half 200-550 px, 6% under 100) weigh more"
+  }
+ ]
+}

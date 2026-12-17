@@ -6,7 +6,7 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C15
 area: data-candidate
-status: open
+status: waiting
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-054-version-3-2-beats-version-3-1-on]]"
@@ -14,11 +14,11 @@ relationships:
   - target: "[[projects/drone/findings/finding-059-at-192-px-version-3-2-is]]"
     type: derived_from
 track: software
-blocked_by: ""
+blocked_by: "D1"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T08:01:13Z
+updated: 2026-12-17T17:54:39Z
 summary: >-
   The same cloth without the print accepted too often (12.2% against version 3.1's 5.1%; 11.2% at 192 px with a seed spread of 0.8-17.9%)
 provenance:
@@ -32,7 +32,7 @@ lifecycle_changed: 2026-12-10
 
 # C15: The same cloth without the print is accepted too often
 
-**Status:** open (in version 3.5, agreed 2026-12-10) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version, after candidate 3 · **Who:** software (an agent can close it); waits for D1
+**Status:** waiting for the owner's review of data version 3.7 (D1); (in version 3.5, agreed 2026-12-10) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version, after candidate 3 · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -53,6 +53,7 @@ not yet: after a validation batch exists, count these look-alikes by view and di
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: idea).
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
 - 2026-12-17 (triage of the candidates): agreed in version 3.5 (row 7) but never built; 3.5's pilot rendered without it and 3.6 did not take it up, so it has no version to give a verdict for. What it is after, the plain cloth taken for the wearer, is close to [[projects/drone/problems/C28-other-people-in-the-stills-wear-blue|C28]] (strangers' tops, 3.7 row 4); weigh the two together.
+- 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 
 ## Links
 

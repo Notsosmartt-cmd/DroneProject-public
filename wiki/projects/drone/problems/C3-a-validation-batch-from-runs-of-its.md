@@ -6,7 +6,7 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C3
 area: data-candidate
-status: open
+status: done
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-069-version-3-3s-pilot-does-not-beat]]"
@@ -18,7 +18,7 @@ verdict_for: "3.5, 3.6"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-17T15:29:19Z
+updated: 2026-12-17T17:53:44Z
 summary: >-
   A validation batch from runs of its own with every pilot and full batch
 provenance:
@@ -32,7 +32,7 @@ lifecycle_changed: 2026-12-10
 
 # C3: A validation batch from runs of its own with every pilot and full batch
 
-**Status:** open (taken into versions 3.5 and 3.6; kept as 3.7 row A3, verdict 2026-12-17) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
+**Status:** done (verdict 2026-12-17) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -73,6 +73,7 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 - 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
 - 2026-12-15: version 3.6 approved by the owner, with this in it.
 - 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Kept, as [[projects/drone/plan/data-version-3-7|3.7]] row A3.** Version 3.5's own batch held 14 targets, too few; version 3.6's 160 (38 at 2 to 4 m of 60 wanted); 3.6.2 uses one validation set of 208 targets for every recipe, so cut-offs can be compared. What it was for is not reached: the cut-off still moves with the training data (0.78 with version 3.2's stills, 0.24 with 3.6's plain stills added, on the same validation set, [[projects/drone/findings/finding-231-version-3-6s-plain-stills-make-real|finding 231]]), and validating on other versions' 182 targets was worse (training test T5).
+- 2026-12-17, 12:55, closed (the owner: "finish whatever is open for the shirt recognizer"): **done.** Version 3.6.2 made one validation set the standard for every recipe (208 targets), so cut-offs and stopping points compare. Picking the cut-off on generators never trained on instead (182 targets) changes nothing on the real photos (5.4% of real strangers through against 5.1%, averaged) and stopping on them was worse (training test T5, [[projects/drone/findings/finding-231-version-3-6s-plain-stills-make-real|finding 231]]); [[projects/drone/findings/finding-234-no-rendered-source-gives-a-cut|finding 234]]. No further validation batch is asked of version 3.7.
 
 ## Links
 

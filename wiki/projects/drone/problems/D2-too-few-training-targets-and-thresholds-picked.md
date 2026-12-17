@@ -6,7 +6,7 @@ tags: [drone, problem, data]
 node: problem
 id: D2
 area: data
-status: open
+status: waiting
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-059-at-192-px-version-3-2-is]]"
@@ -14,11 +14,11 @@ relationships:
   - target: "[[projects/drone/findings/finding-069-version-3-3s-pilot-does-not-beat]]"
     type: derived_from
 track: software
-blocked_by: ""
+blocked_by: "D1"
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T08:01:13Z
+updated: 2026-12-17T17:54:42Z
 summary: >-
   431 training targets against the spec's 20,000 or more; thresholds picked on 25-48 validation targets move the scores (findings 59, 69)
 provenance:
@@ -32,7 +32,7 @@ lifecycle_changed: 2026-12-10
 
 # D2: Too few training targets and thresholds picked on too few
 
-**Status:** open (in version 3.5, agreed 2026-12-10) · **Area:** data · **Tested first in:** a data version · **Who:** software (an agent can close it); waits for D1
+**Status:** waiting for the owner's review of data version 3.7 (D1); (in version 3.5, agreed 2026-12-10) · **Area:** data · **Tested first in:** a data version · **Who:** software (an agent can close it); waits for D1
 
 ## Problem and evidence
 
@@ -53,6 +53,7 @@ The threshold's spread over five seeds under 0.05
 - Entered 2026-12-09 from the roadmap's register (state then: in D1).
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
 - 2026-12-17: row A3 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], written at the owner's request; not approved yet.
+- 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 
 ## Links
 

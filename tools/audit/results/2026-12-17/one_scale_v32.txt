@@ -1,0 +1,200 @@
+heavy_guard: export_v32 starts 14:19:49
+Ultralytics 8.3.228  Python-3.12.10 torch-2.9.1+cu130 CPU (13th Gen Intel Core i9-13900K)
+YOLO11n-cls summary (fused): 47 layers, 1,529,867 parameters, 0 gradients, 3.2 GFLOPs
+
+[34m[1mPyTorch:[0m starting from 'sim\shirt_render\runs\audit\scoreboard\cls_v3.2_a_soup5_192\seed1\weights\best.pt' with input shape (1, 3, 192, 192) BCHW and output shape(s) (1, 3) (3.0 MB)
+
+[34m[1mNCNN:[0m starting export with NCNN 1.0.20261020 and PNNX 20261020...
+pnnxparam = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_soup5_192/seed1/weights/best_ncnn_model/model.pnnx.param
+pnnxbin = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_soup5_192/seed1/weights/best_ncnn_model/model.pnnx.bin
+pnnxpy = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_soup5_192/seed1/weights/best_ncnn_model/model_pnnx.py
+pnnxonnx = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_soup5_192/seed1/weights/best_ncnn_model/model.pnnx.onnx
+ncnnparam = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_soup5_192/seed1/weights/best_ncnn_model/model.ncnn.param
+ncnnbin = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_soup5_192/seed1/weights/best_ncnn_model/model.ncnn.bin
+ncnnpy = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_soup5_192/seed1/weights/best_ncnn_model/model_ncnn.py
+fp16 = 0
+optlevel = 2
+device = cpu
+inputshape = [1,3,192,192]f32
+inputshape2 = 
+input = 
+input2 = 
+customop = 
+moduleop = 
+get inputshape from traced inputs
+inputshape = [1,3,192,192]f32
+############# pass_level0
+inline module = torch.nn.modules.linear.Identity
+inline module = ultralytics.nn.modules.block.Attention
+inline module = ultralytics.nn.modules.block.Bottleneck
+inline module = ultralytics.nn.modules.block.C2PSA
+inline module = ultralytics.nn.modules.block.C3k
+inline module = ultralytics.nn.modules.block.C3k2
+inline module = ultralytics.nn.modules.block.PSABlock
+inline module = ultralytics.nn.modules.conv.Conv
+inline module = ultralytics.nn.modules.head.Classify
+inline module = torch.nn.modules.linear.Identity
+inline module = ultralytics.nn.modules.block.Attention
+inline module = ultralytics.nn.modules.block.Bottleneck
+inline module = ultralytics.nn.modules.block.C2PSA
+inline module = ultralytics.nn.modules.block.C3k
+inline module = ultralytics.nn.modules.block.C3k2
+inline module = ultralytics.nn.modules.block.PSABlock
+inline module = ultralytics.nn.modules.conv.Conv
+inline module = ultralytics.nn.modules.head.Classify
+
+----------------
+
+############# pass_level1
+############# pass_level2
+############# pass_level3
+############# pass_level4
+############# pass_level5
+############# pass_ncnn
+model inputshape = [1,3,192,192]f32
+FLOPS = 292.129M
+memory OPS = 6.045M
+[34m[1mNCNN:[0m export success  2.9s, saved as 'sim\shirt_render\runs\audit\scoreboard\cls_v3.2_a_soup5_192\seed1\weights\best_ncnn_model' (5.9 MB)
+
+Export complete (3.1s)
+Results saved to [1mG:\DroneProject\sim\shirt_render\runs\audit\scoreboard\cls_v3.2_a_soup5_192\seed1\weights[0m
+Predict:         yolo predict task=classify model=sim\shirt_render\runs\audit\scoreboard\cls_v3.2_a_soup5_192\seed1\weights\best_ncnn_model imgsz=192  
+Validate:        yolo val task=classify model=sim\shirt_render\runs\audit\scoreboard\cls_v3.2_a_soup5_192\seed1\weights\best_ncnn_model imgsz=192 data=G:\DroneProject\sim\shirt_render\runs\cls_v3.2_a\view  
+Visualize:       https://netron.app
+exported: sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_soup5_192/seed1/weights/best_ncnn_model
+Ultralytics 8.3.228  Python-3.12.10 torch-2.9.1+cu130 CPU (13th Gen Intel Core i9-13900K)
+YOLO11n-cls summary (fused): 47 layers, 1,529,867 parameters, 0 gradients, 3.2 GFLOPs
+
+[34m[1mPyTorch:[0m starting from 'sim\shirt_render\runs\audit\scoreboard\cls_v3.2_a_192\seed1\weights\best.pt' with input shape (1, 3, 192, 192) BCHW and output shape(s) (1, 3) (3.0 MB)
+
+[34m[1mNCNN:[0m starting export with NCNN 1.0.20261020 and PNNX 20261020...
+pnnxparam = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_192/seed1/weights/best_ncnn_model/model.pnnx.param
+pnnxbin = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_192/seed1/weights/best_ncnn_model/model.pnnx.bin
+pnnxpy = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_192/seed1/weights/best_ncnn_model/model_pnnx.py
+pnnxonnx = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_192/seed1/weights/best_ncnn_model/model.pnnx.onnx
+ncnnparam = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_192/seed1/weights/best_ncnn_model/model.ncnn.param
+ncnnbin = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_192/seed1/weights/best_ncnn_model/model.ncnn.bin
+ncnnpy = sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_192/seed1/weights/best_ncnn_model/model_ncnn.py
+fp16 = 0
+optlevel = 2
+device = cpu
+inputshape = [1,3,192,192]f32
+inputshape2 = 
+input = 
+input2 = 
+customop = 
+moduleop = 
+get inputshape from traced inputs
+inputshape = [1,3,192,192]f32
+############# pass_level0
+inline module = torch.nn.modules.linear.Identity
+inline module = ultralytics.nn.modules.block.Attention
+inline module = ultralytics.nn.modules.block.Bottleneck
+inline module = ultralytics.nn.modules.block.C2PSA
+inline module = ultralytics.nn.modules.block.C3k
+inline module = ultralytics.nn.modules.block.C3k2
+inline module = ultralytics.nn.modules.block.PSABlock
+inline module = ultralytics.nn.modules.conv.Conv
+inline module = ultralytics.nn.modules.head.Classify
+inline module = torch.nn.modules.linear.Identity
+inline module = ultralytics.nn.modules.block.Attention
+inline module = ultralytics.nn.modules.block.Bottleneck
+inline module = ultralytics.nn.modules.block.C2PSA
+inline module = ultralytics.nn.modules.block.C3k
+inline module = ultralytics.nn.modules.block.C3k2
+inline module = ultralytics.nn.modules.block.PSABlock
+inline module = ultralytics.nn.modules.conv.Conv
+inline module = ultralytics.nn.modules.head.Classify
+
+----------------
+
+############# pass_level1
+############# pass_level2
+############# pass_level3
+############# pass_level4
+############# pass_level5
+############# pass_ncnn
+model inputshape = [1,3,192,192]f32
+FLOPS = 292.129M
+memory OPS = 6.045M
+[34m[1mNCNN:[0m export success  2.0s, saved as 'sim\shirt_render\runs\audit\scoreboard\cls_v3.2_a_192\seed1\weights\best_ncnn_model' (5.9 MB)
+
+Export complete (2.1s)
+Results saved to [1mG:\DroneProject\sim\shirt_render\runs\audit\scoreboard\cls_v3.2_a_192\seed1\weights[0m
+Predict:         yolo predict task=classify model=sim\shirt_render\runs\audit\scoreboard\cls_v3.2_a_192\seed1\weights\best_ncnn_model imgsz=192  
+Validate:        yolo val task=classify model=sim\shirt_render\runs\audit\scoreboard\cls_v3.2_a_192\seed1\weights\best_ncnn_model imgsz=192 data=G:\DroneProject\sim\shirt_render\runs\cls_v3.2_a\view  
+Visualize:       https://netron.app
+exported: sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_192/seed1/weights/best_ncnn_model
+{
+ "weights": "sim/shirt_render/runs/audit/scoreboard/cls_v3.2_a_soup5_192/seed1/weights/best.pt",
+ "imgsz": 192,
+ "others": 1593,
+ "today_cut": 2.0830881595611572,
+ "cut_before": -0.14708413183689117,
+ "shift": 2.2301722913980484,
+ "cut_after": 2.0831520557403564
+}
+Ultralytics 8.3.228  Python-3.12.10 torch-2.9.1+cu130 CPU (13th Gen Intel Core i9-13900K)
+YOLO11n-cls summary (fused): 47 layers, 1,529,867 parameters, 0 gradients, 3.2 GFLOPs
+
+[34m[1mPyTorch:[0m starting from 'G:\DroneProject\sources\downloads\yolo\scaled\v32_soup5.pt' with input shape (1, 3, 192, 192) BCHW and output shape(s) (1, 3) (3.1 MB)
+
+[34m[1mNCNN:[0m starting export with NCNN 1.0.20261020 and PNNX 20261020...
+pnnxparam = G:/DroneProject/sources/downloads/yolo/scaled/v32_soup5_ncnn_model/model.pnnx.param
+pnnxbin = G:/DroneProject/sources/downloads/yolo/scaled/v32_soup5_ncnn_model/model.pnnx.bin
+pnnxpy = G:/DroneProject/sources/downloads/yolo/scaled/v32_soup5_ncnn_model/model_pnnx.py
+pnnxonnx = G:/DroneProject/sources/downloads/yolo/scaled/v32_soup5_ncnn_model/model.pnnx.onnx
+ncnnparam = G:/DroneProject/sources/downloads/yolo/scaled/v32_soup5_ncnn_model/model.ncnn.param
+ncnnbin = G:/DroneProject/sources/downloads/yolo/scaled/v32_soup5_ncnn_model/model.ncnn.bin
+ncnnpy = G:/DroneProject/sources/downloads/yolo/scaled/v32_soup5_ncnn_model/model_ncnn.py
+fp16 = 0
+optlevel = 2
+device = cpu
+inputshape = [1,3,192,192]f32
+inputshape2 = 
+input = 
+input2 = 
+customop = 
+moduleop = 
+get inputshape from traced inputs
+inputshape = [1,3,192,192]f32
+############# pass_level0
+inline module = torch.nn.modules.linear.Identity
+inline module = ultralytics.nn.modules.block.Attention
+inline module = ultralytics.nn.modules.block.Bottleneck
+inline module = ultralytics.nn.modules.block.C2PSA
+inline module = ultralytics.nn.modules.block.C3k
+inline module = ultralytics.nn.modules.block.C3k2
+inline module = ultralytics.nn.modules.block.PSABlock
+inline module = ultralytics.nn.modules.conv.Conv
+inline module = ultralytics.nn.modules.head.Classify
+inline module = torch.nn.modules.linear.Identity
+inline module = ultralytics.nn.modules.block.Attention
+inline module = ultralytics.nn.modules.block.Bottleneck
+inline module = ultralytics.nn.modules.block.C2PSA
+inline module = ultralytics.nn.modules.block.C3k
+inline module = ultralytics.nn.modules.block.C3k2
+inline module = ultralytics.nn.modules.block.PSABlock
+inline module = ultralytics.nn.modules.conv.Conv
+inline module = ultralytics.nn.modules.head.Classify
+
+----------------
+
+############# pass_level1
+############# pass_level2
+############# pass_level3
+############# pass_level4
+############# pass_level5
+############# pass_ncnn
+model inputshape = [1,3,192,192]f32
+FLOPS = 292.129M
+memory OPS = 6.045M
+[34m[1mNCNN:[0m export success  1.7s, saved as 'G:\DroneProject\sources\downloads\yolo\scaled\v32_soup5_ncnn_model' (5.9 MB)
+
+Export complete (1.7s)
+Results saved to [1mG:\DroneProject\sources\downloads\yolo\scaled[0m
+Predict:         yolo predict task=classify model=G:\DroneProject\sources\downloads\yolo\scaled\v32_soup5_ncnn_model imgsz=192  
+Validate:        yolo val task=classify model=G:\DroneProject\sources\downloads\yolo\scaled\v32_soup5_ncnn_model imgsz=192 data=G:\DroneProject\sim\shirt_render\runs\cls_v3.2_a\view  
+Visualize:       https://netron.app
+exported: G:/DroneProject/sources/downloads/yolo/scaled/v32_soup5_ncnn_model
+heavy_guard: export_v32 ended 14:20:36 (exit 0)

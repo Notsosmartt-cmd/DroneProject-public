@@ -6,7 +6,7 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C11
 area: data-candidate
-status: open
+status: waiting
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-071-distance-changes-how-well-side-views]]"
@@ -16,10 +16,11 @@ relationships:
   - target: "[[projects/drone/findings/finding-080-the-simulated-drone-camera-is-not]]"
     type: derived_from
 track: software
+blocked_by: "D1"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T09:52:04Z
+updated: 2026-12-17T17:54:39Z
 summary: >-
   Far views in the follow: front views over 15 m called "not target"
 provenance:
@@ -33,7 +34,7 @@ lifecycle_changed: 2026-12-10
 
 # C11: Far front views in the follow called not target
 
-**Status:** waiting (waits on the synced runs) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** none until re-measured · **Who:** software (an agent can close it)
+**Status:** waiting for the owner's review of data version 3.7 (D1); (waits on the synced runs) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** none until re-measured · **Who:** software (an agent can close it)
 
 ## Candidate
 
@@ -52,6 +53,7 @@ not yet: fly the follow again with the profile camera (synced 2026-12-09) before
 
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: waits on the synced runs).
 - 2026-12-10: the follow sets of R011 start near the person (under 6 m 98% of the time), so far fronts were not seen; far views remain the version 3.5 pilot's and the video test's to judge.
+- 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 
 ## Links
 

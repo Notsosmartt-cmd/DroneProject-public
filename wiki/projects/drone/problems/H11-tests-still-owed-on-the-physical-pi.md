@@ -47,6 +47,7 @@ In this order when the Pi is back on its cable (wall adapter, propellers off):
 | 6 | **The Pi to the Pixhawk by cable, with the camera and the chip running** | the lead is not here ([[projects/drone/problems/H3-no-serial-lead-from-the-pi-to|H3]]); the timing of the whole chain has only been seen through the PC | owner with an agent | after the lead |
 | 7 | **On the drone's battery, motors off, then in a hover** | all runs were on the wall adapter: power dips, shaking and heat on the frame are not measured | owner | with [[projects/drone/problems/H4-failsafe-and-range-checks-are-owed|H4]] |
 | 8 | **How long VIO/SLAM takes on the Pi** | it decides whether it can run beside the rest. **Not to be run before the owner says so** | agent | about 1 h |
+| 9 | **The shirt model at 192 px: its time per crop on the Pi** | every model trained since version 3.2 is 192 px; the node runs 128. A 192 px model takes about 2.25 times the work a crop; it must stay inside the frame budget before the node can switch ([[projects/drone/problems/D5-the-node-cuts-crops-differently-from-training|D5]]) | agent; the Pi plugged in | 10 min |
 
 ## Commands
 
@@ -75,3 +76,4 @@ Command B: the same with `duration_s=1800`, and `vcgencmd measure_temp` and `get
 ## Links
 
 [[projects/drone/plan/turned-detector]], [[projects/drone/problems/F10-the-node-cannot-read-a-camera-rolled|F10]], [[projects/drone/problems/D11-the-cameras-own-detector-sees-people-sideways|D11]], [[projects/drone/problems/S6-the-cameras-own-detector-speed-is-not|S6]]
+- 2026-12-17, 12:55: row 9 added: the Pi half of [[projects/drone/problems/D5-the-node-cuts-crops-differently-from-training|D5]] (the shirt model's time at 192 px), split off so the software side does not wait on it.

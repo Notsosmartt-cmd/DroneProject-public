@@ -6,12 +6,13 @@ tags: [drone, problem, data]
 node: problem
 id: D16
 area: data
-status: in-progress
+status: waiting
 track: software
+blocked_by: "D1"
 sources:
   - "conversation"
 created: 2026-12-17T06:41:48Z
-updated: 2026-12-17T15:18:28Z
+updated: 2026-12-17T17:54:46Z
 summary: >-
   What in version 3.6's plain stills lowers the real-photo score is not isolated
 provenance:
@@ -24,6 +25,8 @@ lifecycle_changed: 2026-12-17
 ---
 
 # D16: What in version 3.6's plain stills lowers the real-photo score is not isolated
+
+**Status:** waiting for the owner's review of data version 3.7 (D1).
 
 ## Problem and evidence
 
@@ -49,3 +52,4 @@ One recipe at least 5 points over `cls_p_core` on the real photos with the range
 - 2026-12-17: entered from [[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]. Ready: needs the NVIDIA lane only.
 - 2026-12-17: row A1 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], written at the owner's request; not approved yet.
 - 2026-12-17, 09:52: tested (training tests T6, [[projects/drone/findings/finding-231-version-3-6s-plain-stills-make-real|finding 231]]). The loss is in real strangers scored as the wearer (6.4% over the cut-off against 0.9%). The back stills pass the mark on the averaged models (+5.0, 1 to 9; single runs 0.0); the brighter half (+3.9), the back-view labels (+2.8) and fewer blue strangers (+0.2) do not. Status stays open until the owner has seen it; the evaluation of found problems decides it.
+- 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
