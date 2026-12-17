@@ -38,10 +38,6 @@ Known before the start: the module test holds about 750 stills for five jobs, so
 | `first` | training | 1,748 |
 | `modtest` | the test of each job | 750 |
 
-## Results
-
-Not rendered yet.
-
 ## Results (2026-12-16, 14:44-15:10; five training runs a side, the wearer's crops found when 2% of other people's are accepted)
 
 | Added to version 3.2's stills | Module test, 414 crops | Fixed rendered tests, 409 | Real photos, 963 (decide nothing) |
