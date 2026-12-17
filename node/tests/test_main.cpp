@@ -2207,6 +2207,15 @@ TEST(escape_knows_the_drones_own_speed)
     CHECK(near(climbs(3.0, 0.0, 1.3, 3.5), climbs(0.0, 0.0, 1.3, 3.5), 1e-9));
 }
 
+TEST(no_approach_while_low)
+{
+    CHECK(near(not_while_low(0.8, 0.0, false, 0.5), 0.8, 1e-9));         // off
+    CHECK(near(not_while_low(0.8, 1.6, false, 2.0), 0.0, 1e-9));         // the height is not confirmed by the picture yet
+    CHECK(near(not_while_low(0.8, 1.6, true, 1.2), 0.0, 1e-9));
+    CHECK(near(not_while_low(0.8, 1.6, true, 1.7), 0.8, 1e-9));
+    CHECK(near(not_while_low(-0.8, 1.6, false, 0.5), -0.8, 1e-9));       // away from them: always
+}
+
 TEST(visual_height_goes_up_again_only_when_the_width_agrees)
 {
     auto after = [](bool sure, double seconds) {

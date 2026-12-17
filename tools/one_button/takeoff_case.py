@@ -262,7 +262,7 @@ def fly(out, name, c):
                     "vision_min_period_s": 0.06, "vision_extra_delay_s": 0.15,          # measured on the Pi 2026-12-16: 95 ms old on arrival, shirt check 14-40 ms
                     "run_s": 0, "log_dir": d, **c.get("node", {})}
             res["node"] = {k: v for k, v in keys.items() if k != "log_dir"}
-            build = os.environ.get("NODE_BUILD", HOME + "/build/shirt_node_first14")
+            build = os.environ.get("NODE_BUILD", HOME + "/build/" + c.get("build", "shirt_node_first14"))
             if c.get("pi"):
                 subprocess.run(PI_SSH + ["pkill -x shirt_node; rm -rf ~/node_logs/loop; mkdir -p ~/node_logs/loop"], capture_output=True, timeout=30)
                 sender = subprocess.Popen([HOME + "/build/shirt_node_pi1/frame_sender", PI, "topic=" + keys["camera_topic"], "every=2", "age_s=0.095", "roll=90",
@@ -300,11 +300,17 @@ def fly(out, name, c):
                 r.note("test: GPS LOST in the climb")
                 time.sleep(30)
             else:
+                if c.get("early"):
+                    # take-off and detection together (the owner, 2026-12-16): the pilot puts Follow on as soon as the drone is off the ground
+                    logic.early = True
+                    ok = r.wait(lambda: -r.z > 0.7, 25)
+                    r.note("test: off the ground" if ok else "test: NOT OFF THE GROUND")
+                    time.sleep(0.5)
                 q = Ready(alt, tilt_deg=15)
-                ok = r.wait(lambda: q.update(time.time(), r.mode, r.armed, r.pos, r.att), 35)
+                ok = ok if c.get("early") else r.wait(lambda: q.update(time.time(), r.mode, r.armed, r.pos, r.att), 35)
                 r.note("test: hovering" if ok else "test: NO STEADY HOVER: " + q.why)
                 res["ready"] = "yes" if ok else q.why
-                time.sleep(c.get("hover_s", 30))
+                time.sleep(0 if c.get("early") else c.get("hover_s", 30))
             if kind == "handover":
                 logic.set_follow(True)
                 res["follow_taken"] = r.wait(lambda: r.mode == "Offboard", 25)          # the radio lets it through when its 20 s are over

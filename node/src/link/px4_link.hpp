@@ -10,7 +10,9 @@
 #include <mavsdk/plugins/action/action.hpp>
 #include <mavsdk/plugins/mocap/mocap.hpp>
 #include <mavsdk/plugins/offboard/offboard.hpp>
+#include <mavsdk/plugins/server_utility/server_utility.hpp>
 #include <mavsdk/plugins/telemetry/telemetry.hpp>
+#include <mavsdk/plugins/tune/tune.hpp>
 
 class Px4Link {
 public:
@@ -21,6 +23,8 @@ public:
     bool offboard_active() const;          // PX4 reports Offboard mode
     bool armed() const;
     bool in_air() const;
+    // A message for QGroundControl and a sound from the Pixhawk's buzzer, if it has one (two notes: ready; three rising: wearer seen).
+    void announce(const std::string& text, bool wearer);
     double relative_alt_m() const;
     std::string flight_mode() const;
     // Latest local position (NED, m), heading and pitch (deg). False until PX4 has sent both.
@@ -55,4 +59,6 @@ private:
     std::unique_ptr<mavsdk::Offboard> offboard_;
     std::unique_ptr<mavsdk::Telemetry> telemetry_;
     std::unique_ptr<mavsdk::Mocap> mocap_;
+    std::unique_ptr<mavsdk::Tune> tune_;
+    std::unique_ptr<mavsdk::ServerUtility> messages_;
 };

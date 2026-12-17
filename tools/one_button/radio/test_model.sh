@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Run the take-off model on the Pocket's own firmware code (EdgeTX 1fdb58ba, checked out in ~/edgetx). In WSL:
+#   TAKEOFF_EARLY=1 bash tools/one_button/radio/test_model.sh .../takeoff_model_early.yml       the second file, Follow during the climb
 #   bash tools/one_button/radio/test_model.sh [another model file, to see that the cases catch a wrong one]
 set -eu
 R=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); S=$HOME/edgetx; B=$S/build-pocket

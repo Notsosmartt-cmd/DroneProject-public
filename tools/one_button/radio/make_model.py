@@ -13,13 +13,20 @@ change; sticks, kill (channel 5), protocol and receiver number stay. Tested on t
   L4  L3 and L2: a press would count              L9  L8 for 0.2 s                        -> channel 7 up (arm)
   L5  the moment the button goes down, if L4      L10 20.5 s since L6;  L11 L6 and not L10 -> channel 8 held down
 
+--early (2026-12-16, take-off and detection together): Follow put on during the take-off ends it and takes over, from 6 s after the press.
+  L12  6 s since L6                               L15  L10 or L14: Follow may start
+  L13  latched: L12 and Follow on, until L6 goes  L16  L7 or L13: the take-off phase is over
+  L14  L13 for 0.5 s: Hold first, then Follow     channel 7 stays up until L7, 20 s: let go in the climb PX4 could stop the motors
+  L17  L12 and Follow on
+
 Times are delays, never durations: in this firmware a duration runs on after its switch has gone, so moving SB would not have
 given the modes back for up to 20 s, and a second press would have got what was left of the first one's 20 s.
 """
 import re
 import sys
 
-src, dst = sys.argv[1:3]
+early = "--early" in sys.argv
+src, dst = [a for a in sys.argv[1:] if a != "--early"][:2]
 t = open(src, encoding="utf-8", newline="").read()
 nl = "\r\n" if "\r\n" in t else "\n"
 t = t.replace("\r\n", "\n")
@@ -47,12 +54,18 @@ new += blocks[8:]
 LS = [("VNEG", "Thr,-95", "NONE", 0), ("STICKY", "!SE2,NONE", "NONE", 0), ("AND", "L1,SB2", "!SD2", 0), ("AND", "L3,L2", "NONE", 0),
       ("EDGE", "SE2,0,<", "L4", 0), ("STICKY", "L5,!SB2", "NONE", 0), ("AND", "L6,L6", "NONE", 200), ("AND", "L6,!L7", "NONE", 0),
       ("AND", "L8,L8", "NONE", 2), ("AND", "L6,L6", "NONE", 205), ("AND", "L6,!L10", "NONE", 0)]
+if early:
+    LS[7] = ("AND", "L6,!L16", "NONE", 0)                # the take-off phase
+    LS[8] = ("AND", "L6,!L7", "NONE", 2)                 # the arm channel, the full 20 s
+    LS[10] = ("AND", "L6,!L15", "NONE", 0)               # Follow held back
+    LS += [("AND", "L6,L6", "NONE", 60), ("STICKY", "L17,!L6", "NONE", 0), ("AND", "L13,L13", "NONE", 5), ("OR", "L10,L14", "NONE", 0),
+           ("OR", "L7,L13", "NONE", 0), ("AND", "L12,SD2", "NONE", 0)]
 ls = "logicalSw: \n" + "".join(f'   {i}:\n      func: FUNC_{f}\n      def: "{d}"\n      andsw: "{a}"\n      delay: {w}\n      duration: 0\n'
                                for i, (f, d, a, w) in enumerate(LS))
 after = rest[end:]
 k = after.index("flightModeData: ")                     # the firmware's own order: curves, points, logicalSw, ..., flightModeData
 out = head + "mixData: \n" + "".join(new) + after[:k] + ls + after[k:]
-out, n = re.subn(r'(header: \n(?:.*\n)*?   name: )"[^"]*"', r'\1"TAKEOFF"', out, count=1)
+out, n = re.subn(r'(header: \n(?:.*\n)*?   name: )"[^"]*"', r'\1"%s"' % ("TAKEOFF2" if early else "TAKEOFF"), out, count=1)
 assert n == 1
 open(dst, "w", encoding="utf-8", newline="").write(out.replace("\n", nl))
 print(f"{dst}: {len(new)} mix lines, {len(LS)} logical switches")

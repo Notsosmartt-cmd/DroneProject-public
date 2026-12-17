@@ -1,0 +1,55 @@
+---
+title: >-
+  S33: Take-off and detection do not overlap: Follow waits 20 s, and the Pi's program does not start by itself
+category: projects
+tags: [drone, problem, simulator]
+node: problem
+id: S33
+area: simulator
+status: in-progress
+track: software
+found_in: S28
+sources:
+  - "conversation"
+created: 2026-12-17T03:11:48Z
+updated: 2026-12-17T03:11:48Z
+summary: >-
+  Take-off and detection do not overlap: Follow waits 20 s, and the Pi's program does not start by itself
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-17
+---
+
+# S33: Take-off and detection do not overlap: Follow waits 20 s, and the Pi's program does not start by itself
+
+## Problem and evidence
+
+The owner, 2026-12-16: in the first physical flight the automatic take-off and the detection are to run together, with the wearer standing in front, so that the picture corrects the height early. What stood in the way:
+
+1. The radio's logic held Follow back for 20.5 s after the press, so the Pi only ever took over in the hover.
+2. Nothing starts the Pi's program: it was started by hand over the network cable. Outdoors there is none.
+3. Nobody could tell in the field whether the Pi is ready.
+4. Taken over at 0.7 m, the drone could have flown towards the wearer below the height of their head.
+
+Already so: the program looks from the moment it starts, also on the ground; it steers only after Follow.
+
+## Fix
+
+1. A second radio file, `tools/one_button/radio/takeoff_model_early.yml` (`make_model.py --early`): Follow put on from 6 s after the press ends the take-off, Hold for half a second, then Follow. The arm channel stays up its 20 s. The first file is unchanged. 20 tests on the radio's firmware code passed for each.
+2. `tools/pi_service/`: a service that starts the program at power-on and again if it ends. Not installed; `install.sh` refuses until `pi-follow.txt` is released.
+3. `announce = true`: a message in QGroundControl and two notes from the Pixhawk's buzzer when pictures are being looked at, three rising notes when the wearer is seen, on the ground only. Whether the owner's GPS has the buzzer is not checked.
+4. `approach_min_height_m = 1.6`: towards the wearer only from that height up, confirmed by the picture; backwards always.
+
+The height itself stays the autopilot's during the take-off. The picture's correction is used from the moment Follow is on, not fed to the Pixhawk.
+
+## Test and pass mark
+
+`tools/one_button/cases/join1.json`, the marks in the file: 12 flights, Follow on half a second after passing 0.7 m, wearer 5 to 9 m ahead; 11 of 12, none nearer than 1.0 m. Then on the Pi: the time from power-on to "ready", the service started and stopped, the program killed in standby (H3's lead first).
+
+## History
+
+- 2026-12-16, 22:15: built (`shirt_node_first15`, 1,011 checks). Flying: `join1`.

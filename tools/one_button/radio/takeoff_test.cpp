@@ -124,10 +124,41 @@ TEST_F(TakeoffModel, press_in_the_hover_and_after_landing)
 }
 TEST_F(TakeoffModel, follow_waits_for_the_takeoff)
 {
+  if (getenv("TAKEOFF_EARLY")) return;
   ready(); press(); run(5); sw(SD, 1); run(1); is(TAKEOFF, HIGH, LOW, "Follow asked for in the climb");
   run(14); run(0.2); double hold = 0, fol = 0; (void)hold;
   for (int i = 0; i < 200 && !fol; i++) { run(0.01); if (us(8) > 1900) fol = t; }
   EXPECT_GT(fol, 0); is(HOLD, LOW, HIGH, "Follow after it");
+}
+TEST_F(TakeoffModel, early_follow_ends_the_takeoff)        // the second file, make_model.py --early
+{
+  if (!getenv("TAKEOFF_EARLY")) return;
+  ready(); press(); run(7); is(TAKEOFF, HIGH, LOW, "climb");
+  sw(SD, 1);
+  double hold = 0, fol = 0;
+  for (int i = 0; i < 200 && !fol; i++) { run(0.01); if (!hold && abs(us(6) - HOLD) < 5) hold = t; if (us(8) > 1900) fol = t; EXPECT_GT(us(7), 1900); }
+  EXPECT_GT(hold, 0); EXPECT_GE(fol - hold, 0.3); EXPECT_LE(fol - hold, 0.8);
+  run(5); is(HOLD, HIGH, HIGH, "following, the arm channel still up");
+  run(10); is(HOLD, LOW, HIGH, "20 s after the press: the arm channel down, no new mode");
+  sw(SD, -1); run(0.2); is(HOLD, LOW, LOW, "Follow off: Hold, no second climb");
+  sw(SD, 1); run(0.2); is(HOLD, LOW, HIGH, "and on again");
+}
+TEST_F(TakeoffModel, early_follow_off_again_in_the_climb)
+{
+  if (!getenv("TAKEOFF_EARLY")) return;
+  ready(); press(); run(7); sw(SD, 1); run(1); sw(SD, -1); run(0.3); is(HOLD, HIGH, LOW, "off again: Hold, it does not climb on");
+  run(3); is(HOLD, HIGH, LOW, "stays");
+}
+TEST_F(TakeoffModel, early_follow_asked_for_too_soon)
+{
+  if (!getenv("TAKEOFF_EARLY")) return;
+  ready(); press(); run(2); sw(SD, 1); run(2); is(TAKEOFF, HIGH, LOW, "not before 6 s"); run(3); is(HOLD, HIGH, HIGH, "then by itself");
+}
+TEST_F(TakeoffModel, early_follow_pilot_takes_over)
+{
+  if (!getenv("TAKEOFF_EARLY")) return;
+  ready(); press(); run(7); sw(SD, 1); run(2); sw(SB, 0); run(0.15); EXPECT_NEAR(us(6), 1500, 4); EXPECT_NEAR(us(7), LOW, 4);
+  sw(SD, -1); sw(SB, 1); run(1); is(POS, LOW, LOW, "free again"); press(); run(10); is(TAKEOFF, HIGH, LOW, "the next take-off is whole"); run(12); is(HOLD, LOW, LOW, "hover");
 }
 TEST_F(TakeoffModel, pilot_takes_over_at_once)
 {

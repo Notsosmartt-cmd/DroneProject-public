@@ -161,6 +161,10 @@ int main(int argc, char** argv)
     ApproachParams apr;
     apr.lead = cfg.num("approach_lead", apr.lead);
     apr.lead_from_m_s = cfg.num("approach_lead_from_m_s", apr.lead_from_m_s);
+    const double approach_min_height = cfg.num("approach_min_height_m", 0.0);  // 0 = off
+    const bool announce = cfg.flag("announce", false);  // a sound and a message: the Pi is ready, the wearer is seen (on the ground only)
+    double announced_seen_t = -1e9;
+    bool announced_ready = false;
     const bool up_by_width = cfg.flag("visual_height_up_by_width", false);
     apr.back_away = cfg.num("approach_back_away", apr.back_away);
     FollowParams fp;
@@ -829,6 +833,8 @@ int main(int argc, char** argv)
             if (fo.active) {
                 cmd.forward_m_s = lag_lead(apr, cmd.forward_m_s, own_speed(t, 0.0), cp.max_backward_m_s);
             }
+            cmd.forward_m_s = not_while_low(cmd.forward_m_s, approach_min_height, !visual_height || seen_height.settled(),
+                                            read_alt_m() - (visual_height ? seen_height.bias_m() : 0.0));
             lost_turn.seen(ex);
             if (first_look.looking()) {
                 say(t, "seen after " + std::to_string(static_cast<int>(first_look.turned_deg())) + " degrees of looking round");
@@ -864,6 +870,20 @@ int main(int argc, char** argv)
                 lost_turn.reset();
             }
         }
+
+#ifdef HAVE_VISION
+        if (announce && source_kind == "vision" && st == State::Idle && !px4.in_air()) {
+            if (!announced_ready && vo.seq >= 14) {  // pictures come and are looked at
+                announced_ready = true;
+                px4.announce("Pi ready: camera and shirt check running", false);
+                say(t, "announced: ready");
+            } else if (announced_ready && vo.locked && vo.s.seen && t - announced_seen_t > 10.0) {
+                announced_seen_t = t;
+                px4.announce("Pi sees the wearer", true);
+                say(t, "announced: wearer seen");
+            }
+        }
+#endif
 
         LogRow row;
         row.t_s = t;

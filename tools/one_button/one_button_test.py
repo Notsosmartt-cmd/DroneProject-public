@@ -168,8 +168,10 @@ class RadioLogic:
     (COM_ARM_SWISBTN 0, the real drone's value): only a change arms, so nothing happens if it is up when the link starts;
     with 1 the drone armed and took off by itself then (boot_on, 3 of 3)."""
 
+    early = False       # the second radio file (make_model.py --early): Follow may begin 6 s after the press, see run()
+
     def __init__(self, r):
-        self.r, self.sb, self.follow, self.t_go = r, "pos", False, None
+        self.r, self.sb, self.follow, self.t_go, self.t_join = r, "pos", False, None, None
         threading.Thread(target=self.run, daemon=True).start()
 
     def go(self, what="GO pressed"):
@@ -181,7 +183,7 @@ class RadioLogic:
     def move(self, sb):
         self.sb = sb
         if sb != "pos":
-            self.t_go = None
+            self.t_go = self.t_join = None
         self.r.note("pilot: SB to " + sb)
 
     def set_follow(self, on):
@@ -191,11 +193,16 @@ class RadioLogic:
     def run(self):
         while not self.r.stop:
             s = None if self.t_go is None else time.time() - self.t_go
-            self.r.ch[5] = SLOT[self.sb] if s is None else SLOT["takeoff"] if s < 20 else SLOT["hold"]
+            # early: Follow asked for ends the take-off phase at once: Hold for half a second, then Follow, so that no new mode choice
+            # comes after it. The arm channel stays up its full 20 s: let go in the climb PX4 could stop the motors.
+            if self.early and self.follow and s is not None and s >= 6 and self.t_join is None:
+                self.t_join = time.time()
+            joined = None if self.t_join is None else time.time() - self.t_join
+            self.r.ch[5] = SLOT[self.sb] if s is None else SLOT["takeoff"] if s < 20 and joined is None else SLOT["hold"]
             self.r.ch[6] = 2000 if s is not None and 0.2 < s < 20 else 1000
             # Follow waits for the 20 s to be over: the mode channel going from Takeoff to Hold is a new mode choice to PX4 and
             # ended a Follow switched on before it (found 2026-12-16, round of the hand-over)
-            self.r.ch[7] = 2000 if self.follow and (s is None or s > 20.5) else 1000
+            self.r.ch[7] = 2000 if self.follow and (s is None or s > 20.5 or (joined is not None and joined > 0.5)) else 1000
             time.sleep(0.01)
 
 

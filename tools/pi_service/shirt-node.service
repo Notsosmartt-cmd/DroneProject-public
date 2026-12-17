@@ -1,0 +1,18 @@
+# The Pi's program, started by itself when the drone's battery goes in. Installed by install.sh; starts in standby: it looks, and it
+# steers nothing until the pilot puts Follow on.
+[Unit]
+Description=Drone node: finds the wearer and follows when the pilot switches Follow on
+After=multi-user.target
+
+[Service]
+User=drone
+WorkingDirectory=/home/drone/node_src
+ExecStart=/home/drone/node_src/start_node.sh
+# It ended or fell over: again after 2 s. In the air the Pixhawk holds still meanwhile, and Follow has to be put on anew.
+Restart=always
+RestartSec=2
+KillSignal=SIGINT
+TimeoutStopSec=8
+
+[Install]
+WantedBy=multi-user.target

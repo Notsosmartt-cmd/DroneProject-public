@@ -21,6 +21,13 @@ struct ApproachParams {
     double back_within_m = 3.0;  // farther away: no need
 };
 
+// Follow switched on while the take-off still climbs (the owner, 2026-12-16): the drone may be at 0.7 m, below the wearer's head, and the
+// autopilot's height a metre out. Towards them only from min_height_m up, by a height the picture has confirmed; backwards always.
+inline double not_while_low(double forward_m_s, double min_height_m, bool height_known, double height_m)
+{
+    return min_height_m > 0.0 && !(height_known && height_m >= min_height_m) ? std::min(0.0, forward_m_s) : forward_m_s;
+}
+
 // The follow's speed, or less when they come at the drone at theirs_m_s from range_m.
 inline double back_away(const ApproachParams& p, double forward_m_s, double theirs_m_s, double range_m, double standoff_m, double gain)
 {

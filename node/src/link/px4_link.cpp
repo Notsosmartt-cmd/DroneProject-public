@@ -33,6 +33,8 @@ bool Px4Link::connect(const std::string& url, const std::string& component, doub
     offboard_ = std::make_unique<Offboard>(system_);
     telemetry_ = std::make_unique<Telemetry>(system_);
     mocap_ = std::make_unique<mavsdk::Mocap>(system_);
+    tune_ = std::make_unique<mavsdk::Tune>(system_);
+    messages_ = std::make_unique<mavsdk::ServerUtility>(system_);
     telemetry_->set_rate_position(10.0);
     // Heading and position for the turn correction and slow follow, sampled by the node's 20 Hz loop.
     telemetry_->set_rate_attitude_euler(50.0);
@@ -90,6 +92,19 @@ bool Px4Link::send_vision_velocity(double forward_m_s, double right_m_s, double 
     o.velocity_covariance.covariance_matrix = vc;
     o.estimator_type = mavsdk::Mocap::Odometry::MavEstimatorType::Vio;
     return mocap_->set_odometry(o) == mavsdk::Mocap::Result::Success;
+}
+
+void Px4Link::announce(const std::string& text, bool wearer)
+{
+    using E = mavsdk::Tune::SongElement;
+    if (!tune_ || !messages_) {
+        return;
+    }
+    messages_->send_status_text(mavsdk::ServerUtility::StatusTextType::Info, text);
+    mavsdk::Tune::TuneDescription d;
+    d.tempo = 160;
+    d.song_elements = wearer ? std::vector<E>{E::Duration8, E::NoteC, E::NoteE, E::NoteG} : std::vector<E>{E::Duration4, E::NoteC, E::NoteC};
+    tune_->play_tune_async(d, [](mavsdk::Tune::Result) {});  // without a buzzer nothing is heard, the message still goes out
 }
 
 bool Px4Link::link_ok() const { return system_ && system_->is_connected(); }
