@@ -1,0 +1,283 @@
+{
+ "name": "cls_t_core_bright",
+ "about": "Training tests (wiki plan page training-tests): T6d/e, as cls_t_core with only the brighter half of the plain stills' wearer crops (166; cloth brightness split at 39.8%). Training settings: as today.",
+ "task": "classify",
+ "scheme": "evidence3",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.6.2",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "back",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "back",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "back",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "file": [
+     "city_day__still_0003__b02.jpg",
+     "city_day__still_0019__b03.jpg",
+     "city_day__still_0025__b08.jpg",
+     "city_day__still_0036__b01.jpg",
+     "city_day__still_0046__b05.jpg",
+     "city_day__still_0057__b04.jpg",
+     "city_day__still_0065__b03.jpg",
+     "city_day__still_0067__b07.jpg",
+     "city_day__still_0069__b03.jpg",
+     "city_day__still_0078__b08.jpg",
+     "city_day__still_0087__b06.jpg",
+     "city_day__still_0091__b05.jpg",
+     "city_day__still_0093__b04.jpg",
+     "city_day__still_0114__b01.jpg",
+     "city_day__still_0124__b04.jpg",
+     "city_day__still_0132__b03.jpg",
+     "city_day__still_0134__b02.jpg",
+     "city_day__still_0136__b08.jpg",
+     "city_day__still_0142__b02.jpg",
+     "city_day__still_0145__b06.jpg",
+     "city_day__still_0156__b02.jpg",
+     "city_day__still_0163__b03.jpg",
+     "city_day__still_0169__b01.jpg",
+     "city_day__still_0195__b03.jpg",
+     "city_day__still_0239__b08.jpg",
+     "city_day__still_0246__b02.jpg",
+     "city_day__still_0247__b06.jpg",
+     "city_day__still_0251__b06.jpg",
+     "city_day__still_0253__b05.jpg",
+     "city_day__still_0255__b04.jpg",
+     "city_day__still_0279__b02.jpg",
+     "city_day__still_0282__b04.jpg",
+     "city_day__still_0290__b05.jpg",
+     "city_day__still_0296__b08.jpg",
+     "city_day__still_0302__b06.jpg",
+     "city_day__still_0321__b05.jpg",
+     "city_day__still_0344__b05.jpg",
+     "city_day__still_0353__b06.jpg",
+     "city_day__still_0362__b01.jpg",
+     "city_day__still_0370__b05.jpg",
+     "city_day__still_0373__b02.jpg",
+     "city_day__still_0381__b01.jpg",
+     "grass_trees__still_0004__b03.jpg",
+     "grass_trees__still_0007__b05.jpg",
+     "grass_trees__still_0014__b06.jpg",
+     "grass_trees__still_0047__b08.jpg",
+     "grass_trees__still_0048__b03.jpg",
+     "grass_trees__still_0052__b04.jpg",
+     "grass_trees__still_0055__b05.jpg",
+     "grass_trees__still_0067__b06.jpg",
+     "grass_trees__still_0070__b04.jpg",
+     "grass_trees__still_0072__b02.jpg",
+     "grass_trees__still_0077__b06.jpg",
+     "grass_trees__still_0083__b05.jpg",
+     "grass_trees__still_0084__b05.jpg",
+     "grass_trees__still_0105__b05.jpg",
+     "grass_trees__still_0111__b02.jpg",
+     "grass_trees__still_0126__b01.jpg",
+     "grass_trees__still_0132__b08.jpg",
+     "grass_trees__still_0142__b08.jpg",
+     "grass_trees__still_0152__b08.jpg",
+     "grass_trees__still_0167__b08.jpg",
+     "grass_trees__still_0180__b07.jpg",
+     "grass_trees__still_0185__b06.jpg",
+     "grass_trees__still_0186__b02.jpg",
+     "grass_trees__still_0193__b01.jpg",
+     "grassland__still_0002__b07.jpg",
+     "grassland__still_0005__b04.jpg",
+     "grassland__still_0010__b02.jpg",
+     "grassland__still_0013__b04.jpg",
+     "grassland__still_0022__b08.jpg",
+     "grassland__still_0041__b07.jpg",
+     "grassland__still_0066__b05.jpg",
+     "grassland__still_0076__b03.jpg",
+     "grassland__still_0088__b04.jpg",
+     "grassland__still_0090__b04.jpg",
+     "grassland__still_0098__b05.jpg",
+     "grassland__still_0099__b01.jpg",
+     "grassland__still_0101__b04.jpg",
+     "grassland__still_0110__b04.jpg",
+     "grassland__still_0122__b06.jpg",
+     "grassland__still_0131__b04.jpg",
+     "grassland__still_0139__b08.jpg",
+     "grassland__still_0162__b04.jpg",
+     "grassland__still_0163__b06.jpg",
+     "grassland__still_0170__b01.jpg",
+     "grassland__still_0176__b06.jpg",
+     "pine_ridge__still_0056__b05.jpg",
+     "pine_ridge__still_0060__b07.jpg",
+     "pine_ridge__still_0070__b07.jpg",
+     "pine_ridge__still_0113__b02.jpg",
+     "pine_ridge__still_0119__b03.jpg",
+     "pine_ridge__still_0145__b01.jpg",
+     "pine_ridge__still_0150__b03.jpg",
+     "pine_ridge__still_0159__b02.jpg",
+     "pine_ridge__still_0168__b03.jpg",
+     "pine_ridge__still_0226__b05.jpg",
+     "pine_ridge__still_0230__b02.jpg",
+     "pine_ridge__still_0235__b02.jpg",
+     "pine_ridge__still_0247__b04.jpg",
+     "pine_ridge__still_0255__b07.jpg",
+     "pine_ridge__still_0262__b07.jpg",
+     "pine_ridge__still_0281__b02.jpg",
+     "pine_ridge__still_0287__b08.jpg",
+     "pine_ridge__still_0303__b01.jpg",
+     "pine_ridge__still_0308__b01.jpg",
+     "pine_ridge__still_0312__b06.jpg",
+     "pine_ridge__still_0322__b04.jpg",
+     "pine_ridge__still_0336__b05.jpg",
+     "pine_ridge__still_0342__b03.jpg",
+     "pine_ridge__still_0349__b04.jpg",
+     "pine_ridge__still_0369__b06.jpg",
+     "street__still_0000__b01.jpg",
+     "street__still_0003__b07.jpg",
+     "street__still_0013__b06.jpg",
+     "street__still_0018__b03.jpg",
+     "street__still_0032__b08.jpg",
+     "street__still_0033__b03.jpg",
+     "street__still_0036__b07.jpg",
+     "street__still_0043__b03.jpg",
+     "street__still_0044__b05.jpg",
+     "street__still_0047__b07.jpg",
+     "street__still_0049__b03.jpg",
+     "street__still_0055__b01.jpg",
+     "street__still_0097__b08.jpg",
+     "street__still_0106__b01.jpg",
+     "street__still_0109__b02.jpg",
+     "street__still_0112__b04.jpg",
+     "street__still_0117__b05.jpg",
+     "street__still_0121__b06.jpg",
+     "street__still_0122__b08.jpg",
+     "street__still_0128__b06.jpg",
+     "street__still_0139__b01.jpg",
+     "street__still_0150__b03.jpg",
+     "street__still_0152__b06.jpg",
+     "street__still_0170__b01.jpg",
+     "street__still_0179__b08.jpg",
+     "street__still_0182__b07.jpg",
+     "street__still_0184__b04.jpg",
+     "woodland__still_0014__b06.jpg",
+     "woodland__still_0025__b02.jpg",
+     "woodland__still_0053__b07.jpg",
+     "woodland__still_0057__b01.jpg",
+     "woodland__still_0059__b07.jpg",
+     "woodland__still_0062__b08.jpg",
+     "woodland__still_0065__b04.jpg",
+     "woodland__still_0072__b02.jpg",
+     "woodland__still_0075__b08.jpg",
+     "woodland__still_0091__b05.jpg",
+     "woodland__still_0103__b02.jpg",
+     "woodland__still_0121__b08.jpg",
+     "woodland__still_0139__b04.jpg",
+     "woodland__still_0155__b08.jpg",
+     "woodland__still_0167__b01.jpg",
+     "woodland__still_0178__b04.jpg",
+     "yard__still_0009__b05.jpg",
+     "yard__still_0011__b02.jpg",
+     "yard__still_0015__b07.jpg",
+     "yard__still_0023__b02.jpg",
+     "yard__still_0035__b04.jpg",
+     "yard__still_0048__b03.jpg",
+     "yard__still_0069__b07.jpg",
+     "yard__still_0083__b05.jpg",
+     "yard__still_0095__b07.jpg",
+     "yard__still_0110__b05.jpg",
+     "yard__still_0133__b01.jpg",
+     "yard__still_0142__b01.jpg"
+    ]
+   },
+   "why": "only the brighter half of the cloth (T6d/e)",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

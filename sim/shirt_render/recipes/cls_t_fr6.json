@@ -1,0 +1,43 @@
+{
+ "name": "cls_t_fr6",
+ "about": "Training tests (wiki plan page training-tests), on version 3.2's stills as cls_p_base: the first 6 layers held (T3c).",
+ "task": "classify",
+ "scheme": "evidence3",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "train_overrides": {
+  "freeze": 6
+ }
+}

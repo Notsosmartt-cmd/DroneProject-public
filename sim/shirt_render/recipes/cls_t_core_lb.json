@@ -1,0 +1,125 @@
+{
+ "name": "cls_t_core_lb",
+ "about": "Training tests (wiki plan page training-tests): T6a, as cls_t_core with the look-alikes seen from behind in version 3.6's plain stills 'can't tell', as most are in version 3.2. Training settings: as today.",
+ "task": "classify",
+ "scheme": "evidence3",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.6.2",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "back",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "back",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "back",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "not_target",
+   "to": "cant_tell",
+   "where": {
+    "job": [
+     "core"
+    ],
+    "role": [
+     "blue_long_exact",
+     "blue_long",
+     "navy_long",
+     "print_long",
+     "blue_short"
+    ],
+    "abs_heading_min": 120
+   },
+   "why": "look-alikes from behind cannot be told apart (T6a)",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

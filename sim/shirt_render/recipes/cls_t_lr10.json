@@ -1,0 +1,45 @@
+{
+ "name": "cls_t_lr10",
+ "about": "Training tests (wiki plan page training-tests), on version 3.2's stills as cls_p_base: every layer at a tenth of the rate (AdamW 0.000143; T3d).",
+ "task": "classify",
+ "scheme": "evidence3",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "train_overrides": {
+  "lr0": 0.000143,
+  "optimizer": "AdamW",
+  "momentum": 0.9
+ }
+}

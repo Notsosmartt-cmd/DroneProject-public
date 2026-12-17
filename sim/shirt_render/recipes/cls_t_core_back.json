@@ -1,0 +1,100 @@
+{
+ "name": "cls_t_core_back",
+ "about": "Training tests (wiki plan page training-tests): T6b, as cls_t_core with version 3.6's back stills kept as well, the wearer's backs labelled as now. Training settings: as today.",
+ "task": "classify",
+ "scheme": "evidence3",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.6.2",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core, back kept",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core, back kept",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core, back kept",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

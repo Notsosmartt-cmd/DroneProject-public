@@ -25,7 +25,7 @@ lifecycle_changed: 2026-12-17
 
 # Training tests on the stills there are: the plan
 
-**Status:** written 2026-12-17 at the owner's request. **Not run: no recipe file is made and no training started until the owner says go.** It is Part A of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]] in full. No render, no new data version, no real picture in any training or validation split, nothing on the Pi.
+**Status:** written 2026-12-17 at the owner's request; **the owner said go at 02:00 the same day.** Step 1 (T2, T3, T4) is training; steps 2 on wait for its result. It is Part A of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]] in full. No render, no new data version, no real picture in any training or validation split, nothing on the Pi.
 
 ## Why these and not more stills
 
@@ -82,3 +82,11 @@ About 150 runs, 6 to 8 hours of the NVIDIA card in all; it can share the PC with
 ## Links
 
 [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]] · [[projects/drone/plan/data-version-process|the process]] · [[projects/drone/problems/D16-what-in-version-3-6s-plain-stills-lowers|D16]] · [[projects/drone/problems/D13-the-measured-camera-look-is-not-in|D13]] · [[projects/drone/problems/D2-too-few-training-targets-and-thresholds-picked|D2]]
+
+## Log
+
+- 2026-12-17, 02:00: the owner: "run the training tests". Fourteen recipes written (`sim/shirt_render/recipes/cls_t_*.json`): `cls_t_ref` (today's recipe again, ten runs, the reference for ten-run comparisons), `cls_t_e8`/`e12`/`e16` (ten runs each), `cls_t_head`, `cls_t_lpft`, `cls_t_fr4`, `cls_t_fr6`, `cls_t_lr3`, `cls_t_lr10`, `cls_t_ra`, `cls_t_am`, `cls_t_aa`, `cls_t_er4` (five each). `tools/audit/scoreboard.py` trains a recipe's `first_stage` before its main training (T3b).
+- Checked on one epoch each before the set: `cls_t_lpft` holds layers 0 to 9 in its first step, then trains every layer from the first step's weights (236 of 236 taken over) at AdamW 0.000143; `cls_t_head` holds 0 to 9; `cls_t_am` runs with AugMix; `cls_t_lr10` with AdamW 0.000143. Today's runs had AdamW 0.001429, chosen by the library.
+- T5 and T6 recipes come from `tools/audit/make_training_test_recipes.py` with the settings that hold after step 2. Their views checked: T5 validation 182 targets from versions 3.5 and 3.3; T6a moves 135 look-alikes seen from behind to "can't tell"; T6b adds the back stills (861 targets); T6c leaves out 124 of 495 look-alike strangers; T6d/e the plain stills' wearer crops split at a cloth brightness of 39.8% (166 and 167 left out).
+- The chain: `bash tools/chain_training_tests.sh step1`, then `step2` (the winner, seeds 6 to 10), then `t5t6`. Step 1 started 02:08, restarted 02:20 (the script had been edited while it ran; no run was lost).
+

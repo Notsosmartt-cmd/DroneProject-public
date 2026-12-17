@@ -1,0 +1,240 @@
+{
+ "name": "cls_t_core_blue",
+ "about": "Training tests (wiki plan page training-tests): T6c, as cls_t_core with 124 of the 495 look-alike 'not target' crops of the plain stills left out, so that plain-coloured strangers are half of the strangers as in version 3.2. Training settings: as today.",
+ "task": "classify",
+ "scheme": "evidence3",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.6.2",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "back",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "back",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "back",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "file": [
+     "yard__still_0190__b04.jpg",
+     "city_day__still_0019__b04.jpg",
+     "city_day__still_0201__b10.jpg",
+     "pine_ridge__still_0320__b03.jpg",
+     "woodland__still_0091__b06.jpg",
+     "pine_ridge__still_0379__b05.jpg",
+     "pine_ridge__still_0168__b09.jpg",
+     "grass_trees__still_0004__b09.jpg",
+     "pine_ridge__still_0385__b03.jpg",
+     "grassland__still_0192__b09.jpg",
+     "pine_ridge__still_0029__b05.jpg",
+     "yard__still_0048__b07.jpg",
+     "pine_ridge__still_0097__b04.jpg",
+     "grass_trees__still_0111__b07.jpg",
+     "city_day__still_0160__b07.jpg",
+     "city_day__still_0016__b09.jpg",
+     "grass_trees__still_0143__b05.jpg",
+     "woodland__still_0072__b01.jpg",
+     "street__still_0124__b07.jpg",
+     "city_day__still_0232__b07.jpg",
+     "grassland__still_0161__b02.jpg",
+     "grass_trees__still_0117__b07.jpg",
+     "woodland__still_0178__b07.jpg",
+     "grassland__still_0032__b02.jpg",
+     "grassland__still_0098__b06.jpg",
+     "pine_ridge__still_0047__b08.jpg",
+     "grass_trees__still_0082__b07.jpg",
+     "city_day__still_0337__b05.jpg",
+     "grass_trees__still_0012__b05.jpg",
+     "grass_trees__still_0176__b07.jpg",
+     "woodland__still_0047__b03.jpg",
+     "grassland__still_0013__b05.jpg",
+     "grass_trees__still_0101__b02.jpg",
+     "yard__still_0018__b05.jpg",
+     "city_day__still_0377__b02.jpg",
+     "street__still_0091__b04.jpg",
+     "woodland__still_0002__b09.jpg",
+     "city_day__still_0204__b01.jpg",
+     "pine_ridge__still_0023__b05.jpg",
+     "pine_ridge__still_0014__b07.jpg",
+     "city_day__still_0156__b01.jpg",
+     "pine_ridge__still_0287__b05.jpg",
+     "city_day__still_0177__b06.jpg",
+     "grassland__still_0183__b08.jpg",
+     "city_day__still_0154__b01.jpg",
+     "street__still_0043__b01.jpg",
+     "city_day__still_0024__b06.jpg",
+     "grassland__still_0153__b04.jpg",
+     "yard__still_0025__b07.jpg",
+     "woodland__still_0170__b07.jpg",
+     "woodland__still_0136__b09.jpg",
+     "city_day__still_0388__b09.jpg",
+     "pine_ridge__still_0386__b07.jpg",
+     "grass_trees__still_0159__b09.jpg",
+     "grassland__still_0010__b08.jpg",
+     "yard__still_0078__b08.jpg",
+     "grass_trees__still_0093__b06.jpg",
+     "pine_ridge__still_0089__b08.jpg",
+     "pine_ridge__still_0136__b03.jpg",
+     "woodland__still_0002__b01.jpg",
+     "pine_ridge__still_0141__b06.jpg",
+     "woodland__still_0061__b01.jpg",
+     "grass_trees__still_0087__b02.jpg",
+     "yard__still_0162__b03.jpg",
+     "pine_ridge__still_0205__b03.jpg",
+     "pine_ridge__still_0117__b04.jpg",
+     "pine_ridge__still_0342__b06.jpg",
+     "grassland__still_0153__b05.jpg",
+     "yard__still_0118__b02.jpg",
+     "pine_ridge__still_0009__b07.jpg",
+     "city_day__still_0069__b04.jpg",
+     "pine_ridge__still_0287__b04.jpg",
+     "grassland__still_0065__b05.jpg",
+     "woodland__still_0136__b01.jpg",
+     "grassland__still_0118__b06.jpg",
+     "city_day__still_0163__b02.jpg",
+     "yard__still_0124__b04.jpg",
+     "street__still_0018__b06.jpg",
+     "pine_ridge__still_0113__b04.jpg",
+     "street__still_0146__b02.jpg",
+     "pine_ridge__still_0312__b04.jpg",
+     "woodland__still_0117__b06.jpg",
+     "city_day__still_0273__b05.jpg",
+     "city_day__still_0337__b04.jpg",
+     "grass_trees__still_0176__b06.jpg",
+     "grass_trees__still_0158__b05.jpg",
+     "pine_ridge__still_0216__b02.jpg",
+     "city_day__still_0386__b01.jpg",
+     "grass_trees__still_0004__b01.jpg",
+     "city_day__still_0266__b04.jpg",
+     "yard__still_0133__b05.jpg",
+     "grass_trees__still_0143__b04.jpg",
+     "pine_ridge__still_0055__b05.jpg",
+     "city_day__still_0067__b04.jpg",
+     "city_day__still_0134__b04.jpg",
+     "pine_ridge__still_0369__b01.jpg",
+     "woodland__still_0026__b02.jpg",
+     "pine_ridge__still_0085__b09.jpg",
+     "pine_ridge__still_0322__b02.jpg",
+     "pine_ridge__still_0385__b02.jpg",
+     "pine_ridge__still_0097__b05.jpg",
+     "city_day__still_0145__b01.jpg",
+     "grass_trees__still_0067__b08.jpg",
+     "pine_ridge__still_0137__b07.jpg",
+     "city_day__still_0279__b10.jpg",
+     "grass_trees__still_0132__b01.jpg",
+     "street__still_0162__b01.jpg",
+     "pine_ridge__still_0284__b09.jpg",
+     "yard__still_0190__b05.jpg",
+     "pine_ridge__still_0308__b08.jpg",
+     "street__still_0044__b04.jpg",
+     "grass_trees__still_0014__b04.jpg",
+     "yard__still_0177__b02.jpg",
+     "grassland__still_0022__b06.jpg",
+     "pine_ridge__still_0238__b08.jpg",
+     "street__still_0158__b05.jpg",
+     "woodland__still_0150__b07.jpg",
+     "city_day__still_0078__b07.jpg",
+     "grassland__still_0043__b04.jpg",
+     "yard__still_0138__b03.jpg",
+     "pine_ridge__still_0159__b01.jpg",
+     "grassland__still_0079__b02.jpg",
+     "street__still_0122__b04.jpg",
+     "grassland__still_0163__b08.jpg"
+    ]
+   },
+   "why": "blue-topped strangers thinned to version 3.2's share (T6c)",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

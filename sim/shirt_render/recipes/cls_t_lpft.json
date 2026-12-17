@@ -1,0 +1,52 @@
+{
+ "name": "cls_t_lpft",
+ "about": "Training tests (wiki plan page training-tests), on version 3.2's stills as cls_p_base: the last layer alone for 5 epochs, then every layer for 12 at a tenth of the rate (T3b; first_stage below).",
+ "task": "classify",
+ "scheme": "evidence3",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "train_overrides": {
+  "epochs": 12,
+  "patience": 100,
+  "lr0": 0.000143,
+  "optimizer": "AdamW",
+  "momentum": 0.9
+ },
+ "first_stage": {
+  "freeze": 10,
+  "epochs": 5,
+  "patience": 100
+ }
+}

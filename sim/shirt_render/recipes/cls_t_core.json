@@ -1,0 +1,103 @@
+{
+ "name": "cls_t_core",
+ "about": "Training tests (wiki plan page training-tests): T6, the reference: version 3.2's stills and version 3.6's plain stills, as cls_p_core. Training settings: as today.",
+ "task": "classify",
+ "scheme": "evidence3",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.6.2",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "back",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "back",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "job": [
+     "close",
+     "back",
+     "beside",
+     "cover",
+     "pose"
+    ]
+   },
+   "why": "only the jobs core",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

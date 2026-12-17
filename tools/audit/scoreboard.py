@@ -89,8 +89,15 @@ def train(recipe_path, seeds, imgsz):
         if done.exists() and json.loads(done.read_text()) == json.loads(json.dumps(same)):
             print("ALREADY TRAINED", name, s, flush=True)
             continue
+        start = str(BASE)
+        if recipe.get("first_stage"):
+            # two steps (training-tests T3b, 2026-12-17): first only what the recipe's "first_stage" names (the last layer, the rest
+            # held), then the main training from there
+            YOLO(start).train(data=str(view), imgsz=imgsz, project=str(out), name=f"seed{s}_first", exist_ok=True, seed=s,
+                              **{**TRAIN, **recipe["first_stage"], **({"epochs": 1} if os.environ.get("SCOREBOARD_DRY_RUN") else {})})
+            start = str(out / f"seed{s}_first" / "weights" / "last.pt")
         # a recipe may change training settings by name ("train_overrides", e.g. {"hsv_h": 0.03} for candidate C14)
-        YOLO(str(BASE)).train(data=str(view), imgsz=imgsz, project=str(out), name=f"seed{s}", exist_ok=True, seed=s,
+        YOLO(start).train(data=str(view), imgsz=imgsz, project=str(out), name=f"seed{s}", exist_ok=True, seed=s,
                               **{**TRAIN, **recipe.get("train_overrides", {}),
                                  **({"epochs": 1} if os.environ.get("SCOREBOARD_DRY_RUN") else {})})
         done.write_text(json.dumps(same))
