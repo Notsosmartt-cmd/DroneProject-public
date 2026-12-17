@@ -6,6 +6,7 @@ tags: [drone, plan]
 node: plan
 id: data-version-3-5
 status: current
+scored: 2026-12-10
 sources:
   - "local: sim/shirt_render/synthetic_data/v3.5_2026-12-09_near_follow_bundle/MANIFEST.md"
 created: 2026-12-10T04:07:31Z

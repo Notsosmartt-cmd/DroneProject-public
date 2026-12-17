@@ -6,7 +6,7 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C5
 area: data-candidate
-status: open
+status: dropped
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-075-the-training-stills-hold-few-views]]"
@@ -15,10 +15,12 @@ relationships:
     type: derived_from
 track: software
 blocked_by: ""
+taken_into: "3.5, 3.6"
+verdict_for: "3.5, 3.6"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T08:01:13Z
+updated: 2026-12-17T15:29:19Z
 summary: >-
   Viewpoints weighted toward the flown follow geometry (7-12 m, camera about 5 m up, the person walking away; finding 75 said 2-4 m, corrected by finding 79)
 provenance:
@@ -32,7 +34,7 @@ lifecycle_changed: 2026-12-10
 
 # C5: Camera places weighted toward the flown follow geometry
 
-**Status:** open (in version 3.5, agreed 2026-12-10) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
+**Status:** dropped (no effect in 3.5; 3.6.2 went back to the grid; verdict 2026-12-17) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -51,6 +53,7 @@ export written and run (`tools/flown_viewpoints.py`, finding 79): on the 17 earl
 
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: export ready; no generator reads it yet).
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
+- 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Dropped.** Half the camera places from the flown table made no difference on the still tests in version 3.5 (finding 118); version 3.6.2 went back to the even grid for the far and front views it had lost. The follow's own view is now [[projects/drone/problems/C26-no-close-views-of-the-wearer-from|C26]] (close, from behind; [[projects/drone/plan/data-version-3-7|3.7]] row 2), which asks for it directly.
 
 ## Links
 

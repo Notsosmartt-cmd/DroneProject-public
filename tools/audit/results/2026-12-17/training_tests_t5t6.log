@@ -1,0 +1,217 @@
+heavy_guard: training_tests_t5t6 starts 07:31:22
+11 recipes; look-alike strangers in the plain stills 495, plain-coloured 371, left out in T6c 124; cloth split at 39.8% (167 / 166)
+07:39 cls_t_valout trained
+07:53 cls_t_core trained
+08:04 cls_t_core_lb trained
+08:16 cls_t_core_back trained
+08:30 cls_t_core_blue trained
+08:43 cls_t_core_dark trained
+08:58 cls_t_core_bright trained
+cls_t_valout_soup4_192 5 models
+cls_t_valout_soup5_192 1 models
+cls_t_core_soup4_192 5 models
+cls_t_core_soup5_192 1 models
+cls_t_core_lb_soup4_192 5 models
+cls_t_core_lb_soup5_192 1 models
+cls_t_core_back_soup4_192 5 models
+cls_t_core_back_soup5_192 1 models
+cls_t_core_blue_soup4_192 5 models
+cls_t_core_blue_soup5_192 1 models
+cls_t_core_dark_soup4_192 5 models
+cls_t_core_dark_soup5_192 1 models
+cls_t_core_bright_soup4_192 5 models
+cls_t_core_bright_soup5_192 1 models
+== T5: picked on left-out versions, against the same settings picked as now
+
+cls_t_ref5_192 -> cls_t_valout_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       84.4% (80 to 89) ->  81.1% (77 to 86)   change -3.3 points (-7 to -0)
+      own cut-off, cls_t_ref5_192: found  74.5% (69 to 80 between runs), wrong accepts   0.6% (0.4 to 0.9)
+      own cut-off, cls_t_valout_192: found  72.5% (68 to 76 between runs), wrong accepts   0.6% (0.4 to 0.7)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       65.2% (56 to 73) ->  61.8% (49 to 72)   change -3.4 points (-14 to 4)
+      own cut-off, cls_t_ref5_192: found  56.8% (52 to 64 between runs), wrong accepts   0.9% (0.6 to 1.8)
+      own cut-off, cls_t_valout_192: found  52.7% (38 to 63 between runs), wrong accepts   0.9% (0.6 to 1.2)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   76.6% ->  72.0%   change -4.5 points (-10 to 1)
+      back      65 wearer   39.1% ->  29.2%   change -9.8 points (-22 to 3)
+      beside    69 wearer   87.8% ->  85.5%   change -2.3 points (-10 to 4)
+      close     97 wearer   85.2% ->  84.3%   change -0.8 points (-9 to 7)
+      cover     81 wearer   82.7% ->  74.3%   change -8.4 points (-17 to -1)
+      pose     102 wearer   79.8% ->  76.7%   change -3.1 points (-11 to 4)
+  VERDICT: not proven, a close call: train 10 runs a side
+== T6 against cls_t_core
+
+cls_t_core_192 -> cls_t_core_lb_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       88.3% (84 to 92) ->  87.7% (84 to 91)   change -0.6 points (-3 to 2)
+      own cut-off, cls_t_core_192: found  86.0% (85 to 87 between runs), wrong accepts   1.5% (1.2 to 1.9)
+      own cut-off, cls_t_core_lb_192: found  84.3% (83 to 87 between runs), wrong accepts   1.0% (0.7 to 1.5)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       57.6% (48 to 65) ->  59.8% (49 to 69)   change +2.2 points (-3 to 9)
+      own cut-off, cls_t_core_192: found  70.2% (67 to 72 between runs), wrong accepts   6.4% (5.4 to 7.8)
+      own cut-off, cls_t_core_lb_192: found  71.2% (70 to 73 between runs), wrong accepts   4.9% (2.9 to 6.6)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   82.0% ->  83.6%   change +1.6 points (-3 to 4)
+      back      65 wearer   49.8% ->  48.6%   change -1.2 points (-12 to 7)
+      beside    69 wearer   95.7% ->  96.8%   change +1.2 points (-3 to 6)
+      close     97 wearer   87.6% ->  88.9%   change +1.2 points (-5 to 5)
+      cover     81 wearer   88.1% ->  89.4%   change +1.2 points (-5 to 7)
+      pose     102 wearer   82.9% ->  87.3%   change +4.3 points (-3 to 10)
+  VERDICT: not proven
+
+cls_t_core_soup4_192 -> cls_t_core_lb_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       91.3% (88 to 95) ->  89.9% (86 to 93)   change -1.5 points (-4 to 1)
+      own cut-off, cls_t_core_soup4_192: found  89.5% (88 to 91 between runs), wrong accepts   1.5% (1.2 to 1.7)
+      own cut-off, cls_t_core_lb_soup4_192: found  85.1% (84 to 86 between runs), wrong accepts   0.9% (0.8 to 1.0)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       60.6% (51 to 68) ->  63.4% (53 to 71)   change +2.8 points (-1 to 6)
+      own cut-off, cls_t_core_soup4_192: found  71.3% (68 to 74 between runs), wrong accepts   6.5% (5.9 to 7.8)
+      own cut-off, cls_t_core_lb_soup4_192: found  70.3% (70 to 71 between runs), wrong accepts   3.9% (3.1 to 4.5)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   85.9% ->  86.7%   change +0.8 points (-2 to 4)
+      back      65 wearer   59.1% ->  55.1%   change -4.0 points (-15 to 3)
+      beside    69 wearer   97.1% ->  98.3%   change +1.2 points (-1 to 5)
+      close     97 wearer   91.3% ->  93.8%   change +2.5 points (-2 to 7)
+      cover     81 wearer   91.6% ->  91.6%   change +0.0 points (-3 to 6)
+      pose     102 wearer   85.9% ->  88.4%   change +2.5 points (-2 to 8)
+  VERDICT: not proven
+
+cls_t_core_192 -> cls_t_core_back_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       88.3% (84 to 92) ->  87.7% (84 to 91)   change -0.5 points (-3 to 3)
+      own cut-off, cls_t_core_192: found  86.0% (85 to 87 between runs), wrong accepts   1.5% (1.2 to 1.9)
+      own cut-off, cls_t_core_back_192: found  85.5% (82 to 88 between runs), wrong accepts   1.2% (0.8 to 1.5)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       57.6% (48 to 65) ->  57.6% (47 to 67)   change +0.0 points (-7 to 7)
+      own cut-off, cls_t_core_192: found  70.2% (67 to 72 between runs), wrong accepts   6.4% (5.4 to 7.8)
+      own cut-off, cls_t_core_back_192: found  72.0% (69 to 74 between runs), wrong accepts   6.8% (4.5 to 12.7)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   82.0% ->  85.1%   change +3.1 points (-1 to 6)
+      back      65 wearer   49.8% ->  55.7%   change +5.8 points (-5 to 15)
+      beside    69 wearer   95.7% ->  95.9%   change +0.3 points (-6 to 5)
+      close     97 wearer   87.6% ->  89.9%   change +2.3 points (-3 to 6)
+      cover     81 wearer   88.1% ->  90.6%   change +2.5 points (-4 to 9)
+      pose     102 wearer   82.9% ->  87.6%   change +4.7 points (-2 to 10)
+  VERDICT: not proven
+
+cls_t_core_soup4_192 -> cls_t_core_back_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       91.3% (88 to 95) ->  91.6% (88 to 95)   change +0.2 points (-2 to 2)
+      own cut-off, cls_t_core_soup4_192: found  89.5% (88 to 91 between runs), wrong accepts   1.5% (1.2 to 1.7)
+      own cut-off, cls_t_core_back_soup4_192: found  90.3% (89 to 91 between runs), wrong accepts   1.5% (1.3 to 1.6)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       60.6% (51 to 68) ->  65.6% (56 to 73)   change +5.0 points (1 to 9)
+      own cut-off, cls_t_core_soup4_192: found  71.3% (68 to 74 between runs), wrong accepts   6.5% (5.9 to 7.8)
+      own cut-off, cls_t_core_back_soup4_192: found  74.5% (73 to 76 between runs), wrong accepts   5.3% (4.5 to 6.2)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   85.9% ->  87.1%   change +1.2 points (-2 to 5)
+      back      65 wearer   59.1% ->  59.4%   change +0.3 points (-8 to 9)
+      beside    69 wearer   97.1% ->  97.7%   change +0.6 points (-4 to 5)
+      close     97 wearer   91.3% ->  93.6%   change +2.3 points (-2 to 6)
+      cover     81 wearer   91.6% ->  91.6%   change +0.0 points (-6 to 8)
+      pose     102 wearer   85.9% ->  87.8%   change +2.0 points (-3 to 8)
+  VERDICT: not proven
+
+cls_t_core_192 -> cls_t_core_blue_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       88.3% (84 to 92) ->  87.7% (84 to 91)   change -0.6 points (-3 to 2)
+      own cut-off, cls_t_core_192: found  86.0% (85 to 87 between runs), wrong accepts   1.5% (1.2 to 1.9)
+      own cut-off, cls_t_core_blue_192: found  83.2% (82 to 85 between runs), wrong accepts   0.8% (0.6 to 1.0)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       57.6% (48 to 65) ->  58.4% (49 to 67)   change +0.8 points (-4 to 7)
+      own cut-off, cls_t_core_192: found  70.2% (67 to 72 between runs), wrong accepts   6.4% (5.4 to 7.8)
+      own cut-off, cls_t_core_blue_192: found  68.6% (62 to 71 between runs), wrong accepts   5.4% (3.4 to 7.0)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   82.0% ->  85.3%   change +3.3 points (-1 to 6)
+      back      65 wearer   49.8% ->  50.8%   change +0.9 points (-10 to 9)
+      beside    69 wearer   95.7% ->  96.5%   change +0.9 points (-4 to 5)
+      close     97 wearer   87.6% ->  91.5%   change +3.9 points (-2 to 8)
+      cover     81 wearer   88.1% ->  92.6%   change +4.4 points (-1 to 11)
+      pose     102 wearer   82.9% ->  88.0%   change +5.1 points (-2 to 10)
+  VERDICT: not proven
+
+cls_t_core_soup4_192 -> cls_t_core_blue_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       91.3% (88 to 95) ->  90.5% (87 to 94)   change -0.8 points (-3 to 1)
+      own cut-off, cls_t_core_soup4_192: found  89.5% (88 to 91 between runs), wrong accepts   1.5% (1.2 to 1.7)
+      own cut-off, cls_t_core_blue_soup4_192: found  84.7% (83 to 86 between runs), wrong accepts   0.8% (0.7 to 1.0)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       60.6% (51 to 68) ->  60.8% (51 to 68)   change +0.2 points (-3 to 3)
+      own cut-off, cls_t_core_soup4_192: found  71.3% (68 to 74 between runs), wrong accepts   6.5% (5.9 to 7.8)
+      own cut-off, cls_t_core_blue_soup4_192: found  65.7% (64 to 67 between runs), wrong accepts   3.6% (2.9 to 4.3)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   85.9% ->  86.8%   change +0.8 points (-2 to 4)
+      back      65 wearer   59.1% ->  56.9%   change -2.2 points (-13 to 6)
+      beside    69 wearer   97.1% ->  97.4%   change +0.3 points (-2 to 3)
+      close     97 wearer   91.3% ->  95.3%   change +3.9 points (-1 to 9)
+      cover     81 wearer   91.6% ->  92.8%   change +1.2 points (-3 to 7)
+      pose     102 wearer   85.9% ->  85.7%   change -0.2 points (-4 to 4)
+  VERDICT: not proven
+== T6: the darker half against the brighter
+
+cls_t_core_dark_192 -> cls_t_core_bright_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       87.0% (82 to 91) ->  85.6% (82 to 90)   change -1.4 points (-5 to 2)
+      own cut-off, cls_t_core_dark_192: found  83.7% (80 to 88 between runs), wrong accepts   1.3% (0.9 to 1.9)
+      own cut-off, cls_t_core_bright_192: found  81.0% (78 to 83 between runs), wrong accepts   0.9% (0.4 to 1.3)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       58.2% (46 to 68) ->  62.1% (52 to 71)   change +3.9 points (-5 to 12)
+      own cut-off, cls_t_core_dark_192: found  68.0% (66 to 71 between runs), wrong accepts   5.1% (2.0 to 7.0)
+      own cut-off, cls_t_core_bright_192: found  65.5% (60 to 69 between runs), wrong accepts   2.7% (2.2 to 3.6)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   83.3% ->  82.6%   change -0.7 points (-4 to 3)
+      back      65 wearer   50.8% ->  48.0%   change -2.8 points (-11 to 6)
+      beside    69 wearer   94.8% ->  95.9%   change +1.2 points (-5 to 7)
+      close     97 wearer   90.7% ->  90.3%   change -0.4 points (-5 to 4)
+      cover     81 wearer   88.4% ->  88.1%   change -0.2 points (-6 to 6)
+      pose     102 wearer   85.3% ->  83.9%   change -1.4 points (-7 to 5)
+  VERDICT: not proven
+model                              runs  fixed  real (sd; least-most)   module  cut-off  real others above it
+cls_t_aa_192                         5   86.8   46.8 ( 4.5; 42-53)     76.7    0.67     5.5%   
+cls_t_aa_soup4_192                   5   89.9   54.1 ( 0.7; 53-55)     82.5    0.43     3.7%   
+cls_t_am_192                         5   84.3   56.8 ( 7.6; 45-68)     73.3    0.87     1.1%   
+cls_t_am_soup4_192                   5   89.8   64.3 ( 1.2; 63-66)     78.1    0.49     0.6%   
+cls_t_core_192                       5   88.3   57.6 ( 2.0; 54-59)     82.0    0.24     6.4%   
+cls_t_core_back_192                  5   87.7   57.6 ( 5.5; 47-63)     85.1    0.25     6.8%   
+cls_t_core_back_soup4_192            5   91.6   65.6 ( 1.0; 65-67)     87.1    0.27     5.3%   
+cls_t_core_blue_192                  5   87.7   58.4 ( 3.7; 52-62)     85.3    0.40     5.4%   
+cls_t_core_blue_soup4_192            5   90.5   60.8 ( 1.3; 59-63)     86.8    0.39     3.6%   
+cls_t_core_bright_192                5   85.6   62.1 ( 4.0; 55-67)     82.6    0.37     2.7%   
+cls_t_core_dark_192                  5   87.0   58.2 ( 6.9; 51-71)     83.3    0.23     5.1%   
+cls_t_core_lb_192                    5   87.7   59.8 ( 4.8; 54-65)     83.6    0.32     4.9%   
+cls_t_core_lb_soup4_192              5   89.9   63.4 ( 0.9; 62-65)     86.7    0.37     3.9%   
+cls_t_core_soup4_192                 5   91.3   60.6 ( 0.8; 59-62)     85.9    0.25     6.5%   
+cls_t_e12_192                       10   84.7   70.2 ( 2.9; 67-77)     75.3    0.76     1.1%   
+cls_t_e12_soup4_192                 10   86.7   74.8 ( 0.7; 73-76)     78.2    0.38     0.5%   
+cls_t_e16_192                       10   83.9   66.9 ( 2.7; 63-73)     75.5    0.87     0.6%   
+cls_t_e16_soup4_192                 10   85.0   72.6 ( 1.0; 71-74)     78.6    0.38     0.4%   
+cls_t_e8_192                        10   82.1   65.6 ( 3.1; 60-70)     73.0    0.80     0.7%   
+cls_t_e8_soup4_192                  10   82.7   70.8 ( 1.0; 69-73)     75.3    0.36     0.5%   
+cls_t_er4_192                        5   85.2   63.9 ( 2.7; 59-67)     76.0    0.62     1.3%   
+cls_t_er4_soup4_192                  5   84.4   66.5 ( 1.2; 64-68)     80.0    0.39     1.0%   
+cls_t_fr4_192                        5   84.5   70.3 ( 2.5; 68-74)     79.3    0.67     1.3%   
+cls_t_fr4_again_192                  5   83.2   66.2 ( 4.5; 60-71)     77.1    0.57     1.6%   
+cls_t_fr4_again_soup4_192            5   86.7   73.8 ( 1.0; 72-75)     81.5    0.35     1.1%   
+cls_t_fr4_soup4_192                  5   85.4   72.1 ( 0.8; 71-73)     81.1    0.37     1.3%   
+cls_t_fr4_ten_192                   10   83.9   68.2 ( 4.2; 60-74)     78.2    0.64     1.5%   
+cls_t_fr4_ten_soup4_192             10   86.7   74.5 ( 0.8; 73-76)     82.4    0.33     1.0%   
+cls_t_fr6_192                        5   83.5   65.3 ( 1.1; 64-67)     71.9    0.68     1.0%   
+cls_t_fr6_soup4_192                  5   85.9   69.2 ( 0.9; 68-70)     75.9    0.40     0.7%   
+cls_t_head_192                       5   67.1   37.8 ( 3.4; 33-43)     53.9    0.83     4.0%   
+cls_t_head_soup4_192                 5   63.9   33.5 ( 1.0; 32-34)     52.9    0.53     3.5%   
+cls_t_lpft_192                       5   81.9   66.7 ( 1.9; 64-69)     73.2    0.78     1.0%   
+cls_t_lpft_soup4_192                 5   82.2   65.5 ( 1.2; 64-67)     73.5    0.49     1.2%   
+cls_t_lr10_192                       5   80.6   63.7 ( 5.5; 58-72)     74.5    0.85     1.0%   
+cls_t_lr10_soup4_192                 5   74.1   56.3 ( 6.5; 48-66)     72.6    0.49     2.3%   
+cls_t_lr3_192                        5   84.1   66.7 ( 4.3; 62-74)     76.2    0.87     0.9%   
+cls_t_lr3_soup4_192                  5   80.3   64.0 ( 4.1; 59-70)     78.5    0.49     1.4%   
+cls_t_ra_192                         5   84.9   60.9 ( 5.0; 56-70)     74.6    0.75     1.6%   
+cls_t_ra_soup4_192                   5   87.7   69.5 ( 1.2; 67-71)     79.1    0.45     0.9%   
+cls_t_ref5_192                       5   84.4   65.2 ( 2.9; 61-70)     76.6    0.78     0.9%   
+cls_t_ref5_soup4_192                 5   84.7   70.4 ( 0.9; 69-71)     79.8    0.45     0.7%   
+cls_t_ref_192                       10   84.8   67.2 ( 3.9; 61-75)     76.2    0.78     1.0%   
+cls_t_ref_soup4_192                 10   86.9   74.3 ( 0.5; 73-75)     80.3    0.40     0.5%   
+cls_t_valout_192                     5   81.1   61.8 ( 8.3; 46-69)     72.0    0.92     0.9%   
+heavy_guard: training_tests_t5t6 ended 09:52:26 (exit 0)

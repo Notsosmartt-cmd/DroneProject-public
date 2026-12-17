@@ -1,0 +1,36 @@
+model                              runs  fixed  real (sd; least-most)   module  cut-off  real others above it
+cls_t_both_192                       5   84.1   64.6 ( 5.6; 55-70)     75.1    0.89     1.1%   
+cls_t_both_soup4_192                 5   85.3   67.3 ( 1.6; 66-70)     77.9    0.45     0.9%   
+cls_t_bright_192                     5   82.5   69.0 ( 2.8; 66-73)     75.6    0.90     0.5%   
+cls_t_bright_soup4_192               5   85.1   71.2 ( 1.2; 70-73)     80.0    0.47     0.4%   
+cls_t_cam_192                        5   84.5   64.0 ( 4.7; 56-71)     75.3    0.78     1.7%   
+cls_t_cam_soup4_192                  5   85.2   65.2 ( 1.1; 64-67)     79.4    0.51     1.5%   
+cls_t_dark_192                       5   83.4   66.0 ( 3.2; 61-70)     72.1    0.89     0.9%   
+cls_t_dark_soup4_192                 5   84.7   68.6 ( 1.1; 67-70)     77.2    0.51     0.5%   
+cls_t_ref5_192                       5   84.4   65.2 ( 2.9; 61-70)     76.6    0.78     0.9%   
+cls_t_ref5_soup4_192                 5   84.7   70.4 ( 0.9; 69-71)     79.8    0.45     0.7%   
+== cls_t_ref5_soup4: finds 67% of 729 real crops of the wearer (2% of the real others let through)
+cloth brightness, %                72% (to  37.6)    67% (to  48.6)    62% (over  49.0)  |  44.3 ( 31.0- 51.4)   28.6 ( 23.1- 35.7)   36.5 ( 27.8- 47.1)
+brightness of the crop, %          57% (to  38.1)    73% (to  41.4)    72% (over  41.4)  |  39.7 ( 37.0- 42.4)   39.5 ( 36.9- 41.9)   42.1 ( 39.2- 44.6)
+     cloth brightness, %              x0.58 (0.44 to 0.75)
+     brightness of the crop, %        x1.51 (1.19 to 1.93)
+== cls_t_bright_soup4: finds 67% of 729 real crops of the wearer (2% of the real others let through)
+cloth brightness, %                71% (to  37.6)    65% (to  48.6)    67% (over  49.0)  |  44.3 ( 31.0- 51.4)   28.6 ( 23.1- 35.7)   36.5 ( 27.8- 47.1)
+brightness of the crop, %          56% (to  38.1)    73% (to  41.4)    74% (over  41.4)  |  39.7 ( 37.0- 42.4)   39.5 ( 36.9- 41.9)   42.1 ( 39.2- 44.6)
+     brightness of the crop, %        x1.70 (1.32 to 2.18)
+     cloth brightness, %              x0.64 (0.49 to 0.83)
+== cls_t_dark_soup4: finds 65% of 729 real crops of the wearer (2% of the real others let through)
+cloth brightness, %                68% (to  37.6)    64% (to  48.6)    63% (over  49.0)  |  44.3 ( 31.0- 51.4)   28.6 ( 23.1- 35.7)   36.5 ( 27.8- 47.1)
+brightness of the crop, %          53% (to  38.1)    69% (to  41.4)    73% (over  41.4)  |  39.7 ( 37.0- 42.4)   39.5 ( 36.9- 41.9)   42.1 ( 39.2- 44.6)
+     cloth brightness, %              x0.59 (0.46 to 0.77)
+     brightness of the crop, %        x1.64 (1.28 to 2.11)
+== cls_t_both_soup4: finds 63% of 729 real crops of the wearer (2% of the real others let through)
+cloth brightness, %                65% (to  37.6)    65% (to  48.6)    62% (over  49.0)  |  44.3 ( 31.0- 51.4)   28.6 ( 23.1- 35.7)   36.5 ( 27.8- 47.1)
+brightness of the crop, %          49% (to  38.1)    69% (to  41.4)    72% (over  41.4)  |  39.7 ( 37.0- 42.4)   39.5 ( 36.9- 41.9)   42.1 ( 39.2- 44.6)
+     brightness of the crop, %        x1.73 (1.35 to 2.23)
+     cloth brightness, %              x0.63 (0.49 to 0.82)
+model                             v3.1 test as is     v3.1 test look    v3.2 test as is     v3.2 test look v3.3 pilot test as is v3.3 pilot test look   real 12-12 as is    real 12-12 look
+cls_t_ref5_192                               89.0               83.9               83.9               71.5               77.1               64.8               61.2               60.8
+cls_t_ref5_soup4_192                         90.8               87.5               83.6               68.5               77.8               67.5               65.6               65.8
+cls_t_cam_192                                89.5               85.8               82.7               76.9               74.5               72.1               60.2               59.5
+cls_t_cam_soup4_192                          92.7               89.7               84.2               76.7               73.4               71.6               61.1               64.6

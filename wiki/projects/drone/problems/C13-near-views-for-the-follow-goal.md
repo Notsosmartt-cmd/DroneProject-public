@@ -6,17 +6,19 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C13
 area: data-candidate
-status: open
+status: done
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-081-one-profile-for-the-camera-the]]"
     type: derived_from
 track: software
 blocked_by: ""
+taken_into: "3.5, 3.6"
+verdict_for: "3.5, 3.6"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T08:01:13Z
+updated: 2026-12-17T15:29:19Z
 summary: >-
   Near views for the follow goal: the person 1.5-4 m from the camera, seen 15-50 degrees down, filling up to two thirds of the picture's height
 provenance:
@@ -30,7 +32,7 @@ lifecycle_changed: 2026-12-10
 
 # C13: Near views for the follow goal
 
-**Status:** open (in version 3.5, agreed 2026-12-10) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
+**Status:** done (3.6.2's close job met its mark; verdict 2026-12-17) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -49,6 +51,7 @@ not yet: a fifth distance band in `viewpoints.py`, and near clips in the second 
 
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: idea).
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
+- 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Done.** The near band went in with version 3.5 (no difference on the still tests, finding 118) and became 3.6.2's close job (1.5 to 3.2 m): its own part +9.3 (3 to 17), mark met, and the real photos +8.3 (2 to 15) against the same number of plain stills, the largest real gain of any job. More of it is [[projects/drone/plan/data-version-3-7|3.7]] row 5; the view from behind at that distance is [[projects/drone/problems/C26-no-close-views-of-the-wearer-from|C26]].
 
 ## Links
 

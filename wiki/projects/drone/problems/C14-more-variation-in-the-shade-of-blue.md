@@ -43,6 +43,7 @@ Found 2026-12-09 21:55. finding 80: the Gazebo figure's back is called "not targ
 
 Five-seed training and offline scoring already exist for v3.2 at three hue ranges and v3.5 at the default and 0.06. On the new real reference crops, wider jitter raised mean target ranking at matched false acceptance but slightly lowered target acceptance at saved thresholds. Seed ranges overlap. On the saved Gazebo figure sequence hue 0.06 accepted two fewer side crops across five seeds. The lightweight reference checks do not warrant a recipe change. [[projects/drone/findings/finding-170-wide-hue-jitter-did-not-improve|170]].
 - 2026-12-17 ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]): on the real photos the hue of the cloth shows no effect on misses (63 / 69 / 70% by thirds; the third nearest the rendered hue is found least) while its brightness is the strongest effect of all. Wider hue in training stays out of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]]; T7 of [[projects/drone/plan/training-tests|the training tests]] brightens the cloth instead.
+- 2026-12-17 (triage of the candidates): tested twice without a render (wider hue jitter on versions 3.2 and 3.5, [[projects/drone/findings/finding-170-wide-hue-jitter-did-not-improve|finding 170]]: no clear gain), and on the real photos the hue shows no effect on misses while the brightness does (finding 227). Version 3.7 leaves it out. Proposed for dropping at the evaluation of the candidates, with C25 and row 7 carrying the cloth.
 
 ## History
 

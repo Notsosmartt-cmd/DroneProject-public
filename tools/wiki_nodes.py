@@ -77,7 +77,7 @@ def link(path, label=None):
 
 def head_text(fields):
     """Header in a fixed order. fields: dict; title and summary are written as folded scalars."""
-    order = ["title", "category", "tags", "node", "id", "seq", "number", "area", "kind", "status", "call", "lane", "track", "blocked_by", "found_in", "prev", "next",
+    order = ["title", "category", "tags", "node", "id", "seq", "number", "area", "kind", "status", "call", "lane", "track", "blocked_by", "found_in", "taken_into", "verdict_for", "prev", "next",
              "replaces", "superseded_by", "when", "relationships", "sources", "created", "updated", "summary", "provenance",
              "base_confidence", "lifecycle", "lifecycle_changed"]
     lines = ["---"]
@@ -416,6 +416,19 @@ def health(accept=False):
             warn.append(f"{i} is waiting but does not say for what (blocked_by)")
         if not live and (i in ready_ids or i in waiting_ids):
             warn.append(f"{i} is {h.get('status')} but still on the software work order")
+    # A candidate taken into a data version gets a verdict once that version is scored (wiki/AGENTS.md, "C or D"): its
+    # header names the versions (taken_into: "3.5, 3.6") and those it has a verdict for (verdict_for); a version counts as
+    # scored when its plan page (plan/data-version-3-6.md) has a "scored" date in its header.
+    for p, h in pages("problem"):
+        if not re.match(r"C\d", h["id"]) or not h.get("taken_into"):
+            continue
+        given = set(re.findall(r"\d+(?:\.\d+)+", h.get("verdict_for", "")))
+        for v in re.findall(r"\d+(?:\.\d+)+", h["taken_into"]):
+            q = plan_dir / f"data-version-{v.replace('.', '-')}.md"
+            hv = read_head(q)[0] if q.exists() else {}
+            if hv.get("scored") and v not in given:
+                warn.append(f"{h['id']} went into data version {v}, scored {hv['scored']}, but has no verdict for it: done, kept "
+                            f"(with what next) or dropped, the result in History, then set {h['id']} verdict_for=...")
     for q in plan_dir.glob("*.md"):
         hq, _ = read_head(q)
         if hq.get("status") == "superseded" and not hq.get("superseded_by"):

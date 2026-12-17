@@ -10,10 +10,12 @@ status: open
 lane: a data version
 track: software
 blocked_by: ""
+taken_into: "3.5, 3.6"
+verdict_for: "3.5, 3.6"
 sources:
   - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
 created: 2026-12-10T05:48:01Z
-updated: 2026-12-10T08:01:13Z
+updated: 2026-12-17T15:29:20Z
 summary: >-
   In snow 6.9% of not-target crops are called target, against 0.4-2.0% in every other weather.
 provenance:
@@ -27,7 +29,7 @@ lifecycle_changed: 2026-12-10
 
 # C18: In snow other people are accepted as the target more often
 
-**Status:** open (in version 3.5, agreed 2026-12-10) · **Who:** software (an agent can close it); waits for D1 · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
+**Status:** open (in versions 3.5 and 3.6, no effect shown; a later version, verdict 2026-12-17) · **Who:** software (an agent can close it); waits for D1 · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
 
 ## Candidate
 
@@ -45,6 +47,7 @@ Not yet. A sheet of the wrongly accepted snow crops first.
 
 - Opened 2026-12-10 from the review of the trained classifier's test answers and the simulation rounds (finding 85).
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
+- 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **No effect shown; a later version.** More strangers in snow made no difference on the still tests in version 3.5 (finding 118, row 11); the weights stayed in 3.6 and are gone from 3.6.2. Its mark (wrong accepts in snow under 3%) was not read. Out of [[projects/drone/plan/data-version-3-7|3.7]]: there are no real pictures in snow.
 
 ## Links
 

@@ -36,6 +36,7 @@ Half of the real wearer crops are 200 to 550 px tall (3.5 to 9 m from the drone)
 ## Tested so far
 
 Nothing trained or rendered for it. The test, when a version takes it up: `tools/audit/version_mix.py`: at least 35% of the firm target crops between 200 and 550 px; the fixed tests not worse.
+- 2026-12-17, a test before any render (triage of the candidates; not run): a recipe on the stills there are (versions 3.2 and 3.6) that leaves out wearer crops under 100 px down to the real share (6% against 28%), so the 200 to 550 px ones weigh more; five runs, averaged, against `cls_p_all`. Pass: the real photos' middle size third (now 63%) up with the range clear of zero, the fixed tests no loss. If it passes, rendering the sizes (3.7 row 3) is worth its stills; if not, the sizes are not the cause.
 
 ## History
 

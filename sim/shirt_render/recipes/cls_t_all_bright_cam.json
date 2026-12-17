@@ -1,0 +1,69 @@
+{
+ "name": "cls_t_all_bright_cam",
+ "about": "Training tests (wiki plan page training-tests), step 6 on base36 (cls_p_all, today's training settings): as cls_t_all_bright, and half the training pictures through the drone camera's look.",
+ "task": "classify",
+ "scheme": "evidence3",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "view_steps": [
+  {
+   "step": "cloth",
+   "share": 1.0,
+   "aim": [
+    33,
+    58
+   ],
+   "shade": [
+    1.0,
+    1.2
+   ]
+  },
+  {
+   "step": "camera",
+   "share": 0.5,
+   "gain": [
+    1,
+    8
+   ]
+  }
+ ]
+}

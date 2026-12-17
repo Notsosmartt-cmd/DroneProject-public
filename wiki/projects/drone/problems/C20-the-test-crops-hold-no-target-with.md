@@ -6,14 +6,16 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C20
 area: data-candidate
-status: open
+status: done
 lane: a data version
 track: software
 blocked_by: ""
+taken_into: "3.5, 3.6"
+verdict_for: "3.5, 3.6"
 sources:
   - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
 created: 2026-12-10T05:48:01Z
-updated: 2026-12-10T08:01:13Z
+updated: 2026-12-17T15:29:20Z
 summary: >-
   On the 18 test targets in a crouch, sit, kneel or bend the classifier says not target 31% of the time against 14% upright, also after training on the version 3.3 pilot; too few test crops to judge each state.
 provenance:
@@ -27,7 +29,7 @@ lifecycle_changed: 2026-12-10
 
 # C20: Targets crouching, sitting, kneeling or bending are missed twice as often, and the test holds only 18 of them
 
-**Status:** open (in version 3.5, agreed 2026-12-10) · **Who:** software (an agent can close it); waits for D1 · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
+**Status:** done (3.6.2's pose job met its mark; verdict 2026-12-17) · **Who:** software (an agent can close it); waits for D1 · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
 
 ## Candidate
 
@@ -46,6 +48,7 @@ The slices above. Goes with [[projects/drone/problems/C6-a-second-video-test-set
 
 - Opened 2026-12-10 from the review of the trained classifier's test answers (finding 85). Corrected the same day: the first slice dropped groups under 8 crops and so read the test as holding none of these; it holds 18.
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
+- 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Done.** Body states went in with version 3.5 (no difference on the still tests) and became 3.6.2's pose job: its own part +11.0 (4 to 20), mark met; the real photos −2.6, not shown either way. The pose stills stay in the base; [[projects/drone/plan/data-version-3-7|3.7]] adds no more until row 8's tests.
 
 ## Links
 

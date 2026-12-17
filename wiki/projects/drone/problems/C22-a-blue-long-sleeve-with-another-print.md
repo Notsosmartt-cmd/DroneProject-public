@@ -10,10 +10,12 @@ status: open
 lane: a data version
 track: software
 blocked_by: ""
+taken_into: "3.5, 3.6"
+verdict_for: "3.5, 3.6"
 sources:
   - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
 created: 2026-12-10T05:58:57Z
-updated: 2026-12-10T08:01:13Z
+updated: 2026-12-17T15:29:21Z
 summary: >-
   The look-alike in a blue long-sleeve with another print is called target on 6.8% of its test crops, the highest of any role; training has one other print image.
 provenance:
@@ -27,7 +29,7 @@ lifecycle_changed: 2026-12-10
 
 # C22: A blue long-sleeve with another print is the look-alike accepted most often
 
-**Status:** open (row 3 of version 3.6, approved 2026-12-15) · **Who:** software (an agent can close it) · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
+**Status:** open (versions 3.5 and 3.6; kept for its Gazebo test, L13, verdict 2026-12-17) · **Who:** software (an agent can close it) · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
 
 ## Candidate
 
@@ -70,6 +72,7 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 - 2026-12-11: measured in flight. In Gazebo the print look-alike (`mpfb_print`, rounds R027b-R030) took a wrong lock for over 1 s in 10 of 30 hover runs (up to 15 s), the classifiers answering "target" on it at close range; no lock option removed it (problem L13). This is now the largest wrong-follow risk measured.
 - 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
 - 2026-12-15: version 3.6 approved by the owner, with this in it.
+- 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Kept, for its Gazebo test first.** The other prints help offline: taken out of version 3.5 they were accepted 87% against 70% (finding 118), and with version 3.6 people in another print are let in less on the real photos at equal strictness ([[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]]). What decides is the lock: the print look-alike crossings in Gazebo with version 3.6's models (L13) before any more are rendered.
 
 ## Links
 

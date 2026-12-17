@@ -1,0 +1,81 @@
+heavy_guard: training_tests_step2 starts 07:02:20
+07:11 cls_t_fr4_again trained
+cls_t_fr4_again_soup4_192 5 models
+cls_t_fr4_again_soup5_192 1 models
+== the new seeds alone
+
+cls_t_ref_192 -> cls_t_fr4_again_192; 10 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       84.8% (81 to 89) ->  83.2% (79 to 87)   change -1.6 points (-5 to 1)
+      own cut-off, cls_t_ref_192: found  76.2% (69 to 80 between runs), wrong accepts   0.6% (0.4 to 0.9)
+      own cut-off, cls_t_fr4_again_192: found  76.2% (72 to 78 between runs), wrong accepts   0.5% (0.4 to 0.6)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       67.2% (58 to 75) ->  66.2% (57 to 75)   change -1.0 points (-7 to 5)
+      own cut-off, cls_t_ref_192: found  59.2% (52 to 69 between runs), wrong accepts   1.0% (0.6 to 1.8)
+      own cut-off, cls_t_fr4_again_192: found  62.9% (61 to 66 between runs), wrong accepts   1.6% (0.9 to 2.4)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   76.2% ->  77.1%   change +1.0 points (-3 to 6)
+      back      65 wearer   39.2% ->  41.2%   change +2.0 points (-7 to 12)
+      beside    69 wearer   88.0% ->  91.0%   change +3.0 points (-2 to 9)
+      close     97 wearer   84.3% ->  88.2%   change +3.9 points (-1 to 11)
+      cover     81 wearer   81.7% ->  81.2%   change -0.5 points (-8 to 8)
+      pose     102 wearer   79.6% ->  76.9%   change -2.7 points (-9 to 3)
+  VERDICT: not proven
+
+cls_t_ref5_soup4_192 -> cls_t_fr4_again_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       84.7% (80 to 90) ->  86.7% (82 to 91)   change +2.0 points (-1 to 5)
+      own cut-off, cls_t_ref5_soup4_192: found  77.9% (76 to 79 between runs), wrong accepts   0.5% (0.3 to 0.7)
+      own cut-off, cls_t_fr4_again_soup4_192: found  79.9% (79 to 81 between runs), wrong accepts   0.6% (0.5 to 0.6)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       70.4% (60 to 78) ->  73.8% (65 to 81)   change +3.3 points (-1 to 8)
+      own cut-off, cls_t_ref5_soup4_192: found  60.3% (58 to 63 between runs), wrong accepts   0.7% (0.5 to 0.9)
+      own cut-off, cls_t_fr4_again_soup4_192: found  68.4% (68 to 69 between runs), wrong accepts   1.1% (0.9 to 1.3)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   79.8% ->  81.5%   change +1.8 points (-3 to 11)
+      back      65 wearer   41.5% ->  53.2%   change +11.7 points (1 to 27)
+      beside    69 wearer   91.9% ->  91.9%   change +0.0 points (-3 to 13)
+      close     97 wearer   93.6% ->  91.3%   change -2.3 points (-7 to 6)
+      cover     81 wearer   84.4% ->  86.7%   change +2.2 points (-7 to 17)
+      pose     102 wearer   79.0% ->  79.2%   change +0.2 points (-7 to 8)
+  VERDICT: not proven
+cls_t_fr4_ten_soup4_192 10 models
+cls_t_fr4_ten_soup5_192 1 models
+== ten runs a side
+
+cls_t_ref_192 -> cls_t_fr4_ten_192; 10 and 10 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       84.8% (81 to 89) ->  83.9% (80 to 88)   change -1.0 points (-3 to 1)
+      own cut-off, cls_t_ref_192: found  76.2% (69 to 80 between runs), wrong accepts   0.6% (0.4 to 0.9)
+      own cut-off, cls_t_fr4_ten_192: found  77.9% (72 to 82 between runs), wrong accepts   0.6% (0.4 to 0.9)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       67.2% (59 to 74) ->  68.2% (60 to 75)   change +1.0 points (-4 to 5)
+      own cut-off, cls_t_ref_192: found  59.2% (52 to 69 between runs), wrong accepts   1.0% (0.6 to 1.8)
+      own cut-off, cls_t_fr4_ten_192: found  64.1% (61 to 67 between runs), wrong accepts   1.5% (0.7 to 2.4)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   76.2% ->  78.2%   change +2.0 points (-1 to 6)
+      back      65 wearer   39.2% ->  42.9%   change +3.7 points (-4 to 14)
+      beside    69 wearer   88.0% ->  91.0%   change +3.0 points (-1 to 9)
+      close     97 wearer   84.3% ->  89.4%   change +5.1 points (1 to 11)
+      cover     81 wearer   81.7% ->  81.6%   change -0.1 points (-6 to 7)
+      pose     102 wearer   79.6% ->  78.7%   change -0.9 points (-6 to 4)
+  VERDICT: not proven
+
+cls_t_ref_soup4_192 -> cls_t_fr4_ten_soup4_192; 10 and 10 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       86.9% (83 to 91) ->  86.7% (82 to 90)   change -0.2 points (-3 to 2)
+      own cut-off, cls_t_ref_soup4_192: found  79.1% (78 to 80 between runs), wrong accepts   0.4% (0.4 to 0.5)
+      own cut-off, cls_t_fr4_ten_soup4_192: found  79.7% (78 to 81 between runs), wrong accepts   0.6% (0.5 to 0.8)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       74.3% (66 to 80) ->  74.5% (66 to 81)   change +0.2 points (-3 to 3)
+      own cut-off, cls_t_ref_soup4_192: found  61.2% (60 to 63 between runs), wrong accepts   0.5% (0.4 to 0.6)
+      own cut-off, cls_t_fr4_ten_soup4_192: found  67.7% (65 to 70 between runs), wrong accepts   1.0% (0.8 to 1.4)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   80.3% ->  82.4%   change +2.1 points (-2 to 9)
+      back      65 wearer   47.2% ->  53.7%   change +6.5 points (-0 to 19)
+      beside    69 wearer   91.4% ->  91.4%   change +0.0 points (-5 to 7)
+      close     97 wearer   92.1% ->  94.7%   change +2.7 points (-2 to 9)
+      cover     81 wearer   84.4% ->  87.2%   change +2.7 points (-6 to 15)
+      pose     102 wearer   79.2% ->  78.9%   change -0.3 points (-7 to 5)
+  VERDICT: not proven
+heavy_guard: training_tests_step2 ended 07:31:07 (exit 0)

@@ -13,10 +13,12 @@ relationships:
     type: derived_from
 track: software
 blocked_by: ""
+taken_into: "3.6"
+verdict_for: "3.6"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-15T21:57:27Z
+updated: 2026-12-17T15:29:19Z
 summary: >-
   A person crossing in front of the target in the classifier's crop: a front view turns "not target"
 provenance:
@@ -30,7 +32,7 @@ lifecycle_changed: 2026-12-10
 
 # C10: A person crossing in front of the target in the crop
 
-**Status:** open (row 8 of version 3.6, approved 2026-12-15) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
+**Status:** open (version 3.6 row 8, 3.6.2's beside job; kept as 3.7 row 6, verdict 2026-12-17) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -84,6 +86,7 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 - 2026-12-15, later: the owner: "Add both rows". Row 8 of [[projects/drone/plan/data-version-3-6|the version 3.6 proposal]], with the label rule above. Corrected evidence: by one box measure the wearer is covered in 23% of real and 15-18% of rendered sightings; the model finds 47% of covered real targets against 53% of clear ones, so the likelier gain is in wrong accepts beside the wearer (3.6% against 0.7%) ([[projects/drone/findings/finding-205-in-the-real-footage-another-person|finding 205]]).
 - 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
 - 2026-12-15: version 3.6 approved by the owner, with this in it.
+- 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Kept, as [[projects/drone/plan/data-version-3-7|3.7]] row 6.** Version 3.6's second person beside or in front of the wearer, as 3.6.2's beside job: its own test part −3.5 (−11 to 3, mark not met; it stood at 93% already), but the real photos +7.1 (1 to 14) against the same number of plain stills, one of the two jobs that raised them. On the real photos an overlapped wearer is found as often as one who is not ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]), so more is added for the strangers beside the wearer, not for the covering. Its Gazebo mark (crossings) was not run.
 
 ## Links
 

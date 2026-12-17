@@ -10,10 +10,12 @@ status: open
 lane: a data version
 track: software
 blocked_by: ""
+taken_into: "3.5, 3.6"
+verdict_for: "3.5, 3.6"
 sources:
   - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
 created: 2026-12-10T05:48:01Z
-updated: 2026-12-10T08:01:13Z
+updated: 2026-12-17T15:29:20Z
 summary: >-
   Only 11 of 302 test targets are under half visible and none is cut by the frame, while the close follow cuts the feet on 6-26% of frames and the head on 4-16%.
 provenance:
@@ -27,7 +29,7 @@ lifecycle_changed: 2026-12-10
 
 # C19: People cut by the frame or half hidden are rare in the stills
 
-**Status:** open (row 9 of version 3.6, approved 2026-12-15) · **Who:** software (an agent can close it) · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
+**Status:** open (versions 3.5 and 3.6, 3.6.2's cover job; mark not met, waits for 3.7 row 8's tests, verdict 2026-12-17) · **Who:** software (an agent can close it) · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
 
 ## Candidate
 
@@ -71,6 +73,7 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 - 2026-12-15, later: the owner: "Add both rows". Props in front of the person (post, rail, slide edge, trunk) are row 9 of [[projects/drone/plan/data-version-3-6|the version 3.6 proposal]]; the cut by the frame stays in its row 1. The shirt model finds real targets as often behind an object (33 of 64) as clear (259 of 488), so the gain looked for is the detector's ([[projects/drone/findings/finding-205-in-the-real-footage-another-person|finding 205]]).
 - 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
 - 2026-12-15: version 3.6 approved by the owner, with this in it.
+- 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Mark not met.** People cut by the frame (3.5 row 12, no difference) and solid things in front (3.6 row 9; 3.6.2's cover job +3.7 on its own part, −4 to 11, real photos −1.8). On the real photos being cut or half hidden goes with no more misses ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]). The cover stills stay in the base; [[projects/drone/plan/data-version-3-7|3.7]] adds none until a test of 150 targets can judge them (row 8).
 
 ## Links
 

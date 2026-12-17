@@ -52,6 +52,7 @@ not yet: after a validation batch exists, count these look-alikes by view and di
 - 2026-12-10: where it is accepted, measured (`tools/audit/slice_scores.py`, top answer): side views under 120 px 14.9% (39 crops); side views of 120 px and more 3.7%; fronts and backs 0-2.4%. So the candidate is small side views of the same cloth without the print.
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: idea).
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
+- 2026-12-17 (triage of the candidates): agreed in version 3.5 (row 7) but never built; 3.5's pilot rendered without it and 3.6 did not take it up, so it has no version to give a verdict for. What it is after, the plain cloth taken for the wearer, is close to [[projects/drone/problems/C28-other-people-in-the-stills-wear-blue|C28]] (strangers' tops, 3.7 row 4); weigh the two together.
 
 ## Links
 

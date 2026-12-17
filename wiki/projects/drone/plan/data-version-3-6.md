@@ -4,6 +4,7 @@ title: >-
 category: projects
 tags: [drone, plan, data]
 status: current
+scored: 2026-12-16
 sources:
   - "conversation"
 created: 2026-12-11T12:40:00Z

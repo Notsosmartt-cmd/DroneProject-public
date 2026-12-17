@@ -6,17 +6,19 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C2
 area: data-candidate
-status: open
+status: dropped
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-070-from-behind-the-label-rule-calls]]"
     type: derived_from
 track: software
 blocked_by: ""
+taken_into: "3.5, 3.6"
+verdict_for: "3.5, 3.6"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T08:01:13Z
+updated: 2026-12-17T15:29:19Z
 summary: >-
   Back views need 80 px of readable print for a firm label (back_min_print_128, from 120 degrees)
 provenance:
@@ -30,7 +32,7 @@ lifecycle_changed: 2026-12-10
 
 # C2: Back views need 80 px of readable print for a firm label
 
-**Status:** open (row 2 of version 3.6, approved 2026-12-15) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
+**Status:** dropped (version 3.5's 80 px rule hurt; replaced by 30 px in 3.6; verdict 2026-12-17) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -69,6 +71,7 @@ Row 2 of version 3.6. **Needs:** the version's folder (step 1 of [[projects/dron
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
 - 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
 - 2026-12-15: version 3.6 approved by the owner, with this in it.
+- 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Dropped.** Version 3.5's 80 px rule is what hurt its pilot (finding 118: taken out, the wearer's backs on the reference clips 16% to 41%, the area under the curve up on every test). Version 3.6 replaced it with 30 px for the wearer and other people alike, kept in 3.6.2, whose back job met its mark (+11.7 on its own part, 1 to 23; real photos +1.3). How back views are labelled carries on in [[projects/drone/problems/C29-the-plain-stills-never-show-the-wearer|C29]] ([[projects/drone/plan/data-version-3-7|3.7]] row 1).
 
 ## Links
 

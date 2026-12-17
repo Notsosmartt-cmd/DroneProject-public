@@ -6,14 +6,16 @@ tags: [drone, problem, data]
 node: problem
 id: C24
 area: data
-status: open
+status: done
 track: software
 found_in: R030
 blocked_by: ""
+taken_into: "3.6"
+verdict_for: "3.6"
 sources:
   - "conversation"
 created: 2026-12-12T06:13:34Z
-updated: 2026-12-15T21:57:27Z
+updated: 2026-12-17T15:29:21Z
 summary: >-
   The stills are landscape; the mounted camera's picture, turned upright, is portrait
 provenance:
@@ -27,7 +29,7 @@ lifecycle_changed: 2026-12-12
 
 # C24: The stills are landscape; the mounted camera's picture, turned upright, is portrait
 
-**Status:** open (row 6 of version 3.6, approved 2026-12-15) · **Area:** data · **Who:** software.
+**Status:** done (tall stills since version 3.6; verdict 2026-12-17) · **Area:** data · **Who:** software.
 
 ## Problem and evidence
 
@@ -70,3 +72,4 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 - 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
 - 2026-12-15: version 3.6 approved by the owner, with this in it.
 - 2026-12-17 ([[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]): the tall shape is not what loses on the real photos: version 3.6's pilot, tall half 54.4%, wide half 51.8%, both at half size. The tall stills stay in [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]].
+- 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Done.** Half the stills are rendered tall since version 3.6, kept in 3.6.2 and in [[projects/drone/plan/data-version-3-7|3.7]]. The tall half is not what loses on the real photos (version 3.6's pilot: tall 54.4%, wide 51.8%, [[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]). Its own mark (the video test sets turned upright) was not run. Nothing more to render.

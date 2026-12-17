@@ -13,10 +13,12 @@ relationships:
     type: derived_from
 track: software
 blocked_by: ""
+taken_into: "3.5, 3.6"
+verdict_for: "3.5, 3.6"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T08:01:13Z
+updated: 2026-12-17T15:29:19Z
 summary: >-
   A validation batch from runs of its own with every pilot and full batch
 provenance:
@@ -30,7 +32,7 @@ lifecycle_changed: 2026-12-10
 
 # C3: A validation batch from runs of its own with every pilot and full batch
 
-**Status:** open (row 4 of version 3.6, approved 2026-12-15) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
+**Status:** open (taken into versions 3.5 and 3.6; kept as 3.7 row A3, verdict 2026-12-17) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -70,6 +72,7 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
 - 2026-12-15: build plan written at the owner's request, from the code as it stood that day. Nothing built yet.
 - 2026-12-15: version 3.6 approved by the owner, with this in it.
+- 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Kept, as [[projects/drone/plan/data-version-3-7|3.7]] row A3.** Version 3.5's own batch held 14 targets, too few; version 3.6's 160 (38 at 2 to 4 m of 60 wanted); 3.6.2 uses one validation set of 208 targets for every recipe, so cut-offs can be compared. What it was for is not reached: the cut-off still moves with the training data (0.78 with version 3.2's stills, 0.24 with 3.6's plain stills added, on the same validation set, [[projects/drone/findings/finding-231-version-3-6s-plain-stills-make-real|finding 231]]), and validating on other versions' 182 targets was worse (training test T5).
 
 ## Links
 

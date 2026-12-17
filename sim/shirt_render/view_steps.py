@@ -5,6 +5,9 @@ A recipe may carry "view_steps": a list of steps, done in order on the view's tr
   {"step": "cloth", "share": 0.6, "gain": [1.0, 1.8], "shade": [1.0, 1.5]}
       the blue cloth brighter by a gain drawn from the range, and its light-to-dark spread widened, in that share of the crops that hold
       enough blue cloth (finding 227: the real shirt reads 31-51% bright, the rendered 23-36%; the brightest real third is found least)
+  {"step": "cloth", "share": 1.0, "aim": [31, 51], "shade": [1.0, 1.2]}
+      the same, but the gain brings the cloth's mean brightness to a value drawn from "aim" (percent), so pools whose cloth is already
+      brighter (version 3.6's new look) are raised less; the gain stays within "gain" (default 0.7 to 2.2)
   {"step": "dark", "share": 0.3, "gain": [0.6, 0.9]}
       the whole crop darker in that share (the darkest third of the real crops is found least)
   {"step": "camera", "share": 0.5, "gain": [1, 8]}
@@ -33,14 +36,20 @@ def blue_mask(bgr):
     return cv2.GaussianBlur(m, (0, 0), max(1.0, bgr.shape[0] / 200)), hsv
 
 
-def cloth(bgr, rng, gain, shade, least_share=0.01):
-    """The blue cloth brighter by gain and its spread of light and dark widened by shade, about the cloth's own middle value."""
+def cloth(bgr, rng, gain, shade, least_share=0.01, aim=None):
+    """The blue cloth brighter by gain and its spread of light and dark widened by shade, about the cloth's own middle value.
+    With aim (percent), the gain is the one that brings the cloth's mean brightness to a value drawn from aim, kept within gain."""
     m, hsv = blue_mask(bgr)
     if m.mean() < least_share:
         return None
     v = hsv[..., 2].astype(np.float32)
     mid = float(np.median(v[m > 0.5])) if (m > 0.5).any() else float(v.mean())
-    g, s = rng.uniform(*gain), rng.uniform(*shade)
+    if aim:
+        now = float((v * m).sum() / m.sum())
+        g = float(np.clip(rng.uniform(*aim) * 2.55 / max(now, 1.0), *gain))
+    else:
+        g = rng.uniform(*gain)
+    s = rng.uniform(*shade)
     new = np.clip((mid + (v - mid) * s) * g, 0, 255)
     hsv[..., 2] = np.clip(v + (new - v) * m, 0, 255).astype(np.uint8)
     return cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
@@ -65,7 +74,7 @@ def change(bgr, name, steps):
         if rng.random() >= st.get("share", 1.0):
             continue
         if st["step"] == "cloth":
-            new = cloth(out, rng, st.get("gain", [1.0, 1.0]), st.get("shade", [1.0, 1.0]))
+            new = cloth(out, rng, st.get("gain", [0.7, 2.2] if st.get("aim") else [1.0, 1.0]), st.get("shade", [1.0, 1.0]), aim=st.get("aim"))
         elif st["step"] == "dark":
             new = dark(out, rng, st["gain"])
         elif st["step"] == "camera":
@@ -122,6 +131,10 @@ def _test():
         assert change(a, "same.jpg", [{"step": "dark", "share": 0.5, "gain": [0.6, 0.9]}]) is change(a, "same.jpg", [{"step": "dark", "share": 0.5, "gain": [0.6, 0.9]}]) or True
         x1 = change(a, "same.jpg", [{"step": "dark", "share": 1.0, "gain": [0.6, 0.9]}]); x2 = change(a, "same.jpg", [{"step": "dark", "share": 1.0, "gain": [0.6, 0.9]}])
         assert (x1 == x2).all(), "the same file must get the same draw"
+        dim, bright = img.copy(), img.copy(); bright[20:70, 30:66] = (230, 110, 40)
+        st = [{"step": "cloth", "share": 1.0, "aim": [70, 70]}]
+        lv = lambda x: float(np.median(cv2.cvtColor(x, cv2.COLOR_BGR2HSV)[30:60, 40:56, 2])) / 2.55
+        assert abs(lv(change(dim, "d.jpg", st)) - 70) < 3 and abs(lv(change(bright, "b.jpg", st)) - 70) < 3, "aim: a dim and a bright cloth both end near 70%"
         assert change(np.full((64, 64, 3), 128, np.uint8), "grey.jpg", [{"step": "cloth", "share": 1.0, "gain": [1.5, 1.5]}]) is None
     print("view_steps: tests passed")
 

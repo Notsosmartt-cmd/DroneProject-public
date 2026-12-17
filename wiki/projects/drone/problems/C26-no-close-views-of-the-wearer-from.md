@@ -36,6 +36,7 @@ Following 2.5 m behind at 2 m up, the drone sees the wearer from behind, about 5
 ## Tested so far
 
 Nothing trained or rendered for it. The test, when a version takes it up: its own part of the module test (150 firm targets), +7 points against the same number of plain stills; and the follow in Gazebo with the Pi's models: no drop of the lock while the wearer walks straight on.
+- 2026-12-17, before the training stills (triage of the candidates): nothing like this view exists in any still, so it cannot be tried on what there is. The first look is a calibration batch of 150 test-only stills (`sim/shirt_render/batch_sizes.py` calib) once version 3.7 is agreed: how many firm targets the 30 px back rule gives at 1.5 to 3.5 m from behind, and how today's averaged model scores them, before any training stills are rendered.
 
 ## History
 

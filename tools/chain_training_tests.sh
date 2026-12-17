@@ -39,7 +39,21 @@ r = Path("sim/shirt_render/recipes"); d = json.loads((r / f"{sys.argv[1]}.json")
 d["about"] += " Trained again with seeds 6 to 10 (training-tests, step 2)."; (r / f"{d['name']}.json").write_text(json.dumps(d, indent=1))
 PY
   train ${W}_again 6,7,8,9,10; python -P tools/audit/soup.py ${W}_again_192
-  $C cls_t_ref_192 ${W}_again_192 2>&1 | grep -v "^answers"; $C cls_t_ref_soup4_192 ${W}_again_soup4_192 2>&1 | grep -v "^answers"
+  # averages of four against averages of four: cls_t_ref5 is today's recipe seeds 1-5 (an average of nine scores higher by itself)
+  echo "== the new seeds alone"; $C cls_t_ref_192 ${W}_again_192 2>&1 | grep -v "^answers"; $C cls_t_ref5_soup4_192 ${W}_again_soup4_192 2>&1 | grep -v "^answers"
+  # all ten runs of the winner together, against the ten of today's recipe (single runs, and averages of nine against averages of nine)
+  A="$S/${W}_ten_192"; mkdir -p "$A"
+  for i in 1 2 3 4 5; do [ -d "$A/seed$i" ] || cp -r "$S/${W}_192/seed$i" "$A/"; cp "$S/${W}_192/answers_seed$i.npz" "$A/"; done
+  for i in 6 7 8 9 10; do [ -d "$A/seed$i" ] || cp -r "$S/${W}_again_192/seed$i" "$A/"; cp "$S/${W}_again_192/answers_seed$i.npz" "$A/"; done
+  python -I - "$A" <<'PY'
+import json, sys
+from pathlib import Path
+a = Path(sys.argv[1]); w = a.name[:-len("_ten_192")]; d = json.loads((a.parent / f"{w}_192" / "entry.json").read_text())
+d["seeds"] = list(range(1, 11)); d["about"] = f"{w} seeds 1-5 and {w}_again seeds 6-10 copied together (training-tests, step 2)."
+(a / "entry.json").write_text(json.dumps(d, indent=1)); (a / "trained.ok").touch()
+PY
+  python -P tools/audit/soup.py ${W}_ten_192
+  echo "== ten runs a side"; $C cls_t_ref_192 ${W}_ten_192 2>&1 | grep -v "^answers"; $C cls_t_ref_soup4_192 ${W}_ten_soup4_192 2>&1 | grep -v "^answers"
   ;;
 t5t6)
   # T5 and T6 with the settings that held:   bash tools/chain_training_tests.sh t5t6   (settings from $S/training_tests_settings.json)
