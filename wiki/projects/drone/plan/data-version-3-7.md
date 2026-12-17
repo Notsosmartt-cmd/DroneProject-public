@@ -10,7 +10,7 @@ sources:
   - "conversation: the owner, 2026-12-17: write every proposal into the plan for data version 3.7"
   - "wiki findings 220, 223, 224, 225"
 created: 2026-12-17T07:10:00Z
-updated: 2026-12-17T07:10:00Z
+updated: 2026-12-17T09:40:00Z
 summary: >-
   A proposed next data version: find what in version 3.6's plain stills lowers the real-photo score, then add plain stills that show the wearer from every side at the sizes real pictures have, a job for the follow's own view (close, from behind), more close stills, and strangers dressed as real ones; judged on averaged models, with the real photos as a guard.
 provenance:
@@ -38,6 +38,10 @@ It passes its marks on rendered pictures (+16.0 on the hard cases, +5.1 on the f
 
 ## Part A: before any render (trainings and measurements on what there is)
 
+The tests of this part, with recipes, order and commands: [[projects/drone/plan/training-tests|the training tests]] (written, not run).
+
+Re-ordered 2026-12-17 after [[projects/drone/findings/finding-226-four-data-versions-since-3-2-added|finding 226]]: since version 3.2 four versions added variation and none raised the real-photo score, while the training recipe stayed the same. So the recipe and the way a model is picked come first (A2 to A8, minutes a run), the stills after.
+
 | # | Change | Expected to improve | Evidence | Judged by |
 |---|---|---|---|---|
 | A1 | **Find what in version 3.6's plain stills lowers the real score.** Four recipes on the stills there are ([[projects/drone/problems/D16-what-in-version-3-6s-plain-stills-lowers|D16]]) | names the cause, so rows 1 and 4 change the right thing | finding 225: 65.2, 60.8, 57.6% as plain stills are added; look, shape and hard cases ruled out | one recipe 5 points over `cls_p_core` on the real photos, range clear of zero, no loss on the fixed tests |
@@ -45,6 +49,11 @@ It passes its marks on rendered pictures (+16.0 on the hard cases, +5.1 on the f
 | A3 | **The cut-off from crops the model's generator did not make**, and answers brought to one scale before a model is put through the lock | wrong accepts on real pictures near the 2% asked for; a fair comparison in the chain | finding 224: cut-offs 0.13 to 0.89 over 44 models, 0.5 to 7.0% of real strangers above them; [[projects/drone/problems/D2-too-few-training-targets-and-thresholds-picked|D2]] | cut-off's spread over five runs under 0.05; real strangers above it within 1 point of the rendered 2% |
 | A4 | **Training length tried again with ten runs a side:** 12 against 25 epochs, each averaged | a steadier model | finding 225: 12 epochs 68.9% on the real photos (68 to 70), 25 epochs 65.2% (61 to 70); a close call by the rule (+3.7, -1 to 8) | the rule of `tools/chain_epochs.sh`, ten runs as `compare_rules.json` allows for a close call |
 | A5 | **The drone camera's look in training** (softness, contrast, noise by gain: `tools/camera_look.py`), and every test scored a second time through it ([[projects/drone/problems/D13-the-measured-camera-look-is-not-in|D13]]) | pictures as the AI Camera gives them: edges 2.76 px wide against 1.58 px in the renders | [[projects/drone/findings/finding-156-the-real-cameras-look-measured-and|finding 156]]; the real photos are a phone's, three times as sharp as the renders (finding 224) | through the filter: no loss on the fixed tests, and the real photos through it not worse |
+| A6 | **A training recipe that keeps what the model knew before:** on the stills there are, (a) the last layer alone first, then every layer; (b) the early layers held still; (c) a tenth of the learning rate. Each against today's recipe, five runs, averaged | a model less bent towards rendered pictures. Today every layer is trained from the first step for 25 epochs, and shorter training already does better on the real photos | [[projects/drone/findings/finding-226-four-data-versions-since-3-2-added|finding 226]]: [Kumar and others, 2022](https://arxiv.org/abs/2202.10054), about 10 points off the training kind; 12 epochs 68.9% against 65.2% at 25 | fixed tests no loss; the fixed test of the version left out of training (A8) better with the range clear of zero; the real photos beside it |
+| A7 | **The library's ready-made augmentation switched on** (`auto_augment`: three kinds tried), and erasing raised from 0.2 to 0.4 | covering, odd light and odd colour learnt without rendering them: the "cover" stills gave no gain | [[projects/drone/findings/finding-226-four-data-versions-since-3-2-added|finding 226]]: it is switched off in `tools/audit/scoreboard.py`; "cover" +3.7 (-4 to 11) | as A6 |
+| A8 | **Stop, pick and cut off on a version the model was not trained on:** with five generators, one is held out each time (trained on 3.2, picked on 3.3's crops, and so on) | a model picked for pictures unlike its own, which is what the drone's are | [[projects/drone/findings/finding-226-four-data-versions-since-3-2-added|finding 226]]: [Gulrajani and Lopez-Paz, 2021](https://arxiv.org/abs/2007.01434); finding 224: cut-offs 0.13 to 0.89 | real strangers above the cut-off within 1 point of 2%; the real photos not worse than picking as now |
+| A9 | **A number for how far rendered crops are from real ones,** before a batch is rendered: a small model trained to tell the two apart; the nearer to chance, the smaller the gap. Real crops are read, not copied | each change to the look measured on 150 stills, not on a trained version | finding 224: the cloth came half way, the contrast not at all, and it took a whole version to see | the number falls with row 7's paired stills; it is reported for every batch |
+| A10 | **The stills there are, brighter and darker in training:** a tone step when a recipe's view is built (the cloth up to the real range, whole crops down to the darkest real third); the pools untouched | the brightest and the darkest real pictures, without a render | [[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]] | test T7 of [[projects/drone/plan/training-tests|the training tests]] |
 
 ## Part B: the stills (2,500 in the first batch)
 
@@ -58,7 +67,7 @@ Kept from version 3.6 as rendered again: one job a still, tall and wide stills i
 | 4 | **Strangers dressed as real ones:** plain strangers added, half in dark tops, until blue is under a quarter of the other people; no look-alike taken out ([[projects/drone/problems/C28-other-people-in-the-stills-wear-blue|C28]]) | wrong accepts of ordinary people | finding 224: blue 42% of rendered strangers, 3% of real; dark 18% against 44%; dark-topped real strangers let in 2.3% against 1.4% | wrong accepts on the real crops by top: dark no worse than 1.4%, blue no worse than version 3.6's |
 | 5 | **More close stills** of version 3.6's close job (350 more) | the print's detail, which carries to every size | finding 225: 69.1% on the real photos against 60.8% for the same number of plain stills; under 150 px 58% against 43% | growth: real photos and its test part not lower with 600 close stills than with 250 |
 | 6 | **More beside stills** (280 more), overlapped crops kept as now | whoever stands beside the wearer, a quarter of real sightings | finding 225: 68.0% on the real photos against 60.8%; [[projects/drone/findings/finding-205-in-the-real-footage-another-person|finding 205]]: 23% of real sightings overlapped, 3% of rendered crops | the same growth check as row 5 |
-| 7 | **The cloth the rest of the way:** hue 218 to 224 degrees, brightness 38 to 44-48%, light to dark inside it 21 to 28-31%, the crop's contrast 11 to 14-15% ([[projects/drone/problems/C25-the-rendered-shirt-is-a-third-darker|C25]]) | the shirt as real pictures show it | finding 224 (measured in all three); the new look's half did better on the real photos, 58.9 against 53.4%, not proven | paired stills first, measured by `tools/audit/version_mix.py`; in the batch only if the pair reaches the ranges |
+| 7 | **The cloth as bright as the real one, and some pictures as dark:** the cloth's brightness from 28-47% to 31-51% and beyond in sun, light to dark inside it from 21% to 28-31%; a share of dim stills as dark as the darkest real third. The hue is left as it is ([[projects/drone/problems/C25-the-rendered-shirt-is-a-third-darker|C25]], [[projects/drone/problems/C16-targets-in-direct-sun-are-called-not|C16]]) | the two strongest signs of a real miss | [[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]: found 72 / 67 / 62% by thirds of cloth brightness, 57 / 73 / 72% by crop brightness; the hue shows no effect | only after test T7 of [[projects/drone/plan/training-tests|the training tests]] shows the brightness itself matters; then paired stills measured by `tools/audit/version_mix.py` |
 | 8 | **A test of 150 firm targets for each new job**, rendered once | results that decide: a job's range is 10 points either way on 40 to 60 targets | version 3.6's `MANIFEST.md`; "cover" could not be judged on 81 crops | counts in the test batch before any training |
 
 ### The deck and what it should yield
@@ -94,7 +103,7 @@ In cards for 50 training stills: plain 20, close from behind 12, close 10, besid
 
 ## Order of work
 
-1. Part A, on the stills there are (A1 to A5). Exit: the cause in the plain stills named, or shown to be none of the four.
+1. Part A, on the stills there are (A1 to A9), the training recipe first (A2, A4, A6, A7, A8). Exit: the cause in the plain stills named, or shown to be none of the four.
 2. The owner's yes on this table; then the table into the new version's `MANIFEST.md`, the marks fixed.
 3. The generator: rows 1 to 4 and 7. Paired stills for rows 1, 2 and 7 (same body, place and seed, one change), shown to the owner. A smoke test in every place.
 4. A calibration batch (150 stills, test only): what the label rule gives for backs and for the new job. Exit: the yields of the deck above confirmed or the deck changed.
@@ -105,7 +114,8 @@ In cards for 50 training stills: plain 20, close from behind 12, close 10, besid
 
 ## Not in this version, and where it goes
 
-- Direct sun, trees, snow ([[projects/drone/problems/C16-targets-in-direct-sun-are-called-not|C16]], [[projects/drone/problems/C17-targets-among-trees-are-called-not-target|C17]], [[projects/drone/problems/C18-in-snow-other-people-are-accepted-as|C18]]): rendered faults; the real photos point at look, sizes and views first. A later version.
+- Trees and snow ([[projects/drone/problems/C17-targets-among-trees-are-called-not-target|C17]], [[projects/drone/problems/C18-in-snow-other-people-are-accepted-as|C18]]): rendered faults with no sign on the real photos. A later version. Direct sun is now in row 7.
+- More things in front, people beside or people cut by the frame as a cure for real misses: none of the three goes with a miss on the real photos ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]). Rows 5 and 6 stay because those stills measurably helped; they are not widened further.
 - A wider draw of the shade of blue in training ([[projects/drone/problems/C14-more-variation-in-the-shade-of-blue|C14]]): tried twice, 2 to 4 points on renders and no clear gain on version 3.5 ([[projects/drone/findings/finding-170-wide-hue-jitter-did-not-improve|finding 170]]). Row 7 moves the cloth's own hue instead.
 - "Cover" and "pose": version 3.6's stills stay in the base; no more of them until row 8's larger tests can judge them.
 - The look-alike with another print at close range ([[projects/drone/problems/C22-a-blue-long-sleeve-with-another-print|C22]]): its test in Gazebo with version 3.6's models comes first (L13).
@@ -116,4 +126,6 @@ In cards for 50 training stills: plain 20, close from behind 12, close 10, besid
 1. **The table:** every row, or which.
 2. **The real photos as a guard (mark 2).** `sim/shirt_render/compare_rules.json` says they decide nothing; this would let them stop a version, never pass one. A change to that file needs the owner's word.
 3. **The base.** If A1 names the cause, version 3.6's plain stills would be used with other labels, or in part, by recipe (the pool itself untouched). The process says nothing in the base is replaced or thinned.
+5. **Real pictures in training.** Published work finds that a few real pictures in the last step of training close much of the gap. The project's rules keep real footage for testing only, and nothing is planned on more footage. Left as it is unless the owner says otherwise.
+6. **The model's inner averages worked out again on unlabelled real pictures** (or on the drone camera's own frames): published, cheap, no labels; it puts real pictures inside the model. Left out unless the owner allows it.
 4. **Part A now?** It needs no render and no new version: trainings on the NVIDIA card.

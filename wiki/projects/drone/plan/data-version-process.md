@@ -112,6 +112,11 @@ From [[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 
 17. **"Plain" means upright, nothing worn, uncovered, nobody beside, from any side.** Until now it left back views out, and version 3.6's plain stills never show the wearer from behind (row 1). This changes rule 2's count.
 18. **The count before training also checks sizes and strangers' tops** against the real crops: firm crops at 200 to 550 px, under 100 px, blue and dark tops among the others (rows 3 and 4). This widens rule 8.
 19. **More stills of a kind the real photos do not reward are not a way forward:** version 3.2 gains nothing on them past about 420 stills. A version is judged by what kinds it adds.
+20. **The training recipe and the way a model is picked are tried before any render** ([[projects/drone/findings/finding-226-four-data-versions-since-3-2-added|finding 226]]): they cost minutes a run, and the only real gains measured so far came from them. A version's trainings use the best recipe found, held fixed for every comparison inside the version.
+21. **A change to the stills has to answer a gap seen on the real crops** (a size, a view, a look that is missing), not add a kind for its own sake; and how far rendered crops are from real ones is measured for every batch (row A9).
+22. **Before a kind of picture is added, the real crops are asked whether it goes with a miss** (`tools/audit/real_miss_factors.py`, [[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]): things in front, people beside and cut people did not; cloth brightness, dark pictures and size did.
+
+The tests for rules 13 to 20, with recipes and order: [[projects/drone/plan/training-tests|the training tests]].
 
 ## Links
 

@@ -45,6 +45,7 @@ Not yet. First look at a sheet of the sunlit target crops called not target, to 
 
 - Opened 2026-12-10 from the review of the trained classifier's test answers and the simulation rounds (finding 85).
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
+- 2026-12-17 ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]): the real photos agree: the brightest third of the real cloth is found least. Into row 7 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]].
 
 ## Links
 

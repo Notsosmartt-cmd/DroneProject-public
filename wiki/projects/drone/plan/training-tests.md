@@ -1,0 +1,84 @@
+---
+title: >-
+  Training tests on the stills there are: the plan
+category: projects
+tags: [drone, plan, data, training]
+node: plan
+id: training-tests
+status: current
+sources:
+  - "conversation: the owner, 2026-12-17: save the training tests locally as a plan"
+  - "wiki findings 223 to 227"
+  - "tools/audit/scoreboard.py"
+created: 2026-12-17T09:30:00Z
+updated: 2026-12-17T09:30:00Z
+summary: >-
+  Nine tests of how the shirt model is trained and picked, on the rendered stills there are, no render and no real picture in training; written, not run.
+provenance:
+  extracted: 0.6
+  inferred: 0.35
+  ambiguous: 0.05
+base_confidence: 0.6
+lifecycle: draft
+lifecycle_changed: 2026-12-17
+---
+
+# Training tests on the stills there are: the plan
+
+**Status:** written 2026-12-17 at the owner's request. **Not run: no recipe file is made and no training started until the owner says go.** It is Part A of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]] in full. No render, no new data version, no real picture in any training or validation split, nothing on the Pi.
+
+## Why these and not more stills
+
+Four versions since 3.2 added kinds of picture and none raised the real-photo score; the training recipe never changed ([[projects/drone/findings/finding-226-four-data-versions-since-3-2-added|finding 226]]). More stills of the same kind stop helping on real photos at about 420 ([[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]). The only real gains measured came from the training side ([[projects/drone/findings/finding-223-longer-training-does-not-help-the|finding 223]]). And real misses go with a few measurable things, not with what the versions added ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]).
+
+## The same for every test
+
+- **Two bases.** `base32`: version 3.2's stills (recipe `cls_p_base`, about 2 minutes a run). `base36`: with version 3.6 added (`cls_p_all`, about 6 minutes a run). Tests run on `base32` first; what wins is run again on `base36`.
+- **Five runs** (seeds 1 to 5), 192 px, `tools/audit/scoreboard.py train`, inside `tools/run_watched.py` and the NVIDIA lane of `tools/heavy_guard.py`.
+- **Averaged:** `tools/audit/soup.py` after each (five averages of four runs, for the ranges, and one of all five).
+- **Compared** with `tools/audit/compare_versions.py` against the same base under today's recipe (25 epochs, patience 8, every layer trained, no ready-made augmentation, hue 0.008, erasing 0.2).
+- **Read on four things:** the fixed rendered tests; the module test; the held-out version (T5); the real photos, beside the others until the owner says they may stop a version.
+- **Against luck:** with some thirty variants one will look good by chance. A winner is trained again with seeds 6 to 10 before it is taken up, and only what holds there counts.
+
+## The tests
+
+| # | Test | What changes | Variants (recipe names to be made) | Needs new code | Pass mark |
+|---|---|---|---|---|---|
+| T1 | The averaged model as the standard | nothing trained: the averages there are | `cls_p_base_soup4`, `cls_p_all_soup4` (done) | no | done: +5.2 and +10.7 on the real photos, no loss on renders (finding 223). Waits for the owner's word to be the rule |
+| T2 | Shorter training | `epochs` 8, 12, 16, `patience` 100; ten runs a side | `cls_t_e8`, `cls_t_e12`, `cls_t_e16` | no | the rule of `tools/chain_epochs.sh`; a tie goes to the shorter |
+| T3 | Training that keeps what the model knew | (a) the last layer alone, the rest held (`freeze` 10): how far the untouched model gets; (b) the last layer alone for 5 epochs, then every layer for 12 at a tenth of the rate; (c) the first 4, and the first 6, layers held; (d) every layer at a third and a tenth of the rate (`optimizer` AdamW with `lr0` set: with `optimizer` auto the library sets the rate itself and ignores `lr0`) | `cls_t_head`, `cls_t_lpft`, `cls_t_fr4`, `cls_t_fr6`, `cls_t_lr3`, `cls_t_lr10` | (b): two steps in `scoreboard.py`; the others are settings | fixed tests no loss of 3 points; the held-out version better with the range clear of zero |
+| T4 | Ready-made augmentation | `auto_augment` randaugment, augmix, autoaugment; `erasing` 0.4; both together for the best | `cls_t_ra`, `cls_t_am`, `cls_t_aa`, `cls_t_er4` | no | as T3 |
+| T5 | Stop, pick and cut off on a version left out of training | the `val` of the recipe: for `base32` the validation crops of versions 3.3 (27 targets), 3.5 (155) and 3.6 (160); for `base36` those of 3.3 and 3.5. The left-out version's test split is the fourth score above | `cls_t_valout` | no | cut-off's spread over five runs under 0.05; real strangers above it within 1 point of 2%; fixed tests no loss |
+| T6 | What in version 3.6's plain stills lowers the real score ([[projects/drone/problems/D16-what-in-version-3-6s-plain-stills-lowers|D16]]) | four recipes against `cls_p_core`: look-alikes from behind "can't tell"; the plain and the back stills together; blue-topped strangers thinned to version 3.2's share; the darker and the brighter half | `cls_t_core_lb`, `cls_t_core_back`, `cls_t_core_blue`, `cls_t_core_dark`, `cls_t_core_bright` | no (relabel rules of `pools.py`; a brightness column may have to be added to the view) | one at least 5 points over `cls_p_core` on the real photos, range clear of zero, no loss on the fixed tests |
+| T7 | The cloth and the picture brighter and darker in training | value jitter skewed to the real range: the cloth from 29-37% up to 31-51%, and whole crops down to the darkest real third; as a change to the crops when a recipe's view is built, the pools untouched | `cls_t_bright`, `cls_t_dark`, `cls_t_both` | yes: a tone step in the view | the fixed tests no loss; on the real photos the brightest third of the cloth (62% found) and the darkest third of the crops (57%) not below the others |
+| T8 | The drone camera's look in training ([[projects/drone/problems/D13-the-measured-camera-look-is-not-in|D13]]) | `tools/camera_look.py` as an augmentation; every test scored a second time through it | `cls_t_cam` | yes: the filter in the training's picture steps | through the filter no loss on the fixed tests |
+| T9 | A number for how far rendered crops are from real ones | a small model trained to tell rendered from real crops (real crops read, not copied; it is never the shirt model); its score for versions 3.2 and 3.6 and for T7's crops | none | yes: `tools/audit/render_gap.py` | the number falls from version 3.2 to 3.6 (the cloth came half way) and again with T7; then it is reported for every batch |
+
+## Order, each with its exit
+
+1. **T2, T3, T4 on `base32`:** 13 variants, about 75 runs at 1 to 2 minutes. Exit: the best recipe named, or "today's stays".
+2. **The winner again with seeds 6 to 10.** Exit: it holds, or it is dropped.
+3. **T5** with that recipe. Exit: where models are stopped and cut off from now on.
+4. **T6** with that recipe (25 runs at about 3 minutes). Exit: the cause in the plain stills named, or none of the four.
+5. **T9**, then **T7** and **T8**. Exit: the tone step and the camera look in or out.
+6. **Everything taken up, together, on `base36`:** five runs, averaged, through the node's whole chain on the real clips with all five runs, answers on one scale. Exit: a model better than today's there (67.9% on the wearer, 23 s on others), or the result written down as it is.
+
+About 150 runs, 6 to 8 hours of the NVIDIA card in all; it can share the PC with the simulator flights.
+
+## Commands, when the owner says go
+
+- A recipe: a copy of `sim/shirt_render/recipes/cls_p_base.json` with `"train_overrides": {...}` (as `cls_p_base_e12.json` has) or another `"val"`.
+- A run: `python -I tools/heavy_guard.py run --lane rtx NAME -- python -I tools/run_watched.py --watch sim/shirt_render/runs/audit/scoreboard/NAME_192 --minutes 6 -- python -I tools/audit/scoreboard.py train sim/shirt_render/recipes/NAME.json --imgsz 192`
+- Averaged: `python -P tools/audit/soup.py NAME_192`
+- Compared: `python -I tools/audit/compare_versions.py cls_p_base_192 NAME_192`
+- All variants on one page: `python -I tools/audit/variants_table.py`
+- The whole order as one chain, to be written like `tools/chain_epochs.sh`: `tools/chain_training_tests.sh`.
+
+## Not in this plan
+
+- Real pictures in training, or the model's inner averages worked out again on unlabelled real pictures: both are in published work and both are the owner's to allow (version 3.7's plan, "For the owner").
+- Any render. What the stills should change is version 3.7's Part B, after this.
+
+## Links
+
+[[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]] · [[projects/drone/plan/data-version-process|the process]] · [[projects/drone/problems/D16-what-in-version-3-6s-plain-stills-lowers|D16]] · [[projects/drone/problems/D13-the-measured-camera-look-is-not-in|D13]] · [[projects/drone/problems/D2-too-few-training-targets-and-thresholds-picked|D2]]

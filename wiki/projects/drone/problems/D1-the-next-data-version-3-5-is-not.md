@@ -52,6 +52,7 @@ The loop's stations 2 to 6 against version 3.2's figures
 - 2026-12-15, later: rows 8 (a second person, [[projects/drone/problems/C10-a-person-crossing-in-front-of-the|C10]]) and 9 (objects in front, [[projects/drone/problems/C19-people-cut-by-the-frame-or-half|C19]]) added to [[projects/drone/plan/data-version-3-6|the version 3.6 proposal]] at the owner's word. Still waits for the yes to render.
 - 2026-12-15, later: the nine rows of version 3.6 have build plans ([[projects/drone/plan/data-version-3-6-build|the order of work]]). Still waits for the yes to render.
 - 2026-12-15: the owner: "set data version 3.6 as approved". All nine rows. Nothing built or rendered yet; the next step is step 1 of [[projects/drone/plan/data-version-3-6-build|the order of work]].
+- 2026-12-17: what goes with a real miss measured ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]); the training tests saved as a plan, not run ([[projects/drone/plan/training-tests|the training tests]]).
 
 ## Links
 
@@ -61,3 +62,4 @@ The loop's stations 2 to 6 against version 3.2's figures
 - 2026-12-17: why version 3.6 loses on the real photos, fault by fault: [[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]]. Three candidates for the next version from it (C26, C27, C28).
 - 2026-12-17: more stills do not raise the real score and version 3.6's plain stills lower it ([[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]); what to try before any render: [[projects/drone/problems/D16-what-in-version-3-6s-plain-stills-lowers|D16]].
 - 2026-12-17: the owner asked for every proposal to be written as version 3.7's plan: [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]]. Proposed, not approved; nothing built.
+- 2026-12-17: the approach looked at again at the owner's request ([[projects/drone/findings/finding-226-four-data-versions-since-3-2-added|finding 226]]): mostly variation was added since version 3.2 and the training never changed; version 3.7's Part A now puts the training recipe first (rows A6 to A9).
