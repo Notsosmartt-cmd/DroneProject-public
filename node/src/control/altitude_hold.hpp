@@ -40,7 +40,10 @@ struct VisualHeightParams {
     // with each other within again_spread_m for again_s, again_samples of them, are the height after all. Only when they say
     // the drone is LOWER than believed, so that it goes up: a wearer who crouches or is half hidden looks like a drone that
     // is too high, and going down on them is the one thing this must not do.
+    // HIGHER than believed is taken only when the wearer's width says the same (sure, below): walk9, 2026-12-16, the barometer sank by over
+    // a metre while the drone looked round for them, every picture was left out, no distance could be used, and it hung there for 80 s.
     double again_s = 1.0;
+    double again_up_s = 2.0;
     int again_samples = 8;
     double again_spread_m = 0.3;
 };
@@ -53,7 +56,8 @@ public:
     static double camera_height_m(double head_v_px, double feet_v_px, double person_h_m, double pitch_deg,
                                   const CameraModel& cam);
     // One good frame: the autopilot's camera height when it was taken, and the picture's.
-    void update(double t, double autopilot_cam_height_m, double picture_cam_height_m);
+    // sure: the width of the person in the picture fits this height too, so they are neither crouching nor half hidden.
+    void update(double t, double autopilot_cam_height_m, double picture_cam_height_m, bool sure = false);
     // The autopilot's height minus the picture's; 0 until settled.
     double bias_m() const { return n_ >= p_.settle_samples ? bias_ : 0.0; }
     bool settled() const { return n_ >= p_.settle_samples; }
@@ -72,7 +76,7 @@ public:
 private:
     VisualHeightParams p_;
     int jumps_ = 0;
-    int low_n_ = 0;  // pictures in a row left out that say "lower", their mean, and when the first came
+    int low_n_ = 0;  // pictures in a row left out that say "lower" (or "higher", and are sure), their mean, and when the first came
     double low_mean_ = 0.0;
     double low_t0_ = 0.0;
     double low_t_ = 0.0;

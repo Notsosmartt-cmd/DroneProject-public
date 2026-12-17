@@ -143,6 +143,20 @@ public:
         return active_;
     }
 
+    // How fast the wearer comes nearer by their own walking: the shrinking distance less the drone's own part of it, over the same
+    // pictures. Known about 0.3 s after they set off, where the follow's fit needs over half a second (problem F20).
+    double theirs() const
+    {
+        if (pts_.size() < 4 || own_.empty()) {
+            return 0.0;
+        }
+        double own = 0.0;
+        for (const auto& o : own_) {
+            own += o.second / static_cast<double>(own_.size());
+        }
+        return closing() - own;
+    }
+
     // Down speed (negative = up) while active: to climb_m over the held height, then stay.
     double down_speed(double alt_m, double held_alt_m) const
     {

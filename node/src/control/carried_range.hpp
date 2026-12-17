@@ -1,0 +1,130 @@
+// How far away the wearer is once their feet are out of the picture (problem F18, 2026-12-16).
+//
+// With the camera as mounted the feet leave the picture at about 2.0 m in the hover, and from 2.4 m while the drone brakes with its
+// nose up: inside the range it is to hold. Nothing in the box then says the distance well: the head's row does not, the lens is only
+// a few decimetres above the head and 10 cm of height are half a metre of distance. Taking the nearest of three such guesses
+// (estimate_range) read over 0.4 m short in 29 of 100 such pictures, and the drone climbed from a wearer who stood still.
+//
+// Known well are: where they were when the feet were last seen, how they walked, and where the drone has flown since. That is
+// carried on here, and corrected softly by how wide they are in the picture (the width learned while the feet showed), each by how
+// far it can be trusted. And they cannot be farther than the ground at the picture's bottom edge: their feet are below it.
+// Worked out on recorded flights against the true distance: over 0.4 m short in 11 of 100 (finding 222).
+#pragma once
+
+#include <algorithm>
+#include <cmath>
+
+struct CarriedRangeParams {
+    bool on = false;
+    double accel_m_s2 = 1.5;    // how fast a person changes their walk
+    double width_share = 0.15;  // the width's distance is trusted to this share of it ...
+    double width_min_m = 0.2;
+    double alike = 8.0;         // ... and neighbouring pictures err alike: so many count as one
+    double edge_slack_m = 0.2;  // beyond the ground at the bottom edge, at most
+    double max_speed_m_s = 2.0;
+    double max_gap_s = 2.0;     // not seen for longer: start again
+};
+
+class CarriedRange {
+public:
+    explicit CarriedRange(const CarriedRangeParams& p = CarriedRangeParams{}) : p_(p) {}
+    void reset() { have_ = false; }
+
+    // One picture taken at t from north, east; bearing_deg of the wearer clockwise from north. feet_m: the distance from the feet's
+    // row; with the feet out of the picture feet_m <= 0 and width_m is the distance the width gives, edge_m the ground at the
+    // bottom edge (each <= 0: not known). Returns the distance along the bearing, or -1 when nothing is known.
+    double update(double t, double feet_m, double width_m, double edge_m, double bearing_deg, double north, double east)
+    {
+        const double b = bearing_deg * 3.14159265358979323846 / 180.0;
+        const double un = std::cos(b), ue = std::sin(b), o = un * north + ue * east;
+        const bool feet = feet_m > 0.0;
+        double z = feet ? feet_m : width_m;
+        if (!feet && z > 0.0 && edge_m > 0.0) {
+            z = std::min(z, edge_m + p_.edge_slack_m);
+        }
+        const double sd = feet ? std::hypot(0.12, 0.06 * z) * std::sqrt(2.0)
+                               : std::max(p_.width_min_m, p_.width_share * z) * std::sqrt(p_.alike);
+        if (!have_ || t < t_ || t - t_ > p_.max_gap_s) {
+            have_ = false;
+            if (!(z > 0.0)) {
+                return -1.0;
+            }
+            have_ = true;
+            t_ = t;
+            x_[0] = north + z * un;
+            x_[1] = east + z * ue;
+            x_[2] = x_[3] = 0.0;
+            for (auto& row : P_) {
+                std::fill(row, row + 4, 0.0);
+            }
+            P_[0][0] = P_[1][1] = 0.3;
+            P_[2][2] = P_[3][3] = 1.0;
+            return z;
+        }
+        step(t - t_);
+        t_ = t;
+        const double r0 = along(un, ue) - o;
+        correct(-ue, un, -ue * north + un * east, 0.05 * std::max(0.5, r0));  // the bearing is known to about 3 degrees
+        if (z > 0.0) {
+            correct(un, ue, o + z, sd);
+        }
+        if (!feet && edge_m > 0.0 && along(un, ue) - o > edge_m + p_.edge_slack_m) {
+            correct(un, ue, o + edge_m + p_.edge_slack_m, 0.15);
+        }
+        const double v = std::hypot(x_[2], x_[3]);
+        if (v > p_.max_speed_m_s) {
+            x_[2] *= p_.max_speed_m_s / v;
+            x_[3] *= p_.max_speed_m_s / v;
+        }
+        return std::max(0.05, along(un, ue) - o);
+    }
+
+private:
+    double along(double a, double b) const { return a * x_[0] + b * x_[1]; }
+
+    void step(double dt)
+    {
+        if (dt <= 0.0) {
+            return;
+        }
+        for (int i = 0; i < 2; ++i) {
+            x_[i] += dt * x_[i + 2];
+        }
+        // P = A P A' + noise, A = [1 dt; 0 1] for each axis
+        for (int j = 0; j < 4; ++j) {
+            P_[0][j] += dt * P_[2][j];
+            P_[1][j] += dt * P_[3][j];
+        }
+        for (auto& row : P_) {
+            row[0] += dt * row[2];
+            row[1] += dt * row[3];
+        }
+        const double q = p_.accel_m_s2 * p_.accel_m_s2 * 0.25 / std::max(dt, 0.01);
+        for (int i = 0; i < 2; ++i) {
+            P_[i][i] += q * dt * dt * dt * dt / 4.0;
+            P_[i][i + 2] += q * dt * dt * dt / 2.0;
+            P_[i + 2][i] += q * dt * dt * dt / 2.0;
+            P_[i + 2][i + 2] += q * dt * dt;
+        }
+    }
+
+    // a x north + b x east was measured as z, give or take sd
+    void correct(double a, double b, double z, double sd)
+    {
+        double k[4];
+        for (int i = 0; i < 4; ++i) {
+            k[i] = P_[i][0] * a + P_[i][1] * b;
+        }
+        const double s = a * k[0] + b * k[1] + sd * sd, miss = z - along(a, b);
+        for (int i = 0; i < 4; ++i) {
+            x_[i] += k[i] / s * miss;
+            for (int j = 0; j < 4; ++j) {
+                P_[i][j] -= k[i] * k[j] / s;
+            }
+        }
+    }
+
+    CarriedRangeParams p_;
+    bool have_ = false;
+    double t_ = 0.0, x_[4] = {0, 0, 0, 0}, P_[4][4] = {};
+};

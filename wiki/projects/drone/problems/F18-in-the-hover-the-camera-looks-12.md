@@ -6,7 +6,7 @@ tags: [drone, problem, follow]
 node: problem
 id: F18
 area: follow
-status: found
+status: in-progress
 track: software
 found_in: S28
 sources:
@@ -51,3 +51,5 @@ The hand-over flights of S28 with the trimmed drone and -11.6: true distance and
 - If it holds, it is a change for the owner's hands: the camera 10 degrees further down on the frame, measured again, and `camera_pitch_deg` with it.
 - 2026-12-16, 18:03: **32 degrees on the frame, all flights: 7 of 12 walking (5 with 22), 5 of 6 on the real Pi (3).** Same build and settings as `walk5`/`pi5`. Losses 20 against 31; found again within 6.0 s in 90% against 10.5; over 8 s 1 against 5. Every flight followed to the end, no touch, never the other person. The standing hand-overs are as good as before (3 of 3). One set a side, so the size of the gain is rough; its direction agrees in every count.
 - 18:20: the trial had written -32 into `node/config/bench.conf` (run_sim.sh brings the files in step with the profile and the trial's tilt was in the environment). Put back to -22; the Pi's copy was never changed. `tools/flight_profile.py --sync` now leaves the drone's file alone while `ASBUILT_TILT` is set.
+- 2026-12-16, 19:40: **the owner: the camera stays as it is mounted.** The fix is in the program: [[projects/drone/findings/finding-222-the-camera-looks-too-high-for|finding 222]] (`range_carry`). The trial at 32 degrees is closed.
+- 2026-12-16, 20:37: `walk8` with it: 5 of 12, as before. The distance at a climb is off by 0.11 m in place of 0.36; what is left is [[projects/drone/problems/F20-the-drone-comes-on-too-fast-when|F20]]. Adopted or not after `cross_first12` and `norm_first12`.

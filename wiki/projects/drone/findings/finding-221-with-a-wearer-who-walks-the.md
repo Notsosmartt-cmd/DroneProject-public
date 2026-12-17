@@ -35,6 +35,8 @@ The running record, newest last. Twelve paths (`tools/one_button/cases/walk1.jso
 | `walk4`, `pi4` | the faster height, known again by place | 5 | 4 | 0 |
 | `walk5`, `pi5` | the turn stops for somebody who may be them | 5 | 3 | 0 |
 | `walk6`, `pi6` | the camera 10 degrees further down | 7 | 5 | 0 |
+| `walk7`, `pi7` | the same, and the drone's own speed taken out of the climb (disturbed by the PC) | 6 | 4 | 0 |
+| `walk8` | the camera as mounted, the distance carried on without the feet | 5 | not flown | 0 |
 
 **14:05, the walking wearer: 4 of 12, not met** (`walk1`, build first7). The first tries (`sparse_paths`) are void: the paths had too few points and the simulated figure lunged at corners at up to 5 m/s. With points every 0.2 s the figure's place and the Pi's measured distance agree to 0.1 to 0.4 m.
 
@@ -64,6 +66,28 @@ Flying: `walk2` and `pi2` with the search, `walk3` and `pi3` with the faster hei
 **18:03, `walk6` and `pi6`, the camera 10 degrees further down: 7 of 12 and 5 of 6** ([[projects/drone/problems/F18-in-the-hover-the-camera-looks-12|F18]]). Left: the paths on which the wearer turns round and comes back (03, 04, 06, 08, 09).
 
 **What sets off the climbs that are left** (29 of them, with the true distances): in about half the wearer stands still, 2.1 to 2.4 m away, at the moment of turning round, and it is the drone that still comes on at about 1 m/s. Its own speed was counted as theirs. It was braking already and would have stopped in time; instead it went up, lost them, and then they did walk under it. Now the drone's own speed is taken out: only the wearer's own coming is carried ahead, and the drone's counts with the way it needs to stop (`escape_own_brake_m_s2` 3; build first11, 983 checks). Flying: `walk7`, `pi7`, then the walk-back and the ordinary course again.
+
+**19:15, `walk7` and `pi7`, the drone's own speed taken out of the climb: 6 of 12 and 4 of 6, no better** (losses 27 against 20). And less safe: in two of the six walk-backs of `cross_first11` the drone passed 0.36 and 0.73 m over the head, against 1.37 m or more in `cross_first6`. **Not adopted**; the rule stays in the code, off (`escape_own_brake_m_s2` 0). The false climbs come from a wrong distance, not from the rule: [[projects/drone/findings/finding-222-the-camera-looks-too-high-for|finding 222]].
+
+**19:50, part of `walk7` and `pi7` does not count.** Windows was defragmenting G:, a hard disk, from 18:19 to 19:00, 19:15 to 19:19 and again from 19:30 (its own maintenance, when nobody uses the PC). The take-off tests wrote their logs there, the simulator waited for its own log lines, and PX4 lost its barometer: 8 of the 12 flights of `walk7` (04, 05, 06, 08 to 12), 3 of `pi7`, and the first three of `walk8`, with no pictures for 3 to 4 s in three of them. None in `walk5` and `walk6`. So `walk7` says little about the rule or the tilt; the two low passes of `cross_first11`, whose logs are on Linux's own disk, stand. `takeoff_case.py` now flies with its logs on Linux's disk and copies them afterwards.
+
+**20:37, `walk8`, the camera as mounted and the distance carried on without the feet: 5 of 12, as `walk5`.** Not disturbed by the PC, all followed to the end, no touch, never the other person. Losses 33 (31), found again within 6.4 s in 90% (10.5), over 8 s 3 (5). The distance is right now and it changed little: see the numbers below.
+
+| At the moment of a climb | `walk5` | `walk8` |
+|---|---|---|
+| Climbs | 32 | 38 |
+| Distance read wrong by (middle) | 0.36 m | 0.11 m |
+| Read over 0.4 m short | 11 | 0 |
+| Wearer slower than 0.5 m/s (stopped or turning round) | 21 | 26 |
+| Distance lost in the second before (middle) | 0.77 m | 0.81 m |
+| Wearer then within 0.8 m within 3 s | 17 | 21 |
+| Never nearer than 1.8 m: the climb was not needed | 11 | 10 |
+
+So the false distance was real but not the main cause. The wearer stops to turn round, the drone still flies at 1.0 to 1.5 m/s, and the gap shrinks by 0.8 m in a second. The rule sees that as somebody coming at it. Then, in about half, they do walk back at it. The next thing to fix is the drone's own approach: [[projects/drone/problems/F20-the-drone-comes-on-too-fast-when|F20]].
+
+`pi8` is not flown: the owner needs the Pi's network port (2026-12-16).
+
+**21:19, `cross_first12` and `norm_first12`.** The ordinary course as before (76 to 78% in range, nearest 1.71 m). The walk-back course **not met**: 1.38, 0.43, 0.23, 0.70, 0.54 and 1.45 m over the head, against 1.37 m or more in `cross_first6`. The rule about the drone's own speed is off here, so the low passes of `cross_first11` were not its doing alone, as written above. Traced second by second: the old distance read short, and the drone went up early because of it; with the distance right it goes up 0.2 to 0.4 s before they are under it, too late. (In these courses the drone's body flies at 1.75 m, the older camera's height; on the drone as built it is 2.0 m.) `range_carry` is not adopted without a better approach: [[projects/drone/problems/F20-the-drone-comes-on-too-fast-when|F20]].
 
 ## Record
 

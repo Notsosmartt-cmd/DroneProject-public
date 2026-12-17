@@ -21,6 +21,8 @@
 #include "control/altitude_hold.hpp"
 #include "control/controller.hpp"
 #include "control/follow.hpp"
+#include "control/approach.hpp"
+#include "control/carried_range.hpp"
 #include "control/find_again.hpp"
 #include "control/first_look.hpp"
 #include "control/lost_turn.hpp"
@@ -2203,6 +2205,91 @@ TEST(escape_knows_the_drones_own_speed)
     CHECK(climbs(3.0, 0.0, 1.3, 3.5) > 1.5);                         // they come, the drone stands: up in good time
     CHECK(climbs(3.0, 1.0, 1.3, 4.0) > 1.5);                         // both: up in good time too
     CHECK(near(climbs(3.0, 0.0, 1.3, 3.5), climbs(0.0, 0.0, 1.3, 3.5), 1e-9));
+}
+
+TEST(visual_height_goes_up_again_only_when_the_width_agrees)
+{
+    auto after = [](bool sure, double seconds) {
+        VisualHeight h;
+        double t = 0.0;
+        for (int i = 0; i < 20; ++i, t += 0.07) {
+            h.update(t, 2.0, 2.0);
+        }
+        for (double e = t + seconds; t < e; t += 0.07) {
+            h.update(t, 1.8, 3.0, sure);                                 // the barometer sank by 1.2 m: the drone is at 3 m
+        }
+        return h.bias_m();
+    };
+    CHECK(near(after(false, 20.0), 0.0, 0.01));                          // half hidden or crouching, for all it knows: never
+    CHECK(near(after(true, 1.5), 0.0, 0.01));                            // not at once either
+    CHECK(near(after(true, 4.0), -1.2, 0.05));
+}
+
+TEST(approach_slows_in_time_and_backs_away)
+{
+    ApproachParams off;
+    CHECK(near(back_away(off, 0.5, 1.2, 2.0, 2.5, 1.0), 0.5, 1e-9) && near(lag_lead(off, 0.0, 1.2, 2.0), 0.0, 1e-9));
+    ApproachParams p;
+    p.lead = 1.5;
+    p.back_away = 1.0;
+    CHECK(near(lag_lead(p, 0.0, 1.0, 2.0), -1.5, 1e-9));                 // they stopped, the drone still flies: a firm brake
+    CHECK(near(lag_lead(p, 0.0, 2.0, 2.0), -2.0, 1e-9));                 // never past the backward limit
+    p.lead_from_m_s = 0.4;
+    CHECK(near(lag_lead(p, 0.5, 0.8, 2.0), 0.5, 1e-9));                  // a little too fast, as with every step: left alone
+    CHECK(near(lag_lead(p, 0.0, 1.0, 2.0), -0.9, 1e-9));
+    p.lead_from_m_s = 0.0;
+    CHECK(near(lag_lead(p, 1.0, 0.4, 2.0), 1.0, 1e-9));                  // gathering speed: as asked
+    CHECK(near(lag_lead(p, -1.0, -1.0, 2.0), -1.0, 1e-9));               // already there
+    CHECK(near(back_away(p, 0.2, 0.2, 2.2, 2.5, 1.0), 0.2, 1e-9));       // noise
+    CHECK(near(back_away(p, 0.2, 1.2, 4.0, 2.5, 1.0), 0.2, 1e-9));       // far off
+    CHECK(near(back_away(p, 0.2, 1.2, 2.0, 2.5, 1.0), -1.7, 1e-9));      // they come: with them, and the distance back
+    CHECK(near(back_away(p, -1.9, 1.2, 2.5, 2.5, 1.0), -1.9, 1e-9));     // the follow asks for more: that
+    // whose speed is it: the drone flies at 1 m/s towards somebody who stands, then stands while they come at 1 m/s
+    EscapeClimbParams ep;
+    EscapeClimb mine(ep), his(ep);
+    for (int i = 0; i < 8; ++i) {
+        mine.measure(0.07 * i, 3.0 - 0.07 * i, "ground", 1.0);
+        his.measure(0.07 * i, 3.0 - 0.07 * i, "ground", 0.0);
+    }
+    CHECK(near(mine.theirs(), 0.0, 0.01) && near(his.theirs(), 1.0, 0.01));
+}
+
+TEST(distance_carried_on_when_the_feet_leave_the_picture)
+{
+    CarriedRangeParams p;
+    auto walk = [&](double v, double width_factor, double stop_after) {
+        // seen with their feet from 4 m, coming at v m/s; under 2.4 m the feet are gone and only the width is left
+        CarriedRange c(p);
+        double d = 4.0, r = -1.0, worst = 0.0;
+        for (double t = 0.0; t < 6.0; t += 0.07) {
+            if (d > 2.4) {
+                r = c.update(t, d, -1.0, -1.0, 30.0, 1.0, 2.0);
+            } else {
+                r = c.update(t, -1.0, d * width_factor, 2.5, 30.0, 1.0, 2.0);
+                worst = std::max(worst, std::fabs(r - d));
+            }
+            if (d > stop_after) {
+                d -= v * 0.07;
+            }
+        }
+        return worst;
+    };
+    CHECK(walk(1.0, 1.0, 2.1) < 0.35);    // they stop at 2.1 m: no run on towards the drone
+    CHECK(walk(1.0, 1.0, 0.8) < 0.35);    // they come on: followed all the way
+    CHECK(walk(1.0, 1.15, 0.8) < 0.45);   // the width reads 15% long: never far off
+    CarriedRange c(p);
+    CHECK(c.update(0.0, -1.0, -1.0, 2.5, 0.0, 0.0, 0.0) < 0.0);          // nothing known
+    CHECK(near(c.update(0.1, 2.5, -1.0, -1.0, 0.0, 0.0, 0.0), 2.5, 1e-9));
+    double r = 0.0;
+    for (double t = 0.2; t < 2.0; t += 0.07) {                           // the drone flies 0.5 m nearer, nothing else is seen
+        r = c.update(t, -1.0, -1.0, -1.0, 0.0, 0.5 * (t - 0.2) / 1.8, 0.0);
+    }
+    CHECK(near(r, 2.0, 0.06));
+    for (double t = 2.0; t < 3.0; t += 0.07) {                           // side-on they look half as wide, 5 m: the edge holds it
+        r = c.update(t, -1.0, 5.0, 2.0, 0.0, 0.5, 0.0);
+    }
+    CHECK(r < 2.35);
+    CHECK(near(c.update(9.0, -1.0, 1.4, 2.0, 0.0, 0.0, 0.0), 1.4, 1e-9));  // long unseen: begins again
 }
 
 TEST(find_again_by_place)

@@ -97,9 +97,9 @@ The low end is 37 firm targets for each 100 stills, expected with the wearer in 
 
 The owner's choice: all of it at once, 2,500 stills, in place of one module after another. The stills carry their job, so each module is still trained and judged by itself against the same number of core stills (`cls_p_close`, `_back`, `_beside`, `_cover`, `_pose` against `cls_p_control`). Changes, pass marks and results: the `MANIFEST.md` of `sim/shirt_render/synthetic_data/v3.6.2_2026-12-16_one_job_a_still/`.
 
-## Being tested now, without rendering
+## Training length and averaging
 
-RESULTS
+Measured 2026-12-16 ([[projects/drone/findings/finding-223-longer-training-does-not-help-the|finding 223]]): 12, 25, 50 and 100 epochs end within a point of each other, so 25 with patience 8 stays. Five starts are trained as before, and their averaged weights are the model that is scored for use: better in every comparison, up to 10.7 points on the real photos.
 
 ## Links
 

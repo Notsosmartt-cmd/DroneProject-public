@@ -1,0 +1,47 @@
+---
+title: >-
+  F21: The height from the picture locks up when the barometer sinks during the search
+category: projects
+tags: [drone, problem, follow]
+node: problem
+id: F21
+area: follow
+status: in-progress
+track: software
+found_in: F20
+sources:
+  - "conversation"
+created: 2026-12-17T02:42:14Z
+updated: 2026-12-17T02:42:14Z
+summary: >-
+  The height from the picture locks up when the barometer sinks during the search
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-17
+---
+
+# F21: The height from the picture locks up when the barometer sinks during the search
+
+## Problem and evidence
+
+`walk9`, flight 1, the plain circle: the autopilot's height fell by over a metre while the drone looked round for the wearer. From then on every picture said "higher than believed" by more than 0.6 m, and such pictures were left out for good, so as never to come down on somebody who crouches or is half hidden. Feet and head then gave two different distances, none was used (81% of the time), and the drone hung at 2.9 m for 80 s, 7% in range. The same in part in `walk5` flight 11 (31%) and `walk6` flight 9 (23%).
+
+The picture itself was right: in 14 flights its height is 0.06 m low in the middle, and within about 0.3 m at the worst 5%.
+
+## Fix
+
+"Higher" is taken after 2 s of it, but only from pictures in which the wearer's learned width gives the same distance as their height (within 20%). Somebody crouching or half hidden is short but as wide as ever, so they do not pass. `visual_height_up_by_width`, `node/src/control/altitude_hold.*`.
+
+On the recordings the width agrees in 71 to 98% of the whole pictures, and never with a height over 0.5 m too high.
+
+## Test and pass mark
+
+`walk10`: no flight with more than 15% of the following time without a distance. A crouching and a half-hidden wearer in the simulator before it goes on the drone: the drone must not come down.
+
+## History
+
+- Found and built 2026-12-16 (`shirt_node_first14`, 1,006 checks).

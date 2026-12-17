@@ -25,7 +25,7 @@ double VisualHeight::camera_height_m(double head_v_px, double feet_v_px, double 
     return tf - th > 0.05 ? person_h_m * tf / (tf - th) : -1.0;
 }
 
-void VisualHeight::update(double t, double autopilot_cam_height_m, double picture_cam_height_m)
+void VisualHeight::update(double t, double autopilot_cam_height_m, double picture_cam_height_m, bool sure)
 {
     if (picture_cam_height_m <= 0.0) {
         return;
@@ -41,8 +41,11 @@ void VisualHeight::update(double t, double autopilot_cam_height_m, double pictur
     }
     if (std::fabs(d - bias_) > p_.max_step_m) {
         // a box that slid or lost a part: not the height; unless they all keep saying the same, and it is "lower"
-        if (d < bias_) {
-            low_n_ = 0;
+        const bool higher = d < bias_;
+        if (higher && !sure) {
+            if (low_n_ > 0 && low_mean_ > bias_) {
+                low_n_ = 0;  // it was saying "lower"; a sure "higher" waits: side-on, every few steps, they are too narrow to be sure
+            }
             return;
         }
         if (low_n_ > 0 && (std::fabs(d - low_mean_) > p_.again_spread_m || t - low_t_ > 1.0)) {
@@ -55,7 +58,7 @@ void VisualHeight::update(double t, double autopilot_cam_height_m, double pictur
         low_mean_ = (low_mean_ * low_n_ + d) / (low_n_ + 1);
         ++low_n_;
         low_t_ = t;
-        if (low_n_ >= p_.again_samples && t - low_t0_ >= p_.again_s) {
+        if (low_n_ >= p_.again_samples && t - low_t0_ >= (higher ? p_.again_up_s : p_.again_s)) {
             bias_ = std::clamp(low_mean_, -p_.max_bias_m, p_.max_bias_m);
             last_t_ = t;
             low_n_ = 0;

@@ -1,0 +1,1156 @@
+{
+ "about": "The wearer walks all through the take-off and the hand-over (2026-12-16). Twelve paths, 0.8 to 1.3 m/s, somebody in another top standing about, wind 4 m/s in four. MARKS, written before the first flight: a flight is good when the Pi still follows at the end (90 s), the wearer was found within first_look_s (45 s), they are 1.8 to 3.2 m away over the ground for 70% or more of the time from 15 s after the first sight, the median height of the last 20 s is 2.0 +- 0.3 m, every time it is nearer than 1.8 m it is back within 5 s and every time farther than 3.2 m within 10 s, it never could have touched them (within 0.5 m over the ground and under 0.3 m over the head), and it does not end up with the other person. The set passes with 11 of 12 and no touch. (12:40, before the first flight: the owner took out the hard rule of 1 m; what counts is that the drone corrects and gets back in range.) Looks 15 a second, 0.15 s late (the real camera: 14, 0.11-0.14 s). walk4: with the search after a loss, the faster height and the wearer known again by place (find_by_place_s). walk5: the turn also stops for somebody who may be the wearer (build first10). walk8: the camera as mounted (22 degrees) and, once the feet are out of the picture, the distance carried on from where they were last seen with the width, in place of the nearest of three guesses (range_carry, build first12, F18). Without walk7's rule about the drone's own speed. The same marks. walk9: walk8 and the approach of F20: the drone's lag taken out when it slows (approach_lead 1.5), away from a wearer who comes (approach_back_away 1), follow_gain 1.2 for 0.8, the matching of their speed fading from the set distance on (build first13). The same marks. walk9 was stopped after three flights: rocking, and a height that locked up. walk10: only differences over 0.4 m/s are answered firmly (approach_lead_from_m_s), their speed taken over whole steps (0.77 and 1.54 s), the fade as it was, and the height taken higher again when the width agrees (visual_height_up_by_width); build first14.",
+ "cases": {
+  "walk_01": {
+   "seed": 701,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "a circle round the drone, clockwise",
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      5.8,
+      -1.55
+     ],
+     [
+      5.2,
+      -3.0
+     ],
+     [
+      4.24,
+      -4.24
+     ],
+     [
+      3.0,
+      -5.2
+     ],
+     [
+      1.55,
+      -5.8
+     ],
+     [
+      0.0,
+      -6.0
+     ],
+     [
+      -1.55,
+      -5.8
+     ],
+     [
+      -3.0,
+      -5.2
+     ],
+     [
+      -4.24,
+      -4.24
+     ],
+     [
+      -5.2,
+      -3.0
+     ],
+     [
+      -5.8,
+      -1.55
+     ],
+     [
+      -6.0,
+      -0.0
+     ],
+     [
+      -5.8,
+      1.55
+     ],
+     [
+      -5.2,
+      3.0
+     ],
+     [
+      -4.24,
+      4.24
+     ],
+     [
+      -3.0,
+      5.2
+     ],
+     [
+      -1.55,
+      5.8
+     ],
+     [
+      -0.0,
+      6.0
+     ],
+     [
+      1.55,
+      5.8
+     ],
+     [
+      3.0,
+      5.2
+     ],
+     [
+      4.24,
+      4.24
+     ],
+     [
+      5.2,
+      3.0
+     ],
+     [
+      5.8,
+      1.55
+     ]
+    ],
+    "speed": 0.8
+   },
+   "other": {
+    "bearing": -27,
+    "away": 8.2,
+    "turned": -45
+   },
+   "follow_s": 90,
+   "node": {
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "range_carry": "true",
+    "approach_lead": 1.5,
+    "approach_back_away": 1,
+    "follow_gain": 1.2,
+    "approach_lead_from_m_s": 0.4,
+    "follow_fast_window_s": 0.77,
+    "follow_window_s": 1.54,
+    "visual_height_up_by_width": "true"
+   }
+  },
+  "walk_02": {
+   "seed": 702,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "a wider circle the other way, starting behind",
+    "path": [
+     [
+      -8.0,
+      0.0
+     ],
+     [
+      -7.8,
+      -1.78
+     ],
+     [
+      -7.21,
+      -3.47
+     ],
+     [
+      -6.25,
+      -4.99
+     ],
+     [
+      -4.99,
+      -6.25
+     ],
+     [
+      -3.47,
+      -7.21
+     ],
+     [
+      -1.78,
+      -7.8
+     ],
+     [
+      -0.0,
+      -8.0
+     ],
+     [
+      1.78,
+      -7.8
+     ],
+     [
+      3.47,
+      -7.21
+     ],
+     [
+      4.99,
+      -6.25
+     ],
+     [
+      6.25,
+      -4.99
+     ],
+     [
+      7.21,
+      -3.47
+     ],
+     [
+      7.8,
+      -1.78
+     ],
+     [
+      8.0,
+      -0.0
+     ],
+     [
+      7.8,
+      1.78
+     ],
+     [
+      7.21,
+      3.47
+     ],
+     [
+      6.25,
+      4.99
+     ],
+     [
+      4.99,
+      6.25
+     ],
+     [
+      3.47,
+      7.21
+     ],
+     [
+      1.78,
+      7.8
+     ],
+     [
+      0.0,
+      8.0
+     ],
+     [
+      -1.78,
+      7.8
+     ],
+     [
+      -3.47,
+      7.21
+     ],
+     [
+      -4.99,
+      6.25
+     ],
+     [
+      -6.25,
+      4.99
+     ],
+     [
+      -7.21,
+      3.47
+     ],
+     [
+      -7.8,
+      1.78
+     ]
+    ],
+    "speed": 1.1
+   },
+   "other": {
+    "bearing": 30,
+    "away": 4.8,
+    "turned": 14
+   },
+   "follow_s": 90,
+   "node": {
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "range_carry": "true",
+    "approach_lead": 1.5,
+    "approach_back_away": 1,
+    "follow_gain": 1.2,
+    "approach_lead_from_m_s": 0.4,
+    "follow_fast_window_s": 0.77,
+    "follow_window_s": 1.54,
+    "visual_height_up_by_width": "true"
+   }
+  },
+  "walk_03": {
+   "seed": 703,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "to and fro across the front",
+    "path": [
+     [
+      6,
+      -8
+     ],
+     [
+      6,
+      8
+     ]
+    ],
+    "speed": 1.0
+   },
+   "other": {
+    "bearing": -163,
+    "away": 8.4,
+    "turned": -23
+   },
+   "wind": 4,
+   "gust": 0.3,
+   "follow_s": 90,
+   "node": {
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "range_carry": "true",
+    "approach_lead": 1.5,
+    "approach_back_away": 1,
+    "follow_gain": 1.2,
+    "approach_lead_from_m_s": 0.4,
+    "follow_fast_window_s": 0.77,
+    "follow_window_s": 1.54,
+    "visual_height_up_by_width": "true"
+   }
+  },
+  "walk_04": {
+   "seed": 704,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "to and fro across the back, brisk",
+    "path": [
+     [
+      -5.5,
+      7
+     ],
+     [
+      -5.5,
+      -7
+     ]
+    ],
+    "speed": 1.3
+   },
+   "other": {
+    "bearing": -29,
+    "away": 6.9,
+    "turned": 13
+   },
+   "follow_s": 90,
+   "node": {
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "range_carry": "true",
+    "approach_lead": 1.5,
+    "approach_back_away": 1,
+    "follow_gain": 1.2,
+    "approach_lead_from_m_s": 0.4,
+    "follow_fast_window_s": 0.77,
+    "follow_window_s": 1.54,
+    "visual_height_up_by_width": "true"
+   }
+  },
+  "walk_05": {
+   "seed": 705,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "away and back, ahead to the right",
+    "path": [
+     [
+      4,
+      2
+     ],
+     [
+      18,
+      9
+     ]
+    ],
+    "speed": 1.0
+   },
+   "other": {
+    "bearing": -69,
+    "away": 8.2,
+    "turned": -37
+   },
+   "follow_s": 90,
+   "node": {
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "range_carry": "true",
+    "approach_lead": 1.5,
+    "approach_back_away": 1,
+    "follow_gain": 1.2,
+    "approach_lead_from_m_s": 0.4,
+    "follow_fast_window_s": 0.77,
+    "follow_window_s": 1.54,
+    "visual_height_up_by_width": "true"
+   }
+  },
+  "walk_06": {
+   "seed": 706,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "away and back, behind",
+    "path": [
+     [
+      -4,
+      -2
+     ],
+     [
+      -17,
+      -8
+     ]
+    ],
+    "speed": 1.2
+   },
+   "other": {
+    "bearing": -112,
+    "away": 4.9,
+    "turned": 31
+   },
+   "wind": 4,
+   "gust": 0.3,
+   "follow_s": 90,
+   "node": {
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "range_carry": "true",
+    "approach_lead": 1.5,
+    "approach_back_away": 1,
+    "follow_gain": 1.2,
+    "approach_lead_from_m_s": 0.4,
+    "follow_fast_window_s": 0.77,
+    "follow_window_s": 1.54,
+    "visual_height_up_by_width": "true"
+   }
+  },
+  "walk_07": {
+   "seed": 707,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "a square round the drone",
+    "path": [
+     [
+      7,
+      7
+     ],
+     [
+      7,
+      -7
+     ],
+     [
+      -7,
+      -7
+     ],
+     [
+      -7,
+      7
+     ]
+    ],
+    "speed": 1.0
+   },
+   "other": {
+    "bearing": -157,
+    "away": 4.8,
+    "turned": -34
+   },
+   "follow_s": 90,
+   "node": {
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "range_carry": "true",
+    "approach_lead": 1.5,
+    "approach_back_away": 1,
+    "follow_gain": 1.2,
+    "approach_lead_from_m_s": 0.4,
+    "follow_fast_window_s": 0.77,
+    "follow_window_s": 1.54,
+    "visual_height_up_by_width": "true"
+   }
+  },
+  "walk_08": {
+   "seed": 708,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stop and go along one side",
+    "path": [
+     [
+      8,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      -2,
+      5
+     ],
+     [
+      -8,
+      5
+     ],
+     [
+      -2,
+      5.5
+     ],
+     [
+      3,
+      5.5
+     ]
+    ],
+    "speed": 1.1,
+    "stops": {
+     "1": 4,
+     "2": 6,
+     "3": 4,
+     "5": 5
+    }
+   },
+   "other": {
+    "bearing": -1,
+    "away": 6.9,
+    "turned": 39
+   },
+   "follow_s": 90,
+   "node": {
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "range_carry": "true",
+    "approach_lead": 1.5,
+    "approach_back_away": 1,
+    "follow_gain": 1.2,
+    "approach_lead_from_m_s": 0.4,
+    "follow_fast_window_s": 0.77,
+    "follow_window_s": 1.54,
+    "visual_height_up_by_width": "true"
+   }
+  },
+  "walk_09": {
+   "seed": 709,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "a triangle, passing 3.5 m from the drone",
+    "path": [
+     [
+      10,
+      3.5
+     ],
+     [
+      -9,
+      3.5
+     ],
+     [
+      -3,
+      12
+     ]
+    ],
+    "speed": 1.0
+   },
+   "other": {
+    "bearing": -67,
+    "away": 7.1,
+    "turned": -2
+   },
+   "wind": 4,
+   "gust": 0.3,
+   "follow_s": 90,
+   "node": {
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "range_carry": "true",
+    "approach_lead": 1.5,
+    "approach_back_away": 1,
+    "follow_gain": 1.2,
+    "approach_lead_from_m_s": 0.4,
+    "follow_fast_window_s": 0.77,
+    "follow_window_s": 1.54,
+    "visual_height_up_by_width": "true"
+   }
+  },
+  "walk_10": {
+   "seed": 710,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "wandering",
+    "path": [
+     [
+      5,
+      -4
+     ],
+     [
+      9,
+      0
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      -6,
+      5
+     ],
+     [
+      -9,
+      -2
+     ],
+     [
+      -4,
+      -8
+     ],
+     [
+      1,
+      -11
+     ]
+    ],
+    "speed": 0.9
+   },
+   "other": {
+    "bearing": -151,
+    "away": 5.9,
+    "turned": 3
+   },
+   "follow_s": 90,
+   "node": {
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "range_carry": "true",
+    "approach_lead": 1.5,
+    "approach_back_away": 1,
+    "follow_gain": 1.2,
+    "approach_lead_from_m_s": 0.4,
+    "follow_fast_window_s": 0.77,
+    "follow_window_s": 1.54,
+    "visual_height_up_by_width": "true"
+   }
+  },
+  "walk_11": {
+   "seed": 711,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "wandering with stops",
+    "path": [
+     [
+      -6,
+      -4
+     ],
+     [
+      -10,
+      2
+     ],
+     [
+      -5,
+      8
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      10,
+      1
+     ],
+     [
+      4,
+      -5
+     ],
+     [
+      -1,
+      -9
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "1": 5,
+     "4": 6,
+     "6": 3
+    }
+   },
+   "other": {
+    "bearing": -76,
+    "away": 8.9,
+    "turned": -45
+   },
+   "follow_s": 90,
+   "node": {
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "range_carry": "true",
+    "approach_lead": 1.5,
+    "approach_back_away": 1,
+    "follow_gain": 1.2,
+    "approach_lead_from_m_s": 0.4,
+    "follow_fast_window_s": 0.77,
+    "follow_window_s": 1.54,
+    "visual_height_up_by_width": "true"
+   }
+  },
+  "walk_12": {
+   "seed": 712,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "a figure of eight beside the drone",
+    "path": [
+     [
+      0.0,
+      4.0
+     ],
+     [
+      1.53,
+      4.3
+     ],
+     [
+      2.83,
+      5.17
+     ],
+     [
+      3.7,
+      6.47
+     ],
+     [
+      4.0,
+      8.0
+     ],
+     [
+      3.7,
+      9.53
+     ],
+     [
+      2.83,
+      10.83
+     ],
+     [
+      1.53,
+      11.7
+     ],
+     [
+      0.0,
+      12.0
+     ],
+     [
+      -1.53,
+      11.7
+     ],
+     [
+      -2.83,
+      10.83
+     ],
+     [
+      -3.7,
+      9.53
+     ],
+     [
+      -4.0,
+      8.0
+     ],
+     [
+      -3.7,
+      6.47
+     ],
+     [
+      -2.83,
+      5.17
+     ],
+     [
+      -1.53,
+      4.3
+     ],
+     [
+      0.0,
+      12.0
+     ],
+     [
+      -1.53,
+      12.3
+     ],
+     [
+      -2.83,
+      13.17
+     ],
+     [
+      -3.7,
+      14.47
+     ],
+     [
+      -4.0,
+      16.0
+     ],
+     [
+      -3.7,
+      17.53
+     ],
+     [
+      -2.83,
+      18.83
+     ],
+     [
+      -1.53,
+      19.7
+     ],
+     [
+      -0.0,
+      20.0
+     ],
+     [
+      1.53,
+      19.7
+     ],
+     [
+      2.83,
+      18.83
+     ],
+     [
+      3.7,
+      17.53
+     ],
+     [
+      4.0,
+      16.0
+     ],
+     [
+      3.7,
+      14.47
+     ],
+     [
+      2.83,
+      13.17
+     ],
+     [
+      1.53,
+      12.3
+     ]
+    ],
+    "speed": 0.9
+   },
+   "other": {
+    "bearing": 4,
+    "away": 5.2,
+    "turned": -17
+   },
+   "wind": 4,
+   "gust": 0.3,
+   "follow_s": 90,
+   "node": {
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "range_carry": "true",
+    "approach_lead": 1.5,
+    "approach_back_away": 1,
+    "follow_gain": 1.2,
+    "approach_lead_from_m_s": 0.4,
+    "follow_fast_window_s": 0.77,
+    "follow_window_s": 1.54,
+    "visual_height_up_by_width": "true"
+   }
+  }
+ }
+}

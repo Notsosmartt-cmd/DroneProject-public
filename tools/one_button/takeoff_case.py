@@ -66,7 +66,8 @@ def longest(t, bad):
 
 def walk(who):
     """(times, x, y, yaw) of a walker in the simulator's frame (x ahead of the drone at the start, y to its left), one lap. A corner
-    takes a second, as people turn."""
+    takes a second, as people turn; a bend of less than 60 degrees is walked round without stopping. (Until walk10, 2026-12-16, the walker stood
+    still for 0.3 s at every point of a circle, every 1.6 s, and the drone rocked after them.)"""
     pts = [(float(a), -float(b)) for a, b in who["path"]]
     v, stops = float(who["speed"]), {int(k): float(q) for k, q in who.get("stops", {}).items()}
     n = len(pts)
@@ -81,7 +82,9 @@ def walk(who):
             t += stops[j]
             T.append((t, *pts[j], yaw))
         turn = math.remainder(head[j] - yaw, 2 * math.pi)
-        if abs(turn) > 0.05:
+        if 0.05 < abs(turn) < math.pi / 3 and not stops.get(j):
+            yaw += turn
+        elif abs(turn) > 0.05:
             yaw += turn
             t += max(0.3, abs(turn) / math.pi * 1.5)
             T.append((t, *pts[j], yaw))
@@ -259,7 +262,7 @@ def fly(out, name, c):
                     "vision_min_period_s": 0.06, "vision_extra_delay_s": 0.15,          # measured on the Pi 2026-12-16: 95 ms old on arrival, shirt check 14-40 ms
                     "run_s": 0, "log_dir": d, **c.get("node", {})}
             res["node"] = {k: v for k, v in keys.items() if k != "log_dir"}
-            build = os.environ.get("NODE_BUILD", HOME + "/build/shirt_node_first11")
+            build = os.environ.get("NODE_BUILD", HOME + "/build/shirt_node_first14")
             if c.get("pi"):
                 subprocess.run(PI_SSH + ["pkill -x shirt_node; rm -rf ~/node_logs/loop; mkdir -p ~/node_logs/loop"], capture_output=True, timeout=30)
                 sender = subprocess.Popen([HOME + "/build/shirt_node_pi1/frame_sender", PI, "topic=" + keys["camera_topic"], "every=2", "age_s=0.095", "roll=90",
@@ -458,7 +461,16 @@ def main():
     out, cases = sys.argv[1], json.load(open(sys.argv[2]))
     cases = cases.get("cases", cases)
     if sys.argv[3] != "--score":
-        fly(out, sys.argv[3], dict(cases[sys.argv[3]]))
+        # flown with its logs on Linux's own disk, copied here afterwards: G: is a hard disk, and while Windows defragmented it (walk7,
+        # 2026-12-16, 18:19 to 19:00) the simulator waited 3 to 4 s for its own log lines and PX4 lost its barometer
+        name, near = sys.argv[3], HOME + "/takeoff_runs"
+        try:
+            fly(near, name, dict(cases[name]))
+        finally:
+            if os.path.isdir(f"{near}/{name}"):
+                shutil.rmtree(f"{out}/{name}", ignore_errors=True)
+                shutil.copytree(f"{near}/{name}", f"{out}/{name}", copy_function=shutil.copyfile)
+                shutil.rmtree(f"{near}/{name}")
     for n in [sys.argv[3]] if sys.argv[3] != "--score" else [n for n in cases if os.path.exists(f"{out}/{n}/result.json")]:
         res = score(f"{out}/{n}")
         json.dump(res, open(f"{out}/{n}/result.json", "w"), indent=1)

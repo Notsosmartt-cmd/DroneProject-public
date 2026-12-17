@@ -28,6 +28,8 @@
 #include <thread>
 
 #include "config.hpp"
+#include "control/approach.hpp"
+#include "control/carried_range.hpp"
 #include "control/altitude_hold.hpp"
 #include "control/controller.hpp"
 #include "control/escape_climb.hpp"
@@ -149,6 +151,18 @@ int main(int argc, char** argv)
     RangeParams rp_plain = rp;
     rp_plain.cut_nearest = false;
     const bool learn_width = cfg.flag("range_learn_width", true);
+    // Feet out of the picture: the distance carried on from where they were last seen, with the width (F18, control/carried_range.hpp)
+    CarriedRangeParams crp;
+    crp.on = cfg.flag("range_carry", crp.on);
+    crp.accel_m_s2 = cfg.num("range_carry_accel_m_s2", crp.accel_m_s2);
+    crp.width_share = cfg.num("range_carry_width_share", crp.width_share);
+    CarriedRange carried(crp);
+    // Slowing down in time and backing away from a wearer who comes (F20, control/approach.hpp)
+    ApproachParams apr;
+    apr.lead = cfg.num("approach_lead", apr.lead);
+    apr.lead_from_m_s = cfg.num("approach_lead_from_m_s", apr.lead_from_m_s);
+    const bool up_by_width = cfg.flag("visual_height_up_by_width", false);
+    apr.back_away = cfg.num("approach_back_away", apr.back_away);
     FollowParams fp;
     fp.standoff_m = cfg.num("follow_standoff_m", fp.standoff_m);
     fp.gain = cfg.num("follow_gain", fp.gain);
@@ -638,6 +652,7 @@ int main(int argc, char** argv)
             if (vo.track_id != last_track) {
                 follow.reset();  // a different track: its positions are not the old one's
                 cut_limit.reset();
+                carried.reset();
                 last_track = vo.track_id;
             }
             if (vo.seq != last_frame && have_cap) {
@@ -654,7 +669,11 @@ int main(int argc, char** argv)
                     if (h_pic > 0.0) {
                         cam_height_pic = h_pic;
                         if (visual_height) {
-                            seen_height.update(tc, cam_h_read, h_pic);
+                            // their width, learned while all was well, gives the distance on its own: does it fit the height the picture gives?
+                            const double tall = height_range_m(vo.box.y1, vo.box.y2, rp.person_height_m, pcap.pitch_deg, cam);
+                            const double wide = rp.person_width_m > 0.0 ? width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, h_pic, pcap.pitch_deg, cam,
+                                                                                        rp.body_mid_frac * rp.person_height_m) : -1.0;
+                            seen_height.update(tc, cam_h_read, h_pic, up_by_width && tall > 0.0 && wide > 0.0 && std::fabs(wide - tall) <= 0.2 * tall);
                         }
                     }
                 }
@@ -696,6 +715,21 @@ int main(int argc, char** argv)
                         }
                     }
                 }
+                if (crp.on) {
+                    const bool cut = vo.box.y2 >= cam.height - rp.edge_px;
+                    const bool from_feet = last_range.source == "ground" || last_range.source == "ground_only";
+                    const bool sides = vo.box.x1 > rp.edge_px && vo.box.x2 < cam.width - rp.edge_px;
+                    if (cut || from_feet) {
+                        const double wide = cut && sides ? width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, cam_h, pcap.pitch_deg, cam,
+                                                                         rp.body_mid_frac * rp.person_height_m) : -1.0;
+                        const double edge = cut ? ground_range_m(cam.height, cam_h, pcap.pitch_deg, cam) : -1.0;
+                        const double r = carried.update(tc, from_feet ? last_range.range_m : -1.0, wide, edge, pcap.yaw_deg + brg, pcap.north_m, pcap.east_m);
+                        if (cut && r > 0.0) {
+                            last_range.range_m = r;
+                            last_range.source = "carried";
+                        }
+                    }
+                }
                 if (last_range.range_m > 0.0) {
                     const bool feet_cut = vo.box.y2 >= cam.height - rp.edge_px;
                     const double careful = cut_limit.limit(tc, last_range.range_m, feet_cut, pcap.yaw_deg + brg, pcap.north_m, pcap.east_m);
@@ -716,6 +750,7 @@ int main(int argc, char** argv)
                     height_jumps = seen_height.jumps();
                     follow.reset();
                     cut_limit.reset();
+                    carried.reset();
                 }
                 escape.width(tc, vo.box.x1 > rp.edge_px && vo.box.x2 < cam.width - rp.edge_px ? vo.box.x2 - vo.box.x1 : -1.0);
                 escape.measure(tc, range_body, last_range.source + (height_jumps ? "#" + std::to_string(height_jumps) : ""), own_speed(tc, brg));
@@ -757,6 +792,7 @@ int main(int argc, char** argv)
             fo = follow.command(t, pnow, ex, escape.closing());  // no recent range: 0; held (L3): turn only
             if (fo.active) {
                 fo.forward_m_s = first_approach.limit(fo.forward_m_s, fo.range_now_m, fp.standoff_m, fo.target_along_m_s);
+                fo.forward_m_s = back_away(apr, fo.forward_m_s, escape.theirs(), fo.range_now_m, fp.standoff_m, fp.gain);
             }
         }
 
@@ -790,6 +826,9 @@ int main(int argc, char** argv)
         if (st == State::Tracking) {
             const double fwd = fo.forward_m_s;
             cmd = controller.update(ex, s.error_h, dt, forward_mode == "range" ? &fwd : nullptr);
+            if (fo.active) {
+                cmd.forward_m_s = lag_lead(apr, cmd.forward_m_s, own_speed(t, 0.0), cp.max_backward_m_s);
+            }
             lost_turn.seen(ex);
             if (first_look.looking()) {
                 say(t, "seen after " + std::to_string(static_cast<int>(first_look.turned_deg())) + " degrees of looking round");
