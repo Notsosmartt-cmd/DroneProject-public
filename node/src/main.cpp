@@ -712,7 +712,8 @@ int main(int argc, char** argv)
                 }
                 // The person's width, while the feet-row range is good: the range when the frame later cuts them.
                 if (learn_width && last_range.source == "ground") {
-                    widths.push_back(width_from_range_m(vo.box.x2 - vo.box.x1, last_range.range_m, cam_h, pcap.pitch_deg,
+                    // from the feet's row itself, not the box height's range that takes over far off (range_far_height_*)
+                    widths.push_back(width_from_range_m(vo.box.x2 - vo.box.x1, last_range.ground_m + rp.feet_offset_m, cam_h, pcap.pitch_deg,
                                                         cam, rp.body_mid_frac * rp.person_height_m));
                     if (widths.size() > 90) {
                         widths.pop_front();

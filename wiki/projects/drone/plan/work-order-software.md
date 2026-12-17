@@ -76,6 +76,7 @@ The chain of 2026-12-10 was evaluated on 2026-12-11 (round R024's page). Since t
 - **The follow reads the wearer 0.3 m too close** ([[projects/drone/problems/F11-the-follow-reads-the-wearer-0-3-m|F11]], found 2026-12-11): the camera offset is a setting, not adopted; the height's 0.1 m is left.
 - **The Gazebo figure's shirt is half as bright and far more saturated than the real one** ([[projects/drone/problems/S30-the-gazebo-figures-shirt-is-half-as|S30]], found 2026-12-15): [[projects/drone/findings/finding-203-the-real-footage-shows-the-renders|finding 203]].
 - **PX4 drops GPS just after arming and the failsafe lands the simulated take-off** ([[projects/drone/problems/S31-px4-drops-gps-just-after-arming-and|S31]], found 2026-12-15): tried inside S28.
+- **A wearer standing with their back to the drone at the take-off is never locked** ([[projects/drone/problems/L18-a-wearer-standing-with-their-back-to|L18]], found 2026-12-17 in the straight-line set): the shirt check says "can't tell" from behind, before anything has been seen from the front.
 
 ## Waiting for the owner's yes
 
