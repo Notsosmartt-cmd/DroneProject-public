@@ -83,6 +83,8 @@ Build `shirt_node_first6` (943 checks) takes every test from the start, the same
 
 **12:40, the walking wearer is built, not flown yet** (`tools/one_button/cases/walk1.json`, 12 paths, the wearer walking from the simulator's start on). The marks are in the file, written before the first flight: 11 of 12; followed to the end, found within 45 s, 1.8 to 3.2 m away for 70% of the time, height 2.0 +- 0.3 m, never within 1 m unless 1 m over the head, never the other person. It flies build `shirt_node_first7` with the lock's new rule.
 
+The walking wearer, from 14:05 on: [[projects/drone/findings/finding-221-with-a-wearer-who-walks-the|finding 221]].
+
 ## Record
 
 `sim/flights/takeoff/` (`hand2` to `hand6`, `package1` to `package3`), `sim/flights/places/` (`cross_first2` to `6`, `norm_first4` to `6`).

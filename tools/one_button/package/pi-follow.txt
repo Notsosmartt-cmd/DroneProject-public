@@ -1,0 +1,4 @@
+# The Pi's program for a follow after the automatic take-off: bench.conf and these.
+source=vision                     # the camera, not the scripted stand-in
+forward_enabled=true              # follows; false only turns toward the wearer
+camera_pitch_deg=-11.62          # 22 degrees down on the bench, less the level setting of pixhawk-takeoff.params; only together with it

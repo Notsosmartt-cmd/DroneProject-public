@@ -23,6 +23,7 @@ struct SafetyParams {
     double lost_coast_s = 0.5;
     double lost_stop_s = 3.0;
     double first_look_s = 0.0;  // nobody seen yet since engaging: this long in place of lost_stop_s when longer (control/first_look.hpp)
+    double find_again_s = 0.0;  // seen before and lost: look for them this long in place of lost_stop_s when longer (the drone hovers and turns)
     bool standby = false;  // return to Idle instead of Stopped when the pilot takes over or the target is lost
 };
 

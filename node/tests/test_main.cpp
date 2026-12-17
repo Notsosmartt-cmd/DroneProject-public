@@ -21,6 +21,7 @@
 #include "control/altitude_hold.hpp"
 #include "control/controller.hpp"
 #include "control/follow.hpp"
+#include "control/find_again.hpp"
 #include "control/first_look.hpp"
 #include "control/lost_turn.hpp"
 #include "control/pose_history.hpp"
@@ -1159,6 +1160,9 @@ TEST(frame_header_roundtrip_and_validation)
     CHECK(p && p->width == 1280 && p->height == 960 && p->seq == 7);
     CHECK(p && std::fabs(p->stamp_s - 123.456) < 1e-12);
     CHECK(p && p->payload == 1280u * 960u * 3u / 2u);
+    CHECK(p && !p->boxes);
+    const auto with = parse_frame_header(pack_frame_header(1280, 960, 7, 1.0, true).data());
+    CHECK(with && with->boxes && with->payload == 1280u * 960u * 3u / 2u);
     auto bad = h;
     bad[0] = 'X';
     CHECK(!parse_frame_header(bad.data()).has_value());               // wrong magic
@@ -2113,6 +2117,147 @@ TEST(lock_passes_only_to_a_track_in_view)
         l.decide({1, 2}, 3.1, &two);
         CHECK(l.locked_id() == 2);
     }
+}
+
+TEST(lost_again_the_drone_keeps_looking_and_comes_down_a_little)
+{
+    // the time limit: seen before and lost
+    for (const double again : {0.0, 30.0}) {
+        SafetyParams p;
+        p.standby = true;
+        p.lost_stop_s = 6.0;
+        p.find_again_s = again;
+        StateMachine m(p);
+        m.update(0.0, false, false, true);
+        m.update(0.1, true, true, true);
+        m.update(1.0, false, true, true);
+        CHECK(m.update(6.9, false, true, true) == State::Holding);
+        CHECK(m.update(7.1, false, true, true) == (again > 0 ? State::Holding : State::Idle));
+        if (again > 0) {
+            CHECK(m.update(30.9, false, true, true) == State::Holding);
+            CHECK(m.update(20.0, false, false, true) == State::Idle);  // the pilot takes over at any time
+        }
+    }
+    {
+        SafetyParams p;
+        p.standby = true;
+        p.lost_stop_s = 6.0;
+        p.find_again_s = 30.0;
+        StateMachine m(p);
+        m.update(0.0, true, false, true);
+        m.update(0.1, true, true, true);
+        m.update(1.0, false, true, true);
+        CHECK(m.update(31.1, false, true, true) == State::Idle);  // not for ever
+    }
+    LostTurnParams lp;
+    lp.rate_deg_s = 45.0;
+    LostTurn l(lp);
+    CHECK(l.done());
+    l.seen(0.5);
+    CHECK(!l.done() && !l.done(true));
+    for (int i = 0; i < 40; ++i) {
+        l.rate(0.1);
+    }
+    CHECK(l.done() && !l.done(true));
+    // up after a climb, then down to 0.6 m over the held height once nobody has been seen for 3 s
+    EscapeClimbParams p;
+    p.near_m = 0.7;
+    p.lead_s = 0.6;
+    p.unseen_s = 3.0;
+    EscapeClimb e(p);
+    double t = 0.0;
+    for (; t < 1.2; t += 0.07) {
+        e.measure(t, 3.0 - 1.8 * t, "ground");
+        e.update(t + 0.1, true);
+    }
+    CHECK(e.active());
+    e.update(t + 1.0, false);
+    CHECK(e.down_speed(2.0, 2.0) < -1.0);                              // still going up
+    e.update(t + 3.5, false);
+    CHECK(e.active() && e.down_speed(3.5, 2.0) > 0.4);                 // coming down, at half a metre a second
+    CHECK(near(e.down_speed(2.6, 2.0), 0.0, 1e-9));                    // to 0.6 over
+}
+
+TEST(escape_knows_the_drones_own_speed)
+{
+    auto climbs = [](double brake, double own0, double wearer, double from) {
+        EscapeClimbParams p;
+        p.near_m = 0.7;
+        p.lead_s = 0.6;
+        p.own_brake_m_s2 = brake;
+        EscapeClimb e(p);
+        double gap = from, own = own0, at = -1.0;
+        for (double t = 0; t < 2.5 && gap > 0.2; t += 0.07) {
+            e.measure(t, gap, "ground", own);
+            if (e.update(t + 0.15, true, own)) {
+                at = gap;
+                break;
+            }
+            gap -= (own + wearer) * 0.07;
+            own = t > 0.5 ? std::max(0.0, own - 3.0 * 0.07) : own;   // it brakes
+        }
+        return at;
+    };
+    CHECK(climbs(0.0, 1.5, 0.0, 2.75) > 0.0);                         // as it was: up from somebody who stands still
+    CHECK(climbs(3.0, 1.5, 0.0, 2.75) < 0.0);                         // it only brakes
+    CHECK(climbs(3.0, 0.0, 1.3, 3.5) > 1.5);                         // they come, the drone stands: up in good time
+    CHECK(climbs(3.0, 1.0, 1.3, 4.0) > 1.5);                         // both: up in good time too
+    CHECK(near(climbs(3.0, 0.0, 1.3, 3.5), climbs(0.0, 0.0, 1.3, 3.5), 1e-9));
+}
+
+TEST(find_again_by_place)
+{
+    FindAgainParams p;
+    FindAgain off(p);
+    off.seen(0.0, 0.0, 0.0);
+    CHECK(!off.can_be(1.0, 0.0, 0.0, 2.0) && !off.worth_a_look(1.0, 3));
+    p.window_s = 20.0;
+    FindAgain f(p);
+    CHECK(!f.can_be(1.0, 0.0, 0.0, 2.0));                // nobody has been followed yet
+    f.seen(10.0, 5.0, 0.0);
+    // recorded, walk2 walk_08: lost at 1.7 m, 5 s later standing 2.9 m away, some 3 m from where they were
+    CHECK(f.can_be(15.0, 8.0, 0.0, 2.9));
+    CHECK(!f.can_be(11.0, 12.0, 0.0, 4.0));              // nobody runs 7 m in a second
+    CHECK(f.can_be(16.0, 12.0, 0.0, 4.0));               // but in 6 they may have walked it
+    CHECK(!f.can_be(31.0, 5.0, 0.0, 2.0));               // too long ago
+    CHECK(f.worth_a_look(40.0, 7) && f.worth_a_look(45.9, 7) && !f.worth_a_look(46.1, 7));
+    CHECK(!f.worth_a_look(47.0, 7) && f.worth_a_look(47.0, 8));
+    f.seen(50.0, 0.0, 0.0);
+    CHECK(f.worth_a_look(51.0, 7));                      // followed in between: everybody may be looked at again
+}
+
+TEST(lock_adopted_by_place_lets_go_of_another_top)
+{
+    LockParams p;
+    p.per_second = true;
+    p.rate_hz = 4;
+    p.cap = 20;
+    p.clip_neg = 1.5;
+    p.drop_at = -6;
+    LockManager l(p);
+    IdScores cant, no, yes;
+    cant.p_cant = 0.98; cant.p_target = 0.01; cant.p_not = 0.01; cant.valid = true;
+    no.p_not = 0.98; no.p_target = 0.01; no.p_cant = 0.01; no.valid = true;
+    yes.p_target = 0.98; yes.p_not = 0.01; yes.p_cant = 0.01; yes.valid = true;
+    double t = 0.0;
+    for (int i = 0; i < 20; ++i, t += 0.07) {
+        l.add_evidence(4, cant, t);
+        l.decide({4}, t);
+    }
+    CHECK(!l.locked());
+    l.adopt(4);
+    CHECK(l.locked_id() == 4);
+    for (int i = 0; i < 100; ++i, t += 0.07) {           // seven seconds of their back: kept
+        l.add_evidence(4, cant, t);
+        l.decide({4}, t);
+    }
+    CHECK(l.locked_id() == 4);
+    const double t0 = t;
+    while (l.locked() && t < t0 + 5.0) {
+        l.add_evidence(4, no, t += 0.07);
+        l.decide({4}, t);
+    }
+    CHECK(!l.locked() && t - t0 < 1.3);                  // another top: let go in about a second
 }
 
 TEST(escape_wants_the_wearer_to_get_wider)

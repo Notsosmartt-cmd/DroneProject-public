@@ -1,0 +1,473 @@
+{
+ "about": "The same flights with the Pi's program on the real Pi (2026-12-16): its own settings file and package/pi-follow.txt, the PC playing the AI Camera (boxes with each picture, turned, 15 a second, 95 ms old on arrival). The Pixhawk's settings as in the package (SENS_BOARD_Y_OFF, the model as built). Marks as for hand4 and walk1; also: the Pi works on 13 or more pictures a second, never throttled. Written before the first flight. pi4: with the search after a loss, the faster height and the wearer known again by place (find_by_place_s). pi5: the turn also stops for somebody who may be the wearer (build first10). pi6: the same with the camera 32 degrees down on the frame in place of 22, so 21.6 in the hover (F18). pi7: the climb also takes the drone's own speed out (escape_own_brake_m_s2, build first11).",
+ "cases": {
+  "pi_hand_03": {
+   "seed": 303,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_AX": 0.0,
+    "CA_ROTOR0_AZ": -1.0,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_AX": 0.0,
+    "CA_ROTOR1_AZ": -1.0,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_AX": 0.0,
+    "CA_ROTOR2_AZ": -1.0,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_AX": 0.0,
+    "CA_ROTOR3_AZ": -1.0,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "COM_FLTMODE2": 10,
+    "COM_FLTMODE3": 4,
+    "COM_FLTMODE5": 11,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_HGT_REF": 0,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5,
+    "RC_MAP_ARM_SW": 7,
+    "RC_MAP_OFFB_SW": 8,
+    "SENS_BOARD_Y_OFF": 10.38
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "bearing": 78,
+    "away": 6.7,
+    "turned": 53
+   },
+   "other": {
+    "bearing": -83,
+    "away": 7.6,
+    "turned": 43
+   },
+   "wind": 4,
+   "gust": 0.3,
+   "pi": true,
+   "node": {
+    "find_again_s": 30,
+    "escape_unseen_s": 3,
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "escape_own_brake_m_s2": 3
+   },
+   "camera_tilt": 32
+  },
+  "pi_hand_07": {
+   "seed": 307,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_AX": 0.0,
+    "CA_ROTOR0_AZ": -1.0,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_AX": 0.0,
+    "CA_ROTOR1_AZ": -1.0,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_AX": 0.0,
+    "CA_ROTOR2_AZ": -1.0,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_AX": 0.0,
+    "CA_ROTOR3_AZ": -1.0,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "COM_FLTMODE2": 10,
+    "COM_FLTMODE3": 4,
+    "COM_FLTMODE5": 11,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_HGT_REF": 0,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5,
+    "RC_MAP_ARM_SW": 7,
+    "RC_MAP_OFFB_SW": 8,
+    "SENS_BOARD_Y_OFF": 10.38
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "bearing": -174,
+    "away": 6.5,
+    "turned": 69
+   },
+   "other": {
+    "bearing": -28,
+    "away": 7.5,
+    "turned": 28
+   },
+   "pi": true,
+   "node": {
+    "find_again_s": 30,
+    "escape_unseen_s": 3,
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "escape_own_brake_m_s2": 3
+   },
+   "camera_tilt": 32
+  },
+  "pi_hand_12": {
+   "seed": 312,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_AX": 0.0,
+    "CA_ROTOR0_AZ": -1.0,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_AX": 0.0,
+    "CA_ROTOR1_AZ": -1.0,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_AX": 0.0,
+    "CA_ROTOR2_AZ": -1.0,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_AX": 0.0,
+    "CA_ROTOR3_AZ": -1.0,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "COM_FLTMODE2": 10,
+    "COM_FLTMODE3": 4,
+    "COM_FLTMODE5": 11,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_HGT_REF": 0,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5,
+    "RC_MAP_ARM_SW": 7,
+    "RC_MAP_OFFB_SW": 8,
+    "SENS_BOARD_Y_OFF": 10.38
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "bearing": -131,
+    "away": 8.3,
+    "turned": 66
+   },
+   "other": {
+    "bearing": -36,
+    "away": 4.3,
+    "turned": -57
+   },
+   "wind": 4,
+   "gust": 0.3,
+   "pi": true,
+   "node": {
+    "find_again_s": 30,
+    "escape_unseen_s": 3,
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "escape_own_brake_m_s2": 3
+   },
+   "camera_tilt": 32
+  },
+  "pi_walk_01": {
+   "seed": 701,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_AX": 0.0,
+    "CA_ROTOR0_AZ": -1.0,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_AX": 0.0,
+    "CA_ROTOR1_AZ": -1.0,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_AX": 0.0,
+    "CA_ROTOR2_AZ": -1.0,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_AX": 0.0,
+    "CA_ROTOR3_AZ": -1.0,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "COM_FLTMODE2": 10,
+    "COM_FLTMODE3": 4,
+    "COM_FLTMODE5": 11,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_HGT_REF": 0,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5,
+    "RC_MAP_ARM_SW": 7,
+    "RC_MAP_OFFB_SW": 8,
+    "SENS_BOARD_Y_OFF": 10.38
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "a circle round the drone, clockwise",
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      5.8,
+      -1.55
+     ],
+     [
+      5.2,
+      -3.0
+     ],
+     [
+      4.24,
+      -4.24
+     ],
+     [
+      3.0,
+      -5.2
+     ],
+     [
+      1.55,
+      -5.8
+     ],
+     [
+      0.0,
+      -6.0
+     ],
+     [
+      -1.55,
+      -5.8
+     ],
+     [
+      -3.0,
+      -5.2
+     ],
+     [
+      -4.24,
+      -4.24
+     ],
+     [
+      -5.2,
+      -3.0
+     ],
+     [
+      -5.8,
+      -1.55
+     ],
+     [
+      -6.0,
+      -0.0
+     ],
+     [
+      -5.8,
+      1.55
+     ],
+     [
+      -5.2,
+      3.0
+     ],
+     [
+      -4.24,
+      4.24
+     ],
+     [
+      -3.0,
+      5.2
+     ],
+     [
+      -1.55,
+      5.8
+     ],
+     [
+      -0.0,
+      6.0
+     ],
+     [
+      1.55,
+      5.8
+     ],
+     [
+      3.0,
+      5.2
+     ],
+     [
+      4.24,
+      4.24
+     ],
+     [
+      5.2,
+      3.0
+     ],
+     [
+      5.8,
+      1.55
+     ]
+    ],
+    "speed": 0.8
+   },
+   "other": {
+    "bearing": -27,
+    "away": 8.2,
+    "turned": -45
+   },
+   "follow_s": 90,
+   "pi": true,
+   "node": {
+    "find_again_s": 30,
+    "escape_unseen_s": 3,
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "escape_own_brake_m_s2": 3
+   },
+   "camera_tilt": 32
+  },
+  "pi_walk_05": {
+   "seed": 705,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_AX": 0.0,
+    "CA_ROTOR0_AZ": -1.0,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_AX": 0.0,
+    "CA_ROTOR1_AZ": -1.0,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_AX": 0.0,
+    "CA_ROTOR2_AZ": -1.0,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_AX": 0.0,
+    "CA_ROTOR3_AZ": -1.0,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "COM_FLTMODE2": 10,
+    "COM_FLTMODE3": 4,
+    "COM_FLTMODE5": 11,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_HGT_REF": 0,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5,
+    "RC_MAP_ARM_SW": 7,
+    "RC_MAP_OFFB_SW": 8,
+    "SENS_BOARD_Y_OFF": 10.38
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "away and back, ahead to the right",
+    "path": [
+     [
+      4,
+      2
+     ],
+     [
+      18,
+      9
+     ]
+    ],
+    "speed": 1.0
+   },
+   "other": {
+    "bearing": -69,
+    "away": 8.2,
+    "turned": -37
+   },
+   "follow_s": 90,
+   "pi": true,
+   "node": {
+    "find_again_s": 30,
+    "escape_unseen_s": 3,
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "escape_own_brake_m_s2": 3
+   },
+   "camera_tilt": 32
+  },
+  "pi_walk_08": {
+   "seed": 708,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_AX": 0.0,
+    "CA_ROTOR0_AZ": -1.0,
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_AX": 0.0,
+    "CA_ROTOR1_AZ": -1.0,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_AX": 0.0,
+    "CA_ROTOR2_AZ": -1.0,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_AX": 0.0,
+    "CA_ROTOR3_AZ": -1.0,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "COM_FLTMODE2": 10,
+    "COM_FLTMODE3": 4,
+    "COM_FLTMODE5": 11,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_HGT_REF": 0,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5,
+    "RC_MAP_ARM_SW": 7,
+    "RC_MAP_OFFB_SW": 8,
+    "SENS_BOARD_Y_OFF": 10.38
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stop and go along one side",
+    "path": [
+     [
+      8,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      -2,
+      5
+     ],
+     [
+      -8,
+      5
+     ],
+     [
+      -2,
+      5.5
+     ],
+     [
+      3,
+      5.5
+     ]
+    ],
+    "speed": 1.1,
+    "stops": {
+     "1": 4,
+     "2": 6,
+     "3": 4,
+     "5": 5
+    }
+   },
+   "other": {
+    "bearing": -1,
+    "away": 6.9,
+    "turned": 39
+   },
+   "follow_s": 90,
+   "pi": true,
+   "node": {
+    "find_again_s": 30,
+    "escape_unseen_s": 3,
+    "visual_height_tau_s": 1.0,
+    "find_by_place_s": 20,
+    "escape_own_brake_m_s2": 3
+   },
+   "camera_tilt": 32
+  }
+ }
+}

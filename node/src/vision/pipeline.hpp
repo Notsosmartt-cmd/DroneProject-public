@@ -78,6 +78,10 @@ struct VisionOut {
     Sighting s;
     long seq = -1;
     double capture_s = -1.0;  // node clock: when the frame arrived
+    // Nobody followed is in view, and one person is whose top tells nothing (all the others in view are not the wearer): who, where.
+    int cand_id = -1;
+    int look_id = -1;            // the same, but only just come into view: worth stopping the turn for
+    Box cand_box;
     double done_s = -1.0;     // node clock: when the result was ready
     Box box;
     double confidence = -1.0;
@@ -129,6 +133,8 @@ public:
     bool ground_flow_enabled() const { return static_cast<bool>(gf_); }
     // Ask the lock to doubt a track (LockManager::doubt), applied on the vision thread before its next decision.
     void doubt_lock(int track_id) { doubt_id_ = track_id; }
+    // Take this track for the wearer (VisionOut::cand_id; control/find_again.hpp).
+    void adopt(int track_id) { adopt_id_ = track_id; }
     std::string describe() const { return describe_; }
     std::string mode() const { return identity_; }
     bool finished() const { return source_ && source_->finished(); }
@@ -216,6 +222,12 @@ private:
     std::atomic<bool> stop_{false};
     mutable std::mutex m_;
     mutable VisionOut out_;
+    struct Told {
+        double cant = 0.0, no = 0.0, since = -1.0, last = -1.0;
+        bool tells_nothing = false;        // the latest answer
+    };
+    std::map<int, Told> told_;             // per track: what the shirt check has answered lately
+    std::atomic<int> adopt_id_{-1};
     mutable std::deque<std::pair<double, VisionOut>> held_back_;  // results not yet due (vision_extra_delay_s): when, what
     long recorded_ = 0;
     // kept answers of a recording (vision_answers; vision_replay only)

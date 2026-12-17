@@ -1,6 +1,6 @@
 """The take-off package for the real drone, made from what was flown in the simulator (wiki problems S28 and H12).
 
-    python -I tools/one_button/package/make_package.py            writes pixhawk-takeoff.params, takeoff_model.yml, SHA256SUMS
+    python -I tools/one_button/package/make_package.py            writes pixhawk-takeoff.params, takeoff_model.yml, pi-follow.txt, SHA256SUMS
     python -I tools/one_button/package/make_package.py --check    the files are still what the tested cases and the saved settings give
 
 pixhawk-takeoff.params holds only what differs from the Pixhawk's last saved settings (QGroundControl: Parameters, Tools, Load from
@@ -37,6 +37,13 @@ for k in sorted(want):
     if abs(float(old) - float(want[k])) > 1e-4:
         lines.append(f"1\t1\t{k}\t{want[k]}\t{kind}")
 files = {"pixhawk-takeoff.params": "\n".join(lines) + "\n", "takeoff_model.yml": (TOOLS / "radio/takeoff_model.yml").read_bytes().decode()}
+# what the Pi's program is started with on top of its own file (node/config/bench.conf), one key=value a line. takeoff_case.py reads this very
+# file when a case flies with the real Pi ("pi": true).
+files["pi-follow.txt"] = "\n".join([
+    "# The Pi's program for a follow after the automatic take-off: bench.conf and these.",
+    "source=vision                     # the camera, not the scripted stand-in",
+    "forward_enabled=true              # follows; false only turns toward the wearer",
+    f"camera_pitch_deg={-(22.0 - HOVER_PITCH):.2f}          # 22 degrees down on the bench, less the level setting of pixhawk-takeoff.params; only together with it"]) + "\n"
 card = HERE / "FLIGHT_CARD.md"
 data = {n: t.encode() for n, t in files.items()} | ({card.name: card.read_bytes()} if card.exists() else {})
 data["SHA256SUMS"] = "".join(f"{hashlib.sha256(b).hexdigest()}  {n}\n" for n, b in sorted(data.items())).encode()

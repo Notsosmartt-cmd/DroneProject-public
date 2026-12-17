@@ -204,6 +204,8 @@ def sync():
                 f.write_text(text, encoding="utf-8", newline="\n")
                 changed.append(str(f.relative_to(REPO)))
     for rel in NODE_CONFIGS:
+        if os.environ.get("ASBUILT_TILT") and rel.endswith("bench.conf"):
+            continue        # a trial of another tilt in the simulator never reaches the drone's own file (it did once, 2026-12-16)
         want = conf_values(rel)
         path = REPO / rel
         text = path.read_text(encoding="utf-8")

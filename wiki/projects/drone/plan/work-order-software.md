@@ -50,6 +50,7 @@ An agent can start any of these now, in this order. None needs the drone, the ca
 16. **The detector on the camera's chip, turned to match the sideways mount** ([[projects/drone/plan/turned-detector|the plan]]; the owner's standard, 2026-12-12; [[projects/drone/problems/D11-the-cameras-own-detector-sees-people-sideways|D11]]): turned and as good sideways as upright ([[projects/drone/findings/finding-155-turning-the-detectors-filters-gives-a|finding 155]]); the 8-bit version, its speed on the chip, the node's turn of boxes and cut-outs and the drone's settings are done ([[projects/drone/plan/turned-detector|steps 1 to 6]]); left: the live run on the Pi (hardware list, H11). Step 7 needs nobody: the clips, the real footage and Gazebo's pictures go through the real camera's look ([[projects/drone/findings/finding-156-the-real-cameras-look-measured-and|finding 156]]).
 
 - **A wearer far off in plain view is not taken back after a crossing** ([[projects/drone/problems/L15-a-wearer-standing-far-off-in-plain|L15]], found 2026-12-12): 1 flight of 10.
+- **The drone's settings file differs from what was tested** ([[projects/drone/problems/S32-the-drones-settings-file-differs-from-the|S32]], 2026-12-16): corrected; six flights with the Pi's program on the real Pi are queued.
 
 17. **Synthetic data improvement plan.** Coverage and paired Blender scenes delivered in [[projects/drone/rounds/R031-audit-real-and-rendered-coverage-and-specify|R031]]. Follow [[projects/drone/plan/synthetic-quality-execution|the plan]] and the D1 bundle decision for the pilot.
 18. **[[projects/drone/problems/S26-reproduce-moving-camera-foreground-crossing-on-the|S26]] · [[projects/drone/plan/gazebo-simulation-execution|Gazebo and in-house simulation plan]].** Run the alternate-print fixture with the moving portrait camera and the frozen baseline controller. The recorded moving-camera identity audit passed in [[projects/drone/rounds/R040-audit-recorded-moving-camera-look-alike-identity|R040]].
@@ -70,7 +71,6 @@ Problems logged while working on something else, not yet weighed against the lis
 The chain of 2026-12-10 was evaluated on 2026-12-11 (round R024's page). Since then:
 
 - **The camera's mount** ([[projects/drone/plan/camera-mount-changes|what the mount changes]]): the page with the order of work for D11 and the next three.
-- **The lock flips between two tracks of the same person** ([[projects/drone/problems/L17-the-lock-flips-many-times-a-second|L17]], found 2026-12-16 on the real clips): 127 swaps in 20 minutes; not seen in the simulator.
 - **The camera looks a little left of the nose** ([[projects/drone/problems/F14-the-camera-looks-a-little-left-of|F14]], found 2026-12-11).
 - **The follow reads the wearer 0.3 m too close** ([[projects/drone/problems/F11-the-follow-reads-the-wearer-0-3-m|F11]], found 2026-12-11): the camera offset is a setting, not adopted; the height's 0.1 m is left.
 - **The measured camera look is not in training or in the video tests** ([[projects/drone/problems/D13-the-measured-camera-look-is-not-in|D13]], found 2026-12-15): a training setting and a second scoring, no render.

@@ -94,6 +94,9 @@ public:
     // The locked person has been found again under another number by where they are (rejoin.hpp, problem L15). Their score
     // comes with them, up to the lock-on level only, so their own answers soon decide.
     void pass_to(int track_id);
+    // Nobody is locked, or the locked track has no box, and this one is taken for the wearer by place (control/find_again.hpp). It starts
+    // with little credit: about a second of clear "not target" lets go again.
+    void adopt(int track_id);
 
     // Exposed for the unit tests.
     static double frame_evidence(const IdScores& s, double clip);

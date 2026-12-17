@@ -1,5 +1,7 @@
 #include "vision/pipeline.hpp"
 
+#include <iterator>
+#include <algorithm>
 #include <fstream>
 #include <iomanip>
 #include <opencv2/imgproc.hpp>
@@ -169,8 +171,9 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
         det_noise_px_ = cfg.num("truth_det_noise_px", 0.0);
         det_miss_ = cfg.num("truth_det_miss", 0.0);
     } else if (detector_kind_ == "camera") {
-        if (fs != "camera" || cfg.str("imx500_network", "").empty()) {
-            return "detector = camera needs frame_source = camera and imx500_network (the AI Camera's .rpk)";
+        // frame_source = network: the PC plays the AI Camera and sends the boxes with each picture (frame_sender detector_model=...)
+        if (fs != "network" && (fs != "camera" || cfg.str("imx500_network", "").empty())) {
+            return "detector = camera needs frame_source = camera and imx500_network (the AI Camera's .rpk), or frame_source = network";
         }
     } else {
         return "unknown detector " + detector_kind_ + " (yolo | truth | camera)";
@@ -662,6 +665,13 @@ void VisionPipeline::run()
                           tr.matched ? 1 : 0, lock_.evidence(tr.id));
             tr_log << (tr_log.tellp() > 0 ? "|" : "") << num;
             if (s.valid) {
+                Told& q = told_[tr.id];
+                const double a = q.since < 0.0 ? 1.0 : 1.0 - std::exp(-std::max(0.0, f.stamp_s - q.last) / 0.4);
+                q.since = q.since < 0.0 ? f.stamp_s : q.since;
+                q.last = f.stamp_s;
+                q.cant += a * (s.p_cant - q.cant);
+                q.no += a * (s.p_not - q.no);
+                q.tells_nothing = s.p_cant >= 0.5;
                 std::snprintf(num, sizeof(num), "%.2f:%.2f:%.2f", s.p_target, s.p_not, s.p_cant);
                 tr_log << num;
             } else {
@@ -670,6 +680,13 @@ void VisionPipeline::run()
         }
         if (const int d = doubt_id_.exchange(-1); d >= 0) {
             lock_.doubt(d);
+        }
+        if (const int d = adopt_id_.exchange(-1); d >= 0) {
+            const Track* now_locked = tracker_.find(lock_.locked_id());
+            const Track* them = tracker_.find(d);
+            if (them && them->matched && !(now_locked && now_locked->matched)) {
+                lock_.adopt(d);
+            }
         }
         if (crossing_doubt_) {
             check_crossing(tracks);
@@ -735,6 +752,29 @@ void VisionPipeline::run()
                     o.maybe_x = (tr.last_box.cx() - img_w_ / 2.0) / (img_w_ / 2.0);
                 }
             }
+        }
+        for (auto it = told_.begin(); it != told_.end();) {
+            it = std::find(alive.begin(), alive.end(), it->first) == alive.end() ? told_.erase(it) : std::next(it);
+        }
+        if (!o.s.seen) {
+            int who = -1, open = 0, look = -1;
+            for (const auto& tr : tracks) {
+                if (!tr.matched || lock_.evidence(tr.id) <= -3.0) {
+                    continue;  // out of view, or found not to be the wearer
+                }
+                ++open;
+                const auto q = told_.find(tr.id);
+                if (q != told_.end() && q->second.tells_nothing) {
+                    look = tr.id;
+                    o.cand_box = tr.last_box;
+                }
+                if (q != told_.end() && f.stamp_s - q->second.since >= 0.5 && q->second.cant >= 0.6 && q->second.no <= 0.2) {
+                    who = tr.id;
+                    o.cand_box = tr.last_box;
+                }
+            }
+            o.cand_id = open == 1 ? who : -1;
+            o.look_id = open == 1 ? look : -1;
         }
         if (!o.locked && hold_after_drop_s_ > 0.0) {
             const int d = lock_.last_dropped();

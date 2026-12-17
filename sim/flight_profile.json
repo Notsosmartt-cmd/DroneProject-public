@@ -27,7 +27,7 @@
  },
  "target": {
   "height_m": 1.8,
-  "height_source": "the wearer's height: the owner's answer of 2026-12-09, 1.75 to 1.85 m; the exact figure goes here before any flight",
+  "height_source": "the wearer's height: the owner's answer of 2026-12-09, 1.75 to 1.85 m; the owner on 2026-12-16: use 1.80 m for now; an exact figure can replace it",
   "sim_figure_height_m": 1.72,
   "sim_figure_source": "the Gazebo shirt figure as exported (sim/gazebo/models/actor_shirt/figure.json: 1.723 m); the simulated node is told this height (--figure mpfb) until the figure is exported again at the wearer's height (problem S2)"
  },

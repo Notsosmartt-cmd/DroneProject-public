@@ -40,6 +40,11 @@ public:
     {
         return p_.rate_deg_s <= 0.0 || !has_ ? 0.0 : std::clamp(30.0 * error_x, -p_.rate_deg_s, p_.rate_deg_s);
     }
+    // The turn is over (or there was no side to turn to): time for a slow look right round.
+    bool done(bool under = false) const
+    {
+        return !has_ || (!under && std::fabs(last_) < p_.min_error) || turned_ >= (under ? p_.behind_deg : p_.max_turn_deg);
+    }
     void reset() { has_ = false; }
 
 private:

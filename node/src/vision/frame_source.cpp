@@ -189,11 +189,25 @@ void NetworkFrameSource::serve()
             if (!h) {
                 break;  // out of step: drop the connection, the sender reconnects
             }
+            std::vector<Detection> dets;
+            if (h->boxes) {
+                std::uint32_t n = 0;
+                if (!read_full(fd, &n, sizeof(n)) || n > kMaxWireBoxes) {
+                    break;
+                }
+                std::vector<float> v(5 * n);
+                if (n > 0 && !read_full(fd, v.data(), v.size() * sizeof(float))) {
+                    break;
+                }
+                for (std::uint32_t i = 0; i < n; ++i) {
+                    dets.push_back(Detection{Box{v[5 * i], v[5 * i + 1], v[5 * i + 2], v[5 * i + 3]}, v[5 * i + 4]});
+                }
+            }
             cv::Mat i420(static_cast<int>(h->height) * 3 / 2, static_cast<int>(h->width), CV_8UC1);
             if (!read_full(fd, i420.data, h->payload)) {
                 break;
             }
-            publish_i420(std::move(i420), h->stamp_s, now_());
+            publish_i420(std::move(i420), h->stamp_s, now_(), h->boxes ? &dets : nullptr);
         }
         ::close(fd);
     }

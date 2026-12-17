@@ -76,7 +76,14 @@ def train(recipe_path, seeds, imgsz):
     (out / "entry.json").write_text(json.dumps({"recipe": recipe["name"], "imgsz": imgsz, "seeds": seeds, "after balancing": counts,
                                                 "val_crops": str(val_crops),
                                                 "train_overrides": recipe.get("train_overrides", {})}, indent=1))
-    for s in seeds:
+    # each run in a process of its own: in one process the data workers of the finished runs stayed (0.7 GB each, 20 GB by the fifth run)
+    # and held up the simulator, which waits for free memory (2026-12-16)
+    only = os.environ.get("SCOREBOARD_SEED")
+    if only is None and len(seeds) > 1:
+        for s in seeds:
+            subprocess.run([sys.executable, "-I", *sys.argv], env=dict(os.environ, SCOREBOARD_SEED=str(s)), check=True)
+        return
+    for s in seeds if only is None else [int(only)]:
         # a run that was finished before the job was started again (tools/run_watched.py) is not done twice; trained with the same list
         done, same = out / f"seed{s}" / "finished.json", {"counts": counts, "recipe": recipe, "imgsz": imgsz}
         if done.exists() and json.loads(done.read_text()) == json.loads(json.dumps(same)):

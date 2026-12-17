@@ -41,3 +41,34 @@ Known before the start: the module test holds about 750 stills for five jobs, so
 ## Results
 
 Not rendered yet.
+
+## Results (2026-12-16, 14:44-15:10; five training runs a side, the wearer's crops found when 2% of other people's are accepted)
+
+| Added to version 3.2's stills | Module test, 414 crops | Fixed rendered tests, 409 | Real photos, 963 (decide nothing) |
+|---|---|---|---|
+| nothing (`cls_p_base`) | 76.6% | 84.4% | 65.2% |
+| the whole batch (`cls_p_all`) | **92.6%, +16.0** (11 to 23) | **89.5%, +5.1** (1 to 9) | **58.3%, -6.9 (-14 to -1)** |
+| half of it | 88.9%, +12.3 (7 to 19) | 86.5%, +2.1 (-1 to 5) | 62.8%, -2.4 (-8 to 4) |
+| a quarter | 87.3%, +10.7 (6 to 17) | 86.2%, +1.8 (-2 to 5) | 62.3%, -2.9 (-10 to 4) |
+| the plain stills alone (`cls_p_core`) | 82.0%, +5.4 (1 to 12) | 88.3%, +3.9 (0 to 7) | 57.6%, -7.6 (-14 to -3) |
+
+By job, the whole batch against none: from behind 39 to 68%, beside others 88 to 99, close 85 to 98, covered 83 to 96, bent or wearing things 80 to 95.
+
+1. **The version passes its mark 1** (+7 on the module test, no loss on the fixed tests, both clear of zero): it becomes the base for the next version. Against version 3.3's pilot it is better on the fixed tests by 13.4 (8 to 19).
+2. **More is still better on renders** (mark 3): a quarter, a half, all: 87, 89, 93%. Half of the gain came with the first 440 stills.
+3. **On the real photos it is worse, and that is shown, not chance** (-6.9, -14 to -1). The marks say the real photos decide nothing: one day and a phone. They are the only real ones there are, so **the model does not go on the drone on this result.** With the cut-off each model sets itself the new one finds more of the wearer there (71% against 57%) and accepts far more other people (7.0% against 0.9%).
+4. The plain stills alone lose as much (-7.6), so it is not the hard cases that do it. What all of them share against version 3.2 is the new cloth's look and contrast, the tall pictures and the camera places ^[inferred]. The old look against the new one, tested alone on version 3.6's pilot, went the other way on the real photos (+5.5, -4 to 14), so that is not settled either.
+
+Next: both models through the node's whole chain on the real clips (`tools/audit/real_lock.sh`), which is nearer to what the drone does than single photos.
+
+**Each job against the same number of plain stills** (`cls_p_control`; mark 2: +7 on its own part, clear of zero):
+
+| Job | Its own part of the module test | Mark | Fixed tests | Real photos |
+|---|---|---|---|---|
+| close | 87.0 to 96.3%, +9.3 (3 to 17) | met | -0.1 | **+8.3 (2 to 15)** |
+| back | 41.2 to 52.9%, +11.7 (1 to 23) | met | +1.9 | +1.3 |
+| pose | 79.8 to 90.8%, +11.0 (4 to 20) | met | +1.5 | -2.6 |
+| cover | 85.9 to 89.6%, +3.7 (-4 to 11) | not met | -2.3 | -1.8 |
+| beside | 93.0 to 89.6%, -3.5 (-11 to 3) | not met | +1.3 | **+7.1 (1 to 14)** |
+
+Close, back and pose earn their place. Beside had little left to gain (93%). Close and beside are also better on the real photos than plain stills of the same number.

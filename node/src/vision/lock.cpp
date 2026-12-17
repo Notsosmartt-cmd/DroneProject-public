@@ -131,6 +131,20 @@ void LockManager::pass_to(int track_id)
     empty_since_ = -1.0;
 }
 
+void LockManager::adopt(int track_id)
+{
+    if (track_id == locked_id_) {
+        return;
+    }
+    Entry& e = scores_[track_id];
+    e.e = std::max(e.e, 0.0);
+    event_ = (event_.empty() ? "" : event_ + "; ") + "lock " + std::to_string(track_id) + " by place";
+    locked_id_ = track_id;
+    empty_since_ = -1.0;
+    last_dropped_ = -1;
+    ++locks_;
+}
+
 std::string LockManager::take_event()
 {
     std::string e;

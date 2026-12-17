@@ -20,10 +20,10 @@ T get(const unsigned char* p)
 } // namespace
 
 std::array<unsigned char, kFrameHeaderBytes> pack_frame_header(std::uint32_t width, std::uint32_t height,
-                                                               std::uint32_t seq, double stamp_s)
+                                                               std::uint32_t seq, double stamp_s, bool boxes)
 {
     std::array<unsigned char, kFrameHeaderBytes> h{};
-    std::memcpy(h.data(), "SHF1", 4);
+    std::memcpy(h.data(), boxes ? "SHF2" : "SHF1", 4);
     put<std::uint32_t>(h.data() + 4, width);
     put<std::uint32_t>(h.data() + 8, height);
     put<std::uint32_t>(h.data() + 12, seq);
@@ -34,10 +34,12 @@ std::array<unsigned char, kFrameHeaderBytes> pack_frame_header(std::uint32_t wid
 
 std::optional<FrameHeader> parse_frame_header(const unsigned char* p)
 {
-    if (std::memcmp(p, "SHF1", 4) != 0) {
+    const bool boxes = std::memcmp(p, "SHF2", 4) == 0;
+    if (!boxes && std::memcmp(p, "SHF1", 4) != 0) {
         return std::nullopt;
     }
     FrameHeader h;
+    h.boxes = boxes;
     h.width = get<std::uint32_t>(p + 4);
     h.height = get<std::uint32_t>(p + 8);
     h.seq = get<std::uint32_t>(p + 12);

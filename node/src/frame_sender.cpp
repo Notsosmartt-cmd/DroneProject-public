@@ -7,6 +7,13 @@
 //     topic =                 ... or give it in full
 //     max_fps = 0             send at most this many frames a second; 0 = every frame the simulation draws (30)
 //
+// To play the AI Camera (2026-12-16; wiki finding 216: 14 pictures a second, each 95 ms old on arrival with its boxes):
+//     detector_model =        the person detector's NCNN folder; its boxes go with each picture
+//     detector_size = 640, detector_threads = 4
+//     roll = 0                90: the picture is sent lying on its side, as the mounted camera gives it, the boxes with it
+//     every = 1               use every n-th picture the simulation draws (2 of 30: 15 a second)
+//     age_s = 0               hold each picture so that it arrives this old
+//
 // Set GZ_PARTITION to the simulation's partition (px4sim). Each frame is sent as raw I420 (what the Pi camera
 // delivers) with the simulation clock as its capture time. If the link cannot keep up, newer frames replace older
 // ones that were not sent yet (like a camera whose reader is slow); it prints what it did every 5 seconds.
@@ -16,17 +23,23 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
+#include <array>
 #include <chrono>
 #include <csignal>
 #include <cstdio>
 #include <cstring>
 #include <iostream>
 #include <map>
+#include <deque>
+#include <mutex>
 #include <string>
 #include <thread>
+#include <vector>
 
 #include <opencv2/imgproc.hpp>
 
+#include "vision/camera_roll.hpp"
+#include "vision/detector.hpp"
 #include "vision/frame_source.hpp"
 #include "vision/frame_wire.hpp"
 
@@ -95,6 +108,121 @@ int main(int argc, char** argv)
     const double max_fps = kv.count("max_fps") ? std::stod(kv["max_fps"]) : 0.0;
     std::signal(SIGINT, on_signal);
     std::signal(SIGTERM, on_signal);
+
+    // --- playing the AI Camera: look, hold, send, each in its own thread so that the rate does not depend on the age
+    if (kv.count("detector_model")) {
+        const auto num = [&kv](const char* k, double d) { return kv.count(k) ? std::stod(kv[k]) : d; };
+        const int every = std::max(1, static_cast<int>(num("every", 1))), roll = static_cast<int>(num("roll", 0));
+        const double age = num("age_s", 0.0);
+        YoloDetector det;
+        if (!det.load(kv["detector_model"], static_cast<int>(num("detector_size", 640)), static_cast<int>(num("detector_threads", 4)))) {
+            std::cerr << "cannot load the detector from " << kv["detector_model"] << "\n";
+            return 1;
+        }
+        det.set_squeeze(true);  // as the camera does with its whole sensor
+        const auto start = Clock::now();
+        auto clock = [start] { return std::chrono::duration<double>(Clock::now() - start).count(); };
+        auto cam = make_gazebo_source(topic, clock);
+        if (!cam || !cam->start()) {
+            std::cerr << "cannot subscribe to " << topic << "\n";
+            return 1;
+        }
+        struct Out {
+            std::array<unsigned char, kFrameHeaderBytes> head;
+            std::vector<unsigned char> boxes;
+            cv::Mat i420;
+            double rx;
+        };
+        std::deque<Out> line;
+        std::mutex m;
+        std::printf("frame_sender: the AI Camera played from %s -> %s:%d, every %d, %.3f s old, turned %d\n", topic.c_str(), host.c_str(), port, every, age, roll);
+        std::fflush(stdout);
+        std::thread sender([&] {
+            int fd = -1;
+            double send_s = 0.015, aged = 0, oldest = 0, last = 0;  // send_s: how long a picture takes over the cable, learnt
+            long n = 0;
+            while (!g_stop) {
+                Out o;
+                {
+                    std::lock_guard<std::mutex> lk(m);
+                    if (line.empty() || clock() < line.front().rx + age - send_s) {
+                        o.rx = -1;
+                    } else {
+                        o = std::move(line.front());
+                        line.pop_front();
+                    }
+                }
+                if (o.rx < 0) {
+                    std::this_thread::sleep_for(std::chrono::microseconds(500));
+                    continue;
+                }
+                if (fd < 0 && (fd = connect_to(host, port)) < 0) {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(300));
+                    std::lock_guard<std::mutex> lk(m);
+                    line.clear();
+                    continue;
+                }
+                const double s0 = clock();
+                if (!send_all(fd, o.head.data(), o.head.size()) || !send_all(fd, o.boxes.data(), o.boxes.size()) ||
+                    !send_all(fd, o.i420.data, o.i420.total())) {
+                    std::printf("[%7.1f] connection to the Pi lost\n", clock());
+                    ::close(fd);
+                    fd = -1;
+                    continue;
+                }
+                const double t = clock();
+                send_s += 0.1 * (std::min(0.06, t - s0) - send_s);
+                aged += t - o.rx;
+                oldest = std::max(oldest, t - o.rx);
+                if (++n, t - last >= 5.0) {
+                    std::printf("[%7.1f] %.1f pictures a second, %.0f ms old when sent (oldest %.0f), %.1f ms to send\n", t, n / (t - last), 1e3 * aged / n, 1e3 * oldest, 1e3 * send_s);
+                    std::fflush(stdout);
+                    last = t;
+                    n = 0;
+                    aged = oldest = 0;
+                }
+            }
+            if (fd >= 0) {
+                ::close(fd);
+            }
+        });
+        long last_seq = -1, last_used = -1000000;
+        std::uint32_t seq = 0;
+        while (!g_stop) {
+            Frame f;
+            if (!cam->latest(f, last_seq)) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                continue;
+            }
+            last_seq = f.seq;
+            if (f.seq - last_used < every) {
+                continue;
+            }
+            last_used = f.seq;
+            const auto dets = det.detect(f.bgr, 0.1);
+            CameraRoll cr{roll, roll == 90 || roll == 270 ? f.bgr.rows : f.bgr.cols, roll == 90 || roll == 270 ? f.bgr.cols : f.bgr.rows};
+            cv::Mat raw = f.bgr;
+            if (roll) {
+                cv::rotate(f.bgr, raw, roll == 90 ? cv::ROTATE_90_CLOCKWISE : roll == 180 ? cv::ROTATE_180 : cv::ROTATE_90_COUNTERCLOCKWISE);
+            }
+            Out o;
+            cv::cvtColor(raw, o.i420, cv::COLOR_BGR2YUV_I420);
+            o.head = pack_frame_header(static_cast<std::uint32_t>(raw.cols), static_cast<std::uint32_t>(raw.rows), seq++, f.stamp_s, true);
+            const std::uint32_t n = static_cast<std::uint32_t>(std::min<std::size_t>(dets.size(), kMaxWireBoxes));
+            o.boxes.resize(4 + 20 * n);
+            std::memcpy(o.boxes.data(), &n, 4);
+            for (std::uint32_t i = 0; i < n; ++i) {
+                const Box b = cr.to_raw(dets[i].box);
+                const float v[5] = {float(b.x1), float(b.y1), float(b.x2), float(b.y2), float(dets[i].score)};
+                std::memcpy(o.boxes.data() + 4 + 20 * i, v, 20);
+            }
+            o.rx = f.rx_s;
+            std::lock_guard<std::mutex> lk(m);
+            line.push_back(std::move(o));
+        }
+        sender.join();
+        return 0;
+    }
 
     const auto t0 = Clock::now();
     auto now = [t0] { return std::chrono::duration<double>(Clock::now() - t0).count(); };

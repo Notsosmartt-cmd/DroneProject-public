@@ -34,6 +34,8 @@ lifecycle_changed: 2026-12-10
 - A range of camera heights in the training stills is fine and stays.
 - **2.5 m behind at 2 m up is kept (the owner, 2026-12-10)**, knowing that a person who stops dead leaves the drone about 1 m away at the closest (round R006); the mark for the closest approach is 1.0 m.
 
+- **The closest approach is no hard rule (the owner, 2026-12-16):** coming nearer than 1 m is no fault in itself, as long as the drone has the correction it needs to get back into the range. So flights are judged by how long they stay out of it: back within 5 s after being too near (under 1.8 m) and within 10 s after being too far (over 3.2 m). Ordinary follows take about 1 s and up to 8.5 s. What still fails a flight is a place where it could touch the wearer (within 0.5 m over the ground and under 0.3 m over the head). First used in `tools/one_button/cases/walk1.json`; results judged before keep their marks.
+
 ## Where it is set
 
 `sim/flight_profile.json` (the camera, the hover height and the follow distance for the simulator, the node and the tools; `python -I tools/flight_profile.py --show`). The other distances in that file (9, 6, 4 and 3 m) are test points for the simulator only: they show where the follow holds and where it breaks.

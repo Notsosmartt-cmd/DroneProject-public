@@ -32,6 +32,7 @@
 #include "control/controller.hpp"
 #include "control/escape_climb.hpp"
 #include "control/follow.hpp"
+#include "control/find_again.hpp"
 #include "control/first_look.hpp"
 #include "control/lost_turn.hpp"
 #include "control/pose_history.hpp"
@@ -103,6 +104,7 @@ int main(int argc, char** argv)
     sp.lost_stop_s = cfg.num("lost_stop_s", sp.lost_stop_s);
     sp.standby = cfg.flag("standby", sp.standby);
     sp.first_look_s = cfg.num("first_look_s", sp.first_look_s);
+    sp.find_again_s = cfg.num("find_again_s", sp.find_again_s);
     const bool lost_asks_hold = cfg.str("on_lost_stop", "hold") == "hold";
 
     Controller controller(cp);
@@ -162,6 +164,15 @@ int main(int argc, char** argv)
     flp.rate_deg_s = cfg.num("first_look_deg_s", flp.rate_deg_s);
     flp.max_turn_deg = cfg.num("first_look_max_deg", flp.max_turn_deg);
     FirstLook first_look(flp);
+    FindAgainParams fap;
+    fap.window_s = cfg.num("find_by_place_s", fap.window_s);
+    fap.walk_m_s = cfg.num("find_by_place_walk_m_s", fap.walk_m_s);
+    fap.look_s = cfg.num("find_look_s", fap.look_s);
+    FindAgain find_again(fap);
+    long cand_frame = -1;
+    int cand_said = -1;
+    bool cand_look = false;       // somebody is worth keeping in the picture
+    double cand_x = 0.0;
     FirstApproach first_approach(cfg.num("first_approach_m_s", 0.0));
     // engage: hold the height the drone was at when Follow came on (until 2026-12-16); goal: hold_alt_m, once the picture has
     // shown the true height
@@ -251,6 +262,9 @@ int main(int argc, char** argv)
     ep.speed_m_s = cfg.num("escape_speed_m_s", ep.speed_m_s);
     ep.clear_m = cfg.num("escape_clear_m", ep.clear_m);
     ep.wide_share = cfg.num("escape_wide_share", ep.wide_share);
+    ep.unseen_s = cfg.num("escape_unseen_s", ep.unseen_s);
+    ep.own_brake_m_s2 = cfg.num("escape_own_brake_m_s2", ep.own_brake_m_s2);
+    ep.unseen_climb_m = cfg.num("escape_unseen_climb_m", ep.unseen_climb_m);
     EscapeClimb escape(ep);
     ap.target_m = cfg.num("hold_alt_m", cfg.num("takeoff_alt_m", ap.target_m));
     ap.gain = cfg.num("alt_gain", ap.gain);
@@ -342,6 +356,15 @@ int main(int argc, char** argv)
     // pose's: the autopilot's other height, over "home", differs from it by a fixed amount each flight (home is set at arming, the
     // barometer drifts), and correcting one by what was measured on the other left the drone 0.2 m too low or too high (wiki
     // finding 214, flights hand3).
+    // The drone's own speed along the direction bearing_deg off its nose, from PX4's positions of the last 0.2 s.
+    const auto own_speed = [&](double t, double bearing) {
+        Pose a, b;
+        if (!poses.at(t, b) || !poses.at(t - 0.2, a) || b.t - a.t < 0.05) {
+            return 0.0;
+        }
+        const double w = (b.yaw_deg + bearing) * 3.14159265358979323846 / 180.0;
+        return ((b.north_m - a.north_m) * std::cos(w) + (b.east_m - a.east_m) * std::sin(w)) / (b.t - a.t);
+    };
     auto read_alt_m = [&] {
         Pose p;
         return visual_height && poses.latest(p) ? -p.down_m : px4.relative_alt_m() + alt_err;
@@ -566,6 +589,7 @@ int main(int argc, char** argv)
         if (prev == State::Idle && safety.sends_setpoints()) {
             say(t, "tracking engaged (" + std::to_string(safety.engagements()) + ")");
             first_look.engaged();
+            find_again.reset();
             goal_height.engaged();
             first_approach.engaged();
             Pose pe;
@@ -694,13 +718,39 @@ int main(int argc, char** argv)
                     cut_limit.reset();
                 }
                 escape.width(tc, vo.box.x1 > rp.edge_px && vo.box.x2 < cam.width - rp.edge_px ? vo.box.x2 - vo.box.x1 : -1.0);
-                escape.measure(tc, range_body, last_range.source + (height_jumps ? "#" + std::to_string(height_jumps) : ""));
+                escape.measure(tc, range_body, last_range.source + (height_jumps ? "#" + std::to_string(height_jumps) : ""), own_speed(tc, brg));
                 if (!follow.measure(tc, range_body, brg, pcap) &&
                     last_range.source == "ground") {
                     vision.doubt_lock(vo.track_id);
                     last_range.source = "jump";
                 }
+                if (range_body > 0.0 && vo.evidence > 0.0) {
+                    const double a = (pcap.yaw_deg + brg) * 3.14159265358979323846 / 180.0;
+                    find_again.seen(tc, pcap.north_m + range_body * std::cos(a), pcap.east_m + range_body * std::sin(a));
+                }
             }
+        }
+        // The wearer is out of view and somebody is there whose top tells nothing: them, by where they are?
+        if (source_kind == "vision" && !vo.s.seen && (vo.cand_id >= 0 || vo.look_id >= 0) && fap.window_s > 0.0) {
+            Pose pcap;
+            const double tc = vo.capture_s - camera_delay_s;
+            if (vo.seq != cand_frame && poses.at(tc, pcap)) {
+                cand_frame = vo.seq;
+                cand_x = (vo.cand_box.cx() - cam.width / 2.0) / (cam.width / 2.0);
+                const double cam_h = -pcap.down_m + cam.above_body_m - (visual_height ? seen_height.bias_m() : 0.0);
+                const RangeEstimate re = estimate_range(vo.cand_box.x1, vo.cand_box.y1, vo.cand_box.x2, vo.cand_box.y2, cam_h, pcap.pitch_deg, cam, rp);
+                const double brg = yaw_tilt ? bearing_deg(cand_x, cam, vo.cand_box.cy(), pcap.pitch_deg) : bearing_deg(cand_x, cam);
+                const double a = (pcap.yaw_deg + brg) * 3.14159265358979323846 / 180.0, r = re.range_m + cam.ahead_of_body_m;
+                if (vo.cand_id >= 0 && re.range_m > 0.0 && find_again.can_be(tc, pcap.north_m + r * std::cos(a), pcap.east_m + r * std::sin(a), r)) {
+                    vision.adopt(vo.cand_id);
+                    if (vo.cand_id != cand_said)
+                        say(t, "nobody else it could be, and near where they were: taken for the wearer");
+                    cand_said = vo.cand_id;
+                }
+                cand_look = find_again.worth_a_look(t, vo.cand_id >= 0 ? vo.cand_id : vo.look_id);
+            }
+        } else {
+            cand_look = false;
         }
 #endif
         if (cp.forward_enabled && forward_mode == "range" && have_now && !vo.held) {
@@ -711,6 +761,16 @@ int main(int argc, char** argv)
         }
 
         auto search_turn = [&]() {
+            // Lost, and the quick turn after them has not found them: look slowly right round, as after the take-off, and come up to them
+            // gently again (walking wearer, 2026-12-16)
+            if (sp.find_again_s > 0.0 && st == State::Holding && !first_look.looking() && lost_turn.done(escape.active())) {
+                first_look.engaged();
+                first_approach.engaged();
+                say(t, "not found yet: looking round for them");
+            }
+            if (cand_look) {
+                return std::clamp(30.0 * cand_x, -30.0, 30.0);
+            }
             if (first_look.looking()) {
 #ifdef HAVE_VISION
                 if (source_kind == "vision" && vo.maybe) {
@@ -809,7 +869,7 @@ int main(int argc, char** argv)
             const bool was = escape.active();
             if (st != State::Tracking && st != State::Lost && st != State::Holding) {
                 escape.reset();
-            } else if (escape.update(t, st == State::Tracking)) {
+            } else if (escape.update(t, st == State::Tracking, own_speed(t, 0.0))) {
                 down = escape.down_speed(alt_used, altitude.target());
             }
             if (escape.active() != was) {

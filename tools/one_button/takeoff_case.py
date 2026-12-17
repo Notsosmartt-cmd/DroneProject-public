@@ -21,7 +21,11 @@ The drone flies the Pixhawk's own saved settings (real_params.py) plus ADDED, an
                    round, finds the wearer and goes to the follow's distance and height (control/first_look.hpp)
                    walking all the time: {"path": [[ahead, right], ...] m from the take-off spot, "speed": m/s, "stops": {"2": 4}}, a closed
                    loop from the simulator's start on; stops: seconds standing at a point of the path (its number), facing as they came
+  camera_tilt      the camera this far down on the frame, degrees (22 as measured; problem F18)
   node             other settings of the Pi's program {key: value}
+  pi               true: the Pi's program runs on the real Pi (192.168.50.2), with the drone's own settings file (bench.conf) and only the
+                   settings in PI_ONLY changed. The PC plays the AI Camera: the person detector's boxes go with each picture, turned as
+                   the mounted camera is, 15 a second, 95 ms old on arrival (finding 216); the shirt checks take what they take there
   exit             land (default: SB out of Position and back, throttle down), landmode, hold, radio, gps_hover, gps_climb, kill
 """
 import glob
@@ -40,8 +44,24 @@ HOME = os.path.expanduser("~")
 ADDED = {"COM_FLTMODE2": 10, "COM_FLTMODE3": 4, "COM_FLTMODE5": 11, "RC_MAP_ARM_SW": 7, "RC_MAP_OFFB_SW": 8, "RC_CHAN_CNT": 8}
 VARIANT = {1.0: "qav250_logs", 0.6: "qav250_logs_turn06", 0.3: "qav250_logs_turn03"}
 MARKS = {"height_off_m": 0.3, "sideways_m": 1.0, "tilt_deg": 25.0}
+PI = "192.168.50.2"
+PI_SSH = ["ssh.exe", "-i", "C:\\Users\\you\\.ssh\\drone_pi", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "ServerAliveInterval=10", "drone@" + PI]
+PI_ONLY = {"connection": "udpin://0.0.0.0:14540", "component": "groundstation", "frame_source": "network", "truth_port": 0, "person_height_m": 1.72}   # 1.72: the simulated figure
 BAND = tuple(json.load(open(os.path.join(REPO, "sim", "flight_profile.json")))["follow"]["rungs"]["r25"]["band_m"])     # 1.8 to 3.2 m, as the ordinary follow
+BACK_S = (5.0, 10.0)     # back in range after being too near, too far: within these seconds (ordinary follows: about 1 and up to 8.5)
 DRAG = 0.063        # wind force per kg and m/s: an estimate (0.015 m2 of drag area at 5 m/s), no log to fit it to
+
+
+def longest(t, bad):
+    """the longest unbroken time, s"""
+    best, since = 0.0, None
+    for a, b in zip(t, bad):
+        if b:
+            since = a if since is None else since
+            best = max(best, a - since)
+        else:
+            since = None
+    return round(float(best), 1)
 
 
 def walk(who):
@@ -69,7 +89,13 @@ def walk(who):
         t += math.hypot(q[0] - pts[j][0], q[1] - pts[j][1]) / v
     if abs(math.remainder(head[0] - yaw, 2 * math.pi)) > 0.05:       # the lap ends facing as it began
         T.append((t + 1.0, *pts[0], yaw + math.remainder(head[0] - yaw, 2 * math.pi)))
-    return T
+    # a point every 0.2 s: Gazebo draws a smooth curve through the points, and with few of them the figure overshot its corners and came
+    # back at 5 m/s (pi1, 2026-12-16)
+    D = []
+    for p, q in zip(T, T[1:]):
+        k = max(1, math.ceil((q[0] - p[0]) / 0.2))
+        D += [tuple(u + (w - u) * i / k for u, w in zip(p, q)) for i in range(k)]
+    return D + [T[-1]]
 
 
 def where(who, sim_s):
@@ -161,6 +187,8 @@ def fly(out, name, c):
     start_volts = c.get("volts") or c.get("pack") or 12.0
     env = dict(os.environ, GZ_PARTITION="px4sim", SIM_PARAMS=" ".join(f"{k}={v}" for k, v in px.items()), SIM_VOLTS=str(start_volts),
                BARO_ERROR="table" if c.get("baro") else "off", BARO_ARGS=f"--seed {c.get('seed', 1)} --csv {d}/baro.csv")
+    if c.get("camera_tilt"):
+        env["ASBUILT_TILT"] = str(c["camera_tilt"])
     if pose:
         env["PX4_GZ_MODEL_POSE"] = pose
     if c.get("wind"):
@@ -184,9 +212,9 @@ def fly(out, name, c):
     if os.path.exists(store) and not os.path.exists(aside):
         os.rename(store, aside)
     t_start = time.time()
-    sim = subprocess.Popen(["bash", REPO + "/sim/gazebo/run_sim.sh", "--world", world, "--variant", variant, "--headless", "--no-qgc", *(["--camera", "asbuilt"] if c.get("person") else [])],
+    sim = subprocess.Popen(["bash", REPO + "/sim/gazebo/run_sim.sh", "--world", world, "--variant", variant, "--headless", "--no-qgc", *(["--camera", "asbuilt"] if c.get("person") else []), *(["--pi-host", PI] if c.get("pi") else [])],
                            stdout=open(d + "/sim.log", "w"), stderr=subprocess.STDOUT, env=env, start_new_session=True)
-    r, pack, node, res = None, None, None, {"name": name, "case": c}
+    r, pack, node, sender, res = None, None, None, None, {"name": name, "case": c}
     try:
         for _ in range(90):
             s = open(d + "/sim.log", errors="replace").read()
@@ -223,15 +251,28 @@ def fly(out, name, c):
         if kind == "handover":
             # the camera as mounted is 22 degrees down from the frame; the autopilot's level is the hover attitude when trimmed, so
             # against that the camera looks 22 - 10.4 degrees down, and the node must be told so
-            down = 22.0 - (10.38 if c.get("trim") or "SENS_BOARD_Y_OFF" in c.get("set", {}) else 0.0)
+            down = float(c.get("camera_tilt", 22.0)) - (10.38 if c.get("trim") or "SENS_BOARD_Y_OFF" in c.get("set", {}) else 0.0)
             keys = {"source": "vision", "component": "groundstation", "world": world, "forward_enabled": "true", "auto_takeoff": "false", "start_offboard": "false",
                     "start_at_home": "false", "standby": "true", "camera_topic": f"/world/{world}/model/qav250_0/link/camera_link/sensor/camera/image",
                     "image_width": 960, "image_height": 1280, "camera_fx": 979.8, "camera_pitch_deg": -down, "camera_above_body_m": 0.045, "camera_ahead_of_body_m": 0.08,
-                    "person_height_m": 1.72, "follow_standoff_m": 2.5, "hold_alt_m": 2, "engage_height": "goal", "first_look_deg_s": 20, "first_look_s": 45, "first_approach_m_s": 0.8, "takeover_seen_only": "true", "takeover_min_empty_s": 0.5,
+                    "person_height_m": 1.72, "follow_standoff_m": 2.5, "hold_alt_m": 2, "engage_height": "goal", "first_look_deg_s": 20, "first_look_s": 45, "first_approach_m_s": 0.8, "takeover_seen_only": "true", "takeover_min_empty_s": 0.5, "find_again_s": 30, "escape_unseen_s": 3,
                     "vision_min_period_s": 0.06, "vision_extra_delay_s": 0.15,          # measured on the Pi 2026-12-16: 95 ms old on arrival, shirt check 14-40 ms
                     "run_s": 0, "log_dir": d, **c.get("node", {})}
             res["node"] = {k: v for k, v in keys.items() if k != "log_dir"}
-            node = subprocess.Popen([os.environ.get("NODE_BUILD", HOME + "/build/shirt_node_first7") + "/shirt_node", REPO + "/node/config/sim.conf", *(f"{k}={v}" for k, v in keys.items())],
+            build = os.environ.get("NODE_BUILD", HOME + "/build/shirt_node_first11")
+            if c.get("pi"):
+                subprocess.run(PI_SSH + ["pkill -x shirt_node; rm -rf ~/node_logs/loop; mkdir -p ~/node_logs/loop"], capture_output=True, timeout=30)
+                sender = subprocess.Popen([HOME + "/build/shirt_node_pi1/frame_sender", PI, "topic=" + keys["camera_topic"], "every=2", "age_s=0.095", "roll=90",
+                                           "detector_model=" + REPO + "/sources/downloads/yolo/ncnn/yolo11n_640_ncnn_model"], stdout=open(d + "/sender.txt", "w"), stderr=subprocess.STDOUT, env=env)
+                flown = dict(ln.split("#")[0].strip().split("=", 1) for ln in open(HERE + "/package/pi-follow.txt") if "=" in ln.split("#")[0])
+                if c.get("camera_tilt"):
+                    flown["camera_pitch_deg"] = round(-down, 2)
+                mine = {**flown, **PI_ONLY, "log_dir": "/home/drone/node_logs/loop", **c.get("node", {})}
+                res["node"] = {"on": "the Pi", "file": "bench.conf", **mine}
+                node = subprocess.Popen(PI_SSH + ["cd ~/node_src && vcgencmd get_throttled && exec ./build/node/shirt_node node/config/bench.conf " + " ".join(f"{k}={v}" for k, v in mine.items())],
+                                        stdout=open(d + "/node.txt", "w"), stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+            else:
+                node = subprocess.Popen([build + "/shirt_node", REPO + "/node/config/sim.conf", *(f"{k}={v}" for k, v in keys.items())],
                                     stdout=open(d + "/node.txt", "w"), stderr=subprocess.STDOUT, env=env)
             if not r.wait(lambda: "waiting for the pilot" in open(d + "/node.txt", errors="replace").read(), 60):
                 raise RuntimeError("the Pi's program did not get ready")
@@ -292,6 +333,12 @@ def fly(out, name, c):
     finally:
         if pack:
             pack.terminate()
+        if c.get("pi") and node:
+            subprocess.run(PI_SSH + ["pkill -INT -x shirt_node; sleep 2; pkill -x shirt_node; vcgencmd measure_temp; vcgencmd get_throttled"], stdout=open(d + "/pi_after.txt", "w"), stderr=subprocess.STDOUT, timeout=40)
+            win = subprocess.run(["wslpath", "-w", d], capture_output=True, text=True).stdout.strip()
+            subprocess.run(["scp.exe", "-q", *PI_SSH[1:5], f"drone@{PI}:/home/drone/node_logs/loop/*", win], capture_output=True, timeout=90)
+        if sender:
+            sender.terminate()
         if node:
             node.kill()
         if r:
@@ -394,7 +441,11 @@ def handover(d, res, tg, g, s, q):
             h["in_band_pct"] = round(100 * float(((gap["w"][j] >= BAND[0]) & (gap["w"][j] <= BAND[1])).mean()), 1) if j.sum() else None
             under = r2 < 1.0
             h["over_head_m"] = round(float(up[under].min()), 2) if under.any() else None
-            h["close_ok"] = bool(not under.any() or up[under].min() >= 1.0)
+            # the owner, 2026-12-16: coming too near is no fault in itself, as long as the drone corrects and is back in range. So: how long
+            # each time too near and too far lasted, and whether it could have touched them
+            h["too_near_s"], h["too_far_s"] = longest(tg[j], gap["w"][j] < BAND[0]), longest(tg[j], gap["w"][j] > BAND[1])
+            h["touch"] = bool(((r2 < 0.5) & (up < 0.3)).any())
+            h["close_ok"] = bool(not h["touch"] and h["too_near_s"] <= BACK_S[0] and h["too_far_s"] <= BACK_S[1])
             h["walked_m"] = round(float(np.hypot(np.diff(where(res["case"]["person"], tg[k])[0]), np.diff(where(res["case"]["person"], tg[k])[1])).sum()), 1)
             h["ok"] = bool(h["still_following"] and h["first_seen_s"] is not None and h["in_band_pct"] >= 70 and 1.7 <= np.median(z) <= 2.3
                            and h["close_ok"] and not h.get("nearer_the_other"))

@@ -75,7 +75,8 @@ State StateMachine::update(double now_s, bool target_seen, bool offboard_active,
         lost_since_ = now_s;
     }
     const double unseen = now_s - lost_since_;
-    const double limit = seen_yet_ || p_.first_look_s < p_.lost_stop_s ? p_.lost_stop_s : p_.first_look_s;
+    const double look = seen_yet_ ? p_.find_again_s : p_.first_look_s;
+    const double limit = look < p_.lost_stop_s ? p_.lost_stop_s : look;
     if (unseen >= limit) {
         drop("target lost for " + std::to_string(limit) + " s", true);
     } else if (unseen >= p_.lost_coast_s) {
