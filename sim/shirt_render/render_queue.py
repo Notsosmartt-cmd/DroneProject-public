@@ -44,6 +44,9 @@ SCENE_FILE = {"yard": "grass_trees", "yard_test": "grass_trees", "woodland": "gr
 # a second process starts only with this much free: a grass-heavy place grows to about 10 GB, and two of them beside other work ran the PC
 # under the 10 GB stop within minutes (2026-12-18; 12 until then)
 MORE_FREE_GB = 21
+# with less than this free on the card a place spills into the PC's memory: City reached 16 GB there with 5.6 GB of video memory free (2026-12-18).
+# Such a place is left for later while another one fits; with nothing else to do it runs all the same
+NEEDS_VIDEO_GB = {"city_day": 9}
 
 
 class MemoryStatus(ctypes.Structure):
@@ -182,7 +185,8 @@ def main():
                 if k is not None:
                     pick = (k, True)
             if pick is None and n_rtx < opts["--workers"] and (not running or (free > MORE_FREE_GB and commit > 18 and vram > 4)):
-                k = next((k for k, j in enumerate(queue) if j[0] not in hip_prefer), 0) if opts["--hip-workers"] else 0
+                fits = [k for k, j in enumerate(queue) if vram >= NEEDS_VIDEO_GB.get(j[0], 0)] or list(range(len(queue)))
+                k = next((k for k in fits if queue[k][0] not in hip_prefer), fits[0]) if opts["--hip-workers"] else fits[0]
                 pick = (k, False)
         if (pick is None and not running and queue and opts["--workers"] == 0
                 and all(j[0] in hip_skip for j in queue)):

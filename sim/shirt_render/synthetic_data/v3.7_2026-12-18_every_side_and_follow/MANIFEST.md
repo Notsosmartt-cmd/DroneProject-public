@@ -47,3 +47,20 @@ Rules and ranges: `sim/shirt_render/compare_rules.json`, with the real photos ab
 - With the new options off, the generator gives version 3.6.2's stills again to within the renderer's own noise: 0.17 of 255 on average (21 at most) against 0.15 (20 at most) for the untouched code.
 - Changes 1 and 3 do what they say. Change 2: the wearer from behind at 2.2 to 3.8 m, sleeve lettering in view on most.
 - Change 6: a gain of 1.0 to 1.9 on the cloth raises its brightness from 32 to 40% on these stills; 1.2 to 2.6 gives 44%. The first is used: 3.6.2's whole batch stands at 37%, so about 45% is expected against the real 44%. **The range from light to dark did not widen** (21 to 19%) with folds shaded 10 to 20 mm deep in place of 6 to 16: the second half of plan row 7 is not solved by this setting.
+
+**Smoke test (2026-12-18):** 26 of 26 stills, two in every place, no generator error. No crash of Blender. The stops were the queue's own, under 10 GB of free memory beside other programs.
+
+**Calibration batch (156 stills, test only, 03:31 to 04:23):**
+
+| Job | Stills | Firm wearer crops | For each 100 | At this yield, training / test |
+|---|---|---|---|---|
+| plain | 67 | 36 | 54 | 376 / 188 |
+| follow | 65 | 31, all from behind, 660 px | 48 | 200 / 191 |
+| close | 13 | 10 | 77 | 269 |
+| beside | 11 | 4 | 36 | 102 |
+
+- The yields hold for every job. By eye the labels are right: a back with readable sleeve lettering is "target", one without "can't tell". "Beside" is expected just over its mark of 100, from 11 stills only.
+- **Two settings were corrected before the first batch.** Blue tops would have been 26.7% of the other people in the whole training set (mark: under 25): teal and purple tops read as blue in shade. They are out of the new strangers' colours, the new strangers' blue roles are halved, and every plain still with a group holds one more person.
+- **The cloth:** brightness 39% (30 to 50), near the real 44% (31 to 51), but 7% of the wearer's crops were burnt pale against 1.6% of the real ones. Over 2.8 in all (value times gain) the cloth gets paler, not brighter, so that is now the most.
+- A wearer's shirt that looks beige is the light: sun 3 degrees up. Crops with no blue in the shirt: 6% here, 8% in 3.6.2, 12% in 3.2, 7% of the real ones.
+- **Checked again on 52 of the same stills and seeds** (`runs/pairs_v3.7/recal`, not a pool), before and after the corrections: pale shirts 8 of 42 to 0 of 43; brightness 41 to 46%, saturation 52 to 56% (real 56%); strangers' tops dark 33 to 39% (real 44%), blue 20 to 7% (real 3%), which puts blue at 22.8% of the whole training set. The range from light to dark inside the cloth is still short (19%, real 28%). Batch `calib` itself keeps the first settings; batches `first` and `modtest` have the corrected ones (`env_render.py`, `V37_LOOK`, `STRANGERS_V37`).

@@ -128,22 +128,25 @@ args.add_argument("--jobs", default="", help="job:cards,...: one job a still, de
 # ---- version 3.7 (approved by the owner 2026-12-18; wiki plan page data-version-3-7): own streams again, off it changes nothing
 args.add_argument("--v37", action="store_true", help="version 3.6's options with --jobs, plus --strangers v37 and the brighter cloth its paired stills chose (V37_LOOK)")
 args.add_argument("--cloth-gain", default="", help="lo,hi: the same cloth brighter than --cloth can make it, drawn per person and still, look-alikes alike (row 7, C25)")
+args.add_argument("--cloth-most", type=float, default=0.0, help="the most --cloth's value times --cloth-gain may come to; over it, drawn again between 2.0 and this")
 args.add_argument("--strangers", default="", help="v37: other people's tops as real ones are, half dark, few blue (row 4, C28); empty: the --roles mix and colours")
 args.add_argument("--lead-fixed", action="store_true", help="paired stills: --lead-roles also for the follow job")
-args.add_argument("--more-strangers", type=int, default=0, help="this many more people in every still that holds a group (row 4)")
+args.add_argument("--more-strangers", type=int, default=0, help="this many more people in every plain still that holds a group (row 4); every still without --jobs")
 args = args.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 # row 7, from the paired stills of 2026-12-15 (runs/pairs_v3.6, r7_a to r7_j): the look and exposure lift the contrast, the cloth's own
 # value and saturation bring it to the real shirt's range; under 0.7 of saturation it turned grey-purple to the eye
 V36_LOOK = {"look": "None,AgX - Medium High Contrast", "expose": "0.38,0.55", "fold_shade": "6,16", "cloth": "1.35,1.95,0.72,0.95"}
 # row 7, from the paired stills of 2026-12-18 (runs/pairs_v3.7): this gain lifts the cloth by 8 points of brightness (3.6.2 stood at 37%, the real
-# shirt at 44%); deeper folds did not widen its light-to-dark range (21 to 19%)
-V37_LOOK = {"cloth": V36_LOOK["cloth"], "fold_shade": "10,20", "cloth_gain": "1.0,1.9"}
+# shirt at 44%); deeper folds did not widen its light-to-dark range (21 to 19%). The calibration batch: over 2.8 in all the cloth gets paler, not brighter
+V37_LOOK = {"cloth": V36_LOOK["cloth"], "fold_shade": "10,20", "cloth_gain": "1.0,1.9", "cloth_most": 2.8}
 if args.v37:
     if not args.jobs:
         raise SystemExit("--v37 needs --jobs")
     args.strangers = args.strangers or "v37"
     args.cloth, args.fold_shade_mm = args.cloth or V37_LOOK["cloth"], args.fold_shade_mm or V37_LOOK["fold_shade"]
     args.cloth_gain = args.cloth_gain or V37_LOOK["cloth_gain"]
+    args.cloth_most = args.cloth_most or V37_LOOK["cloth_most"]
+    args.more_strangers = args.more_strangers or 1
 if args.jobs:
     args.v36 = True
 if args.jobs:                          # close stills: the wearer leads seven in ten
@@ -243,8 +246,9 @@ COLOURS = [(24, 24, 26), (206, 205, 200), (128, 130, 134), (150, 34, 36), (40, 8
            (100, 40, 50), (90, 60, 120), (200, 110, 40), (60, 110, 120), (230, 230, 225)]
 # version 3.7, row 4: dark tops are 44% of real strangers and 18% of version 3.6's, blue 3% against 42% (finding 224)
 DARK = [(24, 24, 26), (16, 16, 18), (34, 34, 38), (46, 46, 50), (42, 34, 30), (30, 38, 32), (54, 26, 30)]
-STRANGERS_V37 = {"long": (["blue_long_exact", "blue_long", "navy_long", "print_long", "color"], [0.04, 0.02, 0.03, 0.03, 0.88]),
-                 "short": (["blue_short", "color"], [0.05, 0.95])}
+STRANGERS_V37 = {"long": (["blue_long_exact", "blue_long", "navy_long", "print_long", "color"], [0.02, 0.01, 0.02, 0.02, 0.93]),
+                 "short": (["blue_short", "color"], [0.03, 0.97])}
+TOPS_V37 = [c for c in COLOURS[1:] if c not in ((90, 60, 120), (60, 110, 120))]      # purple and teal read as blue in shade (calibration batch)
 FOLLOW_LEAD = {"target": 0.80, "color": 0.10, "blue_long_exact": 0.05, "print_long": 0.05}      # row 2: strangers from close behind too
 CAST = {   # name: height m, gender (0 female, 1 male), weight, sleeves
     "b01": (1.62, 0.0, 0.5, "long"), "b02": (1.70, 0.0, 0.4, "long"), "b03": (1.78, 1.0, 0.5, "long"),
@@ -596,7 +600,7 @@ for i in range(args.start, args.start + args.stills):
         group = [lead] + rng.sample([n for n in CAST if n != lead], rng.randint(1, 5))
     if job == "beside" and len(group) < 2:         # this job needs a second person
         group.append(X["job"].choice([n for n in CAST if n not in group]))
-    if args.more_strangers and len(group) > 1:
+    if args.more_strangers and len(group) > 1 and job in (None, "plain") and args.strangers != "roles":
         spare = [n for n in CAST if n not in group]
         group += stream("more", i).sample(spare, min(args.more_strangers, len(spare)))
     near_still = bool(cell) and cell["distance_m"][0] < 4
@@ -672,7 +676,7 @@ for i in range(args.start, args.start + args.stills):
         elif role == "navy_long":
             person.restyle("color", top=rng.choice(NAVY), grain=rng.uniform(0.5, 1.0), **colours)
         elif role == "color":
-            tops = COLOURS if srole is None else DARK if srole.random() < 0.55 else COLOURS[1:]
+            tops = COLOURS if srole is None else DARK if srole.random() < 0.55 else TOPS_V37
             person.restyle("color", top=(srole or rng).choice(tops), grain=rng.uniform(0.4, 1.0), **colours)
         if CLOTH and role in ("target", "print_long", "blue_long_exact"):
             c = stream(f"cloth {name}", i)
@@ -682,7 +686,10 @@ for i in range(args.start, args.start + args.stills):
             h_, s_, v_ = colorsys.rgb_to_hsv(*(v / 255 for v in _people_module.RIB_BLUE))       # the collar and cuffs go with the cloth
             c_gain = 1.0
             if CLOTH_GAIN:
-                c_gain = stream(f"cloth gain {name}", i).uniform(*CLOTH_GAIN)
+                g = stream(f"cloth gain {name}", i)
+                c_gain = g.uniform(*CLOTH_GAIN)
+                if args.cloth_most and c_value * c_gain > args.cloth_most:
+                    c_gain = g.uniform(2.0, args.cloth_most) / c_value
                 for k in person.controls:
                     k["gain"].default_value = (c_gain,) * 3
             rib = tuple(255 * v for v in colorsys.hsv_to_rgb(h_, s_ * c_sat, min(1.0, v_ * math.sqrt(c_value * c_gain))))
@@ -875,7 +882,7 @@ for i in range(args.start, args.start + args.stills):
                               "snow": args.snow, "target_states": args.target_states, "prints": args.prints},
                       "v36": {"on": args.v36, "jobs": args.jobs, "portrait": args.portrait, "lead_roles": args.lead_roles, "near_share": args.near_share, "beside": args.beside,
                               "cover": args.cover, "look": args.look, "fold_mm": round(_people_module.FOLD_M * 1000, 2), "fold_shade_mm": round(_people_module.FOLD_SHADE_M * 1000, 2), "cloth": args.cloth, "expose_range": args.expose_range},
-                      "v37": {"on": args.v37, "strangers": args.strangers, "more_strangers": args.more_strangers, "cloth_gain": args.cloth_gain},
+                      "v37": {"on": args.v37, "strangers": args.strangers, "more_strangers": args.more_strangers, "cloth_gain": args.cloth_gain, "cloth_most": args.cloth_most},
                       "v32": {"grid": args.grid, "camera_model": args.camera_model, "wouldbe": args.wouldbe, "roles": args.roles,
                               "backlight": args.backlight, "expose_range": args.expose_range, "fog_colour": args.fog_colour, "res": args.res},
                       "speed": {"grass": args.grass, "cull": args.cull, "cull_keep_m": args.cull_keep, "expose_once": args.expose_once,

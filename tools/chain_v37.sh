@@ -7,7 +7,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 W=$1
 if [ "${2:-}" != _turn ]; then
   # a turn starts at 17 GB free and gives the lane back when memory runs short (exit 3), so nothing is held while other work flies
-  for turn in $(seq 40); do
+  for turn in $(seq 300); do
     python -I tools/heavy_guard.py run --lane rtx --min-free-gb 17 "v37_$W" -- "$(cygpath -w "$BASH")" tools/chain_v37.sh "$W" _turn; e=$?
     [ $e = 3 ] || exit $e
     echo "$(date +%H:%M) $W: memory ran short in turn $turn; queued again"; sleep 60
