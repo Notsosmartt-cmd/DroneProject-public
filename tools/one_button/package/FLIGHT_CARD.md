@@ -30,7 +30,7 @@
 
 1. Throttle at the **bottom**, SB **down** (Position), SD **up** (Follow off).
 2. Press SE once. It arms, climbs and hovers in about 10 s. Nothing happens: wait for GPS, SB up and down again, press once more.
-3. First flight: no Follow. Let it hover 20 s.
+3. First flight: no Follow. Let it hover 20 s. **No Follow at all until the wiki's F21 is closed:** in the simulator the drone comes down to 1.15 m when the wearer crouches, and comes over them when a low wall, a hedge or a car hides their legs.
 4. Down: **SC down.** It lands where it is and stops the motors: in the simulator 6 to 8 s from 2 m, 0.3 m from where it was (1.2 m at most, in wind). Then SC up.
 
 ## If something is wrong
