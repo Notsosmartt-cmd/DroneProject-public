@@ -6,13 +6,13 @@ tags: [drone, problem, follow]
 node: problem
 id: F11
 area: follow
-status: found
+status: done
 track: software
 found_in: 2026-12-11
 sources:
   - "conversation"
 created: 2026-12-12T01:23:13Z
-updated: 2026-12-12T01:48:22Z
+updated: 2026-12-18T10:26:58Z
 summary: >-
   The follow reads the wearer 0.3 m too close
 provenance:
@@ -46,3 +46,4 @@ At the Pi's speed, with and without GPS: less time beyond 3.2 m than before, and
 
 - 2026-12-11: found while looking for why the follow trails with GPS off (problem F9).
 - 2026-12-11 ([[projects/drone/findings/finding-138-the-follow-stands-back-because-it|finding 138]]): the camera offset alone breaks the 1.0 m mark; with the braking floor moved too the gain is one or two points. Not adopted, the setting stays off. Left: the camera height's 0.1 m.
+- 2026-12-18: **closed: the error is gone.** The distance the node uses, feet in view, less the true one, read off 36 flights flown on the defaults (`walk29`, `walk17`, `line3`): -0.02, -0.02 and -0.01 m in the middle at 2.5 to 3.2 m away (16,399 pictures; 5 to 95% within about 0.2 m either way), +0.08 to +0.15 m nearer than 2.5 m, -0.02 to -0.11 m at 3.2 to 5 m. It was 0.27 to 0.30 m short. What took it out: the camera's place ahead of the body (0.08 m on this drone, set since [[projects/drone/problems/S32-the-drones-settings-file-differs-from-the|S32]]), the feet offset of 0.3 m, and the height from the picture. The mark above (time beyond 3.2 m at the Pi's speed) was not flown again by itself: walking follows are judged on recovery since 2026-12-17. On the real drone it stands on the lens's place, still an estimate (S32).

@@ -6,13 +6,13 @@ tags: [drone, problem, simulator]
 node: problem
 id: S31
 area: simulator
-status: found
+status: done
 track: software
 found_in: S28
 sources:
   - "conversation"
 created: 2026-12-16T00:24:56Z
-updated: 2026-12-16T00:24:56Z
+updated: 2026-12-18T10:26:58Z
 summary: >-
   PX4 drops GPS just after arming and the failsafe lands the simulated take-off
 provenance:
@@ -49,3 +49,4 @@ Ten take-offs, `tools/one_button/cases/gps1.json`: five with the saved limits, f
 - Found 2026-12-15 in the trial flights of S28; part of S28's GPS fault.
 - 2026-12-15, 21:10: ten take-offs flown ([[projects/drone/findings/finding-208-with-a-gps-that-wanders-like|finding 208]]). With the raised limits all five armed at the second press and none ended in the failsafe; with the saved ones two of five needed seven or eight presses, and one of those hit the failsafe at once. The height failed in all ten, which is another fault (S28).
 - 2026-12-15, 22:40: with the raised limits 18 of 18 take-offs armed by the second press and none met the failsafe ([[projects/drone/findings/finding-210-three-settings-stop-the-slide-and|finding 210]]). With the saved limits 3 of 15 were lost to it.
+- 2026-12-18: **closed.** The raised limits (0.3 and 0.5 m/s) are in the take-off package. Pass mark: no failsafe in the climb or the hover: none in 18 of 18 (finding 210), all of the 60 mixed take-offs landed as asked ([[projects/drone/findings/finding-214-the-take-off-only-has-to|finding 214]]), and no failsafe message in the 36 take-offs with a follow of `walk17`, `walk29` and `line3`. The real receiver outdoors has no log yet; the flight card waits for GPS to be accepted before the press.

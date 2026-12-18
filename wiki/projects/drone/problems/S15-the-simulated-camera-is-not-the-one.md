@@ -6,13 +6,13 @@ tags: [drone, problem, simulator]
 node: problem
 id: S15
 area: simulator
-status: in-progress
+status: done
 track: software
 found_in: 2026-12-11
 sources:
   - "conversation"
 created: 2026-12-12T02:01:29Z
-updated: 2026-12-12T03:31:52Z
+updated: 2026-12-18T10:26:59Z
 summary: >-
   The simulated camera is not the one on the drone
 provenance:
@@ -49,3 +49,4 @@ A second camera entry in the profile, "as built", beside the present one: roll, 
 - 2026-12-12 (recommendation, [[projects/drone/findings/finding-148-a-card-and-string-measurement-puts|finding 148]]): set the as-built camera's `tilt_down_deg` in `sim/flight_profile.json` to 22.0 (it holds 16, a weaker picture-based estimate), source the owner's card-and-string reading, then `--sync` and `--check`; not done while a Gazebo chain was running (the Gazebo camera file would change under it). Also run the as-built follow at `ASBUILT_TILT` 18 and 26 to show the follow does not depend on the exact tilt.
 - 2026-12-12 01:25: the as-built camera is at 22 degrees ([[projects/drone/findings/finding-148-a-card-and-string-measurement-puts|finding 148]]). What to do when the tilt changes: `docs/CAMERA_TILT_CHANGE.md`.
 - 2026-12-12 — [[projects/drone/rounds/R035-compare-the-as-built-camera-with-the|R035]] recorded the matched five-seed normal and crossing baseline for the 22-degree upright portrait profile. The visibility suite uses that profile. Yaw and tighter physical tilt calibration remain measured-hardware questions.
+- 2026-12-18: **closed.** `flight_profile.py --check` passes for both cameras; the follow baseline on the as-built camera is round R035; where the feet leave the picture was read off 82,000 pictures of it ([[projects/drone/findings/finding-222-the-camera-looks-too-high-for|finding 222]]); every take-off and follow set since `walk8` flies it. The turn to the left costs the follow nothing up to 10 degrees ([[projects/drone/problems/F14-the-camera-looks-a-little-left-of|F14]]). Left to measuring, not to the simulator: the lens itself ([[projects/drone/problems/F6-the-cameras-lens-its-tilt-and-the|F6]]).
