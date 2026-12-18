@@ -1,0 +1,145 @@
+{
+ "about": "Trial before low12, not judged: the deep crouch and the tall wall. first35: distance and height from the wearer's shoulders while they face the drone or have their back to it (finding 244); the ground is solid under every crouch.",
+ "cases": {
+  "low_4": {
+   "seed": 2104,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      18.0,
+      0.0
+     ]
+    ],
+    "speed": 0.8,
+    "stops": {
+     "0": 58,
+     "1": 400
+    },
+    "face_drone": true,
+    "crouch": [
+     [
+      63,
+      69,
+      0.5
+     ],
+     [
+      88,
+      133,
+      0.8
+     ]
+    ]
+   },
+   "other": {
+    "bearing": -37,
+    "away": 7.5,
+    "turned": 38
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first35",
+   "then": "landmode",
+   "node": {
+    "visual_height_upright": "true",
+    "shoulder_model": "/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_pose_160_ncnn_model"
+   }
+  },
+  "low_7": {
+   "seed": 2107,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      17.74,
+      -2.49
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 58,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -47,
+    "away": 8.2,
+    "turned": 9
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first35",
+   "then": "landmode",
+   "wall": {
+    "x": 17.249,
+    "y": 2.391,
+    "turned": 12,
+    "h": 1.2
+   },
+   "node": {
+    "visual_height_upright": "true",
+    "shoulder_model": "/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_pose_160_ncnn_model"
+   }
+  }
+ }
+}

@@ -41,6 +41,7 @@
 #include "control/ground_flow_geom.hpp"
 #include "control/route.hpp"
 #include "control/target_geometry.hpp"
+#include "control/shoulders.hpp"
 #include "control/upright.hpp"
 #include "link/px4_link.hpp"
 #include "log/csv_log.hpp"
@@ -336,6 +337,18 @@ int main(int argc, char** argv)
     upp.wary_s = cfg.num("upright_wary_s", upp.wary_s);
     UprightWatch upright(upp);
     WaryHeight wary(upp);
+    // Distance and height from the wearer's shoulders while they face the drone or have their back to it (control/shoulders.hpp)
+    ShoulderParams shp;
+    shp.on = visual_height && !cfg.str("shoulder_model", "").empty();
+    shp.apart_frac = cfg.num("shoulder_apart_frac", shp.apart_frac);
+    shp.feet_ahead_m = rp.feet_offset_m;
+    const double shoulder_sure = cfg.num("shoulder_min_sure", 0.5);
+    const double shoulder_facing = cfg.num("shoulder_facing", 0.65);   // wide over torso, below it: too far side-on
+    const double shoulder_keep_s = cfg.num("shoulder_keep_s", 0.35);   // a distance stands this long, moved on with the drone
+    ShoulderHeight shoulder_height(shp);
+    long shoulder_seq = -1;
+    double shoulder_t = -1e9, shoulder_dist = -1.0;
+    Pose shoulder_pose;
     const double sim_alt_bias_m = cfg.num("sim_alt_bias_m", 0.0);
     const double sim_alt_drift_m_s = cfg.num("sim_alt_drift_m_s", 0.0);
     const double sim_alt_err_max_m = cfg.num("sim_alt_err_max_m", 1.0);
@@ -707,17 +720,44 @@ int main(int argc, char** argv)
             if (vo.seq != last_frame && have_cap) {
                 last_frame = vo.seq;
                 const double cam_h_read = -pcap.down_m + cam.above_body_m;  // as the autopilot (and any test error) has it
+                if (const ShoulderPoints& q = vo.shoulders; shp.on && q.ok && q.seq != shoulder_seq && q.track_id == vo.track_id) {
+                    shoulder_seq = q.seq;
+                    Pose ps;
+                    const double ts = q.capture_s - camera_delay_s;
+                    const auto in = [&](double u, double v) { return u > rp.edge_px && u < cam.width - rp.edge_px && v > rp.edge_px && v < cam.height - rp.edge_px; };
+                    if (q.sure >= shoulder_sure && q.wide_over_torso >= shoulder_facing && in(q.u1, q.v1) && in(q.u2, q.v2) && seen_height.settled() && poses.at(ts, ps)) {
+                        const ShoulderFix fix = shoulder_fix(q.u1, q.v1, q.u2, q.v2, ps.pitch_deg, cam, rp.person_height_m, shp);
+                        if (fix.ok) {
+                            const double read = -ps.down_m + cam.above_body_m;
+                            const double h = shoulder_height.update(ts, shoulder_heights(fix, q.box.y2 < cam.height - rp.edge_px ? q.box.y2 : -1.0, ps.pitch_deg, cam,
+                                                                                        rp.person_height_m, shp), read, read - seen_height.bias_m());
+                            if (h > 0.0) {
+                                seen_height.update(ts, read, h, true, true);
+                                cam_height_pic = h;
+                            }
+                            shoulder_t = ts;
+                            shoulder_dist = fix.dist_m;
+                            shoulder_pose = ps;
+                        }
+                    }
+                }
+                const bool by_shoulders = shp.on && tc - shoulder_t <= shoulder_keep_s;
                 const double cam_h = cam_h_read - (visual_height ? seen_height.bias_m() : 0.0);
                 last_range = estimate_range(vo.box.x1, vo.box.y1, vo.box.x2, vo.box.y2, cam_h, pcap.pitch_deg, cam, rp);
                 // A whole box gives the camera's height over the feet from the picture alone.
                 const bool whole = vo.box.y1 > rp.edge_px && vo.box.y2 < cam.height - rp.edge_px &&
                                    vo.box.x1 > rp.edge_px && vo.box.x2 < cam.width - rp.edge_px;
-                if (whole) {
+                if (whole && !by_shoulders) {
                     const double h_pic = VisualHeight::camera_height_m(vo.box.y1, vo.box.y2, rp.person_height_m,
                                                                        pcap.pitch_deg, cam);
                     if (h_pic > 0.0) {
                         cam_height_pic = h_pic;
-                        if (visual_height) {
+                        if (visual_height && shp.on && seen_height.settled() && tc - shoulder_t < 5.0) {
+                            // side-on since a moment: their whole box only as far as it fits what the shoulders gave
+                            if (believable_standing(h_pic, cam_h, shp)) {
+                                seen_height.update(tc, cam_h_read, h_pic, true, true);
+                            }
+                        } else if (visual_height) {
                             // their width, learned while all was well, gives the distance on its own: does it fit the height the picture gives?
                             const double tall = height_range_m(vo.box.y1, vo.box.y2, rp.person_height_m, pcap.pitch_deg, cam);
                             const double wide = rp.person_width_m > 0.0 ? width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, h_pic, pcap.pitch_deg, cam,
@@ -745,7 +785,7 @@ int main(int argc, char** argv)
                     }
                 }
                 // Crouching, or their legs hidden behind something whose edge passes for their feet: the nearer of that and what their width says.
-                const bool not_upright = upp.on && !upright.upright();
+                const bool not_upright = upp.on && !by_shoulders && !upright.upright();
                 if (upp.on && last_range.ground_m > 0.0 && rp.person_width_m > 0.0 && vo.box.y2 < cam.height - rp.edge_px && vo.box.x1 > rp.edge_px &&
                     vo.box.x2 < cam.width - rp.edge_px) {
                     const double by_width = width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, cam_h, pcap.pitch_deg, cam, rp.body_mid_frac * rp.person_height_m);
@@ -757,10 +797,17 @@ int main(int argc, char** argv)
                         last_range.source = "width";
                     }
                 }
+                if (by_shoulders) {
+                    // the drone has moved since that picture
+                    const double a = (pcap.yaw_deg + (yaw_tilt ? bearing_deg(s.error_x, cam, vo.box.cy(), pcap.pitch_deg) : bearing_deg(s.error_x, cam))) * 3.14159265358979323846 / 180.0;
+                    const double on = (pcap.north_m - shoulder_pose.north_m) * std::cos(a) + (pcap.east_m - shoulder_pose.east_m) * std::sin(a);
+                    last_range.range_m = std::max(0.3, shoulder_dist - on);
+                    last_range.source = "shoulders";
+                }
                 // The person's width, while the feet-row range is good: the range when the frame later cuts them.
-                if (learn_width && !not_upright && last_range.source == "ground") {
+                if (learn_width && !not_upright && (last_range.source == "ground" || (by_shoulders && vo.box.x1 > rp.edge_px && vo.box.x2 < cam.width - rp.edge_px))) {
                     // from the feet's row itself, not the box height's range that takes over far off (range_far_height_*)
-                    widths.push_back(width_from_range_m(vo.box.x2 - vo.box.x1, last_range.ground_m + rp.feet_offset_m, cam_h, pcap.pitch_deg,
+                    widths.push_back(width_from_range_m(vo.box.x2 - vo.box.x1, by_shoulders ? last_range.range_m : last_range.ground_m + rp.feet_offset_m, cam_h, pcap.pitch_deg,
                                                         cam, rp.body_mid_frac * rp.person_height_m));
                     if (widths.size() > 90) {
                         widths.pop_front();
@@ -804,7 +851,7 @@ int main(int argc, char** argv)
                         feet_gone_t = tc;
                     }
                     feet_now = !cut;
-                    const bool from_feet = last_range.source == "ground" || last_range.source == "ground_only" || (!cut && last_range.source == "width");
+                    const bool from_feet = by_shoulders || last_range.source == "ground" || last_range.source == "ground_only" || (!cut && last_range.source == "width");
                     const bool sides = vo.box.x1 > rp.edge_px && vo.box.x2 < cam.width - rp.edge_px;
                     if (cut || from_feet) {
                         const double wide = (cut || crp.mistrust > 0.0) && sides ? width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, cam_h, pcap.pitch_deg, cam,
@@ -814,14 +861,14 @@ int main(int argc, char** argv)
                         const double head = cut && !not_upright && vo.box.y1 > rp.edge_px && drop > 0.15 ? ground_range_m(vo.box.y1, drop, pcap.pitch_deg, cam, 2.0) : -1.0;
                         const double edge = cut ? ground_range_m(cam.height, cam_h, pcap.pitch_deg, cam) : -1.0;
                         const double r = carried.update(tc, from_feet ? last_range.range_m : -1.0, wide, edge, pcap.yaw_deg + brg, pcap.north_m, pcap.east_m, head, drop);
-                        if (cut && r > 0.0) {
+                        if (cut && r > 0.0 && !by_shoulders) {
                             last_range.range_m = r;
                             last_range.source = "carried";
                         }
                     }
                 }
                 if (last_range.range_m > 0.0) {
-                    const bool feet_cut = vo.box.y2 >= cam.height - rp.edge_px;
+                    const bool feet_cut = vo.box.y2 >= cam.height - rp.edge_px && !by_shoulders;
                     const double careful = cut_limit.limit(tc, last_range.range_m, feet_cut, pcap.yaw_deg + brg, pcap.north_m, pcap.east_m);
                     if (cut_brake_gap <= 0.0) {
                         last_range.range_m = careful;
@@ -1018,7 +1065,7 @@ int main(int argc, char** argv)
                        std::to_string(altitude.target()) + " m");
         }
         const double alt_used = read_alt_m() - (visual_height ? seen_height.bias_m() : 0.0);
-        double down = hold_alt ? altitude.down_speed(alt_used - wary.more_m(t, upright.upright())) : 0.0;
+        double down = hold_alt ? altitude.down_speed(alt_used - wary.more_m(t, upright.upright() || (shp.on && t - shoulder_t < 1.0))) : 0.0;
         if (ep.near_m > 0.0) {
             const bool was = escape.active();
             if (st != State::Tracking && st != State::Lost && st != State::Holding) {

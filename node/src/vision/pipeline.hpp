@@ -42,6 +42,9 @@
 //   record_video = path.avi              the processed frames, raw (boxes are drawn afterwards: tools/overlay_run.py)
 //   sim_noise_sd = 0, sim_noise_seed = 1 simulation only: Gaussian camera noise, levels of 255, added to each processed
 //                                        frame before the detector (vision/sim_noise.hpp)
+//   shoulder_model = (empty: off)        a pose model that finds the followed person's shoulders, on a thread of its own (VisionOut::shoulders;
+//                                        control/shoulders.hpp); shoulder_size = 160, shoulder_threads = 1, shoulder_min_h = 120 px
+//   shoulder_period_s = 0.13             at most one look per this (with one thread the Pi then loses no picture); shoulder_nice = 10   its thread gives way to the others
 #pragma once
 
 #include <array>
@@ -70,6 +73,7 @@
 
 class YoloDetector;
 class ShirtClassifier;
+class ShoulderFinder;
 namespace cv {
 class VideoWriter;
 }
@@ -96,6 +100,7 @@ struct VisionOut {
     // to lock): where in the picture. The search turn stops for them instead of sweeping past (problem F17).
     bool maybe = false;
     double maybe_x = 0.0;
+    ShoulderPoints shoulders;     // the newest ones found, of this or an earlier picture
     double true_u = -1.0, true_v = -1.0;  // simulation: the target's true box centre in this frame
 };
 
@@ -153,6 +158,18 @@ private:
     std::unique_ptr<YoloDetector> detector_;
     std::unique_ptr<ShirtClassifier> classifier_;
     std::unique_ptr<ShirtClassifier> torso_classifier_;   // classifier_torso_model (C21): the upper body of a large person
+    // shoulder_model: the vision thread leaves the followed person's piece of the newest picture; the shoulder thread takes it when it is free
+    std::unique_ptr<ShoulderFinder> shoulder_finder_;
+    void look_for_shoulders(const Frame& f, const Track& tr);
+    std::thread sh_th_;
+    mutable std::mutex sh_m_;
+    cv::Mat sh_piece_;
+    ShoulderPoints sh_job_, sh_found_;       // the job: the box in the whole picture; its place in the piece: sh_in_piece_
+    Box sh_in_piece_;
+    bool sh_waiting_ = false;
+    long sh_logged_ = -1;
+    double sh_min_h_ = 120.0, sh_period_s_ = 0.13, sh_last_rx_ = -1e9;
+    int sh_nice_ = 10;
     double shift_tilt_cos_ = 1.0;
     double hold_after_drop_s_ = 0.0, held_since_ = -1.0, last_crossing_t_ = -1e9;
     bool skip_cut_ = false, skip_covered_ = false;

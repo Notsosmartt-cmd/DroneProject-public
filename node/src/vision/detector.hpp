@@ -63,6 +63,20 @@ private:
     mutable double last_ms_ = 0;
 };
 
+// The shoulders, from a YOLO pose model (Ultralytics NCNN export: 56 rows by N anchors: box, score, 17 points of x, y, certainty).
+// Looks at the upper part of the person only: at 160 px as exact as the whole person at 256 and twice as fast (finding 244).
+class ShoulderFinder {
+public:
+    ShoulderFinder();
+    ~ShoulderFinder();
+    bool load(const std::string& dir, int size, int threads);
+    ShoulderPoints find(const cv::Mat& bgr, const Box& b) const;
+
+private:
+    std::unique_ptr<ncnn::Net> net_;
+    int size_ = 160;
+};
+
 // The torso sample for the colour identity check: the upper torso of the box (avoids the head and the trousers),
 // strongly coloured pixels near the hue (degrees, 0-360) counted. OpenCV only (colour.cpp).
 ColourStats torso_colour(const cv::Mat& bgr, const Box& b, double hue_deg, double hue_tol_deg, int min_sat = 80,

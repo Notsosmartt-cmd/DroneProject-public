@@ -1,5 +1,11 @@
 #include "vision/pipeline.hpp"
 
+#ifdef __linux__
+#include <sys/resource.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+#endif
+
 #include <iterator>
 #include <algorithm>
 #include <fstream>
@@ -230,6 +236,20 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
         return "unknown identity " + identity_ + " (truth | colour | classifier)";
     }
 
+    if (const std::string pose = cfg.str("shoulder_model", ""); !pose.empty()) {
+#ifdef HAVE_NCNN
+        shoulder_finder_ = std::make_unique<ShoulderFinder>();
+        if (!shoulder_finder_->load(pose, static_cast<int>(cfg.num("shoulder_size", 160)), static_cast<int>(cfg.num("shoulder_threads", 1)))) {
+            return "cannot load the shoulder model from " + pose;
+        }
+        sh_min_h_ = cfg.num("shoulder_min_h", sh_min_h_);
+        sh_period_s_ = cfg.num("shoulder_period_s", sh_period_s_);
+        sh_nice_ = static_cast<int>(cfg.num("shoulder_nice", sh_nice_));
+#else
+        return "this build has no NCNN (shoulder_model)";
+#endif
+    }
+
     TrackerParams tp;
     tp.keep_lost_s = lost_stop_s;
     tp.high_score = cfg.num("tracker_high_score", tp.high_score);
@@ -288,7 +308,7 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
     log_.setf(std::ios::fixed);
     log_.precision(3);
     log_ << "t_s,seq,stamp_s,rx_s,done_s,detect_ms,identity_ms,n_det,locked_id,locked_seen,evidence,event,rec_index,"
-            "tracks,truth\n";
+            "tracks,truth,shoulders\n";
 
     if (!source_->start()) {
         return "cannot start " + source_->describe();
@@ -297,7 +317,7 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
     d << source_->describe() << "; detector " << detector_kind_
       << (detector_kind_ == "yolo" ? " " + cfg.str("detector_model", "") + " at " + cfg.str("detector_size", "320") + " " +
                                          cfg.str("detector_resize", "letterbox") : "")
-      << "; identity " << identity_ << "; log " << log_path;
+      << "; identity " << identity_ << (shoulder_finder_ ? "; shoulders " + cfg.str("shoulder_model", "") : "") << "; log " << log_path;
     if (min_period_s_ > 0 || extra_delay_s_ > 0) {
         d << "; Pi speed: at most one frame per " << min_period_s_ << " s, " << extra_delay_s_ << " s extra delay";
     }
@@ -311,6 +331,42 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
 void VisionPipeline::start()
 {
     th_ = std::thread([this] { run(); });
+#ifdef HAVE_NCNN
+    if (shoulder_finder_) {
+        sh_th_ = std::thread([this] {
+#ifdef __linux__
+            setpriority(PRIO_PROCESS, static_cast<id_t>(syscall(SYS_gettid)), sh_nice_);   // this thread and its helpers only: the shirt check goes first
+#endif
+            while (!stop_) {
+                cv::Mat piece;
+                ShoulderPoints job;
+                Box in;
+                {
+                    std::lock_guard<std::mutex> lk(sh_m_);
+                    if (sh_waiting_) {
+                        piece = sh_piece_;
+                        job = sh_job_;
+                        in = sh_in_piece_;
+                        sh_waiting_ = false;
+                    }
+                }
+                if (piece.empty()) {
+                    std::this_thread::sleep_for(std::chrono::milliseconds(2));
+                    continue;
+                }
+                ShoulderPoints s = shoulder_finder_->find(piece, in);
+                const double du = job.box.x1 - in.x1, dv = job.box.y1 - in.y1;
+                s.u1 += du; s.u2 += du; s.v1 += dv; s.v2 += dv;
+                s.seq = job.seq;
+                s.capture_s = job.capture_s;
+                s.track_id = job.track_id;
+                s.box = job.box;
+                std::lock_guard<std::mutex> lk(sh_m_);
+                sh_found_ = s;
+            }
+        });
+    }
+#endif
     if (gf_ && gf_own_thread_) {
         // Ground-flow at the camera's rate on its own core (finding 126): every frame the source delivers, not only the
         // ones the detector has time for; people's boxes come from the vision thread's latest tracks.
@@ -350,6 +406,9 @@ void VisionPipeline::stop()
     }
     if (gf_th_.joinable()) {
         gf_th_.join();
+    }
+    if (sh_th_.joinable()) {
+        sh_th_.join();
     }
     if (writer_) {
         writer_->release();
@@ -485,6 +544,37 @@ IdScores VisionPipeline::identify(const cv::Mat& bgr, const Track& tr, const std
     }
 #endif
     return IdScores{};
+}
+
+void VisionPipeline::look_for_shoulders(const Frame& f, const Track& tr)
+{
+    if (f.bgr.empty() || tr.last_box.h() < sh_min_h_ || f.rx_s - sh_last_rx_ < sh_period_s_) {
+        return;
+    }
+    Box in = tr.last_box;
+    cv::Mat piece;
+    if (roll_.on()) {
+        piece = upright_piece(f.bgr, in);
+    } else {
+        const double mx = 0.05 * in.h() + 2;
+        const int x1 = std::clamp(int(in.x1 - mx), 0, f.bgr.cols), y1 = std::clamp(int(in.y1 - mx), 0, f.bgr.rows);
+        const int x2 = std::clamp(int(in.x2 + mx), 0, f.bgr.cols), y2 = std::clamp(int(in.y2 + mx), 0, f.bgr.rows);
+        if (x2 - x1 < 16 || y2 - y1 < 16) {
+            return;
+        }
+        piece = f.bgr(cv::Rect(x1, y1, x2 - x1, y2 - y1)).clone();   // the picture's buffer may be used again
+        in = Box{in.x1 - x1, in.y1 - y1, in.x2 - x1, in.y2 - y1};
+    }
+    sh_last_rx_ = f.rx_s;
+    std::lock_guard<std::mutex> lk(sh_m_);
+    sh_piece_ = piece;
+    sh_in_piece_ = in;
+    sh_job_ = ShoulderPoints{};
+    sh_job_.seq = f.seq;
+    sh_job_.capture_s = f.rx_s;
+    sh_job_.track_id = tr.id;
+    sh_job_.box = tr.last_box;
+    sh_waiting_ = true;
 }
 
 void VisionPipeline::check_crossing(const std::vector<Track>& tracks)
@@ -740,6 +830,9 @@ void VisionPipeline::run()
                     o.s.error_x = (o.box.cx() - img_w_ / 2.0) / (img_w_ / 2.0);
                     const double want = box_frac_ * img_h_;
                     o.s.error_h = (want - o.box.h()) / want;
+                    if (shoulder_finder_) {
+                        look_for_shoulders(f, *tr);
+                    }
                 }
             }
         }
@@ -816,6 +909,18 @@ void VisionPipeline::run()
             }
         }
 
+        std::string sh_log;
+        if (shoulder_finder_) {
+            std::lock_guard<std::mutex> lk(sh_m_);
+            o.shoulders = sh_found_;
+        }
+        if (const ShoulderPoints& q = o.shoulders; q.ok && q.seq != sh_logged_) {
+            sh_logged_ = q.seq;
+            char b[160];
+            std::snprintf(b, sizeof(b), "%ld:%.1f:%.1f:%.1f:%.1f:%.2f:%.2f", q.seq, q.u1, q.v1, q.u2, q.v2, q.sure, q.wide_over_torso);
+            sh_log = b;
+        }
+
         // The result is seen vision_extra_delay_s after its picture came, while the next pictures are worked on, as with the
         // camera's chip. (Until 2026-12-16 this thread slept through the delay, so 0.15 s of it also cut 14 looks a second to 7.5.)
         o.done_s = std::max(now_(), f.rx_s + extra_delay_s_);
@@ -838,7 +943,7 @@ void VisionPipeline::run()
         const double id_ms = std::chrono::duration<double, std::milli>(t2 - t1).count();
         log_ << o.done_s << ',' << f.seq << ',' << f.stamp_s << ',' << f.rx_s << ',' << o.done_s << ',' << det_ms << ','
              << id_ms << ',' << dets.size() << ',' << o.track_id << ',' << (o.s.seen ? 1 : 0) << ',' << o.evidence
-             << ',' << lock_.take_event() << ',' << rec_index << ',' << tr_log.str() << ',' << truth_log.str() << '\n';
+             << ',' << lock_.take_event() << ',' << rec_index << ',' << tr_log.str() << ',' << truth_log.str() << ',' << sh_log << '\n';
     }
     log_.flush();
     save_answers();

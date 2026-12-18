@@ -158,3 +158,64 @@ IdScores ShirtClassifier::classify(const cv::Mat& bgr, const Box& b) const
     last_ms_ = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
     return s;
 }
+
+ShoulderFinder::ShoulderFinder() = default;
+ShoulderFinder::~ShoulderFinder() = default;
+
+bool ShoulderFinder::load(const std::string& dir, int size, int threads)
+{
+    net_ = std::make_unique<ncnn::Net>();
+    net_->opt.num_threads = threads;
+    net_->opt.use_vulkan_compute = false;
+    net_->opt.openmp_blocktime = 0;   // its helpers go to sleep at once, not after 20 ms of spinning: the shirt check needs the cores
+    size_ = size;
+    return net_->load_param((dir + "/model.ncnn.param").c_str()) == 0 && net_->load_model((dir + "/model.ncnn.bin").c_str()) == 0;
+}
+
+ShoulderPoints ShoulderFinder::find(const cv::Mat& bgr, const Box& b) const
+{
+    ShoulderPoints s;
+    // 5% of the person's height round the box; down to 55% of it, or one and a half times its width if that is more: crouching or behind a
+    // wall, 55% of what is left of them would end above their hips
+    const double m = 0.05 * b.h();
+    const double down = std::max(0.55 * b.h(), std::min(b.h(), 1.5 * b.w()));
+    const int x1 = std::max(0, int(b.x1 - m)), y1 = std::max(0, int(b.y1 - m));
+    const int x2 = std::min(bgr.cols, int(b.x2 + m)), y2 = std::min(bgr.rows, int(b.y1 + down));
+    if (x2 - x1 < 16 || y2 - y1 < 16) {
+        return s;
+    }
+    const int w = x2 - x1, h = y2 - y1, side = std::max(w, h), ox = (side - w) / 2, oy = (side - h) / 2;
+    cv::Mat square(side, side, CV_8UC3, cv::Scalar(114, 114, 114)), small;
+    bgr(cv::Rect(x1, y1, w, h)).copyTo(square(cv::Rect(ox, oy, w, h)));
+    cv::resize(square, small, cv::Size(size_, size_), 0, 0, side > size_ ? cv::INTER_AREA : cv::INTER_LINEAR);
+    ncnn::Mat in = ncnn::Mat::from_pixels(small.data, ncnn::Mat::PIXEL_BGR2RGB, size_, size_);
+    const float norm[3] = {1 / 255.f, 1 / 255.f, 1 / 255.f};
+    in.substract_mean_normalize(nullptr, norm);
+    ncnn::Extractor ex = net_->create_extractor();
+    ex.input("in0", in);
+    ncnn::Mat out;
+    ex.extract("out0", out);
+    if (out.h != 56 || out.w < 1) {
+        return s;
+    }
+    const float* score = out.row(4);
+    const int i = int(std::max_element(score, score + out.w) - score);
+    if (score[i] < 0.25f) {
+        return s;
+    }
+    const double k = double(side) / size_;
+    const auto point = [&](int n, double& u, double& v) {
+        u = out.row(5 + 3 * n)[i] * k - ox + x1;
+        v = out.row(6 + 3 * n)[i] * k - oy + y1;
+        return double(out.row(7 + 3 * n)[i]);
+    };
+    double hu1, hv1, hu2, hv2;
+    const double c1 = point(5, s.u1, s.v1), c2 = point(6, s.u2, s.v2);   // left and right shoulder; hips 11 and 12
+    point(11, hu1, hv1);
+    point(12, hu2, hv2);
+    s.sure = std::min(c1, c2);
+    const double torso = std::hypot(0.5 * (s.u1 + s.u2 - hu1 - hu2), 0.5 * (s.v1 + s.v2 - hv1 - hv2));
+    s.wide_over_torso = std::hypot(s.u1 - s.u2, s.v1 - s.v2) / std::max(1.0, torso);
+    s.ok = true;
+    return s;
+}
