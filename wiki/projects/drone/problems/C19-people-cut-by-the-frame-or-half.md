@@ -29,7 +29,7 @@ lifecycle_changed: 2026-12-10
 
 # C19: People cut by the frame or half hidden are rare in the stills
 
-**Status:** in data version 3.7, approved 2026-12-18 and being built; (versions 3.5 and 3.6, 3.6.2's cover job; mark not met, waits for 3.7 row 8's tests, verdict 2026-12-17) · **Who:** software (an agent can close it) · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
+**Status:** in data version 3.7, rendered and trained 2026-12-18, its own verdict waits for the comparison sets; (versions 3.5 and 3.6, 3.6.2's cover job; mark not met, waits for 3.7 row 8's tests, verdict 2026-12-17) · **Who:** software (an agent can close it) · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
 
 ## Candidate
 

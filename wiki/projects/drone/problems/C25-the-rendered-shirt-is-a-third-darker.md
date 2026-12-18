@@ -29,7 +29,7 @@ lifecycle_changed: 2026-12-15
 
 # C25: The rendered shirt is a third darker and flatter than in the real crops
 
-**Status:** in data version 3.7, approved 2026-12-18 and being built.
+**Status:** in data version 3.7, rendered and trained 2026-12-18, its own verdict waits for the comparison sets.
 
 ## Candidate
 

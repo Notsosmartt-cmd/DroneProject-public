@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-17
 
 # C29: The plain stills never show the wearer from behind, and call look-alikes from behind not target three times as often
 
-**Status:** in data version 3.7, approved 2026-12-18 and being built.
+**Status:** in data version 3.7, rendered and trained 2026-12-18, its own verdict waits for the comparison sets.
 
 ## Candidate
 

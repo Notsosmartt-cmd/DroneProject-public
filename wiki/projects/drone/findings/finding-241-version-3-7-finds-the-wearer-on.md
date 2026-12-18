@@ -42,7 +42,7 @@ lifecycle_changed: 2026-12-18
 | 2. No clear loss on the real photos (the block) | **met:** against the base and against version 3.2, single runs and averaged |
 | 3. One run fit for the drone | **missed**, below |
 | 4. The mix | met, every count |
-| 5. Steadiness: runs no further apart than the base's | **missed for single runs:** 58 to 80% on the real photos, a spread of 22 against 7; averaged 78 to 83%, 5 against 4 |
+| 5. Steadiness: runs no further apart than the base's | **missed for single runs:** 58 to 80% on the real photos, a spread of 22 against 7; averaged 78 to 83%, 5 against 4. The spread is upwards: the worst run equals the base's best (finding 243) |
 
 **1. The best result on the real photos so far, on averaged models.** Single runs: 67.6% against 58.3% (+9.3, 0 to 19). With the cut-off it sets itself the averaged model finds 80.2% and lets in 1.8% of real strangers (version 3.6: 77.1% and 5.1%), so version 3.6's main fault, strangers taken for the wearer ([[projects/drone/findings/finding-231-version-3-6s-plain-stills-make-real|finding 231]]), is mostly gone.
 
@@ -58,7 +58,7 @@ lifecycle_changed: 2026-12-18
 | 3.7 run 5 | 59.0% | 101 s |
 | Wanted | at least 67.7% | at most 35 s |
 
-At 128 px its crop scores are better than version 3.2's (+8.6 on the rendered tests, 5 to 13; +5.1 on the real photos, −3 to 13), so the crop scores and the chain disagree again, as in [[projects/drone/findings/finding-235-on-the-drones-whole-chain-no|finding 235]]. Today's model is one run of five, and version 3.2's other four were never put through the chain: whether it is a typical run or a lucky one is being measured.
+At 128 px its crop scores are better than version 3.2's (+8.6 on the rendered tests, 5 to 13; +5.1 on the real photos, −3 to 13), so the crop scores and the chain disagree again, as in [[projects/drone/findings/finding-235-on-the-drones-whole-chain-no|finding 235]]. Today's model is one run of five, and version 3.2's other four were never put through the chain: whether it is a typical run or a lucky one is being measured. **Why the runs miss (added 17:50): [[projects/drone/findings/finding-243-the-nodes-older-torso-model-causes|finding 243]].** In runs 1, 4 and 5 most of the seconds on strangers are one person in a patterned fleece whom the node's older torso model, not version 3.7, calls the wearer ([[projects/drone/problems/D18-the-torso-model-still-knows-only-version|D18]]).
 
 **3. Change 3 (strangers dressed as real ones) misses its own mark.** Real strangers let in at the same strictness, averaged models: dark tops 2.1% (3.6: 2.7%; wanted at most 1.4%), **blue tops 4.3% (3.6: 2.5%; wanted no more)**. Fewer blue strangers in training, and more blue ones get through; only 97 of the 3,719 real strangers wear blue.
 
@@ -74,5 +74,6 @@ At 128 px its crop scores are better than version 3.2's (+8.6 on the rendered te
 
 ## Leads to
 
+- [[projects/drone/findings/finding-243-the-nodes-older-torso-model-causes|finding 243]]: why marks 3 and 5 are missed.
 - Nothing of version 3.7 goes on the drone on this result. Whether it becomes the base for the next version is the owner's, after the comparison sets.
 - The chain and the crop scores disagree for the second time: what the chain asks of a model (answers added up over time, at 128 px) is not what the crop tests measure.

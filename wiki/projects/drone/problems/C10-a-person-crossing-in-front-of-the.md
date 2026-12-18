@@ -32,7 +32,7 @@ lifecycle_changed: 2026-12-10
 
 # C10: A person crossing in front of the target in the crop
 
-**Status:** in data version 3.7, approved 2026-12-18 and being built; (version 3.6 row 8, 3.6.2's beside job; kept as 3.7 row 6, verdict 2026-12-17) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
+**Status:** in data version 3.7, rendered and trained 2026-12-18, its own verdict waits for the comparison sets; (version 3.6 row 8, 3.6.2's beside job; kept as 3.7 row 6, verdict 2026-12-17) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 

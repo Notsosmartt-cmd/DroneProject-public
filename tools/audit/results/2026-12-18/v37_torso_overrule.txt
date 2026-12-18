@@ -1,0 +1,27 @@
+1. the node's own answers, a labelled second each
+  now_v37  target on the wearer  60% of 731; on others  2.7% of 1694 (200 px and taller  3.7% of 409, smaller 2.4%); locked on others 30 s, 4 of them the fleece
+  v32_s2   target on the wearer  54% of 731; on others  2.1% of 1694 (200 px and taller  3.9% of 409, smaller 1.6%); locked on others 21 s, 3 of them the fleece
+  v32_s3   target on the wearer  47% of 731; on others  2.7% of 1694 (200 px and taller  6.4% of 409, smaller 1.5%); locked on others 32 s, 4 of them the fleece
+  v37_s1   target on the wearer  62% of 731; on others 11.3% of 1694 (200 px and taller 31.8% of 409, smaller 4.7%); locked on others 151 s, 82 of them the fleece
+  v37_s2   target on the wearer  58% of 731; on others  4.5% of 1694 (200 px and taller  3.4% of 409, smaller 4.9%); locked on others 49 s, 7 of them the fleece
+  v37_s3   target on the wearer  61% of 731; on others  2.5% of 1694 (200 px and taller  3.4% of 409, smaller 2.2%); locked on others 48 s, 16 of them the fleece
+  v37_s4   target on the wearer  60% of 731; on others  4.8% of 1694 (200 px and taller 13.0% of 409, smaller 2.3%); locked on others 89 s, 59 of them the fleece
+  v37_s5   target on the wearer  61% of 731; on others  6.6% of 1694 (200 px and taller 20.3% of 409, smaller 2.3%); locked on others 102 s, 72 of them the fleece
+2. asked by themselves, 200 px and taller: the fleece 151 crops, the wearer 383
+  torso model alone: fleece: target 80%, can't tell 0%; wearer: target 65%, can't tell 4%
+  cls_v3.2_a_128 run 1: fleece: target 1%, can't tell 0%, with the torso's word 1% | wearer: target 64%, can't tell 13%, with the torso's word 68%
+  cls_v3.2_a_128 run 2: fleece: target 2%, can't tell 5%, with the torso's word 5% | wearer: target 52%, can't tell 22%, with the torso's word 63%
+  cls_v3.2_a_128 run 3: fleece: target 2%, can't tell 5%, with the torso's word 7% | wearer: target 46%, can't tell 22%, with the torso's word 57%
+  cls_v3.2_a_128 run 4: fleece: target 2%, can't tell 36%, with the torso's word 31% | wearer: target 54%, can't tell 20%, with the torso's word 61%
+  cls_v3.2_a_128 run 5: fleece: target 4%, can't tell 3%, with the torso's word 5% | wearer: target 52%, can't tell 17%, with the torso's word 57%
+  cls_q_all_128 run 1: fleece: target 2%, can't tell 56%, with the torso's word 47% | wearer: target 60%, can't tell 16%, with the torso's word 67%
+  cls_q_all_128 run 2: fleece: target 1%, can't tell 1%, with the torso's word 1% | wearer: target 57%, can't tell 14%, with the torso's word 63%
+  cls_q_all_128 run 3: fleece: target 5%, can't tell 5%, with the torso's word 7% | wearer: target 61%, can't tell 16%, with the torso's word 67%
+  cls_q_all_128 run 4: fleece: target 4%, can't tell 26%, with the torso's word 27% | wearer: target 58%, can't tell 18%, with the torso's word 64%
+  cls_q_all_128 run 5: fleece: target 10%, can't tell 15%, with the torso's word 23% | wearer: target 61%, can't tell 17%, with the torso's word 66%
+3. real photos, each run by itself: the wearer found at 2% of others let through
+  cls_p_base_192   [67, 63, 59, 57, 60] mean 61, apart 10
+  cls_p_all_192    [54, 54, 50, 57, 57] mean 54, apart 7
+  cls_q_all_192    [79, 70, 66, 57, 57] mean 66, apart 22
+  cls_v3.2_a_128   [64, 59, 51, 58, 47] mean 56, apart 17
+  cls_q_all_128    [59, 59, 68, 67, 66] mean 64, apart 9

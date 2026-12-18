@@ -1,0 +1,54 @@
+---
+title: >-
+  D18: The torso model still knows only version 3.2 and overrules a newer shirt model
+category: projects
+tags: [drone, problem, data]
+node: problem
+id: D18
+area: data
+status: found
+track: software
+found_in: version 3.7's training
+sources:
+  - "conversation"
+created: 2026-12-18T22:44:22Z
+updated: 2026-12-18T22:44:22Z
+summary: >-
+  Trained on version 3.2 stills only, the torso model calls a patterned fleece the shirt on 80% of crops and answers wherever a newer shirt model says it cannot tell
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-18
+---
+
+# D18: The torso model still knows only version 3.2 and overrules a newer shirt model
+
+## Problem and evidence
+
+For people 200 px and taller the node asks a second model about the upper body, and takes its "target" wherever the shirt model says "can't tell" (`classifier_torso_mode=when_unsure`, [[projects/drone/rounds/R014-the-torso-crop-only-where-the-whole|R014]]). That torso model was trained on 2026-12-10 from version 3.2's stills and version 3.3's pilot and has not been trained again, while every chain test of a newer shirt model runs with it.
+
+On the real clips of 2026-12-12 one person in a brown fleece with a bold white pattern is 54 to 71% of the seconds version 3.7's runs 1, 4 and 5 spend locked on strangers, and 14 and 33% for runs 2 and 3 ([[projects/drone/findings/finding-243-the-nodes-older-torso-model-causes|finding 243]]). 151 crops of them, 200 px and taller, one a second, the models asked outside the node:
+
+| Model | The fleece: "target" | "can't tell" | "target" once the torso model has spoken |
+|---|---|---|---|
+| The torso model alone | 80% | 0% | |
+| Version 3.2, runs 1 to 5 (128 px) | 1, 2, 2, 2, 4% | 0, 5, 5, 36, 3% | 1, 5, 7, 31, 5% |
+| Version 3.7, runs 1 to 5 (128 px) | 2, 1, 5, 4, 10% | 56, 1, 5, 26, 15% | 47, 1, 7, 27, 23% |
+
+So the shirt model is seldom wrong about the fleece; it hesitates, and the torso model answers for it. Today's model (version 3.2, run 1) never hesitates there. On the wearer, 200 px and taller, the torso model adds 4 to 11 points of "target".
+
+## Fix
+
+1. Cut a torso pool from the stills version 3.7 trains on (3.2, 3.6.2, 3.7 first batch; `torso_cut.py --pool`, no render) and train the torso model again.
+2. From then on the two models are trained from the same stills and tested on the chain as a pair.
+
+## Test and pass mark
+
+On rendered crops: no loss on the torso pool's test. On the node's chain (a reference, nothing tuned on it): the pair at least as often on the wearer as today's pair and at most as long on others.
+
+## History
+
+- 2026-12-18, 17:43: found while looking for the reason version 3.7 misses mark 3 ([[projects/drone/findings/finding-241-version-3-7-finds-the-wearer-on|finding 241]]). The same runs without the torso model are going through the chain.

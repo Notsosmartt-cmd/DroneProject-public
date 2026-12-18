@@ -83,3 +83,10 @@ Rules and ranges: `sim/shirt_render/compare_rules.json`, with the real photos ab
 **Training:** `cls_q_all` with four processes preparing its pictures, as every model before it; the ten comparison sets with eight (the owner, 2026-12-18), because the card waited for pictures. The training settings are the same, the random draws of the augmentation are not; a comparison with an older model (`cls_p_all` against `swap`, `core`, `close`, `beside`, the growth sets) therefore has four on one side and eight on the other.
 
 **First verdict (2026-12-18, 16:07; wiki finding 241), `cls_q_all`:** marks 2 and 4 met; 1, 3 and 5 missed. Real photos 81.2% averaged against the base's 69.0% (+12.1, 8 to 18) and version 3.2's 70.4% (+10.7, 5 to 17); fixed rendered tests 93.2% against 91.9%; new test parts +2.6 (follow) and −0.4 (plain), where the base already stood at 93.6 and 95.2%. On the node's chain at 128 px: 54.5 to 66.9% on the wearer and 46 to 149 s on others, against today's model at 67.7% and 29 s. Single runs spread over 22 points on the real photos (base 7). Change 3: blue-topped real strangers let in 4.3% against 2.5%, dark 2.1% against 2.7% (wanted 1.4%). **Not on the drone.** The comparison sets are training.
+
+**Why marks 1, 3 and 5 are missed (2026-12-18, 17:50; wiki finding 243):**
+
+- **Mark 1** was set too high: the base already stood at 93.6 and 95.2% on the two new parts, so +7 could not be reached.
+- **Mark 3:** the runs recognise the wearer as often as today's model (58 to 62% of answers against 60%) and let more strangers in. In runs 1, 4 and 5, 54 to 71% of the seconds on strangers are one person in a patterned fleece. The shirt model says "can't tell" there and the node's torso model, trained on version 3.2's stills, answers "target" (80% of crops; wiki D18). Runs 2 and 3 miss for other reasons: run 2 lets in smaller strangers, run 3 is short by 0.8 points and over by 11 s. The chain without the torso model is queued.
+- **Mark 5** is missed upwards: the worst single run (57%) equals the base's best.
+- For the next version: no stranger in versions 3.2 to 3.7 wears a patterned top that is not blue (wiki C30).

@@ -32,7 +32,7 @@ lifecycle_changed: 2026-12-10
 
 # C15: The same cloth without the print is accepted too often
 
-**Status:** in data version 3.7, approved 2026-12-18 and being built; (in version 3.5, agreed 2026-12-10) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version, after candidate 3 · **Who:** software (an agent can close it); waits for D1
+**Status:** in data version 3.7, rendered and trained 2026-12-18, its own verdict waits for the comparison sets; (in version 3.5, agreed 2026-12-10) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version, after candidate 3 · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 

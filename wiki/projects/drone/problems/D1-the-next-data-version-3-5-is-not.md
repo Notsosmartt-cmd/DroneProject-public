@@ -27,7 +27,7 @@ lifecycle_changed: 2026-12-10
 
 # D1: The next data version (3.5) is not agreed
 
-**Status:** data version 3.7 approved by the owner 2026-12-18, being built; (version 3.5 lost its pilot; version 3.6 approved 2026-12-15) · **Area:** data · **Tested first in:** a data version · **Who:** software (an agent can close it)
+**Status:** data version 3.7 approved by the owner 2026-12-18, rendered, trained and scored once; whether it becomes the base is the owner's, after its comparison sets; (version 3.5 lost its pilot; version 3.6 approved 2026-12-15) · **Area:** data · **Tested first in:** a data version · **Who:** software (an agent can close it)
 
 ## Problem and evidence
 
@@ -56,6 +56,7 @@ The loop's stations 2 to 6 against version 3.2's figures
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 - 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); rows 1, 2 and 4 to 8. Built next: paired stills, smoke, calibration, the count, the first batch of 2,500.
 - 2026-12-18, 03:25: the owner: "Yes, let it block": a clear loss on the real photos stops version 3.7. In `compare_rules.json` and `tools/audit/compare_versions.py` before any training.
+- 2026-12-18, 16:07: version 3.7 scored: marks 2 and 4 met, 1, 3 and 5 missed ([[projects/drone/findings/finding-241-version-3-7-finds-the-wearer-on|finding 241]]); why, 17:50: [[projects/drone/findings/finding-243-the-nodes-older-torso-model-causes|finding 243]].
 
 ## Links
 

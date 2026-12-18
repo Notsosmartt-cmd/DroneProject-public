@@ -29,7 +29,7 @@ lifecycle_changed: 2026-12-10
 
 # C16: Targets in direct sun are called not target twice as often
 
-**Status:** in data version 3.7, approved 2026-12-18 and being built; (in versions 3.5 and 3.6, not judged; inside 3.7 row 7, verdict 2026-12-17) · **Who:** software (an agent can close it); waits for D1 · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
+**Status:** in data version 3.7, rendered and trained 2026-12-18, its own verdict waits for the comparison sets; (in versions 3.5 and 3.6, not judged; inside 3.7 row 7, verdict 2026-12-17) · **Who:** software (an agent can close it); waits for D1 · **Area:** data candidate · **Proposed for:** the next version (proposed as an addition to 3.5)
 
 ## Candidate
 

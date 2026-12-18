@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-17
 
 # C28: Other people in the stills wear blue far more often and dark far less often than real people
 
-**Status:** in data version 3.7, approved 2026-12-18 and being built.
+**Status:** in data version 3.7, rendered and trained 2026-12-18, its own verdict waits for the comparison sets.
 
 ## Candidate
 
