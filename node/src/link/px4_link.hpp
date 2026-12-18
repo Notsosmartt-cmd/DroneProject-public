@@ -40,7 +40,7 @@ public:
     // test run starts from the same place. Waits until within 0.5 m and 5 degrees, or timeout_s.
     bool goto_home(double alt_m, double yaw_deg, double timeout_s);
     bool start_offboard();                 // streams zero setpoints first, as PX4 requires
-    bool send_velocity(double forward_m_s, double yaw_rate_deg_s, double down_m_s = 0.0);
+    bool send_velocity(double forward_m_s, double yaw_rate_deg_s, double down_m_s = 0.0, double right_m_s = 0.0);
     // Route mode: a local NED position and heading, with a horizontal velocity feed-forward (m/s, north and east).
     bool send_position(double north_m, double east_m, double down_m, double yaw_deg, double vn_m_s, double ve_m_s);
     void stop_offboard();                  // asks PX4 for Hold, then release()

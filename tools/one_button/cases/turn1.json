@@ -1,0 +1,969 @@
+{
+ "about": "F14: the camera looks a little left of the nose. Four of line3's straight-line flights, each flown four times: the camera straight (a0, the control), turned 10 degrees left without telling the node (b10off), 10 degrees left and told (c10on), 5 degrees left and told (d5on). Build first26. MARKS, written before the first flight: c10on and d5on pass line3's marks in as many flights as a0, and their time in range is within 10 points of a0's on average. b10off shows what not measuring it costs.",
+ "cases": {
+  "01_a0": {
+   "seed": 1700,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 0.8 m/s, 0 deg off the nose, and stands",
+    "path": [
+     [
+      6.45,
+      -0.54
+     ],
+     [
+      36.45,
+      -0.54
+     ]
+    ],
+    "speed": 0.8,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -36,
+    "away": 6.8,
+    "turned": 48
+   },
+   "follow_s": 78,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode"
+  },
+  "01_b10off": {
+   "seed": 1700,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 0.8 m/s, 0 deg off the nose, and stands",
+    "path": [
+     [
+      6.45,
+      -0.54
+     ],
+     [
+      36.45,
+      -0.54
+     ]
+    ],
+    "speed": 0.8,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -36,
+    "away": 6.8,
+    "turned": 48
+   },
+   "follow_s": 78,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode",
+   "camera_yaw": -10
+  },
+  "01_c10on": {
+   "seed": 1700,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 0.8 m/s, 0 deg off the nose, and stands",
+    "path": [
+     [
+      6.45,
+      -0.54
+     ],
+     [
+      36.45,
+      -0.54
+     ]
+    ],
+    "speed": 0.8,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -36,
+    "away": 6.8,
+    "turned": 48
+   },
+   "follow_s": 78,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode",
+   "camera_yaw": -10,
+   "node": {
+    "camera_yaw_deg": -10
+   }
+  },
+  "01_d5on": {
+   "seed": 1700,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 0.8 m/s, 0 deg off the nose, and stands",
+    "path": [
+     [
+      6.45,
+      -0.54
+     ],
+     [
+      36.45,
+      -0.54
+     ]
+    ],
+    "speed": 0.8,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -36,
+    "away": 6.8,
+    "turned": 48
+   },
+   "follow_s": 78,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode",
+   "camera_yaw": -5,
+   "node": {
+    "camera_yaw_deg": -5
+   }
+  },
+  "04_a0": {
+   "seed": 1703,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 1.4 m/s, -10 deg off the nose, and stands",
+    "path": [
+     [
+      6.04,
+      0.09
+     ],
+     [
+      35.58,
+      -5.12
+     ]
+    ],
+    "speed": 1.4,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -37,
+    "away": 7.5,
+    "turned": 38
+   },
+   "follow_s": 61,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode"
+  },
+  "04_b10off": {
+   "seed": 1703,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 1.4 m/s, -10 deg off the nose, and stands",
+    "path": [
+     [
+      6.04,
+      0.09
+     ],
+     [
+      35.58,
+      -5.12
+     ]
+    ],
+    "speed": 1.4,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -37,
+    "away": 7.5,
+    "turned": 38
+   },
+   "follow_s": 61,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode",
+   "camera_yaw": -10
+  },
+  "04_c10on": {
+   "seed": 1703,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 1.4 m/s, -10 deg off the nose, and stands",
+    "path": [
+     [
+      6.04,
+      0.09
+     ],
+     [
+      35.58,
+      -5.12
+     ]
+    ],
+    "speed": 1.4,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -37,
+    "away": 7.5,
+    "turned": 38
+   },
+   "follow_s": 61,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode",
+   "camera_yaw": -10,
+   "node": {
+    "camera_yaw_deg": -10
+   }
+  },
+  "04_d5on": {
+   "seed": 1703,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 1.4 m/s, -10 deg off the nose, and stands",
+    "path": [
+     [
+      6.04,
+      0.09
+     ],
+     [
+      35.58,
+      -5.12
+     ]
+    ],
+    "speed": 1.4,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -37,
+    "away": 7.5,
+    "turned": 38
+   },
+   "follow_s": 61,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode",
+   "camera_yaw": -5,
+   "node": {
+    "camera_yaw_deg": -5
+   }
+  },
+  "07_a0": {
+   "seed": 1706,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 1.2 m/s, 25 deg off the nose, and stands",
+    "path": [
+     [
+      5.95,
+      -0.16
+     ],
+     [
+      33.14,
+      12.52
+     ]
+    ],
+    "speed": 1.2,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -47,
+    "away": 8.2,
+    "turned": 9
+   },
+   "follow_s": 65,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode"
+  },
+  "07_b10off": {
+   "seed": 1706,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 1.2 m/s, 25 deg off the nose, and stands",
+    "path": [
+     [
+      5.95,
+      -0.16
+     ],
+     [
+      33.14,
+      12.52
+     ]
+    ],
+    "speed": 1.2,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -47,
+    "away": 8.2,
+    "turned": 9
+   },
+   "follow_s": 65,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode",
+   "camera_yaw": -10
+  },
+  "07_c10on": {
+   "seed": 1706,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 1.2 m/s, 25 deg off the nose, and stands",
+    "path": [
+     [
+      5.95,
+      -0.16
+     ],
+     [
+      33.14,
+      12.52
+     ]
+    ],
+    "speed": 1.2,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -47,
+    "away": 8.2,
+    "turned": 9
+   },
+   "follow_s": 65,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode",
+   "camera_yaw": -10,
+   "node": {
+    "camera_yaw_deg": -10
+   }
+  },
+  "07_d5on": {
+   "seed": 1706,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 1.2 m/s, 25 deg off the nose, and stands",
+    "path": [
+     [
+      5.95,
+      -0.16
+     ],
+     [
+      33.14,
+      12.52
+     ]
+    ],
+    "speed": 1.2,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -47,
+    "away": 8.2,
+    "turned": 9
+   },
+   "follow_s": 65,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode",
+   "camera_yaw": -5,
+   "node": {
+    "camera_yaw_deg": -5
+   }
+  },
+  "10_a0": {
+   "seed": 1709,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 1.0 m/s, -5 deg off the nose, and stands",
+    "path": [
+     [
+      5.2,
+      -0.99
+     ],
+     [
+      35.09,
+      -3.61
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -66,
+    "away": 6.6,
+    "turned": 28
+   },
+   "follow_s": 70,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode"
+  },
+  "10_b10off": {
+   "seed": 1709,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 1.0 m/s, -5 deg off the nose, and stands",
+    "path": [
+     [
+      5.2,
+      -0.99
+     ],
+     [
+      35.09,
+      -3.61
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -66,
+    "away": 6.6,
+    "turned": 28
+   },
+   "follow_s": 70,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode",
+   "camera_yaw": -10
+  },
+  "10_c10on": {
+   "seed": 1709,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 1.0 m/s, -5 deg off the nose, and stands",
+    "path": [
+     [
+      5.2,
+      -0.99
+     ],
+     [
+      35.09,
+      -3.61
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -66,
+    "away": 6.6,
+    "turned": 28
+   },
+   "follow_s": 70,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode",
+   "camera_yaw": -10,
+   "node": {
+    "camera_yaw_deg": -10
+   }
+  },
+  "10_d5on": {
+   "seed": 1709,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "about": "stands facing the drone, then walks straight away 30 m at 1.0 m/s, -5 deg off the nose, and stands",
+    "path": [
+     [
+      5.2,
+      -0.99
+     ],
+     [
+      35.09,
+      -3.61
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -66,
+    "away": 6.6,
+    "turned": 28
+   },
+   "follow_s": 70,
+   "early": true,
+   "build": "shirt_node_first26",
+   "then": "landmode",
+   "camera_yaw": -5,
+   "node": {
+    "camera_yaw_deg": -5
+   }
+  }
+ }
+}

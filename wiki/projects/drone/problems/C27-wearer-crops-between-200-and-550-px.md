@@ -6,13 +6,14 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C27
 area: data-candidate
-status: waiting
+status: dropped
 track: software
-blocked_by: "D1"
+blocked_by: ""
+verdict_for: 3.7
 sources:
   - "conversation"
 created: 2026-12-17T06:18:20Z
-updated: 2026-12-17T17:54:41Z
+updated: 2026-12-18T08:04:55Z
 summary: >-
   Wearer crops between 200 and 550 px are thin, where half the real ones are
 provenance:
@@ -26,7 +27,7 @@ lifecycle_changed: 2026-12-17
 
 # C27: Wearer crops between 200 and 550 px are thin, where half the real ones are
 
-**Status:** waiting for the owner's review of data version 3.7 (D1).
+**Status:** dropped 2026-12-18 with the approval of data version 3.7.
 
 ## Candidate
 
@@ -48,3 +49,4 @@ Nothing trained or rendered for it. The test, when a version takes it up: `tools
 - 2026-12-17: row 3 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], written at the owner's request; not approved yet.
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 - 2026-12-17, 15:16: the test before any render ran and failed (finding 236); proposed dropped, for the owner's review with version 3.7.
+- 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); this one is dropped: its test before any render failed (finding 236).

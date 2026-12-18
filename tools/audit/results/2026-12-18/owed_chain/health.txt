@@ -1,0 +1,36 @@
+02:46:10 temp=37.9'C throttled=0x0 frequency(48)=1500345728
+02:48:19 temp=49.6'C throttled=0x0 frequency(48)=1500345728
+02:49:04 temp=50.1'C throttled=0x0 frequency(48)=1500345728
+02:49:49 temp=51.1'C throttled=0x0 frequency(48)=1500345728
+02:50:34 temp=50.6'C throttled=0x0 frequency(48)=1500345728
+02:50:44 temp=46.2'C throttled=0x0 frequency(48)=1500345728 cpu 75.9 load 2.88
+02:50:54 temp=47.2'C throttled=0x0 frequency(48)=1500398464 cpu  100 load 2.96
+02:51:04 temp=46.2'C throttled=0x0 frequency(48)=1500398464 cpu  108 load 2.66
+02:51:14 temp=45.7'C throttled=0x0 frequency(48)=1500398464 cpu  112 load 2.40
+02:51:24 temp=46.2'C throttled=0x0 frequency(48)=1500398464 cpu  114 load 2.19
+02:51:34 temp=45.7'C throttled=0x0 frequency(48)=1500345728 cpu  116 load 2.08
+02:51:44 temp=44.8'C throttled=0x0 frequency(48)=1500345728 cpu  117 load 1.99
+02:51:54 temp=44.3'C throttled=0x0 frequency(48)=1500345728 cpu  118 load 2.06
+02:52:04 temp=45.2'C throttled=0x0 frequency(48)=1500345728 cpu  119 load 1.98
+02:52:14 temp=44.8'C throttled=0x0 frequency(48)=1500398464 cpu  119 load 1.83
+02:52:24 temp=44.8'C throttled=0x0 frequency(48)=1500345728 cpu  119 load 1.70
+02:52:34 temp=44.3'C throttled=0x0 frequency(48)=1500398464 cpu  120 load 1.59
+02:52:44 temp=44.3'C throttled=0x0 frequency(48)=1500345728 cpu  120 load 1.72
+02:52:55 temp=44.8'C throttled=0x0 frequency(48)=1500398464 cpu  120 load 1.85
+02:53:05 temp=44.8'C throttled=0x0 frequency(48)=1500398464 cpu  121 load 2.01
+02:53:15 temp=44.3'C throttled=0x0 frequency(48)=1500398464 cpu  121 load 1.86
+02:53:25 temp=44.8'C throttled=0x0 frequency(48)=1500345728 cpu  121 load 1.73
+02:53:35 temp=44.8'C throttled=0x0 frequency(48)=1500398464 cpu  121 load 1.61
+02:53:45 temp=42.8'C throttled=0x0 frequency(48)=1500345728 cpu  121 load 1.68
+02:53:55 temp=43.8'C throttled=0x0 frequency(48)=1500345728 cpu  121 load 1.90
+02:54:05 temp=42.8'C throttled=0x0 frequency(48)=1500345728 cpu  121 load 2.05
+02:54:15 temp=44.3'C throttled=0x0 frequency(48)=1500345728 cpu  121 load 1.89
+02:54:25 temp=44.3'C throttled=0x0 frequency(48)=1500398464 cpu  121 load 1.75
+02:54:35 temp=44.8'C throttled=0x0 frequency(48)=1500345728 cpu  121 load 1.64
+02:54:45 temp=44.3'C throttled=0x0 frequency(48)=1500345728 cpu  122 load 1.54
+02:54:55 temp=44.8'C throttled=0x0 frequency(48)=1500345728 cpu  122 load 1.60
+02:55:05 temp=43.8'C throttled=0x0 frequency(48)=1500345728 cpu  122 load 1.82
+02:55:15 temp=43.8'C throttled=0x0 frequency(48)=1500345728 cpu  122 load 1.92
+02:55:25 temp=44.3'C throttled=0x0 frequency(48)=1500345728 cpu  122 load 1.78
+02:55:35 temp=43.8'C throttled=0x0 frequency(48)=1500345728 cpu  122 load 1.66
+02:55:37 temp=42.3'C throttled=0x0 frequency(48)=1500398464

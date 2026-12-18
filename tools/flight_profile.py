@@ -60,7 +60,8 @@ def camera(which=None):
     hfov = math.radians(c["hfov_deg"])
     fx = (w / 2.0) / math.tan(hfov / 2.0)
     return {"which": which, "name": c["name"], "width": w, "height": h, "hfov_rad": hfov, "fx": fx, "fy": fx, "cx": w / 2.0,
-            "cy": h / 2.0, "tilt_down_deg": float(os.environ.get("ASBUILT_TILT") or c["tilt_down_deg"] if which == "asbuilt" else c["tilt_down_deg"])}
+            "cy": h / 2.0, "tilt_down_deg": float(os.environ.get("ASBUILT_TILT") or c["tilt_down_deg"] if which == "asbuilt" else c["tilt_down_deg"]),
+            "turn_deg": float(os.environ.get("ASBUILT_YAW") or 0.0) if which == "asbuilt" else 0.0}
 
 
 def vfov_deg(cam):
@@ -109,6 +110,7 @@ def camera_sdf(cam):
     """PX4 v1.18.0's mono_cam with the lens, the picture size and the tilt replaced (the sensor is turned inside the
     camera link: in Gazebo's frame a positive pitch points +x below the horizon)."""
     tilt = math.radians(cam["tilt_down_deg"])
+    turn = f"{math.radians(-cam['turn_deg']):.6f}" if cam.get("turn_deg") else "0"      # clockwise off the nose in the settings, counter-clockwise in Gazebo (problem F14)
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/flight_profile.py --sync from sim/flight_profile.json; do not edit by hand.
      {cam['name']}: {math.degrees(cam['hfov_rad']):.1f} degrees across, {cam['width']} x {cam['height']}, tilted {cam['tilt_down_deg']:g} degrees down.
@@ -133,7 +135,7 @@ def camera_sdf(cam):
       </visual>
       <sensor name="camera" type="camera">
         <gz_frame_id>camera_link</gz_frame_id>
-        <pose>0 0 0 0 {tilt:.6f} 0</pose>
+        <pose>0 0 0 0 {tilt:.6f} {turn}</pose>
         <camera>
           <horizontal_fov>{cam['hfov_rad']:.6f}</horizontal_fov>
           <image><width>{cam['width']}</width><height>{cam['height']}</height></image>
@@ -204,7 +206,7 @@ def sync():
                 f.write_text(text, encoding="utf-8", newline="\n")
                 changed.append(str(f.relative_to(REPO)))
     for rel in NODE_CONFIGS:
-        if os.environ.get("ASBUILT_TILT") and rel.endswith("bench.conf"):
+        if (os.environ.get("ASBUILT_TILT") or os.environ.get("ASBUILT_YAW")) and rel.endswith("bench.conf"):
             continue        # a trial of another tilt in the simulator never reaches the drone's own file (it did once, 2026-12-16)
         want = conf_values(rel)
         path = REPO / rel

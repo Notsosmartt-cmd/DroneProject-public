@@ -6,19 +6,19 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C10
 area: data-candidate
-status: waiting
+status: in-progress
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-079-in-closed-loop-with-the-people]]"
     type: derived_from
 track: software
-blocked_by: "D1"
+blocked_by: ""
 taken_into: "3.6"
 verdict_for: "3.6"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-17T17:54:39Z
+updated: 2026-12-18T08:05:04Z
 summary: >-
   A person crossing in front of the target in the classifier's crop: a front view turns "not target"
 provenance:
@@ -32,7 +32,7 @@ lifecycle_changed: 2026-12-10
 
 # C10: A person crossing in front of the target in the crop
 
-**Status:** waiting for the owner's review of data version 3.7 (D1); (version 3.6 row 8, 3.6.2's beside job; kept as 3.7 row 6, verdict 2026-12-17) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
+**Status:** in data version 3.7, approved 2026-12-18 and being built; (version 3.6 row 8, 3.6.2's beside job; kept as 3.7 row 6, verdict 2026-12-17) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** next version · **Who:** software (an agent can close it); waits for D1
 
 ## Candidate
 
@@ -88,6 +88,7 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 - 2026-12-15: version 3.6 approved by the owner, with this in it.
 - 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Kept, as [[projects/drone/plan/data-version-3-7|3.7]] row 6.** Version 3.6's second person beside or in front of the wearer, as 3.6.2's beside job: its own test part −3.5 (−11 to 3, mark not met; it stood at 93% already), but the real photos +7.1 (1 to 14) against the same number of plain stills, one of the two jobs that raised them. On the real photos an overlapped wearer is found as often as one who is not ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]), so more is added for the strangers beside the wearer, not for the covering. Its Gazebo mark (crossings) was not run.
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
+- 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); this is its row 6.
 
 ## Links
 

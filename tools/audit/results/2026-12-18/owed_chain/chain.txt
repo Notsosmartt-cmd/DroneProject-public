@@ -1,0 +1,18 @@
+[    0.00] log /home/drone/node_logs/owed_1218/chain/run_20261218_025035.csv
+[0:19:54.286212212] [4980] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:330 [0mlibcamera v0.5.2+99-bfd68f78
+[0:19:54.331306009] [4989] [1;32m INFO [1;37mIPAProxy [1;34mipa_proxy.cpp:180 [0mUsing tuning file /usr/share/libcamera/ipa/rpi/vc4/imx500.json
+[0:19:54.336741009] [4989] [1;32m INFO [1;37mCamera [1;34mcamera_manager.cpp:220 [0mAdding camera '/base/soc/i2c0mux/i2c@1/imx500@1a' for pipeline handler rpi/vc4
+[0:19:54.336814194] [4989] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:440 [0mRegistered camera /base/soc/i2c0mux/i2c@1/imx500@1a to Unicam device /dev/media1 and ISP device /dev/media2
+[0:19:54.337352675] [4980] [1;32m INFO [1;37mCamera [1;34mcamera.cpp:1215 [0mconfiguring streams: (0) 1280x960-YUV420/Rec709
+[0:19:54.337707694] [4989] [1;32m INFO [1;37mRPI [1;34mvc4.cpp:615 [0mSensor: /base/soc/i2c0mux/i2c@1/imx500@1a - Selected sensor format: 2028x1520-SRGGB10_1X10/RAW - Selected unicam format: 2028x1520-pRAA/RAW
+[    4.16] vision: camera 1280x960 at 14 fps, on-camera detector /home/drone/models/yolo11n_turned_640/network.rpk (whole sensor); detector camera; identity classifier; log /home/drone/node_logs/owed_1218/chain/run_20261218_025035_vision.csv
+[34m[02:50:39|Info ] [0mMAVSDK version: 0.0.0 (mavsdk_impl.cpp:62)
+[32m[02:50:39|Debug] [0mComponent Autopilot (component ID: 1) added. (system_impl.cpp:533)
+[32m[02:50:40|Debug] [0mDiscovered component Autopilot (system ID: 1, component ID: 1) (system_impl.cpp:663)
+[    4.73] connected to PX4 on serial:///dev/serial0:921600, mode Altctl
+[    4.73] waiting for the pilot to switch to Offboard
+[    4.73] standby on: Offboard engages tracking, any other mode hands back
+[    5.33] announced: ready
+[  300.33] stop requested: asking PX4 for Hold
+[  301.33] PX4 mode Altctl, altitude nan m
+exit 0

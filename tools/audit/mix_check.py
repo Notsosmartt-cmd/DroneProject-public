@@ -50,7 +50,8 @@ def report(name, R):
     if any(r.get("job") for r in T):
         J = sorted({r["job"] for r in R if r.get("job")})
         print("  by job, target crops (and what they show):")
-        shows = {"core": plain, "close": lambda r: float(r["distance_m"]) < 4.5, "back": lambda r: view(r) == "back", "beside": lambda r: r.get("beside") == "yes",
+        upright = lambda r: plain({**r, "heading_to_camera_deg": 0})  # noqa: E731   (version 3.7: plain from any side)
+        shows = {"core": plain, "plain": upright, "follow": lambda r: view(r) == "back" and float(r["distance_m"]) < 4.5, "close": lambda r: float(r["distance_m"]) < 4.5, "back": lambda r: view(r) == "back", "beside": lambda r: r.get("beside") == "yes",
                  "cover": lambda r: r.get("covered") == "1", "pose": lambda r: r["state"] not in ("walk", "turn", "stand") or bool(r["worn"])}
         for j in J:
             X = [r for r in T if r.get("job") == j]

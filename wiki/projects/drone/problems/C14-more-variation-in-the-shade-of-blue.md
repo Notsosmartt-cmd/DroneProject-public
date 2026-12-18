@@ -6,17 +6,18 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C14
 area: data-candidate
-status: waiting
+status: dropped
 lane: a training recipe
 relationships:
   - target: "[[projects/drone/findings/finding-080-the-simulated-drone-camera-is-not]]"
     type: derived_from
 track: software
-blocked_by: "D1"
+blocked_by: ""
+verdict_for: 3.7
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-17T17:54:39Z
+updated: 2026-12-18T08:04:55Z
 summary: >-
   More variation in the shade of blue in training (hue jitter is 0.008 of the colour circle; tools/audit/scoreboard.py TRAIN)
 provenance:
@@ -30,7 +31,7 @@ lifecycle_changed: 2026-12-10
 
 # C14: More variation in the shade of blue in training
 
-**Status:** waiting for the owner's review of data version 3.7 (D1); (idea) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** a training recipe, no new version · **Who:** software (an agent can close it)
+**Status:** dropped 2026-12-18 with the approval of data version 3.7; (idea) · **Area:** data candidate (fixed in the stills or the training recipe) · **Proposed for:** a training recipe, no new version · **Who:** software (an agent can close it)
 
 ## Candidate
 
@@ -53,6 +54,7 @@ Five-seed training and offline scoring already exist for v3.2 at three hue range
 - 2026-12-12 — Reused those v3.5 checkpoints to score the 202 reviewed reference crops across all five seeds. The default setting remains the control.
 - 2026-12-15: measured on the real reviewed crops: the cloth's hue matches the renders within 4 degrees, but the rendered cloth is a third darker and flatter ([[projects/drone/findings/finding-200-in-the-real-crops-the-shirts|finding 200]]).
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
+- 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); this one is dropped: tried twice with no gain.
 
 ## Links
 

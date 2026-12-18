@@ -1,6 +1,6 @@
 ---
 title: >-
-  Data version 3.7: proposed, not approved
+  Data version 3.7: approved by the owner 2026-12-18
 category: projects
 tags: [drone, plan, data]
 node: plan
@@ -12,7 +12,7 @@ sources:
 created: 2026-12-17T06:50:00Z
 updated: 2026-12-17T15:30:00Z
 summary: >-
-  A proposed next data version: find what in version 3.6's plain stills lowers the real-photo score, then add plain stills that show the wearer from every side at the sizes real pictures have, a job for the follow's own view (close, from behind), more close stills, and strangers dressed as real ones; judged on averaged models, with the real photos as a guard.
+  The next data version, approved 2026-12-18 without its sizes row (row 3): find what in version 3.6's plain stills lowers the real-photo score, then add plain stills that show the wearer from every side at the sizes real pictures have, a job for the follow's own view (close, from behind), more close stills, and strangers dressed as real ones; judged on averaged models, with the real photos as a guard.
 provenance:
   extracted: 0.6
   inferred: 0.35
@@ -22,9 +22,9 @@ lifecycle: draft
 lifecycle_changed: 2026-12-17
 ---
 
-# Data version 3.7: proposed, not approved
+# Data version 3.7: approved by the owner 2026-12-18
 
-**Status:** proposed 2026-12-17 at the owner's request. **Not approved: nothing is built, rendered, trained or registered.** It follows [[projects/drone/plan/data-version-process|the process]] (the best set plus new stills, one job a still, a same-size control, 2,500 stills in the first batch). When the owner agrees, the table goes into the new version's `MANIFEST.md` as "Proposed improvements over version 3.6". Back to the [[projects/drone/drone-project-overview|project hub]].
+**Status:** approved by the owner on 2026-12-18 ("Approve version 3.7"), rows 1, 2 and 4 to 8; **row 3 (the sizes) and the shade of blue are dropped.** Being built: the pool is registered (`sim/shirt_render/synthetic_data/v3.7_2026-12-18_every_side_and_follow/`), its pass marks are in its `MANIFEST.md`. It follows [[projects/drone/plan/data-version-process|the process]] (the best set plus new stills, one job a still, a same-size control, 2,500 stills in the first batch). Back to the [[projects/drone/drone-project-overview|project hub]].
 
 ## Where version 3.6 stands
 
@@ -131,6 +131,8 @@ In cards for 50 training stills: plain 20, close from behind 12, close 10, besid
 7. The trainings; averaged models; the scores of Part C, with the video test set.
 8. Results into the `MANIFEST.md`; what joins the base; the candidates closed or kept.
 
+**Where it stands (2026-12-18, 03:15):** steps 1 to 3 done but for the smoke test; the paired stills were sent to the owner. The generator's switches: `--v37 --jobs plain,follow,close,beside`, `--strangers v37`, `--cloth-gain 1.0,1.9`. The renders: `bash tools/chain_v37.sh smoke`, `calib`, `first`; the count: `tools/audit/mix_v37.py`. Results go into the version's `MANIFEST.md`.
+
 ## Not in this version, and where it goes
 
 - Trees and snow ([[projects/drone/problems/C17-targets-among-trees-are-called-not-target|C17]], [[projects/drone/problems/C18-in-snow-other-people-are-accepted-as|C18]]): rendered faults with no sign on the real photos. A later version. Direct sun is now in row 7.
@@ -141,6 +143,8 @@ In cards for 50 training stills: plain 20, close from behind 12, close 10, besid
 - The real photos are two days and a phone. Nothing here asks for more footage.
 
 ## For the owner
+
+**2026-12-18, the owner: "Approve version 3.7"**, asked with the six changes and without the sizes row. Settled by it: 1 (rows 1, 2, 4 to 8), 7 (averaged models for scoring, a single run for the drone), 9 and 10 (the shade of blue and the sizes dropped), 11 (today's model stays). Left as written, not allowed: 4 and 5 (real pictures). Item 8 (the cloth step in training): not taken up, and **unproven rather than shown bad**: on the chain it ran only with shifted answers, which let strangers in by themselves; it was worse than `all` shifted the same way (46.6% and 230 s against 54.5% and 129 s), and was never run as trained. **Still open: 2,** whether a loss on the real photos stops the version.
 
 1. **The table:** every row, or which.
 2. **The real photos as a guard (mark 2).** `sim/shirt_render/compare_rules.json` says they decide nothing; this would let them stop a version, never pass one. A change to that file needs the owner's word.

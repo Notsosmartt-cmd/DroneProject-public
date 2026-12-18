@@ -44,10 +44,10 @@ In this order when the Pi is back on its cable (wall adapter, propellers off):
 | 3 | **The same in dim light, the drone turned by hand** | at 14 pictures a second the camera may expose for up to about 70 ms (44-56 ms was seen indoors), which blurs a turn; how much it costs is unknown | owner with an agent | 10 min |
 | 4 | **The node closed 20 times in a row** | the crash seen in the simulator was its own picture feed and is fixed ([[projects/drone/problems/F16-the-node-sometimes-crashes-as-it-closes|F16]]); this checks that the camera on the drone closes cleanly too | agent | 10 min |
 | 5 | **The lens:** how it bends straight lines, and how far the camera points left | boxes near the edge of the picture steer the drone; both are guesses now ([[projects/drone/problems/F6-the-cameras-lens-its-tilt-and-the|F6]]) | owner with an agent | 20 min |
-| 6 | **The Pi to the Pixhawk by cable, with the camera and the chip running** | the lead is not here ([[projects/drone/problems/H3-no-serial-lead-from-the-pi-to|H3]]); the timing of the whole chain has only been seen through the PC | owner with an agent | after the lead |
+| 6 | **The Pi to the Pixhawk by cable, with the camera and the chip running** | the timing of the whole chain had only been seen through the PC | **done 2026-12-18**, finding 238 | |
 | 7 | **On the drone's battery, motors off, then in a hover** | all runs were on the wall adapter: power dips, shaking and heat on the frame are not measured | owner | with [[projects/drone/problems/H4-failsafe-and-range-checks-are-owed|H4]] |
 | 8 | **How long VIO/SLAM takes on the Pi** | it decides whether it can run beside the rest. **Not to be run before the owner says so** | agent | about 1 h |
-| 9 | **The shirt model at 192 px: its time per crop on the Pi** | every model trained since version 3.2 is 192 px; the node runs 128. A 192 px model takes about 2.25 times the work a crop; it must stay inside the frame budget before the node can switch ([[projects/drone/problems/D5-the-node-cuts-crops-differently-from-training|D5]]) | agent; the Pi plugged in | 10 min |
+| 9 | **The shirt model at 192 px: its time per crop on the Pi** | every model trained since version 3.2 is 192 px; the node runs 128. A 192 px model takes about 2.25 times the work a crop; it must stay inside the frame budget before the node can switch ([[projects/drone/problems/D5-the-node-cuts-crops-differently-from-training|D5]]) | **done 2026-12-18**, finding 238: stays at 128 px | |
 
 ## Commands
 
@@ -72,6 +72,8 @@ Command B: the same with `duration_s=1800`, and `vcgencmd measure_temp` and `get
 - 2026-12-12 12:27: the owner took the two tests with people in view off the list (they cannot be in frame yet). So finding a real person with the turned detector on the chip is not checked live. The Pi was shut down.
 
 - 2026-12-16: the Pi's node brought in step (first5 for the tests; first6 at 10:27, 943 checks pass there) and its card backed up (diff, 494 MB). **Test 2 done, passed:** 30 minutes of the final set-up: 14.0 looks a second to the end, the longest wait between two 72 ms, 18 ms for each ground speed, 42 to 46 C, never throttled. Nobody in view, so no shirt check in it. **Test 4 done, passed:** closed cleanly 20 of 20. New: the age of a result, 95 ms ([[projects/drone/findings/finding-216-the-camera-chips-answer-is-95|finding 216]]). Logs: `~/node_logs/owed_1216/` on the Pi. Left: 1, 3, 5 with the owner; 6 and 7 wait for parts; 8 for the owner's word.
+
+- 2026-12-18: **rows 6 and 9 done** ([[projects/drone/findings/finding-238-the-whole-chain-runs-over-the|finding 238]]): the whole chain over the lead at 14.0 pictures a second for 5 minutes; the shirt model at 192 px takes 40 ms a person in the node against 27 at 128, so two people do not fit and the node stays at 128 px. Row 1 half done: the camera gives pictures, but the room was dark, so focus and tilt are not judged. Left: 1 (focus and tilt, in daylight), 3 and 5 with the owner, 7 ([[projects/drone/problems/H13-the-pi-has-not-run-on-flight|H13]]), 8 on the owner's word.
 
 ## Links
 

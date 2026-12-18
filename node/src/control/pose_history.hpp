@@ -5,6 +5,7 @@
 // drone keeps turning and moving meanwhile, and a controller that ignores this overshoots.
 #pragma once
 
+#include <cmath>
 #include <deque>
 #include <mutex>
 
@@ -17,6 +18,30 @@ struct Pose {
     double pitch_deg = 0.0;  // nose up positive
     double roll_deg = 0.0;   // right wing down positive (ground-flow velocity)
 };
+
+// A camera turned axis_deg off the nose (clockwise +, problem F14): the pose as its own axis has it, the heading it looks along and the
+// pitch and roll about that heading. With 0 the pose as it is. Everything measured from the picture then needs no other change, as long
+// as "forward" is flown along the same axis (along_axis).
+inline Pose as_camera_sees(Pose p, double axis_deg)
+{
+    if (axis_deg == 0.0) {
+        return p;
+    }
+    const double a = axis_deg * 3.14159265358979323846 / 180.0;
+    const double pitch = p.pitch_deg, roll = p.roll_deg;
+    p.yaw_deg += axis_deg;
+    p.pitch_deg = pitch * std::cos(a) - roll * std::sin(a);
+    p.roll_deg = roll * std::cos(a) + pitch * std::sin(a);
+    return p;
+}
+
+// A speed along the camera's axis as the autopilot wants it: forward along the nose and to the right of it.
+inline void along_axis(double speed, double axis_deg, double& forward, double& right)
+{
+    const double a = axis_deg * 3.14159265358979323846 / 180.0;
+    forward = speed * std::cos(a);
+    right = speed * std::sin(a);
+}
 
 class PoseHistory {
 public:

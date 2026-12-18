@@ -1,0 +1,62 @@
+{
+ "version": "v3.7_2026-12-18_every_side_and_follow",
+ "created": "2026-12-18",
+ "replaces": "nothing: added to versions 3.2 and 3.6.2 in training",
+ "scheme": "evidence3",
+ "generator": {
+  "command": "env_render.py --v37 --jobs (version 3.6.2's generator with the changes below)",
+  "changed_from_v3.6.2": [
+   "job plain in place of core: the wearer from every side, about a third from behind (row 1)",
+   "job follow: 1.5-3.5 m behind the wearer, camera 1.5-2.6 m up, looking down 15-35 degrees, the lead walking away (row 2)",
+   "strangers' tops: about half dark, few blue, in the training batch (row 4)",
+   "the cloth brighter and more shaded, look-alikes of the same cloth alike (row 7)"
+  ]
+ },
+ "scenes": {
+  "train_and_val": [
+   "pine_ridge",
+   "grassland",
+   "city_day",
+   "grass_trees",
+   "yard",
+   "woodland",
+   "street"
+  ],
+  "test_only": [
+   "summer_garden",
+   "winter_forest",
+   "desert_highway",
+   "yard_test",
+   "street_test",
+   "woodland_test"
+  ]
+ },
+ "skies": "training and held-out skies of sky_common.LIGHT, plus sky_common.WEATHER_SKIES for weather, as version 3.1",
+ "label_rule": {
+  "min_area_128": 300,
+  "min_print_128": 30,
+  "margin_128": [
+   24,
+   36
+  ],
+  "effective_print": true,
+  "blur_scale_px": 8,
+  "max_overlap": 0.2,
+  "wouldbe_roles": [
+   "blue_long_exact",
+   "blue_long",
+   "navy_long",
+   "blue_short",
+   "print_long"
+  ],
+  "min_area_colour_128": 120,
+  "meaning": "Counts are visible pixels inside the detector box, scaled to the 128 px classifier crop. Readable print = print_128 x fog transmittance x (1 - the camera model's contrast loss) / (1 + motion blur px / blur_scale_px). The target, and the blue and navy look-alikes in wouldbe_roles (whose identification pass draws where the shirt's print would be): print-bearing area under min_area_128 -> cant_tell; readable print at least margin_128[1] -> target (the target) or not_target (a look-alike: a print would be readable and it is absent or another); under margin_128[0] -> cant_tell; between -> kept out of training and validation, labelled at min_print_128 in the test split. People in other colours: not_target from min_area_colour_128 of print-bearing area, else cant_tell. shared_crop: the target's crop is kept while the target fills more than target_min times what any one other person fills; somebody else's while they fill at least other_min times what the target fills and more than any other person; anything between is out of training and validation, kept in the test split's shared_crops/ and scored apart. (max_overlap applies only to rules without shared_crop.) Back views (back_from_deg or more from facing the camera) of the target and the would-be look-alikes need back_min_print_128 of readable print to be target or not target; below it they are cant_tell.",
+  "back_min_print_128": 30,
+  "back_from_deg": 120,
+  "shared_crop": {
+   "target_min": 1.0,
+   "other_min": 2.0
+  }
+ },
+ "label_rule_note": "version 3.6's rule unchanged: the 30 px rule for a back view holds for the wearer and for blue and navy look-alikes"
+}

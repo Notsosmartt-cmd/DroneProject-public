@@ -123,11 +123,27 @@ args.add_argument("--cover-kind", default="", help="one prop only (paired stills
 args.add_argument("--cover-want", default="0.10,0.60", help="lo,hi: share of the person's points the prop should hide")
 args.add_argument("--no-beside-person", action="store_true", help="paired stills: draw the second person's place, then leave them where they were")
 args.add_argument("--jobs", default="", help="job:cards,...: one job a still, dealt from a shuffled deck (version 3.6.2; wiki plan page data-version-process). core: the wearer "
-                  "upright, nothing worn, front or side, 4 m or farther, nothing in front, nobody placed beside; close, back, beside, cover, pose: core with that one thing changed")
+                  "upright, nothing worn, front or side, 4 m or farther, nothing in front, nobody placed beside; close, back, beside, cover, pose: core with that one thing changed; version 3.7: plain (core from every side, a third from behind) "
+                  "and follow (the close follow's own view: 1.5-3.5 m behind the wearer, who walks away)")
+# ---- version 3.7 (approved by the owner 2026-12-18; wiki plan page data-version-3-7): own streams again, off it changes nothing
+args.add_argument("--v37", action="store_true", help="version 3.6's options with --jobs, plus --strangers v37 and the brighter cloth its paired stills chose (V37_LOOK)")
+args.add_argument("--cloth-gain", default="", help="lo,hi: the same cloth brighter than --cloth can make it, drawn per person and still, look-alikes alike (row 7, C25)")
+args.add_argument("--strangers", default="", help="v37: other people's tops as real ones are, half dark, few blue (row 4, C28); empty: the --roles mix and colours")
+args.add_argument("--lead-fixed", action="store_true", help="paired stills: --lead-roles also for the follow job")
+args.add_argument("--more-strangers", type=int, default=0, help="this many more people in every still that holds a group (row 4)")
 args = args.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 # row 7, from the paired stills of 2026-12-15 (runs/pairs_v3.6, r7_a to r7_j): the look and exposure lift the contrast, the cloth's own
 # value and saturation bring it to the real shirt's range; under 0.7 of saturation it turned grey-purple to the eye
 V36_LOOK = {"look": "None,AgX - Medium High Contrast", "expose": "0.38,0.55", "fold_shade": "6,16", "cloth": "1.35,1.95,0.72,0.95"}
+# row 7, from the paired stills of 2026-12-18 (runs/pairs_v3.7): this gain lifts the cloth by 8 points of brightness (3.6.2 stood at 37%, the real
+# shirt at 44%); deeper folds did not widen its light-to-dark range (21 to 19%)
+V37_LOOK = {"cloth": V36_LOOK["cloth"], "fold_shade": "10,20", "cloth_gain": "1.0,1.9"}
+if args.v37:
+    if not args.jobs:
+        raise SystemExit("--v37 needs --jobs")
+    args.strangers = args.strangers or "v37"
+    args.cloth, args.fold_shade_mm = args.cloth or V37_LOOK["cloth"], args.fold_shade_mm or V37_LOOK["fold_shade"]
+    args.cloth_gain = args.cloth_gain or V37_LOOK["cloth_gain"]
 if args.jobs:
     args.v36 = True
 if args.jobs:                          # close stills: the wearer leads seven in ten
@@ -177,6 +193,8 @@ if args.fold_mm:
 if args.fold_shade_mm:
     _lo, _hi = (float(v) for v in (args.fold_shade_mm.split(",") * 2)[:2])
     _people_module.FOLD_SHADE_M = random.Random(args.seed + args.start + 3600029).uniform(_lo, _hi) / 1000
+CLOTH_GAIN = [float(v) for v in args.cloth_gain.split(",")] if args.cloth_gain else None
+_people_module.CLOTH_GAIN = bool(CLOTH_GAIN)
 CLOTH = [float(v) for v in args.cloth.split(",")] if args.cloth else None
 if args.snow:
     import weather as _weather_module
@@ -223,6 +241,11 @@ BLUES = [(30, 70, 160), (45, 90, 185), (22, 52, 128), (60, 100, 170), (35, 60, 1
 NAVY = [(20, 28, 60), (28, 36, 72), (24, 30, 50)]
 COLOURS = [(24, 24, 26), (206, 205, 200), (128, 130, 134), (150, 34, 36), (40, 84, 52), (196, 160, 40), (186, 170, 140),
            (100, 40, 50), (90, 60, 120), (200, 110, 40), (60, 110, 120), (230, 230, 225)]
+# version 3.7, row 4: dark tops are 44% of real strangers and 18% of version 3.6's, blue 3% against 42% (finding 224)
+DARK = [(24, 24, 26), (16, 16, 18), (34, 34, 38), (46, 46, 50), (42, 34, 30), (30, 38, 32), (54, 26, 30)]
+STRANGERS_V37 = {"long": (["blue_long_exact", "blue_long", "navy_long", "print_long", "color"], [0.04, 0.02, 0.03, 0.03, 0.88]),
+                 "short": (["blue_short", "color"], [0.05, 0.95])}
+FOLLOW_LEAD = {"target": 0.80, "color": 0.10, "blue_long_exact": 0.05, "print_long": 0.05}      # row 2: strangers from close behind too
 CAST = {   # name: height m, gender (0 female, 1 male), weight, sleeves
     "b01": (1.62, 0.0, 0.5, "long"), "b02": (1.70, 0.0, 0.4, "long"), "b03": (1.78, 1.0, 0.5, "long"),
     "b04": (1.85, 1.0, 0.6, "long"), "b05": (1.66, 0.0, 0.7, "long"), "b06": (1.74, 1.0, 0.35, "long"),
@@ -298,7 +321,7 @@ def stream(tag, i):
 
 
 DECK = [k for k, n in (x.split(":") for x in args.jobs.split(",")) for _ in range(int(n))] if args.jobs else []
-if set(DECK) - {"core", "close", "back", "beside", "cover", "pose"}:
+if set(DECK) - {"core", "close", "back", "beside", "cover", "pose", "plain", "follow"}:
     raise SystemExit(f"unknown job in {args.jobs}")
 
 
@@ -319,6 +342,8 @@ def shares(job):
     s = dict.fromkeys(("flown", "states", "lead_states", "wear", "lead_wear", "cutoff", "beside", "cover", "near"), 0.0)
     if job == "close":
         s |= {"near": 1.0, "cutoff": 0.25}
+    elif job == "follow":                          # no cut aimed at: at this distance the frame cuts the feet by itself
+        s["near"] = 1.0
     elif job == "beside":
         s["beside"] = 9.0                          # always, when the still holds the wearer and a second person
     elif job == "cover":
@@ -542,6 +567,8 @@ for i in range(args.start, args.start + args.stills):
                 cell = flown.cell(i) if use_flown else grid.cell(i + k * 7919 + j)
             if job == "close":      # the near band is measured along the ground, 1.5-4 m, with the camera 1.5-3.5 m up: up to 5.3 m
                 cell = {**cell, "distance_m": (1.5, 3.2), "height_m": (1.5, 2.6)}       # in a straight line; here at most about 4
+            elif job == "follow":   # version 3.7, row 2: the follow flies 2.5 m behind at 2 m up
+                cell = {**cell, "distance_m": (1.5, 3.5), "height_m": (1.5, 2.6)}
             view = find_view(cell["distance_m"], cell["height_m"], tries=200)
             if view is not None:
                 break
@@ -569,10 +596,14 @@ for i in range(args.start, args.start + args.stills):
         group = [lead] + rng.sample([n for n in CAST if n != lead], rng.randint(1, 5))
     if job == "beside" and len(group) < 2:         # this job needs a second person
         group.append(X["job"].choice([n for n in CAST if n not in group]))
+    if args.more_strangers and len(group) > 1:
+        spare = [n for n in CAST if n not in group]
+        group += stream("more", i).sample(spare, min(args.more_strangers, len(spare)))
     near_still = bool(cell) and cell["distance_m"][0] < 4
     lead_role = None
     if LEAD and near_still:                    # row 3: in near stills the lead is the wearer, another print or the plain cloth
-        lead_role = X["lead"].choices(list(LEAD), list(LEAD.values()))[0]
+        who_leads = FOLLOW_LEAD if job == "follow" and not args.lead_fixed else LEAD
+        lead_role = X["lead"].choices(list(who_leads), list(who_leads.values()))[0]
         has_target = lead_role == "target"
         if group[0] not in LONG:
             swap = next((n for n in group if n in LONG), None) or X["lead"].choice(LONG)
@@ -622,6 +653,10 @@ for i in range(args.start, args.start + args.stills):
             role = rng.choices(["blue_long_exact", "blue_long", "navy_long", "color"], [0.30, 0.18, 0.12, 0.40])[0]
         else:
             role = rng.choices(["blue_short", "color"], [0.40, 0.60])[0]
+        srole = None
+        if args.strangers == "v37" and name != target_body:          # row 4: from a stream of its own, after the draws above
+            srole = stream(f"stranger {name}", i)
+            role = srole.choices(*STRANGERS_V37[CAST[name][3]])[0]
         if name == group[0] and lead_role not in (None, "target"):
             role = lead_role
         elif beside and beside["lookalike"] and name == beside["body"]:
@@ -637,14 +672,20 @@ for i in range(args.start, args.start + args.stills):
         elif role == "navy_long":
             person.restyle("color", top=rng.choice(NAVY), grain=rng.uniform(0.5, 1.0), **colours)
         elif role == "color":
-            person.restyle("color", top=rng.choice(COLOURS), grain=rng.uniform(0.4, 1.0), **colours)
+            tops = COLOURS if srole is None else DARK if srole.random() < 0.55 else COLOURS[1:]
+            person.restyle("color", top=(srole or rng).choice(tops), grain=rng.uniform(0.4, 1.0), **colours)
         if CLOTH and role in ("target", "print_long", "blue_long_exact"):
             c = stream(f"cloth {name}", i)
             for k in person.controls:
                 k["shade"].inputs["Value"].default_value = c_value = c.uniform(CLOTH[0], CLOTH[1]) if k is person.controls[0] else c_value
                 k["shade"].inputs["Saturation"].default_value = c_sat = c.uniform(CLOTH[2], CLOTH[3]) if k is person.controls[0] else c_sat
             h_, s_, v_ = colorsys.rgb_to_hsv(*(v / 255 for v in _people_module.RIB_BLUE))       # the collar and cuffs go with the cloth
-            rib = tuple(255 * v for v in colorsys.hsv_to_rgb(h_, s_ * c_sat, min(1.0, v_ * math.sqrt(c_value))))
+            c_gain = 1.0
+            if CLOTH_GAIN:
+                c_gain = stream(f"cloth gain {name}", i).uniform(*CLOTH_GAIN)
+                for k in person.controls:
+                    k["gain"].default_value = (c_gain,) * 3
+            rib = tuple(255 * v for v in colorsys.hsv_to_rgb(h_, s_ * c_sat, min(1.0, v_ * math.sqrt(c_value * c_gain))))
             person.paint["rib"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*_people_module.linear(rib), 1)
         roles[name] = role
         looks_of[name] = colours
@@ -653,14 +694,18 @@ for i in range(args.start, args.start + args.stills):
             turn = rng.uniform(*cell["heading_deg"])          # heading_to_camera_deg = turn (0 faces the camera)
             if lead_role not in (None, "target") and X["lead"].random() < 1 / 3:      # a third where the sleeve is only just readable
                 turn = X["lead"].uniform(60, 120) * X["lead"].choice((-1, 1))
-            if job == "back":
+            if job in ("back", "follow"):
                 turn = X["job"].uniform(120, 180) * X["job"].choice((-1, 1))
+            elif job == "plain":                   # version 3.7, row 1: every side, as the grid cell says (a third from behind)
+                pass
             elif job and abs(((turn + 180) % 360) - 180) >= 120:
                 turn = X["job"].uniform(-119, 119)
         else:
             turn = rng.choices([180, 90, -90, 0], [0.45, 0.15, 0.15, 0.25])[0] + rng.uniform(-35, 35)
         kind = rng.choice(["walk", "turn", "walk", "stand"])
         chosen = rng.choice(by_kind[kind])
+        if job == "follow" and name == group[0] and kind != "walk":       # the wearer walks away from the drone
+            kind, chosen = "walk", X["job"].choice(by_kind["walk"])
         srng = random.Random(args.seed + args.start + 7919 * i + 104729 * CODE[name] + 17)
         worn = []
         state_share = S["lead_states"] if name == (group[0] if job else target_body) else S["states"]
@@ -685,6 +730,14 @@ for i in range(args.start, args.start + args.stills):
                        "heading_to_camera_deg": round(((turn + 180) % 360) - 180, 1)}     # 0 faces the camera, 180 back to it
         person.stand_on_ground((x, y), toward_cam + turn)
         person.rig.location.z += z
+    if job == "follow" and group[0] in spots:      # the camera looks down 15 to 35 degrees, the lead's chest within 12 of the middle
+        lx, ly, lz = spots[group[0]]
+        flat_m = math.hypot(lx - eye.x, ly - eye.y)
+        chest = math.degrees(math.atan2(eye.z - (lz + 1.2), flat_m))
+        down = min(35.0, max(15.0, chest + X["job"].uniform(-4, 12)))
+        looks = Vector((lx, ly, eye.z - flat_m * math.tan(math.radians(down))))
+        if good_frame(eye, looks):
+            target_pt = looks
     aim(cam, eye, target_pt)
     cutoff = None
     if S["cutoff"] and group[0] in spots and vrng.random() < S["cutoff"]:
@@ -822,6 +875,7 @@ for i in range(args.start, args.start + args.stills):
                               "snow": args.snow, "target_states": args.target_states, "prints": args.prints},
                       "v36": {"on": args.v36, "jobs": args.jobs, "portrait": args.portrait, "lead_roles": args.lead_roles, "near_share": args.near_share, "beside": args.beside,
                               "cover": args.cover, "look": args.look, "fold_mm": round(_people_module.FOLD_M * 1000, 2), "fold_shade_mm": round(_people_module.FOLD_SHADE_M * 1000, 2), "cloth": args.cloth, "expose_range": args.expose_range},
+                      "v37": {"on": args.v37, "strangers": args.strangers, "more_strangers": args.more_strangers, "cloth_gain": args.cloth_gain},
                       "v32": {"grid": args.grid, "camera_model": args.camera_model, "wouldbe": args.wouldbe, "roles": args.roles,
                               "backlight": args.backlight, "expose_range": args.expose_range, "fog_colour": args.fog_colour, "res": args.res},
                       "speed": {"grass": args.grass, "cull": args.cull, "cull_keep_m": args.cull_keep, "expose_once": args.expose_once,

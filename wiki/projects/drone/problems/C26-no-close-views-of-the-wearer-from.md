@@ -6,13 +6,13 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C26
 area: data-candidate
-status: waiting
+status: in-progress
 track: software
-blocked_by: "D1"
+blocked_by: ""
 sources:
   - "conversation"
 created: 2026-12-17T06:18:20Z
-updated: 2026-12-17T17:54:40Z
+updated: 2026-12-18T08:05:04Z
 summary: >-
   No close views of the wearer from behind, the follow's own view
 provenance:
@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-17
 
 # C26: No close views of the wearer from behind, the follow's own view
 
-**Status:** waiting for the owner's review of data version 3.7 (D1).
+**Status:** in data version 3.7, approved 2026-12-18 and being built.
 
 ## Candidate
 
@@ -46,3 +46,4 @@ Nothing trained or rendered for it. The test, when a version takes it up: its ow
 - 2026-12-17: entered from [[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]].
 - 2026-12-17: row 2 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], written at the owner's request; not approved yet.
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
+- 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); this is its row 2.

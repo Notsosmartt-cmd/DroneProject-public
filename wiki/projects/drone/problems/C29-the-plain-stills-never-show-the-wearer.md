@@ -6,13 +6,13 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C29
 area: data-candidate
-status: waiting
+status: in-progress
 track: software
-blocked_by: "D1"
+blocked_by: ""
 sources:
   - "conversation"
 created: 2026-12-17T06:41:48Z
-updated: 2026-12-17T17:54:42Z
+updated: 2026-12-18T08:05:04Z
 summary: >-
   The plain stills never show the wearer from behind, and call look-alikes from behind not target three times as often
 provenance:
@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-17
 
 # C29: The plain stills never show the wearer from behind, and call look-alikes from behind not target three times as often
 
-**Status:** waiting for the owner's review of data version 3.7 (D1).
+**Status:** in data version 3.7, approved 2026-12-18 and being built.
 
 ## Candidate
 
@@ -46,3 +46,4 @@ Nothing for this candidate itself. [[projects/drone/problems/D16-what-in-version
 - 2026-12-17: row 1 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], written at the owner's request; not approved yet.
 - 2026-12-17, 09:52: training test T6 ([[projects/drone/findings/finding-231-version-3-6s-plain-stills-make-real|finding 231]]): version 3.6's back stills added to its plain stills win back +5.0 on the real photos (1 to 9, averaged models; single runs 0.0); labelling look-alikes from behind "can't tell" +2.8, not proven. Supports this candidate; it stays a candidate for data version 3.7 row 1.
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
+- 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); this is its row 1.

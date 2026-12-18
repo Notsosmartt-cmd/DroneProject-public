@@ -122,6 +122,9 @@ int main(int argc, char** argv)
     cam.mount_pitch_deg = cfg.num("camera_pitch_deg", cam.mount_pitch_deg);
     cam.above_body_m = cfg.num("camera_above_body_m", cam.above_body_m);
     cam.ahead_of_body_m = cfg.num("camera_ahead_of_body_m", cam.ahead_of_body_m);
+    // The camera turned off the nose, clockwise + (ours looks a little left: negative; problem F14). The wearer is kept in the middle of
+    // the picture, so the drone flies along the camera's axis, not the nose's: poses are kept as the camera sees them.
+    const double camera_yaw_deg = cfg.num("camera_yaw_deg", 0.0);
     const double camera_delay_s = cfg.num("camera_delay_s", 0.0);
     const bool turn_correction = cfg.flag("turn_correction", true);
     // L8 (2026-12-10): the lens's tilt in the turn correction and the follow's bearing (false: the level-lens form)
@@ -392,7 +395,7 @@ int main(int argc, char** argv)
         p.t = t;
         if (px4.pose(p.north_m, p.east_m, p.down_m, p.yaw_deg, p.pitch_deg, &p.roll_deg)) {
             p.down_m -= alt_err;  // a simulated height error reaches everything that uses the pose's height
-            poses.add(p);
+            poses.add(as_camera_sees(p, camera_yaw_deg));
         }
     };
     // The height the hold works with. With the height from the picture it must be the very one the picture is compared with, the
@@ -440,7 +443,7 @@ int main(int argc, char** argv)
                         p.t = now;
                         if (px4.pose(p.north_m, p.east_m, p.down_m, p.yaw_deg, p.pitch_deg, &p.roll_deg)) {
                             p.down_m -= alt_err_shared.load();
-                            poses.add(p);
+                            poses.add(as_camera_sees(p, camera_yaw_deg));
                         }
                     }
                     gf_alt = (gf_alt_tracking_t >= 0.0 && now - gf_alt_tracking_t < 0.5) ? gf_alt_tracking.load()
@@ -454,6 +457,7 @@ int main(int argc, char** argv)
                     if (!poses.at(g.t, pg)) {
                         continue;
                     }
+                    pg = as_camera_sees(pg, -camera_yaw_deg);  // back to the body's own axes
                     const Vec3 vb = gf_ned_to_body(Vec3{g.vn, g.ve, g.vd}, GfAttitude{pg.yaw_deg, pg.pitch_deg, pg.roll_deg});
                     const bool sent = gf_send && px4.send_vision_velocity(vb[0], vb[1], vb[2], gf_var);
                     gf_log << g.t << ',' << g.vn << ',' << g.ve << ',' << g.vd << ',' << g.span_s << ',' << g.points << ','
@@ -641,7 +645,7 @@ int main(int argc, char** argv)
             first_approach.engaged();
             Pose pe;
             if (route_mode && poses.latest(pe)) {
-                route.engage(pe.north_m, pe.east_m, pe.yaw_deg);
+                route.engage(pe.north_m, pe.east_m, pe.yaw_deg - camera_yaw_deg);
                 say(t, "route engaged at " + std::to_string(route.progress()) + " of " + std::to_string(route.length()) +
                            " m, height " + std::to_string(route.height_m()) + " m");
             }
@@ -950,7 +954,7 @@ int main(int argc, char** argv)
             row.pitch_deg = pnow.pitch_deg;
             row.north_m = pnow.north_m;
             row.east_m = pnow.east_m;
-            row.yaw_deg = std::remainder(pnow.yaw_deg, 360.0);
+            row.yaw_deg = std::remainder(pnow.yaw_deg - camera_yaw_deg, 360.0);
         }
         row.state = to_string(st);
         if (source_kind == "udp") {
@@ -993,7 +997,7 @@ int main(int argc, char** argv)
         if (route_mode && safety.sends_setpoints()) {
             // Route mode: a position setpoint on the route at the route height, facing along it.
             if (have_now && !route.engaged()) {
-                route.engage(pnow.north_m, pnow.east_m, pnow.yaw_deg);
+                route.engage(pnow.north_m, pnow.east_m, pnow.yaw_deg - camera_yaw_deg);
             }
             if (have_now) {
                 const RouteSetpoint rs = route.update(dt, pnow.north_m, pnow.east_m);
@@ -1013,7 +1017,9 @@ int main(int argc, char** argv)
             }
             row.command_sent_s = seconds_since(t0);
         } else if (safety.sends_setpoints()) {
-            row.sent = px4.send_velocity(cmd.forward_m_s, cmd.yaw_rate_deg_s, down);
+            double fwd = 0.0, right = 0.0;
+            along_axis(cmd.forward_m_s, camera_yaw_deg, fwd, right);
+            row.sent = px4.send_velocity(fwd, cmd.yaw_rate_deg_s, down, right);
             row.command_sent_s = seconds_since(t0);
             row.yaw_rate_cmd = cmd.yaw_rate_deg_s;
             row.forward_cmd = cmd.forward_m_s;

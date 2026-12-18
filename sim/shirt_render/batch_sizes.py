@@ -1,6 +1,6 @@
 """Render sizes: one place to choose how many stills a batch gets, so a quick look and a training set are never confused.
 
-    python -I batch_sizes.py VERSION SIZE BATCH [--seed BASE] [--hip 1] [--run]     (--hip: processes on the AMD card)
+    python -I batch_sizes.py VERSION SIZE BATCH [--seed BASE] [--hip 1] [--workers 2] [--run]     (--hip: processes on the AMD card)
 
 VERSION  a pool name from data_pools.json (v3.2, v3.3, ...); its pool.json lists the training and test-only places.
 SIZE     one of SIZES below.
@@ -47,16 +47,22 @@ SIZES = {
 # --no-persistent from version 3.3 on: with people's worn things shown and hidden per still, Blender crashed in 8 of about
 # 32 runs on the afternoon of 2026-12-09 with Cycles' persistent data on (same images without it; the flight-playback
 # renders crashed the same way until it was turned off)
+# a version may deal its own jobs at a standard size. 3.7 (wiki plan page data-version-3-7): 700 plain, 420 follow, 350 close, 280 beside in
+# training; 400 follow and 350 plain in the test; the calibration batch shows every job in every place
+SIZES_BY_VERSION = {("v3.7", "first"): (194.4, 0, 12, "--split-all train --jobs plain:20,follow:12,close:10,beside:8"),
+                    ("v3.7", "modtest"): (0, 125, 12, "--jobs follow:8,plain:7 --strangers roles"),
+                    ("v3.7", "calib"): (12, 8, 12, "--split-all train --jobs plain:5,follow:5,close:1,beside:1")}
 GEN = {"v3.2": "--v32 --weather mix --no-target 0.25", "v3.3": "--v33 --weather mix --no-target 0.25 --no-persistent",
        "v3.4": "--v34 --weather mix --no-target 0.25 --no-persistent",
        "v3.5": "--v35 --weather mix --no-target 0.25 --no-persistent",
        "v3.6": "--v36 --weather mix --no-target 0.25 --no-persistent",
-       "v3.6.2": "--v36 --weather mix --no-target 0.15 --no-persistent"}
+       "v3.6.2": "--v36 --weather mix --no-target 0.15 --no-persistent",
+       "v3.7": "--v37 --weather mix --no-target 0.15 --no-persistent"}
 # version 3.5 (row 10, C17): the woodland, where the later checkpoints fly, gets a double share as well
 HEAVY_BY_VERSION = {"v3.5": {"woodland": 2.0}, "v3.6": {"woodland": 2.0}}
 # version 3.6: 12 stills a Blender run, because every second block of 12 is tall (row 6), and more near stills in the
 # batches that set and test the cut-off (rows 3 and 4)
-CHUNK_BY_VERSION = {"v3.6": 12, "v3.6.2": 12}
+CHUNK_BY_VERSION = {"v3.6": 12, "v3.6.2": 12, "v3.7": 12}
 # the pilot: the wearer leads half of the near stills, so at least a quarter of the wearer's crops stay at 2-4 m (row 1)
 EXTRA_BY_VERSION = {**{("v3.6", s): "--near-share 0.45 --lead-roles target:2,print_long:1,blue_long_exact:1" for s in ("pilot", "full")},
                     ("v3.6", "val"): "--near-share 0.6", ("v3.6", "near"): "--near-share 0.8"}
@@ -66,7 +72,7 @@ def plan(version, size, batch, seed, hip=0):
     reg = json.loads((HERE / "data_pools.json").read_text(encoding="utf-8"))
     pool_dir = HERE / reg["pools"][version]["path"]
     scenes = json.loads((pool_dir / "pool.json").read_text(encoding="utf-8"))["scenes"]
-    per_train, per_test, chunk, extra = SIZES[size]
+    per_train, per_test, chunk, extra = SIZES_BY_VERSION.get((version, size), SIZES[size])
     chunk = min(chunk, CHUNK_BY_VERSION.get(version, chunk))
     extra = f"{extra} {EXTRA_BY_VERSION.get((version, size), '')}".strip()
     jobs, k = [], 0
@@ -97,6 +103,8 @@ def main():
     seed = int(args[args.index("--seed") + 1]) if "--seed" in args else 10_000 + (zlib.crc32(f"{version}/{batch}".encode()) % 9000) * 100
     hip = int(args[args.index("--hip") + 1]) if "--hip" in args else 0
     cmd, total = plan(version, size, batch, seed, hip)
+    if "--workers" in args:              # one Blender process at a time when other work holds the memory
+        cmd[cmd.index("--workers") + 1] = args[args.index("--workers") + 1]
     hours = total / 8 / 60
     print(f"{version} {size} batch {batch}: {total} stills, about {hours:.1f} h with two processes, about {total * 2.1 / 1000:.1f} GB")
     print(" ".join(f'"{c}"' if " " in c else c for c in cmd))

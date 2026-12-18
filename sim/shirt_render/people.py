@@ -40,6 +40,7 @@ if (TEXTURES / "base.json").exists():                     # textures from make_t
     SHIRT_BASE, RIB_BLUE = tuple(_base["shirt_base"]), tuple(_base["rib"])
 FLAT_HALF, TEX_LENGTH = 0.31, 0.85          # must match make_textures.py
 FOLD_SHADE_M = 0.0         # version 3.6 (C25): folds shaded in the cloth itself, this deep in metres (0: none). The mesh folds below are smoothed away
+CLOTH_GAIN = False          # version 3.7 (C25): a gain on the cloth after the shade node, whose Value stops at 2; no channel over 0.9, so the print stays a real white
 FOLD_M = 0.0055          # how far the noise folds push the cloth in and out, in metres; version 3.6 sets it (env_render.py --fold-mm; C25)
 HEAD_LEVEL = True        # version 3.4 on; env_render.py sets False for earlier versions (their heads tip back about 20 degrees)
 ARM = ("upperarm", "lowerarm", "wrist")
@@ -556,10 +557,15 @@ class Person:
         lifted = math_node("ADD", grain.outputs[0], (1.0, 1.0, 1.0))
         colour = math_node("MULTIPLY", lifted.outputs[0], (0.1, 0.1, 0.1))
         tint, a, b, final = mix()
-        links.new(shade.outputs["Color"], a)
+        gain = None
+        if CLOTH_GAIN:
+            gain = math_node("MULTIPLY", shade.outputs["Color"], (1.0, 1.0, 1.0))
+            links.new(math_node("MINIMUM", gain.outputs[0], (0.9, 0.9, 0.9)).outputs[0], a)
+        else:
+            links.new(shade.outputs["Color"], a)
         links.new(colour.outputs[0], b)
         links.new(final, bsdf.inputs["Base Color"])
-        self.controls.append({"print": show_print, "tint": tint, "shade": shade,
+        self.controls.append({"print": show_print, "tint": tint, "shade": shade, "gain": gain.inputs[1] if gain else None,
                               "grain": grain.inputs["Scale"], "colour": colour.inputs[1],
                               "printed": printed, "own_print": printed.image, "slot": slot})
         return mat

@@ -1,0 +1,2 @@
+0: uart:PL011 rev3 mmio:0xFE201000 irq:40 tx:3909 rx:1651142 fe:4 oe:1 RTS|CTS|DTR
+0: uart:PL011 rev3 mmio:0xFE201000 irq:40 tx:20121 rx:7837215 fe:4 oe:1 RTS|CTS|DTR

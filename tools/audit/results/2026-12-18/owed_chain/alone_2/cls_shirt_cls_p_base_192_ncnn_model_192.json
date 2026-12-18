@@ -1,0 +1,20 @@
+{
+ "model": "/home/drone/models/shirt_cls_p_base_192_ncnn_model",
+ "imgsz": 192,
+ "crops": 200,
+ "calls": 400,
+ "median_ms": 24.42,
+ "p95_ms": 30.04,
+ "mean_ms": 25.19,
+ "before": {
+  "temp": "temp=42.8'C",
+  "throttled": "throttled=0x0",
+  "arm_mhz": "frequency(48)=1500398464"
+ },
+ "after": {
+  "temp": "temp=46.2'C",
+  "throttled": "throttled=0x0",
+  "arm_mhz": "frequency(48)=1500398464"
+ },
+ "when": "2026-12-18 02:47:32"
+}

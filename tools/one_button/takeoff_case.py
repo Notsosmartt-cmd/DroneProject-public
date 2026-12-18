@@ -20,8 +20,13 @@ The drone flies the Pixhawk's own saved settings (real_params.py) plus ADDED, an
                    for somebody in another top. With exit "handover": Follow is switched on in the hover and the Pi's program looks
                    round, finds the wearer and goes to the follow's distance and height (control/first_look.hpp)
                    walking all the time: {"path": [[ahead, right], ...] m from the take-off spot, "speed": m/s, "stops": {"2": 4}}, a closed
-                   loop from the simulator's start on; stops: seconds standing at a point of the path (its number), facing as they came
+                   loop from the simulator's start on; stops: seconds standing at a point of the path (its number), facing as they came.
+                   "crouch": [[from, to, down], ...]: between these simulator seconds they are sunk this many metres into the ground, over 1 s:
+                   shorter in the picture and as wide as ever, as somebody who crouches (problem F21)
   camera_tilt      the camera this far down on the frame, degrees (22 as measured; problem F18)
+  camera_yaw       the camera turned this far off the nose, degrees clockwise (ours looks a little left: negative; problem F14). Only the
+                   simulated camera turns; the Pi's program is told with "node": {"camera_yaw_deg": ...}
+  wall             {"x", "y": m in the simulator's frame, "turned": deg, "h": m}: a wall 3 m wide that hides the wearer's legs (problem F21)
   node             other settings of the Pi's program {key: value}
   pi               true: the Pi's program runs on the real Pi (192.168.50.2), with the drone's own settings file (bench.conf) and only the
                    settings in PI_ONLY changed. The PC plays the AI Camera: the person detector's boxes go with each picture, turned as
@@ -105,6 +110,11 @@ def walk(who):
     return D + [T[-1]]
 
 
+def sunk(who, t):
+    """how far the walker is down at this time, m"""
+    return max([0.0] + [down * max(0.0, min(1.0, t - a, b - t)) for a, b, down in who.get("crouch", [])])
+
+
 def where(who, sim_s):
     """The person in PX4's frame (north, east) at these simulator times; PX4's clock is the simulator's (lockstep)."""
     import numpy as np
@@ -126,7 +136,7 @@ def world_file(c, rnd):
         for actor, who in (("target_blue", c["person"]), ("crosser_green", c.get("other") or {"bearing": 180, "away": 60, "turned": 0})):
             if "path" in who:
                 # one walking trajectory, its steps tied to the ground covered (interpolate_x); standing is a step held still
-                way = "".join(f"<waypoint><time>{q[0]:.3f}</time><pose>{q[1]:.3f} {q[2]:.3f} 1.000 0 0 {q[3]:.4f}</pose></waypoint>" for q in walk(who))
+                way = "".join(f"<waypoint><time>{q[0]:.3f}</time><pose>{q[1]:.3f} {q[2]:.3f} {1.0 - sunk(who, q[0]):.3f} 0 0 {q[3]:.4f}</pose></waypoint>" for q in walk(who))
                 going = ('<script><loop>true</loop><delay_start>0</delay_start><auto_start>true</auto_start><trajectory id="0" type="walking">' + way + "</trajectory></script>")
                 t, n = re.subn(rf'(<actor name="{actor}">.*?)<script>.*?</script>', lambda m: m[1] + going, t, count=1, flags=re.S)
                 assert n == 1, actor
@@ -157,6 +167,10 @@ def world_file(c, rnd):
                   '<collision name="c"><geometry><box><size>16 16 0.02</size></box></geometry></collision>'
                   '<visual name="v"><geometry><box><size>16 16 0.02</size></box></geometry></visual></link></model>')
         pose = f"0,0,0.23,{roll:.4f},{pitch:.4f},0"
+    if c.get("wall"):
+        w = c["wall"]
+        extra += (f'<model name="wall"><static>true</static><pose>{w["x"]:.3f} {w["y"]:.3f} {w["h"] / 2:.3f} 0 0 {math.radians(w.get("turned", 0)):.4f}</pose><link name="link">'
+                  f'<visual name="v"><geometry><box><size>0.15 3 {w["h"]}</size></box></geometry><material><ambient>0.5 0.45 0.4 1</ambient><diffuse>0.6 0.55 0.5 1</diffuse></material></visual></link></model>')
     t = t.replace("</world>", extra + "</world>")
     open(f"{REPO}/sim/gazebo/worlds/{name}.sdf", "w", encoding="utf-8").write(t)
     return name, pose
@@ -196,6 +210,8 @@ def fly(out, name, c):
                BARO_ERROR="table" if c.get("baro") else "off", BARO_ARGS=f"--seed {c.get('seed', 1)} --csv {d}/baro.csv")
     if c.get("camera_tilt"):
         env["ASBUILT_TILT"] = str(c["camera_tilt"])
+    if c.get("camera_yaw"):
+        env["ASBUILT_YAW"] = str(c["camera_yaw"])
     if pose:
         env["PX4_GZ_MODEL_POSE"] = pose
     if c.get("wind"):
@@ -447,6 +463,8 @@ def handover(d, res, tg, g, s, q):
     k, last = (tg > a) & (tg < b), (tg > b - 20) & (tg < b)
     h |= {"first_seen_s": round(float(m[1][1]) - float(m[0][1]), 1) if all(m) else None, "height_at_start_m": round(float(start - np.interp(a, tg, g["z"])), 2),
           "away_at_start_m": round(float(np.interp(a, tg, to(w))), 2), "nearest_m": round(float(to(w)[k].min()), 2), "followed_s": round(float(b - a), 1)}
+    up_by = (tg > a + 15) & (tg < b)
+    h["lowest_m"] = round(float((start - g["z"][up_by]).min()), 2) if up_by.any() else None      # never down on somebody crouching (F21)
     if last.sum() > 50:
         z, r_ = start - g["z"][last], to(w)[last]
         h |= {"height_m": [round(float(v), 2) for v in (z.min(), np.median(z), z.max())], "distance_m": [round(float(v), 2) for v in (r_.min(), np.median(r_), r_.max())]}

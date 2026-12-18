@@ -353,6 +353,30 @@
     "smoke"
    ],
    "note": "Version 3.6's ideas dealt out one to a still (env_render.py --jobs), added to version 3.2's stills in training instead of standing alone. Batch first: training only; modtest: the test of each job, from the test-only places. Validation for every recipe: version 3.2 a's val split and version 3.6's val1. Plan: wiki page data-version-process."
+  },
+  "v3.7": {
+   "path": "synthetic_data/v3.7_2026-12-18_every_side_and_follow",
+   "kind": "synthetic",
+   "scheme": "evidence3",
+   "status": "approved by the owner 2026-12-18; being built",
+   "crops": "batches/{batch}/crops/{split}/{class}",
+   "frames": "batches/{batch}/frames/{scene}",
+   "det": "batches/{batch}/det/{split}/images",
+   "splits": [
+    "train",
+    "val",
+    "test"
+   ],
+   "allowed": [
+    "train",
+    "val",
+    "test"
+   ],
+   "test_only_batches": [
+    "calib",
+    "modtest"
+   ],
+   "note": "The wearer from every side, the follow's own view, strangers dressed as real ones, brighter cloth (env_render.py --v37 --jobs), added to versions 3.2 and 3.6.2 in training. Batch first: training only; calib and modtest: test only. Plan: wiki page data-version-3-7."
   }
  }
 }

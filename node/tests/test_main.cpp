@@ -2102,6 +2102,31 @@ TEST(escape_is_not_late_when_the_feet_leave_the_picture)
     CHECK(up_at >= 1.3);
 }
 
+TEST(a_camera_turned_off_the_nose)
+{
+    // F14: the lens 10 degrees left of the nose, the drone heading 30, the wearer straight ahead of the lens, 5 m off.
+    Pose p;
+    p.yaw_deg = 30.0;
+    p.pitch_deg = 4.0;
+    p.roll_deg = -2.0;
+    const Pose c = as_camera_sees(p, -10.0);
+    CHECK(near(c.yaw_deg, 20.0, 1e-9));
+    // nose up 4 and rolled left 2: seen along an axis to the left the lens is raised a little less
+    CHECK(near(c.pitch_deg, 4.0 * std::cos(10.0 * 3.14159265 / 180.0) - 2.0 * std::sin(10.0 * 3.14159265 / 180.0), 1e-6));
+    // there and back is the same pose; 0 changes nothing
+    const Pose b = as_camera_sees(c, 10.0);
+    CHECK(near(b.yaw_deg, 30.0, 1e-9) && near(b.pitch_deg, 4.0, 1e-9) && near(b.roll_deg, -2.0, 1e-9));
+    CHECK(as_camera_sees(p, 0.0).pitch_deg == 4.0);
+    // 2 m/s at the wearer: over the ground it goes along heading 20, straight at them, not along the nose
+    double f = 0.0, r = 0.0;
+    along_axis(2.0, -10.0, f, r);
+    CHECK(f > 1.9 && r < -0.3);
+    const double course = p.yaw_deg + std::atan2(r, f) * 180.0 / 3.14159265358979323846;
+    CHECK(near(course, 20.0, 1e-9) && near(std::hypot(f, r), 2.0, 1e-9));
+    along_axis(2.0, 0.0, f, r);
+    CHECK(f == 2.0 && r == 0.0);
+}
+
 TEST(far_off_the_box_height_gives_the_range)
 {
     // line3, 2026-12-17: 12 m off, the feet's row swung metres with the pitch and the chase rocked with it. A 1.80 m person
