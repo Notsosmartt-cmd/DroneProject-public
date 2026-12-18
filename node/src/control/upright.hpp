@@ -18,7 +18,10 @@
 
 struct UprightParams {
     bool on = false;
-    double drop = 0.14;        // this much of their seeming height gone (as a logarithm: 13%) within the window: not upright
+    double drop = 0.18;        // this much of their seeming height gone (as a logarithm: 16%) within the window ...
+    double squat = 0.2;        // ... and this much of their shape, height over width: not upright. The height alone raised a false alarm one to
+                               // three times a flight with nobody crouching (line6): it was the autopilot's height that slipped. The
+                               // barometer, the pitch and the distance leave the shape alone, turning round leaves the height. 0 = not asked
     double walk_m_s = 0.6;     // at this speed over the ground ...
     double walk_s = 1.0;       // ... for this long without a break they are upright again
     double rise_fit = 0.15;    // or they rise as suddenly, to within this share of the height believed
@@ -52,9 +55,9 @@ public:
 
     // One whole picture of them: the autopilot's camera height, the picture's, the difference in use (VisualHeight::bias_m) and where they
     // stand: by their feet, and by the nearer of feet and width, used while they are not upright; width_share: the width's distance over the
-    // height's, 0 when not known. After it upright() is current; bias_floor() is the difference of before a sudden loss, to go back to, when just_lost().
+    // height's, 0 when not known; shape: their box, height over width, 0 when not known. After it upright() is current; bias_floor() is the difference of before a sudden loss, to go back to, when just_lost().
     void update(double t, double autopilot_h, double picture_h, double bias, double north_m, double east_m, double near_north_m, double near_east_m,
-                double width_share = 0.0)
+                double width_share = 0.0, double shape = 0.0)
     {
         just_lost_ = false;
         if (!p_.on || picture_h <= 0.0) {
@@ -66,14 +69,17 @@ public:
             after_gap_ = true;
             walks_since_ = agrees_since_ = wide_since_ = -1.0;
         }
-        q_.push_back({t, picture_h, autopilot_h, bias, upright_ ? north_m : near_north_m, upright_ ? east_m : near_east_m});
+        q_.push_back({t, picture_h, autopilot_h, bias, upright_ ? north_m : near_north_m, upright_ ? east_m : near_east_m, shape});
         while (q_.front().t < t - 4.0) {
             q_.pop_front();
         }
-        std::vector<const One*> now, then, step;
+        std::vector<const One*> now, then, step, lately;
         for (const One& o : q_) {
             if (o.t >= t - 0.4) {
                 now.push_back(&o);
+            }
+            if (o.t >= t - 0.7) {  // longer than now: arms and legs swing
+                lately.push_back(&o);
             }
             if (o.t <= t - 1.5) {
                 then.push_back(&o);
@@ -92,7 +98,9 @@ public:
             const double b0 = upright_ ? then.back()->bias : bias;
             const auto seem = [b0](const One& o) { return std::log(std::max(0.3, o.autopilot - b0) / o.picture); };
             const double is = median(now, seem), was = median(then, seem);
-            if (upright_ && is - was < -p_.drop) {
+            const auto log_shape = [](const One& o) { return o.shape > 0.0 ? std::log(o.shape) : 0.0; };
+            const bool squats = p_.squat <= 0.0 || shape <= 0.0 || median(then, log_shape) - median(lately, log_shape) > p_.squat;
+            if (upright_ && is - was < -p_.drop && squats) {
                 lose(b0);
             } else if (!upright_ && is - was > p_.drop && is > -p_.rise_fit) {
                 upright_ = true;
@@ -125,7 +133,7 @@ private:
         q_.clear();  // places by the feet and by the width do not mix: the step between them is no walk
     }
     struct One {
-        double t, picture, autopilot, bias, n, e;
+        double t, picture, autopilot, bias, n, e, shape;
     };
     template <class F>
     static double median(const std::vector<const One*>& v, F f)

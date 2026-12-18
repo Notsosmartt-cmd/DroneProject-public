@@ -2202,6 +2202,27 @@ TEST(hidden_legs_are_not_distance)
     CHECK(turns.upright());
 }
 
+TEST(no_alarm_when_only_the_autopilots_height_slips)
+{
+    // line6 flight 1, 2026-12-18: walking on, upright; the autopilot's height fell 0.4 m in two seconds and the watch called them short.
+    UprightParams up;
+    up.on = true;
+    const auto alarm = [&](double slips, double shape_to, double pic_to) {
+        UprightWatch w(up);
+        bool lost = false;
+        for (double t = 0.0; t < 8.0; t += 1.0 / 15.0) {
+            const double k = std::clamp((t - 4.0) / 1.0, 0.0, 1.0);
+            w.update(t, 2.0 - slips * k, 2.0 + (pic_to - 2.0) * k, 0.0, 5.0, 0.0, 5.0, 0.0, 1.0, 3.0 + (shape_to - 3.0) * k);
+            lost = lost || w.just_lost();
+        }
+        return lost;
+    };
+    CHECK(!alarm(0.45, 3.0, 2.0));              // the barometer: their shape is as it was
+    CHECK(!alarm(0.0, 2.0, 2.0));               // turns from side-on to the front: wider, and as tall as before
+    CHECK(alarm(0.0, 3.0 * 1.22 / 1.72, 2.0 * 1.72 / 1.22));  // crouches by half a metre: both
+    CHECK(alarm(0.0, 1.4, 3.6));                // legs behind a wall: both
+}
+
 TEST(the_distance_of_somebody_not_upright)
 {
     CHECK(near(distance_not_upright(4.0, 3.9, 2.2, true), 2.2, 1e-9));    // legs behind a wall (low1 flight 7): the width's

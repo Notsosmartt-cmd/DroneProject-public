@@ -328,6 +328,7 @@ int main(int argc, char** argv)
     UprightParams upp;                        // "higher than believed" only from a wearer known to be upright (F21, low1)
     upp.on = cfg.flag("visual_height_upright", upp.on);
     upp.drop = cfg.num("upright_drop", upp.drop);
+    upp.squat = cfg.num("upright_squat", upp.squat);
     upp.walk_m_s = cfg.num("upright_walk_m_s", upp.walk_m_s);
     upp.walk_s = cfg.num("upright_walk_s", upp.walk_s);
     UprightWatch upright(upp);
@@ -724,7 +725,7 @@ int main(int argc, char** argv)
                                 const double g = last_range.ground_m, near_m = by_width > 0.0 ? std::min(g, by_width) : g;
                                 upright.update(tc, cam_h_read, h_pic, seen_height.bias_m(), pcap.north_m + g * std::cos(at), pcap.east_m + g * std::sin(at),
                                                pcap.north_m + near_m * std::cos(at), pcap.east_m + near_m * std::sin(at),
-                                               tall > 0.0 && wide > 0.0 ? wide / tall : 0.0);
+                                               tall > 0.0 && wide > 0.0 ? wide / tall : 0.0, (vo.box.y2 - vo.box.y1) / std::max(1.0, vo.box.x2 - vo.box.x1));
                                 if (upright.just_lost()) {
                                     seen_height.not_below(upright.bias_floor());
                                     say(t, "the wearer lost height at once: the drone does not come down for it");
