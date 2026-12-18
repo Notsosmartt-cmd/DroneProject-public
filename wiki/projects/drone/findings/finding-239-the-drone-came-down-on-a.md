@@ -47,6 +47,26 @@ The rule as flown also failed on its own: in `line6` (the straight line, nobody 
 
 **06:11: `low6` is void.** A Blender scene of the data render, about 15 cores beside the simulator from 05:59 on, froze the pictures for up to 3.3 s. A check of the picture times (`tools/one_button/steady.py`: disturbed is any wait over 0.5 s or under 13.5 pictures a second, whatever the flight did) over the night's sets: `low3`, `low4`, `line6`, `low5`, `pi10`, `walk28`, `walk29` and `line3` are clean; in `low1` low_4 and low_8 were disturbed, not low_7. The set runner now waits for a quiet minute before each flight and flies a disturbed one again. `low7` takes low6's place, the wearer standing 13 s longer before they walk (in low3 and low4 they had walked off during the climb in the one flight each that was missed); the marks are the same, and said so in the file before it flew.
 
+**07:21: `low7` (build `shirt_node_first30`, the rule on): 6 of 8, the mark not met.** All eight flights are steady; low_1 was disturbed three times by the render and flown again. Both misses come from the rule itself:
+
+- **low_2, down to 1.35 m** (mark 1.6). The crouch was noticed. Then the autopilot's own height wandered by about 0.6 m in 8 s, and with "higher than believed" left out nothing was left that could tell the drone it was sinking.
+- **low_4, the wearer lost for good.** Out of view for over a second, they counted as not upright; standing still they never counted as upright again, though the picture was right and the autopilot 0.5 m off. The distances were wrong with the height. At the next crouch the low head, taken for a standing person's, read 1.2 m for 2.1, and the drone climbed out of their way and over the top of its view.
+
+Build `shirt_node_first31` (1,086 checks): seen anew, they are upright when their width fits their height for a second and they seem no more than a quarter short; while they are not upright, how tall they seem just after is the measure of sinking, with their width over their height as a second witness, and the drone goes up by it, at most 0.15 m/s and 1 m in all; a crouched head gives no distance.
+
+Replayed with the node's own code (`tools/one_button/height_replay_node.cpp`, the paths as flown) over 38 flights in which nobody crouched (`line6`, `walk29`, `pi10`, `turn1`): the drone would be over 0.6 m too high in 2 of them, against 16 with first30 and none with the rule off. In the crouch flights of `low5` and `low7` it would sink 0.37 m at most before the landing, against 0.81 m. The price: behind a wall up to 1 to 1.5 m too high. `low8`, `line8` and `walk33` take the places of low7, `line7` and `walk32` (not flown), with the same marks.
+
+**09:42: `low8` (first31): 8 of 8, met. `line8`: 8 of 12, the mark of 11 not met.** `walk33` was not flown. The rule stays off.
+
+- **`low8`**: never under 1.72 m, never nearer than 1.70 m, the wearer kept in all eight. The price is there too: up to 4.9 m high in low_5.
+- **`line8`**, two misses in ten steady flights; line_06 and line_12 were disturbed by the render five times each and have no result.
+  - **line_04 is a fault of the test.** GO had to be pressed twice, the wearer walked off at a fixed time, and the drone began the chase about 12 m behind at 1.4 m/s: too far for 16.2 s, mark 10. Seven of the ten flights needed the second press.
+  - **line_08 is a real miss**: 2.39 m up in the middle of the last 20 s, mark 2.3. Close by, the wearer's feet leave the picture, the picture then gives no height, and the autopilot's height fell by 0.5 m in three seconds. That happens on the defaults too (2.48 m in `line4` flight 8, 2.33 m in `line3` flight 8, both within the marks). The rule made it worse: after every such gap it waited a second before it took the picture's height again.
+
+Replayed over 108 flights: in 72 without a crouch or a wall the drone would be over 0.6 m too high in 5 with first31, and in none with the rule off; three of the five were good flights of `line3` and `line4`. Build `shirt_node_first32` (1,089 checks) waits 0.3 s: 1 of 72. The crouch and wall flights replay the same (0.56 m low at worst, against 0.54).
+
+`low9`, `line9` and `walk34` fly it, with the same marks. In `line9` the wearer sets off at 60 s of the simulator instead of 45, once the drone is up after one press or two. `line8`'s result stands as it is.
+
 ## What was found (as written before the correction)
 
 **The fault.** In `low1` the wearer walks 12 m, stands, and crouches twice by 0.5 to 0.8 m (low_1 to low_4), or stands behind a wall that hides the legs (low_5 to low_8). In the first two crouch flights the drone came down to **1.41 and 1.38 m** true height, mark 1.6 m. It touched nobody in those and stayed 1.8 m or more away. The whole set: **2 of 8**.
