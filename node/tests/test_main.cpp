@@ -2202,6 +2202,15 @@ TEST(hidden_legs_are_not_distance)
     CHECK(turns.upright());
 }
 
+TEST(the_distance_of_somebody_not_upright)
+{
+    CHECK(near(distance_not_upright(4.0, 3.9, 2.2, true), 2.2, 1e-9));    // legs behind a wall (low1 flight 7): the width's
+    CHECK(distance_not_upright(2.5, 2.9, 3.4, true) < 0.0);               // the feet say nearer: they stand
+    CHECK(near(distance_not_upright(3.5, 6.9, 7.6, false), 6.9, 1e-9));   // low3 flight 4, truly 7.9 m off: was no distance at all
+    CHECK(near(distance_not_upright(2.6, -1.0, 4.1, false), 4.1, 1e-9));
+    CHECK(distance_not_upright(2.6, 3.0, -1.0, false) < 0.0);             // no width learned: as before
+}
+
 TEST(a_camera_turned_off_the_nose)
 {
     // F14: the lens 10 degrees left of the nose, the drone heading 30, the wearer straight ahead of the lens, 5 m off.

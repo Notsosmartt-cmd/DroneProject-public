@@ -740,8 +740,9 @@ int main(int argc, char** argv)
                 if (not_upright && last_range.ground_m > 0.0 && rp.person_width_m > 0.0 && vo.box.y2 < cam.height - rp.edge_px && vo.box.x1 > rp.edge_px &&
                     vo.box.x2 < cam.width - rp.edge_px) {
                     const double by_width = width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, cam_h, pcap.pitch_deg, cam, rp.body_mid_frac * rp.person_height_m);
-                    if (by_width > 0.0 && by_width < last_range.ground_m + rp.feet_offset_m) {
-                        last_range.range_m = by_width;
+                    const double d = distance_not_upright(last_range.ground_m + rp.feet_offset_m, last_range.height_m, by_width, last_range.source != "disagree");
+                    if (d > 0.0) {
+                        last_range.range_m = d;
                         last_range.source = "width";
                     }
                 }

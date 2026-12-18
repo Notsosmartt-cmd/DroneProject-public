@@ -30,6 +30,22 @@ struct UprightParams {
     double fits = 0.75;        // ... and walking makes them upright only with the width's distance at least this share of the height's
 };
 
+// How far a wearer is who is not known to be upright, from whole boxes: by_feet and by_height as measured, by_width from the width learned
+// while they were. Crouching, their feet are right and their height reads far; legs hidden, both read far. So the width's, unless the feet
+// say nearer. But when feet and height do not agree at all there was no distance, and the drone stayed 4 to 8 m off for 45 s (low3 flight 4;
+// its own height was wrong, and the feet's distance with it): then the width's, or the height's if that is nearer, which can only read far.
+// Negative: the width does not help, keep what there is.
+inline double distance_not_upright(double by_feet, double by_height, double by_width, bool agree)
+{
+    if (by_width <= 0.0) {
+        return -1.0;
+    }
+    if (!agree) {
+        return by_height > 0.0 ? std::min(by_width, by_height) : by_width;
+    }
+    return by_width < by_feet ? by_width : -1.0;
+}
+
 class UprightWatch {
 public:
     explicit UprightWatch(const UprightParams& p = UprightParams{}) : p_(p) {}
