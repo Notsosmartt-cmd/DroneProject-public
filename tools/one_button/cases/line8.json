@@ -1,5 +1,5 @@
 {
- "about": "line3 (the straight-line follow of the first real flight) with visual_height_upright as of build first30. line3's marks; line3 scored 11 of 12 on the defaults, line6 (first29) 2 of 4 and was stopped.",
+ "about": "line3 (the straight-line follow of the first real flight) with visual_height_upright as of build first31. line3's marks; line3 scored 11 of 12 on the defaults, line6 (first29) 2 of 4 and was stopped; line7 (first30) was never flown. 11 of 12 to be adopted.",
  "cases": {
   "line_01": {
    "seed": 1700,
@@ -56,7 +56,7 @@
    },
    "follow_s": 78,
    "early": true,
-   "build": "shirt_node_first30",
+   "build": "shirt_node_first31",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true"
@@ -117,7 +117,7 @@
    },
    "follow_s": 70,
    "early": true,
-   "build": "shirt_node_first30",
+   "build": "shirt_node_first31",
    "then": "landmode",
    "wind": 4,
    "node": {
@@ -179,7 +179,7 @@
    },
    "follow_s": 65,
    "early": true,
-   "build": "shirt_node_first30",
+   "build": "shirt_node_first31",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true"
@@ -240,7 +240,7 @@
    },
    "follow_s": 61,
    "early": true,
-   "build": "shirt_node_first30",
+   "build": "shirt_node_first31",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true"
@@ -301,7 +301,7 @@
    },
    "follow_s": 78,
    "early": true,
-   "build": "shirt_node_first30",
+   "build": "shirt_node_first31",
    "then": "landmode",
    "wind": 4,
    "node": {
@@ -363,7 +363,7 @@
    },
    "follow_s": 70,
    "early": true,
-   "build": "shirt_node_first30",
+   "build": "shirt_node_first31",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true"
@@ -424,7 +424,7 @@
    },
    "follow_s": 65,
    "early": true,
-   "build": "shirt_node_first30",
+   "build": "shirt_node_first31",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true"
@@ -485,7 +485,7 @@
    },
    "follow_s": 61,
    "early": true,
-   "build": "shirt_node_first30",
+   "build": "shirt_node_first31",
    "then": "landmode",
    "wind": 4,
    "node": {
@@ -547,7 +547,7 @@
    },
    "follow_s": 78,
    "early": true,
-   "build": "shirt_node_first30",
+   "build": "shirt_node_first31",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true"
@@ -608,7 +608,7 @@
    },
    "follow_s": 70,
    "early": true,
-   "build": "shirt_node_first30",
+   "build": "shirt_node_first31",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true"
@@ -669,7 +669,7 @@
    },
    "follow_s": 65,
    "early": true,
-   "build": "shirt_node_first30",
+   "build": "shirt_node_first31",
    "then": "landmode",
    "wind": 4,
    "node": {
@@ -731,7 +731,7 @@
    },
    "follow_s": 61,
    "early": true,
-   "build": "shirt_node_first30",
+   "build": "shirt_node_first31",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true"

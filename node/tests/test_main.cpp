@@ -2108,22 +2108,26 @@ TEST(the_drone_does_not_come_down_on_a_crouching_wearer)
     // low1, 2026-12-18: at 2 m up, 2.5 m behind; they crouch by 0.5 m within a second, and the picture then says 2.8 m.
     // The drone flies by the estimate: how low does it get?
     const auto lowest = [](bool on, double barometer_m_s, double crouch_from, double crouch_to, double walks_until,
-                           double deep = 0.5) {
+                           double deep = 0.5, double wanders_m_s = 0.0, double sink_max = 1.0) {
         UprightParams up;
         up.on = on;
+        up.sink_max_m = sink_max;
         UprightWatch watch(up);
         VisualHeightParams hp;
         hp.tau_s = 1.0;
         VisualHeight vh(hp);
         double h = 2.0, low = 9.0, drift = 0.0, north = 0.0;
         for (double t = 0.0; t < 60.0; t += 1.0 / 15.0) {
-            drift += barometer_m_s / 15.0;
+            drift += (barometer_m_s + (t > crouch_from + 1.0 && t < crouch_from + 9.0 ? wanders_m_s : 0.0)) / 15.0;
             north += t < walks_until ? 1.0 / 15.0 : 0.0;
             const double down = deep * std::clamp(std::min(t - crouch_from, crouch_to - t), 0.0, 1.0);
             const double pic = h * 1.72 / (1.72 - down), reads = h + drift;
             watch.update(t, reads, pic, vh.bias_m(), north, 0.0, north, 0.0);
             if (watch.just_lost()) {
                 vh.not_below(watch.bias_floor());
+            }
+            if (watch.lower_m() > 0.0) {
+                vh.not_below(vh.bias_m() + watch.lower_m());
             }
             vh.update(t, reads, pic, false, watch.upright());
             h += std::clamp(0.8 * (2.0 - (reads - vh.bias_m())), -0.5, 0.5) / 15.0;
@@ -2140,6 +2144,10 @@ TEST(the_drone_does_not_come_down_on_a_crouching_wearer)
     CHECK(near(lowest(true, 0.03, 99.0, 99.5, 10.0).second, 2.0, 0.1));
     // sinking barometer and a crouch: too high for that time, never low
     CHECK(lowest(true, -0.03, 20.0, 45.0, 10.0).first > 1.85);
+    // the autopilot's height wanders up by 0.6 m while they crouch (low7 flight 2: down to 1.35 m)
+    CHECK(lowest(true, 0.0, 20.0, 45.0, 10.0, 0.7, 0.075, 0.0).first < 1.5);
+    CHECK(lowest(true, 0.0, 20.0, 45.0, 10.0, 0.7, 0.075).first > 1.75);
+    CHECK(near(lowest(true, 0.0, 20.0, 45.0, 10.0, 0.7, 0.075).second, 2.0, 0.1));
     // off, nothing changes
     UprightWatch off;
     off.update(0.0, 2.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0);
@@ -2165,6 +2173,26 @@ TEST(after_a_loss_the_height_comes_back_when_they_walk)
     const double walks = t;
     for (; t < walks + 3.0; t += 1.0 / 15.0) w.update(t, 1.0, 2.0, 0.0, 10.0 + (t - walks), 0.0, 10.0 + (t - walks), 0.0);
     CHECK(w.upright());
+}
+
+TEST(seen_anew_and_standing_is_upright_though_the_height_wandered)
+{
+    // low7 flight 4, 2026-12-18: out of view for over a second, then standing; the picture says 2.3 m, the autopilot 1.9, and nobody walks.
+    UprightParams up;
+    up.on = true;
+    const auto after = [&](double pic, double width_share) {
+        UprightWatch w(up);
+        double t = 0.0;
+        for (; t < 4.0; t += 1.0 / 15.0) w.update(t, 2.0, 2.0, 0.0, t, 0.0, t, 0.0, 1.0);
+        t += 2.0;
+        const double again = t;
+        for (; t < again + 3.0; t += 1.0 / 15.0) w.update(t, 1.9, pic, 0.0, 5.0, 0.0, 5.0, 0.0, width_share);
+        return w.upright();
+    };
+    CHECK(after(2.3, 1.1));
+    CHECK(!after(2.3, 0.75));               // too wide for their height
+    CHECK(!after(1.9, 0.7));                // low5 flight 1: the height had slipped as much as they crouched, and only the width tells
+    CHECK(!after(1.9 * 1.72 / 1.22, 0.95));  // half a metre short, side-on: the width fits, and still a crouch
 }
 
 TEST(hidden_legs_are_not_distance)

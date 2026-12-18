@@ -731,6 +731,9 @@ int main(int argc, char** argv)
                                     say(t, "the wearer lost height at once: the drone does not come down for it");
                                 }
                             }
+                            if (upright.lower_m() > 0.0) {
+                                seen_height.not_below(seen_height.bias_m() + upright.lower_m());
+                            }
                             seen_height.update(tc, cam_h_read, h_pic, up_by_width && tall > 0.0 && wide > 0.0 && std::fabs(wide - tall) <= 0.2 * tall,
                                                upright.upright());
                         }
@@ -800,7 +803,8 @@ int main(int argc, char** argv)
                         const double wide = (cut || crp.mistrust > 0.0) && sides ? width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, cam_h, pcap.pitch_deg, cam,
                                                                          rp.body_mid_frac * rp.person_height_m) : -1.0;
                         const double drop = cam_h - rp.person_height_m;
-                        const double head = cut && vo.box.y1 > rp.edge_px && drop > 0.15 ? ground_range_m(vo.box.y1, drop, pcap.pitch_deg, cam, 2.0) : -1.0;
+                        // Crouching, their head is lower than a standing one's and reads far too near: the drone climbed from them (low7 flight 4)
+                        const double head = cut && !not_upright && vo.box.y1 > rp.edge_px && drop > 0.15 ? ground_range_m(vo.box.y1, drop, pcap.pitch_deg, cam, 2.0) : -1.0;
                         const double edge = cut ? ground_range_m(cam.height, cam_h, pcap.pitch_deg, cam) : -1.0;
                         const double r = carried.update(tc, from_feet ? last_range.range_m : -1.0, wide, edge, pcap.yaw_deg + brg, pcap.north_m, pcap.east_m, head, drop);
                         if (cut && r > 0.0) {
