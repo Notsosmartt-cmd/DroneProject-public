@@ -1,0 +1,18 @@
+Camera distance in the training data against the follow (the goal: 2.5 m behind at 2 m up is 3.2 m from the camera). Follow time: the Gazebo follows at the goal (flown_v35.json).
+
+== v3.7/first: 5209 crops, 1107 of the wearer
+distance from the camera | follow time | wearer's crops | everyone's crops | wearer's back views (120 deg+)
+0-2 m | 0% | 0% (0) | 0% | 0
+2-3 m | 56% | 17% (185) | 13% | 100
+3-4 m | 18% | 25% (277) | 21% | 180
+4-6 m | 5% | 5% (59) | 8% | 35
+6-10 m | 12% | 11% (122) | 12% | 29
+10-20 m | 6% | 32% (349) | 34% | 95
+20 m+ | 2% | 10% (115) | 12% | 37
+camera height above the feet | follow time | wearer's crops
+0-2 m | 14% | 20% (226)
+2-3 m | 71% | 35% (387)
+3-4 m | 0% | 8% (85)
+4-6 m | 15% | 11% (125)
+6-9 m | 0% | 13% (149)
+9-100 m | 0% | 12% (135)
