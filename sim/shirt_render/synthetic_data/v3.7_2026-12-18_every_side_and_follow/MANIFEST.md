@@ -77,3 +77,5 @@ Rules and ranges: `sim/shirt_render/compare_rules.json`, with the real photos ab
 - Dark tops on the other people: 35.6% of the new ones, 27.2% of the whole set (real 44%).
 - The cloth (change 6), 822 crops: brightness 42% (31 to 51), real 44% (31 to 51); saturation 55% (44 to 67), real 56% (50 to 69); light to dark 22% (16 to 32), real 28% (16 to 39): all three medians inside the real middle half.
 - Camera distance (`tools/audit/results/2026-12-18/v37_distance.txt`): 42% of the wearer's crops at 2 to 4 m, where the follow spends 74% of its time, 280 of them back views; the camera 2 to 3 m up in 35%.
+
+**First batch, the test half (750 stills, 11:44 to 14:40; crops 14:41):** 182 firm wearer crops for `follow` (all from behind, 652 px) and 230 for `plain` (52 from behind, 112 px); 150 wanted for each. **Every mark of mark 4 is met;** training started at 14:41.
