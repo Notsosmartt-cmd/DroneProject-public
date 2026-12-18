@@ -2311,6 +2311,31 @@ TEST(the_distance_of_somebody_not_upright)
     CHECK(distance_not_upright(2.6, 3.0, -1.0, false) < 0.0);             // no width learned: as before
 }
 
+TEST(a_wall_edge_is_not_believed_for_a_second)
+{
+    // low10 flight 7, 2026-12-18: 2.46 m off; the wall's edge said 4.86 and 4.44 m, their width 2.43 and 2.10.
+    const double share = UprightParams{}.at_once;
+    CHECK(far_nearer_by_width(4.86, 2.43, share));
+    CHECK(far_nearer_by_width(4.44, 2.10, share));
+    CHECK(!far_nearer_by_width(2.5, 1.6, share));   // turned, arms out
+    CHECK(!far_nearer_by_width(2.5, 3.4, share));
+    CHECK(!far_nearer_by_width(4.9, -1.0, share));  // no width learned
+    CHECK(!far_nearer_by_width(-1.0, 2.0, share));
+}
+
+TEST(higher_for_a_while_after_a_sudden_loss)
+{
+    WaryHeight w;
+    CHECK(w.more_m(5.0, true) == 0.0);
+    CHECK(w.more_m(5.0, false) == 0.0);   // not known to be upright after a gap is no sudden loss
+    w.lost(10.0);
+    CHECK(w.more_m(10.1, false) == 0.25);
+    CHECK(w.more_m(12.0, true) == 0.25);  // taken for upright again two seconds into the crouch (low10 flight 4)
+    CHECK(w.more_m(25.0, false) == 0.25);
+    CHECK(w.more_m(26.0, true) == 0.0);
+    CHECK(w.more_m(27.0, false) == 0.0);
+}
+
 TEST(a_camera_turned_off_the_nose)
 {
     // F14: the lens 10 degrees left of the nose, the drone heading 30, the wearer straight ahead of the lens, 5 m off.

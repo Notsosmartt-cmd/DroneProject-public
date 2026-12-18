@@ -53,6 +53,14 @@ struct UprightParams {
     // Not while the drone itself climbs or comes down faster than this: climbing out of their way it lost them for a moment, they were seen
     // anew from above, as wide as a crouch, and the descent was then taken for sinking: 0.55 m too high (walk34 flights 9 and 11).
     double sink_still_m_s = 0.3;
+    // Their width's distance under this share of their feet's: the width's at once, without the second of too_wide_s. The wearer stepped behind
+    // a wall 2.5 m off, its edge read 4.9 m, and in that second the drone came on at 1.7 m/s to 0.73 m, 0.3 m over the head (low10 flight 7).
+    // Over 130 flights: 28 pictures at walls and crouches, the width right in all; 28 of 78,029 others, a moment's braking.
+    double at_once = 0.55;
+    // After a sudden loss the drone keeps this much higher, for wary_s and until they are upright: what is left of the height's error in a
+    // crouch is 0.3 to 0.5 m, and no setting of the above took it away (low10 flights 3 and 4: 1.55 and 1.58 m up, mark 1.6).
+    double wary_m = 0.25;
+    double wary_s = 10.0;
 };
 
 // How far a wearer is who is not known to be upright, from whole boxes: by_feet and by_height as measured, by_width from the width learned
@@ -70,6 +78,30 @@ inline double distance_not_upright(double by_feet, double by_height, double by_w
     }
     return by_width < by_feet ? by_width : -1.0;
 }
+
+// The feet's distance is not theirs: their width says they are far nearer.
+inline bool far_nearer_by_width(double by_feet, double by_width, double at_once)
+{
+    return by_feet > 0.0 && by_width > 0.0 && by_width < at_once * by_feet;
+}
+
+// How much higher than the set height to keep, after a sudden loss.
+class WaryHeight {
+public:
+    explicit WaryHeight(const UprightParams& p = UprightParams{}) : p_(p) {}
+    void lost(double t) { lost_t_ = t; }
+    double more_m(double t, bool upright)
+    {
+        if (lost_t_ >= 0.0 && upright && t - lost_t_ >= p_.wary_s) {
+            lost_t_ = -1.0;
+        }
+        return lost_t_ >= 0.0 ? p_.wary_m : 0.0;
+    }
+
+private:
+    UprightParams p_;
+    double lost_t_ = -1.0;
+};
 
 class UprightWatch {
 public:

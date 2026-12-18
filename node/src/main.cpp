@@ -331,7 +331,11 @@ int main(int argc, char** argv)
     upp.squat = cfg.num("upright_squat", upp.squat);
     upp.walk_m_s = cfg.num("upright_walk_m_s", upp.walk_m_s);
     upp.walk_s = cfg.num("upright_walk_s", upp.walk_s);
+    upp.at_once = cfg.num("upright_at_once", upp.at_once);
+    upp.wary_m = cfg.num("upright_wary_m", upp.wary_m);
+    upp.wary_s = cfg.num("upright_wary_s", upp.wary_s);
     UprightWatch upright(upp);
+    WaryHeight wary(upp);
     const double sim_alt_bias_m = cfg.num("sim_alt_bias_m", 0.0);
     const double sim_alt_drift_m_s = cfg.num("sim_alt_drift_m_s", 0.0);
     const double sim_alt_err_max_m = cfg.num("sim_alt_err_max_m", 1.0);
@@ -728,6 +732,7 @@ int main(int argc, char** argv)
                                                tall > 0.0 && wide > 0.0 ? wide / tall : 0.0, (vo.box.y2 - vo.box.y1) / std::max(1.0, vo.box.x2 - vo.box.x1));
                                 if (upright.just_lost()) {
                                     seen_height.not_below(upright.bias_floor());
+                                    wary.lost(t);
                                     say(t, "the wearer lost height at once: the drone does not come down for it");
                                 }
                             }
@@ -741,10 +746,12 @@ int main(int argc, char** argv)
                 }
                 // Crouching, or their legs hidden behind something whose edge passes for their feet: the nearer of that and what their width says.
                 const bool not_upright = upp.on && !upright.upright();
-                if (not_upright && last_range.ground_m > 0.0 && rp.person_width_m > 0.0 && vo.box.y2 < cam.height - rp.edge_px && vo.box.x1 > rp.edge_px &&
+                if (upp.on && last_range.ground_m > 0.0 && rp.person_width_m > 0.0 && vo.box.y2 < cam.height - rp.edge_px && vo.box.x1 > rp.edge_px &&
                     vo.box.x2 < cam.width - rp.edge_px) {
                     const double by_width = width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, cam_h, pcap.pitch_deg, cam, rp.body_mid_frac * rp.person_height_m);
-                    const double d = distance_not_upright(last_range.ground_m + rp.feet_offset_m, last_range.height_m, by_width, last_range.source != "disagree");
+                    const double by_feet = last_range.ground_m + rp.feet_offset_m;
+                    const double d = not_upright ? distance_not_upright(by_feet, last_range.height_m, by_width, last_range.source != "disagree")
+                                     : far_nearer_by_width(by_feet, by_width, upp.at_once) ? by_width : -1.0;
                     if (d > 0.0) {
                         last_range.range_m = d;
                         last_range.source = "width";
@@ -1011,7 +1018,7 @@ int main(int argc, char** argv)
                        std::to_string(altitude.target()) + " m");
         }
         const double alt_used = read_alt_m() - (visual_height ? seen_height.bias_m() : 0.0);
-        double down = hold_alt ? altitude.down_speed(alt_used) : 0.0;
+        double down = hold_alt ? altitude.down_speed(alt_used - wary.more_m(t, upright.upright())) : 0.0;
         if (ep.near_m > 0.0) {
             const bool was = escape.active();
             if (st != State::Tracking && st != State::Lost && st != State::Holding) {
