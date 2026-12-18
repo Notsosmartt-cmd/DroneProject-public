@@ -64,3 +64,16 @@ Rules and ranges: `sim/shirt_render/compare_rules.json`, with the real photos ab
 - **The cloth:** brightness 39% (30 to 50), near the real 44% (31 to 51), but 7% of the wearer's crops were burnt pale against 1.6% of the real ones. Over 2.8 in all (value times gain) the cloth gets paler, not brighter, so that is now the most.
 - A wearer's shirt that looks beige is the light: sun 3 degrees up. Crops with no blue in the shirt: 6% here, 8% in 3.6.2, 12% in 3.2, 7% of the real ones.
 - **Checked again on 52 of the same stills and seeds** (`runs/pairs_v3.7/recal`, not a pool), before and after the corrections: pale shirts 8 of 42 to 0 of 43; brightness 41 to 46%, saturation 52 to 56% (real 56%); strangers' tops dark 33 to 39% (real 44%), blue 20 to 7% (real 3%), which puts blue at 22.8% of the whole training set. The range from light to dark inside the cloth is still short (19%, real 28%). Batch `calib` itself keeps the first settings; batches `first` and `modtest` have the corrected ones (`env_render.py`, `V37_LOOK`, `STRANGERS_V37`).
+
+**First batch, the training half (1,748 stills, 2026-12-18, 04:37 to 11:42; crops 12:06):** the PC stopped at 11:57, while the test batch rendered; all 3,496 pictures of this half pass their checksums and its crops were cut again afterwards. Blender crashed in 48 runs (2.7 for each 100 stills); each was made again from its seeds (D15, S9).
+
+| Mark 4, training half | Counted | Wanted |
+|---|---|---|
+| The wearer from behind, plain stills | 32.2% of 583 | 30 to 40% |
+| Firm wearer crops: plain / follow / close / beside | 394 / 202 / 185 / 116 | 100 each |
+| Blue tops among the other people, whole training set | 24.8% of 8,491 (new stills 10.2%, base 37.4%) | under 25% |
+| Plain from any side, of the firm wearer crops | 1,833 of 2,264 (81%) | 50% |
+
+- Dark tops on the other people: 35.6% of the new ones, 27.2% of the whole set (real 44%).
+- The cloth (change 6), 822 crops: brightness 42% (31 to 51), real 44% (31 to 51); saturation 55% (44 to 67), real 56% (50 to 69); light to dark 22% (16 to 32), real 28% (16 to 39): all three medians inside the real middle half.
+- Camera distance (`tools/audit/results/2026-12-18/v37_distance.txt`): 42% of the wearer's crops at 2 to 4 m, where the follow spends 74% of its time, 280 of them back views; the camera 2 to 3 m up in 35%.
