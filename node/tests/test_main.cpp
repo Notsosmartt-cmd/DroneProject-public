@@ -28,6 +28,7 @@
 #include "control/lost_turn.hpp"
 #include "control/pose_history.hpp"
 #include "control/target_geometry.hpp"
+#include "control/shoulders.hpp"
 #include "control/upright.hpp"
 #include "safety/state_machine.hpp"
 #include "target/sweep_source.hpp"
@@ -2334,6 +2335,83 @@ TEST(higher_for_a_while_after_a_sudden_loss)
     CHECK(w.more_m(25.0, false) == 0.25);
     CHECK(w.more_m(26.0, true) == 0.0);
     CHECK(w.more_m(27.0, false) == 0.0);
+}
+
+// A wearer of 1.72 m whose middle is dist ahead of a lens h up, down metres lower than standing: the shoulders and the feet's row.
+struct Shoulders {
+    double u1, v1, u2, v2, feet;
+};
+static Shoulders draw_shoulders(double dist, double h, double down, double pitch_deg, const CameraModel& cam, double wall_m = 0.0, double wall_at = 0.0)
+{
+    const double k = (pitch_deg + cam.mount_pitch_deg) * 3.14159265358979323846 / 180.0;
+    const auto row = [&](double ahead, double below) {
+        return cam.cy + cam.fy * (ahead * std::sin(k) + below * std::cos(k)) / (ahead * std::cos(k) - below * std::sin(k));
+    };
+    const double below = h - (0.81 * 1.72 - down);
+    const double half = 0.5 * 0.20 * 1.72 * cam.fx / (dist * std::cos(k) - below * std::sin(k));
+    return {cam.cx - half, row(dist, below), cam.cx + half, row(dist, below), wall_m > 0.0 ? row(wall_at, h - wall_m) : row(dist - 0.3, h)};
+}
+
+TEST(shoulders_give_the_distance)
+{
+    CameraModel cam;
+    cam.width = 960; cam.height = 1280; cam.fx = cam.fy = 979.8; cam.cx = 480; cam.cy = 640; cam.mount_pitch_deg = -11.62;
+    const ShoulderParams p;
+    for (const double pitch : {-8.0, 0.0, 10.0}) {
+        for (const double down : {0.0, 0.5}) {
+            for (const double wall : {0.0, 1.2}) {  // its edge 2.0 m off: low10 flight 7 read 4.9 m for 2.5
+                const Shoulders s = draw_shoulders(2.5, 2.0, down, pitch, cam, wall, 2.0);
+                const ShoulderFix f = shoulder_fix(s.u1, s.v1, s.u2, s.v2, pitch, cam, 1.72, p);
+                CHECK(f.ok && near(f.dist_m, 2.5, 0.01));
+                const ShoulderHeights h = shoulder_heights(f, s.feet, pitch, cam, 1.72, p);
+                CHECK(near(h.standing_m, 2.0 + down, 0.01));
+                CHECK(wall > 0.0 ? h.by_feet_m < 1.3 : near(h.by_feet_m, 2.0, 0.01));
+            }
+        }
+    }
+    CHECK(!shoulder_fix(470, 500, 490, 500, 0.0, cam, 1.72, p).ok);  // too small in the picture
+    CHECK(shoulder_heights(ShoulderFix{}, 900.0, 0.0, cam, 1.72, p).standing_m < 0.0);
+}
+
+TEST(the_drone_keeps_its_height_whatever_the_wearer_does)
+{
+    CameraModel cam;
+    cam.width = 960; cam.height = 1280; cam.fx = cam.fy = 979.8; cam.cx = 480; cam.cy = 640; cam.mount_pitch_deg = -11.62;
+    const ShoulderParams p;
+    // 20 s at 2 m, 2.5 m behind; the autopilot's height wanders up by 0.1 m a second throughout, as it did when the limits let the wrong one in
+    const auto fly = [&](auto down, auto wall, auto feet_seen, double wander, double& low, double& high) {
+        ShoulderHeight w(p);
+        double diff = 0.0;  // the autopilot's height less the one in use
+        low = high = 0.0;
+        for (double t = 0.0; t < 20.0; t += 1.0 / 15.0) {
+            const double autopilot = 2.0 + 0.4 + wander * t;
+            if (t == 0.0) diff = 0.4;
+            const Shoulders s = draw_shoulders(2.5, 2.0, down(t), 0.0, cam, wall(t), 2.0);
+            const ShoulderHeights h = shoulder_heights(shoulder_fix(s.u1, s.v1, s.u2, s.v2, 0.0, cam, 1.72, p), feet_seen(t) ? s.feet : -1.0, 0.0, cam, 1.72, p);
+            const double got = w.update(t, h, autopilot, autopilot - diff);
+            if (got > 0.0) diff += (1.0 / 15.0) / (1.0 + 1.0 / 15.0) * (autopilot - got - diff);
+            low = std::min(low, 2.0 - (autopilot - diff));   // how far the drone would sink
+            high = std::max(high, 2.0 - (autopilot - diff));
+        }
+    };
+    const auto no = [](double) { return 0.0; };
+    const auto yes = [](double) { return true; };
+    const auto crouch = [](double t) { return 0.6 * std::clamp(std::min(t - 6.0, 14.0 - t), 0.0, 1.0); };
+    const auto behind = [](double t) { return t > 4.0 && t < 16.0 ? 1.2 : 0.0; };
+    const auto cut = [](double t) { return t < 5.0 || t > 16.0; };
+    for (const double wander : {0.1, 0.0, -0.1}) {
+        double low, high;
+        fly(no, no, yes, wander, low, high);
+        CHECK(low > -0.15 && high < 0.15);
+        fly(crouch, no, yes, wander, low, high);       // in full view
+        CHECK(low > -0.25 && high < 0.25);
+        fly(no, behind, yes, wander, low, high);       // legs behind a wall
+        CHECK(low > -0.25 && high < 0.25);
+        fly(crouch, behind, yes, wander, low, high);   // crouching behind it
+        CHECK(low > -0.3 && high < 0.3);
+        fly(crouch, no, cut, wander, low, high);       // crouching with the feet out of the picture
+        CHECK(low > -0.3 && high < 0.3);
+    }
 }
 
 TEST(a_camera_turned_off_the_nose)

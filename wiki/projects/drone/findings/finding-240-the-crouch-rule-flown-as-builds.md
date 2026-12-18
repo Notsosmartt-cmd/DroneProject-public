@@ -79,10 +79,15 @@ Next: `walk35`, `low10` and `line10`, the same flights and marks on first33; all
 
 Build `shirt_node_first34` (1,104 checks): the width's distance is believed at once when it is under 0.55 of the feet's, and after a sudden loss the drone keeps 0.25 m higher for at least 10 s. Over 130 recorded flights the first would act on 28 pictures at walls and crouches, the width right in all of them, and on 28 of 78,029 others, a moment's braking. The second has not been tried on anything yet.
 
+**17:29: first34: `low11` 7 of 8, not met.** All eight steady after seven disturbed tries. `line11`, `walk36` and `walk37` were not flown. The miss is low_4, with two causes:
+
+- **1.53 m up (mark 1.6) is the test's fault.** In low_4 the first crouch, 63 to 69 s, is on the way, 8.8 to 13.6 m out; the solid ground lay from 15 m on, so the legs showed through. The same holds for low10's 1.58 m. The ground now lies under every crouch (`takeoff_case.py`); the other crouch flights get the same ground as before.
+- **The wearer lost for good is real.** At the second crouch, 0.8 m down over solid ground, the drone rose from 2.2 to 3.3 m in seven seconds while the autopilot's height stayed at 1.9 m and the picture's height was held; somebody 0.9 m tall and 2.5 m away then leaves the picture at the bottom. It looked round for 30 s and gave up. The distance was right all along. `low7` (first30) lost them at the same crouch.
+
 ## Record
 
 - Cases and marks: `tools/one_button/cases/low7.json` to `walk37.json`; flights in `sim/flights/takeoff/`. Replay: `tools/one_button/height_replay_node.cpp`.
 
 ## Leads to
 
-[[projects/drone/problems/F21-the-height-from-the-picture-locks-up|F21]], [[projects/drone/problems/F20-the-drone-comes-on-too-fast-when|F20]]
+[[projects/drone/problems/F21-the-height-from-the-picture-locks-up|F21]], [[projects/drone/problems/F20-the-drone-comes-on-too-fast-when|F20]], [[projects/drone/findings/finding-242-shoulders-give-the-distance-and-a|finding 242]]
