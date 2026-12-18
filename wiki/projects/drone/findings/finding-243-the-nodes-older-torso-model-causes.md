@@ -73,16 +73,30 @@ So mark 3 asked version 3.7 to equal a lucky run: none of version 3.2's other fo
 
 **5. Mark 5 (steadiness) was missed upwards.** Single runs at 192 px on the real photos: version 3.7 79, 70, 66, 57, 57%, version 3.6 54, 54, 50, 57, 57%. The worst run of version 3.7 equals the best of version 3.6; the wider spread is from better runs. At 128 px version 3.7's runs are closer together than version 3.2's (9 points against 17).
 
+**6. Confirmed on the chain (18:11 to 18:57): without the torso model version 3.7's seconds on strangers halve.** The same models and clips, the torso model switched off (`classifier_torso_min_h=99999`):
+
+| Model | On the wearer, with it | without | On others, with it | without |
+|---|---|---|---|---|
+| **Today's (3.2 run 1)** | 67.7% | 66.9% | 29 s | 29 s |
+| 3.7 run 1 | 54.5% | 61.3% | 149 s | 63 s |
+| 3.7 run 2 | 59.0% | 59.5% | 48 s | 44 s |
+| 3.7 run 3 | 66.9% | 66.1% | 46 s | 34 s |
+| 3.7 run 4 | 62.8% | 64.6% | 87 s | 33 s |
+| 3.7 run 5 | 59.0% | 61.5% | 101 s | 45 s |
+| **3.7, mean** | 60.4% | 62.6% | 86 s | 44 s |
+
+Runs 3 and 4 then stay under the mark's 35 s on others; no run reaches 67.7% on the wearer, so mark 3 stays missed. Runs 1, 2 and 5 still let in more strangers than today's model. Version 3.2's other four runs were not run without it.
+
 ## What this does not show
 
-- That the torso model is the cause on the chain itself: today's model and version 3.7's five runs without it (`classifier_torso_min_h=99999`) are queued since 17:43. Until then it rests on the models asked by themselves.
+- That the torso model should be switched off: it was adopted because it confirms the wearer from behind at close range in Gazebo ([[projects/drone/rounds/R014-the-torso-crop-only-where-the-whole|R014]]), which these clips hardly show.
 - How often such a garment matters: one person, one day, a phone's camera.
 - Which of version 3.7's six changes did what: five of the ten comparison sets were still to train at 17:46.
 
 ## Record
 
 - 2026-12-18, 17:38 to 17:50. `python tools/audit/torso_overrule.py`, output `tools/audit/results/2026-12-18/v37_torso_overrule.txt` (processor only). Who the stranger is was looked at by eye on 25 crops, not kept in git (faces).
-- Chain of version 3.2's other runs: `tools/audit/results/2026-12-18/v37_real_chain_why.log` (17:29 to 18:11); without the torso model: `v37_real_chain_notorso.log` (started 18:11).
+- Chain of version 3.2's other runs: `tools/audit/results/2026-12-18/v37_real_chain_why.log` (17:29 to 18:11); without the torso model: `v37_real_chain_notorso.log` (18:11 to 18:57).
 
 ## Leads to
 
