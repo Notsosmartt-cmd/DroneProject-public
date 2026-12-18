@@ -45,6 +45,8 @@ The rule as flown also failed on its own: in `line6` (the straight line, nobody 
 
 **0 of 4.** (In `low1` the shape lost 1 and 2%.) Nobody was touched. Next: `low6`, `line7` and `walk32` with the rule, each flown only if the one before it met its mark (8 of 8, 11 of 12, 10 of 12).
 
+**06:11: `low6` is void.** A Blender scene of the data render, about 15 cores beside the simulator from 05:59 on, froze the pictures for up to 3.3 s. A check of the picture times (`tools/one_button/steady.py`: disturbed is any wait over 0.5 s or under 13.5 pictures a second, whatever the flight did) over the night's sets: `low3`, `low4`, `line6`, `low5`, `pi10`, `walk28`, `walk29` and `line3` are clean; in `low1` low_4 and low_8 were disturbed, not low_7. The set runner now waits for a quiet minute before each flight and flies a disturbed one again. `low7` takes low6's place, the wearer standing 13 s longer before they walk (in low3 and low4 they had walked off during the climb in the one flight each that was missed); the marks are the same, and said so in the file before it flew.
+
 ## What was found (as written before the correction)
 
 **The fault.** In `low1` the wearer walks 12 m, stands, and crouches twice by 0.5 to 0.8 m (low_1 to low_4), or stands behind a wall that hides the legs (low_5 to low_8). In the first two crouch flights the drone came down to **1.41 and 1.38 m** true height, mark 1.6 m. It touched nobody in those and stayed 1.8 m or more away. The whole set: **2 of 8**.
