@@ -28,6 +28,7 @@
 #include "control/lost_turn.hpp"
 #include "control/pose_history.hpp"
 #include "control/target_geometry.hpp"
+#include "control/upright.hpp"
 #include "safety/state_machine.hpp"
 #include "target/sweep_source.hpp"
 #include "target/udp_source.hpp"
@@ -2100,6 +2101,70 @@ TEST(escape_is_not_late_when_the_feet_leave_the_picture)
         }
     }
     CHECK(up_at >= 1.3);
+}
+
+TEST(the_drone_does_not_come_down_on_a_crouching_wearer)
+{
+    // low1, 2026-12-18: at 2 m up, 2.5 m behind; they crouch by 0.5 m within a second, and the picture then says 2.8 m.
+    // The drone flies by the estimate: how low does it get?
+    const auto lowest = [](bool on, double barometer_m_s, double crouch_from, double crouch_to, double walks_until,
+                           double deep = 0.5) {
+        UprightParams up;
+        up.on = on;
+        UprightWatch watch(up);
+        VisualHeightParams hp;
+        hp.tau_s = 1.0;
+        VisualHeight vh(hp);
+        double h = 2.0, low = 9.0, drift = 0.0, north = 0.0;
+        for (double t = 0.0; t < 60.0; t += 1.0 / 15.0) {
+            drift += barometer_m_s / 15.0;
+            north += t < walks_until ? 1.0 / 15.0 : 0.0;
+            const double down = deep * std::clamp(std::min(t - crouch_from, crouch_to - t), 0.0, 1.0);
+            const double pic = h * 1.72 / (1.72 - down), reads = h + drift;
+            watch.update(t, reads, pic, vh.bias_m(), north, 0.0);
+            if (watch.just_lost()) {
+                vh.not_below(watch.bias_floor());
+            }
+            vh.update(t, reads, pic, false, watch.upright());
+            h += std::clamp(0.8 * (2.0 - (reads - vh.bias_m())), -0.5, 0.5) / 15.0;
+            low = std::min(low, h);
+        }
+        return std::pair<double, double>(low, h);
+    };
+    CHECK(lowest(false, 0.0, 20.0, 45.0, 10.0).first < 1.6);               // as it was
+    CHECK(lowest(true, 0.0, 20.0, 45.0, 10.0).first > 1.85);
+    CHECK(lowest(true, 0.0, 20.0, 45.0, 10.0, 0.8).first > 1.85);
+    CHECK(near(lowest(true, 0.0, 20.0, 45.0, 10.0).second, 2.0, 0.06));    // and it is at its height when they stand again
+    // the barometer wanders meanwhile, either way: a wearer nobody saw shrink is followed as before
+    CHECK(near(lowest(true, -0.03, 99.0, 99.5, 10.0).second, 2.0, 0.1));
+    CHECK(near(lowest(true, 0.03, 99.0, 99.5, 10.0).second, 2.0, 0.1));
+    // sinking barometer and a crouch: too high for that time, never low
+    CHECK(lowest(true, -0.03, 20.0, 45.0, 10.0).first > 1.85);
+    // off, nothing changes
+    UprightWatch off;
+    off.update(0.0, 2.0, 2.0, 0.0, 0.0, 0.0);
+    off.update(9.0, 2.0, 4.0, 0.0, 0.0, 0.0);
+    CHECK(off.upright() && !off.just_lost());
+}
+
+TEST(after_a_loss_the_height_comes_back_when_they_walk)
+{
+    // walk9, 2026-12-16: the barometer sank by over a metre while the drone looked round. Found again walking, they are upright.
+    UprightParams up;
+    up.on = true;
+    UprightWatch w(up);
+    double t = 0.0;
+    for (; t < 3.0; t += 1.0 / 15.0) w.update(t, 2.0, 2.0, 0.0, t, 0.0);
+    CHECK(w.upright());
+    t += 10.0;
+    w.update(t, 1.0, 2.0, 0.0, 10.0, 0.0);
+    CHECK(!w.upright());                                                    // not known
+    const double again = t;
+    for (; t < again + 2.0; t += 1.0 / 15.0) w.update(t, 1.0, 2.0, 0.0, 10.0, 0.0);
+    CHECK(!w.upright());                                                    // stands there, short or the drone high: not known
+    const double walks = t;
+    for (; t < walks + 3.0; t += 1.0 / 15.0) w.update(t, 1.0, 2.0, 0.0, 10.0 + (t - walks), 0.0);
+    CHECK(w.upright());
 }
 
 TEST(a_camera_turned_off_the_nose)

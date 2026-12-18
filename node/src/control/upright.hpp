@@ -1,0 +1,113 @@
+// Is the wearer known to be upright? (problem F21, set low1, 2026-12-18)
+//
+// The height from the picture (VisualHeight) takes them to be as tall as they are. Somebody who crouches looks like a drone that is too
+// high, and the drone came down on them: to 1.41 m of 2, in steps too small for the old guard, which asked their width only beyond 0.6 m.
+// The width does not settle it either: side-on they are narrower, and a crouch then fits. What does: a person loses height within a second
+// or two, the barometer over tens of seconds; and nobody walks at an ordinary pace while crouching. So "higher than believed" counts only
+// while they are known to be upright. "Lower than believed" always counts: it only ever sends the drone up.
+#pragma once
+
+#include <algorithm>
+#include <cmath>
+#include <deque>
+#include <vector>
+
+struct UprightParams {
+    bool on = false;
+    double drop = 0.14;        // this much of their seeming height gone (as a logarithm: 13%) within the window: not upright
+    double walk_m_s = 0.6;     // at this speed over the ground ...
+    double walk_s = 1.0;       // ... for this long without a break they are upright again
+    double rise_fit = 0.15;    // or they rise as suddenly, to within this share of the height believed
+    double gap_s = 1.0;        // out of sight for longer: not known
+    double agree_m = 0.15;     // seen anew: upright when for agree_s the picture does not say "higher" by more than this
+    double agree_s = 1.0;
+};
+
+class UprightWatch {
+public:
+    explicit UprightWatch(const UprightParams& p = UprightParams{}) : p_(p) {}
+
+    // One whole picture of them: the autopilot's camera height, the picture's, the difference in use (VisualHeight::bias_m) and where they
+    // stand. After it upright() is current; bias_floor() is the difference of before a sudden loss, to go back to, when just_lost().
+    void update(double t, double autopilot_h, double picture_h, double bias, double north_m, double east_m)
+    {
+        just_lost_ = false;
+        if (!p_.on || picture_h <= 0.0) {
+            return;
+        }
+        if (!q_.empty() && t - q_.back().t > p_.gap_s) {
+            q_.clear();
+            upright_ = false;
+            after_gap_ = true;
+            walks_since_ = agrees_since_ = -1.0;
+        }
+        q_.push_back({t, picture_h, autopilot_h, bias, north_m, east_m});
+        while (q_.front().t < t - 4.0) {
+            q_.pop_front();
+        }
+        std::vector<const One*> now, then, step;
+        for (const One& o : q_) {
+            if (o.t >= t - 0.4) {
+                now.push_back(&o);
+            }
+            if (o.t <= t - 1.5) {
+                then.push_back(&o);
+            }
+            if (o.t >= t - 1.7 && o.t <= t - 1.3) {
+                step.push_back(&o);
+            }
+        }
+        if (now.size() >= 3 && step.size() >= 3) {
+            const double v = std::hypot(median(now, [](const One& o) { return o.n; }) - median(step, [](const One& o) { return o.n; }),
+                                        median(now, [](const One& o) { return o.e; }) - median(step, [](const One& o) { return o.e; })) / 1.3;
+            since(walks_since_, v > p_.walk_m_s, t);
+        }
+        if (now.size() >= 3 && then.size() >= 5) {
+            // how tall they seem, as a share of their height, with the difference held still over the window
+            const double b0 = upright_ ? then.back()->bias : bias;
+            const auto seem = [b0](const One& o) { return std::log(std::max(0.3, o.autopilot - b0) / o.picture); };
+            const double is = median(now, seem), was = median(then, seem);
+            if (upright_ && is - was < -p_.drop) {
+                upright_ = false;
+                just_lost_ = true;
+                floor_ = b0;
+                walks_since_ = -1.0;
+            } else if (!upright_ && is - was > p_.drop && is > -p_.rise_fit) {
+                upright_ = true;
+            }
+        }
+        since(agrees_since_, autopilot_h - picture_h > bias - p_.agree_m, t);
+        if (!upright_ && after_gap_ && agrees_since_ >= 0.0 && t - agrees_since_ >= p_.agree_s) {
+            upright_ = true;
+        }
+        if (walks_since_ >= 0.0 && t - walks_since_ >= p_.walk_s) {
+            upright_ = true;
+        }
+        after_gap_ = after_gap_ && !upright_;
+    }
+    bool upright() const { return !p_.on || upright_; }
+    bool just_lost() const { return just_lost_; }
+    double bias_floor() const { return floor_; }
+
+private:
+    struct One {
+        double t, picture, autopilot, bias, n, e;
+    };
+    template <class F>
+    static double median(const std::vector<const One*>& v, F f)
+    {
+        std::vector<double> x;
+        x.reserve(v.size());
+        for (const One* o : v) {
+            x.push_back(f(*o));
+        }
+        std::nth_element(x.begin(), x.begin() + static_cast<long>(x.size() / 2), x.end());
+        return x[x.size() / 2];
+    }
+    static void since(double& t0, bool yes, double t) { t0 = yes ? (t0 < 0.0 ? t : t0) : -1.0; }
+
+    UprightParams p_;
+    std::deque<One> q_;
+    bool upright_ = true, just_lost_ = false, after_gap_ = false;
+    double walks_since_ = -1.0, agrees_since_ = -1.0, floor_ = 0.0;
+};

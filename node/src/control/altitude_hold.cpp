@@ -25,7 +25,7 @@ double VisualHeight::camera_height_m(double head_v_px, double feet_v_px, double 
     return tf - th > 0.05 ? person_h_m * tf / (tf - th) : -1.0;
 }
 
-void VisualHeight::update(double t, double autopilot_cam_height_m, double picture_cam_height_m, bool sure)
+void VisualHeight::update(double t, double autopilot_cam_height_m, double picture_cam_height_m, bool sure, bool upright)
 {
     if (picture_cam_height_m <= 0.0) {
         return;
@@ -36,6 +36,11 @@ void VisualHeight::update(double t, double autopilot_cam_height_m, double pictur
         if (++n_ == p_.settle_samples) {
             ++jumps_;
         }
+        last_t_ = t;
+        return;
+    }
+    if (!upright && d < bias_) {  // a wearer who may be crouching or half hidden looks like a drone that is too high (low1, 2026-12-18)
+        low_n_ = 0;
         last_t_ = t;
         return;
     }

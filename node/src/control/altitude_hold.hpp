@@ -2,6 +2,8 @@
 // per session with a zero vertical speed setpoint). Output follows MAVSDK's body frame: down speed, positive = descend.
 #pragma once
 
+#include <algorithm>
+
 #include "control/target_geometry.hpp"
 
 struct AltitudeParams {
@@ -57,7 +59,10 @@ public:
                                   const CameraModel& cam);
     // One good frame: the autopilot's camera height when it was taken, and the picture's.
     // sure: the width of the person in the picture fits this height too, so they are neither crouching nor half hidden.
-    void update(double t, double autopilot_cam_height_m, double picture_cam_height_m, bool sure = false);
+    // upright: they are known to stand upright (control/upright.hpp); if not, a picture that says "higher" is left out, however little.
+    void update(double t, double autopilot_cam_height_m, double picture_cam_height_m, bool sure = false, bool upright = true);
+    // Back to a difference of before they crouched: only ever up, so the drone believes itself lower again.
+    void not_below(double bias) { bias_ = settled() ? std::max(bias_, std::min(bias, p_.max_bias_m)) : bias_; }
     // The autopilot's height minus the picture's; 0 until settled.
     double bias_m() const { return n_ >= p_.settle_samples ? bias_ : 0.0; }
     bool settled() const { return n_ >= p_.settle_samples; }

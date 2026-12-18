@@ -41,6 +41,7 @@
 #include "control/ground_flow_geom.hpp"
 #include "control/route.hpp"
 #include "control/target_geometry.hpp"
+#include "control/upright.hpp"
 #include "link/px4_link.hpp"
 #include "log/csv_log.hpp"
 #include "safety/state_machine.hpp"
@@ -324,6 +325,12 @@ int main(int argc, char** argv)
     vhp.person_height_m = rp.person_height_m;
     vhp.tau_s = cfg.num("visual_height_tau_s", vhp.tau_s);
     VisualHeight seen_height(vhp);
+    UprightParams upp;                        // "higher than believed" only from a wearer known to be upright (F21, low1)
+    upp.on = cfg.flag("visual_height_upright", upp.on);
+    upp.drop = cfg.num("upright_drop", upp.drop);
+    upp.walk_m_s = cfg.num("upright_walk_m_s", upp.walk_m_s);
+    upp.walk_s = cfg.num("upright_walk_s", upp.walk_s);
+    UprightWatch upright(upp);
     const double sim_alt_bias_m = cfg.num("sim_alt_bias_m", 0.0);
     const double sim_alt_drift_m_s = cfg.num("sim_alt_drift_m_s", 0.0);
     const double sim_alt_err_max_m = cfg.num("sim_alt_err_max_m", 1.0);
@@ -710,7 +717,17 @@ int main(int argc, char** argv)
                             const double tall = height_range_m(vo.box.y1, vo.box.y2, rp.person_height_m, pcap.pitch_deg, cam);
                             const double wide = rp.person_width_m > 0.0 ? width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, h_pic, pcap.pitch_deg, cam,
                                                                                         rp.body_mid_frac * rp.person_height_m) : -1.0;
-                            seen_height.update(tc, cam_h_read, h_pic, up_by_width && tall > 0.0 && wide > 0.0 && std::fabs(wide - tall) <= 0.2 * tall);
+                            if (upp.on && last_range.ground_m > 0.0) {
+                                const double at = (pcap.yaw_deg + bearing_deg(s.error_x, cam, vo.box.y2, pcap.pitch_deg)) * 3.14159265358979323846 / 180.0;
+                                upright.update(tc, cam_h_read, h_pic, seen_height.bias_m(), pcap.north_m + last_range.ground_m * std::cos(at),
+                                               pcap.east_m + last_range.ground_m * std::sin(at));
+                                if (upright.just_lost()) {
+                                    seen_height.not_below(upright.bias_floor());
+                                    say(t, "the wearer lost height at once: the drone does not come down for it");
+                                }
+                            }
+                            seen_height.update(tc, cam_h_read, h_pic, up_by_width && tall > 0.0 && wide > 0.0 && std::fabs(wide - tall) <= 0.2 * tall,
+                                               upright.upright());
                         }
                     }
                 }
