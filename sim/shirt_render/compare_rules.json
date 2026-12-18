@@ -9,6 +9,14 @@
   "real 12-12": "sources/downloads/real_2026-12-12/crops",
   "real 12-03": "sources/downloads/real_2026-12-03_evidence3/crops"
  },
+ "real_photos_block": {
+  "on": true,
+  "from_version": "3.7",
+  "clear_loss": "the whole range of the change on the real tests is below zero",
+  "a_version_is_checked_against": ["its base", "version 3.2 (cls_v3.2_a_192 for single runs, cls_v3.2_a_soup4_192 for averaged models)"],
+  "read_on": "the single runs and the averaged models; a clear loss on either blocks (3.6.2: -6.9 (-14 to -1) on single runs, -1.4 (-7 to 4) averaged; a single run is what flies)",
+  "never": "passes, picks or tunes anything"
+ },
  "wrong_accept_rate": 0.02,
  "least_gain_pilot": 0.07,
  "least_gain_full": 0.03,
@@ -22,6 +30,7 @@
   "module test": "sim/shirt_render/synthetic_data/v3.6.2_2026-12-16_one_job_a_still/batches/modtest/crops"
  },
  "notes": [
-  "2026-12-16: module_tests added with the owner's new process (wiki plan page data-version-process); the judge and its marks are unchanged."
+  "2026-12-16: module_tests added with the owner's new process (wiki plan page data-version-process); the judge and its marks are unchanged.",
+  "2026-12-18: the owner: \"Yes, let it block\" (asked: should a clear loss on the real photos stop version 3.7?). real_photos_block added before anything of version 3.7 was trained. The fixed rendered tests stay the judge; earlier versions' verdicts are not changed."
  ]
 }

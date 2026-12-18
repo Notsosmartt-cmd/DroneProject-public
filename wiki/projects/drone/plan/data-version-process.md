@@ -101,13 +101,13 @@ The owner's choice: all of it at once, 2,500 stills, in place of one module afte
 
 Measured 2026-12-16 ([[projects/drone/findings/finding-223-longer-training-does-not-help-the|finding 223]]): 12, 25, 50 and 100 epochs end within a point of each other, so 25 with patience 8 stays. Five starts are trained as before, and their averaged weights are the model that is scored for use: better in every comparison, up to 10.7 points on the real photos.
 
-## Proposed with version 3.7 (2026-12-17; waits for the owner's word)
+## Added with version 3.7 (approved by the owner 2026-12-18)
 
 From [[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]] and [[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]; each is a row of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]]:
 
-13. **The averaged model is the version's model.** Five runs, their weights averaged; marks are read on it, single runs beside it (row A2).
-14. **The cut-off comes from crops the model's own generator did not make**, and answers are brought to one scale before a model is put through the lock. The cut-off from rendered validation crops ran from 0.13 to 0.89 over 44 models and let through 0.5 to 7.0% of real strangers (row A3). This sharpens rule 12.
-15. **The real photos as a guard.** They can stop a version, never pass one: the new model not below the base with the range clear of zero. A change to `compare_rules.json`, so the owner's (mark 2).
+13. **The averaged model scores the version; a single run goes on the drone.** Five runs, their weights averaged; marks are read on it, single runs beside it (row A2). On the node's chain averaged models lock worse ([[projects/drone/findings/finding-235-on-the-drones-whole-chain-no|finding 235]]).
+14. **The validation set stays as it is, and answers go to the lock as trained.** Tried and dropped 2026-12-17: no rendered source gives a cut-off that holds on real strangers ([[projects/drone/findings/finding-234-no-rendered-source-gives-a-cut|finding 234]]), and shifting answers to one scale lets strangers in (finding 235).
+15. **The real photos as a guard: agreed by the owner 2026-12-18** ("Yes, let it block"), in `compare_rules.json` from version 3.7 on. They can stop a version, never pass one: a clear loss against the base, or against version 3.2, blocks it. Read on the single runs and on the averaged models; a clear loss on either blocks. Version 3.6 is why: −6.9 (−14 to −1) on its single runs, but −1.4 (−7 to 4) averaged, and a single run is what flies.
 16. **Steadiness is reported:** the spread between runs on the real photos, not wider than the base's (mark 5).
 17. **"Plain" means upright, nothing worn, uncovered, nobody beside, from any side.** Until now it left back views out, and version 3.6's plain stills never show the wearer from behind (row 1). This changes rule 2's count.
 18. **The count before training also checks sizes and strangers' tops** against the real crops: firm crops at 200 to 550 px, under 100 px, blue and dark tops among the others (rows 3 and 4). This widens rule 8.

@@ -84,7 +84,6 @@ The chain of 2026-12-10 was evaluated on 2026-12-11 (round R024's page). Since t
 
 Software, but not to be started: each needs a decision that is the owner's, or, where it says so, an earlier item's result.
 
-- **Data version 3.7: may a loss on the real photos stop it?** ([[projects/drone/plan/data-version-3-7|the plan]], "For the owner", 2). Needed before its scoring, not before its renders; the rest of the review was settled by the approval of 2026-12-18 (item 30).
 - **A later data version:** trees [[projects/drone/problems/C17-targets-among-trees-are-called-not-target|C17]], snow [[projects/drone/problems/C18-in-snow-other-people-are-accepted-as|C18]], far front views [[projects/drone/problems/C11-far-front-views-in-the-follow-called|C11]]. The look-alike with another print [[projects/drone/problems/C22-a-blue-long-sleeve-with-another-print|C22]] waits for its Gazebo test, [[projects/drone/problems/L13-a-walk-in-takeover-during-the-print|L13]] below.
 - **VIO/SLAM: the timing test on the Pi** ([[projects/drone/plan/slam-proposal|the proposal]], step 1; no flying). The owner, 2026-12-11: may need ground speed, VIO/SLAM and GPS, all three ([[projects/drone/plan/position-and-speed-sources|ground speed, VIO/SLAM and GPS together]]). Not started: waits for the owner's go.
 - **GPS for the boundary only** ([[projects/drone/plan/gps-fence-only-design|the design]]): waits for the owner's decision, after the follow holds with GPS off.

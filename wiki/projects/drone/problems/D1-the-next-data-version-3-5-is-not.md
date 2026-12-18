@@ -55,6 +55,7 @@ The loop's stations 2 to 6 against version 3.2's figures
 - 2026-12-17: what goes with a real miss measured ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]); the training tests saved as a plan, not run ([[projects/drone/plan/training-tests|the training tests]]).
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 - 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); rows 1, 2 and 4 to 8. Built next: paired stills, smoke, calibration, the count, the first batch of 2,500.
+- 2026-12-18, 03:25: the owner: "Yes, let it block": a clear loss on the real photos stops version 3.7. In `compare_rules.json` and `tools/audit/compare_versions.py` before any training.
 
 ## Links
 

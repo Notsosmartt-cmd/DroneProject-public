@@ -4,7 +4,8 @@
     python -I tools/audit/compare_versions.py --test                         checks the statistics on made-up models
 
 1. The judge is the fixed rendered tests together (versions 3.1, 3.2 and 3.3), the same crops for every version. A version's
-   own pilot test is not in it. The real crops are reported beside it and never decide or pick anything.
+   own pilot test is not in it. The real crops are reported beside it: they never pass, pick or tune anything, but a clear loss
+   on them (the whole range below zero) blocks a version (the owner, 2026-12-18; from version 3.7 on).
 2. Versions are compared at the same wrong-accept rate (2%): each training run's cut-off is set on the test itself so that
    2% of the crops of OTHER people are accepted, and the share of the wearer's crops found there is compared. The cut-off
    the version would really fly with (picked on its own validation crops at the same 2%) is reported with what it gives.
@@ -152,6 +153,15 @@ def verdict(c, runs, full):
     return "not proven" + ("; a small gain needs a full batch" if clear and not full else "")
 
 
+def real_block(c, runs):
+    """What the real photos say about the new version (rules: real_photos_block): they can block it, never pass it."""
+    if not RULES.get("real_photos_block", {}).get("on"):
+        return "not asked"
+    if min(runs) < RULES["seeds"]:
+        return f"cannot say: fewer than {RULES['seeds']} training runs"
+    return "BLOCKED: a clear loss on the real photos" if c["change range"][1] < 0 else "no clear loss on the real photos"
+
+
 def test():
     rng, ok = np.random.default_rng(1), True
     kind = np.r_[np.ones(400, int), np.zeros(1500, int)]
@@ -178,6 +188,8 @@ def test():
     ok &= found_at(p, np.ones(110), np.where(k == 1)[0], np.where(k == 0)[0], 0.02) == 0.0
     small = {"change": 0.04, "change range": [0.01, 0.07]}
     ok &= verdict(small, (5, 5), False).startswith("not proven, a close call") and verdict(small, (10, 10), False).startswith("not proven; a small") and verdict(small, (10, 10), True) == "BETTER"
+    loss, unclear, gain = ({"change": a, "change range": r} for a, r in ((-0.02, [-0.04, -0.001]), (-0.06, [-0.13, 0.01]), (0.10, [0.05, 0.15])))
+    ok &= real_block(loss, (5, 5)).startswith("BLOCKED") and not any(real_block(c, (5, 5)).startswith("BLOCKED") for c in (unclear, gain)) and real_block(loss, (4, 5)).startswith("cannot say")
     print("all ok" if ok else "FAILED")
     sys.exit(0 if ok else 1)
 
@@ -225,7 +237,9 @@ def main():
                 res[f"{k}: {j}"] = c
                 print(f"      {j:7s} {int((kj == 1).sum()):4d} wearer  {pct(c['old'])} -> {pct(c['new'])}   change {100 * c['change']:+.1f} points {rg(c['change range'])}")
         res["verdict"] = verdict(res["fixed rendered tests (the judge)"], res["runs"], full)
+        res["real photos"] = real_block(res["real photos (beside it)"], res["runs"])
         print("  VERDICT:", res["verdict"])
+        print("  REAL PHOTOS:", res["real photos"])
         (OUT / new / f"compare_with_{old}.json").write_text(json.dumps(res, indent=1, default=lambda x: [float(v) for v in x] if hasattr(x, "__iter__") else float(x)))
 
 

@@ -24,10 +24,10 @@ Approved by the owner on 2026-12-18: six changes, without the even-sizes row (it
 
 ## Pass marks (written 2026-12-18, before any training)
 
-Rules and ranges: `sim/shirt_render/compare_rules.json`, unchanged. Five runs each; versions and jobs are compared on averaged models, with the single runs beside them.
+Rules and ranges: `sim/shirt_render/compare_rules.json`, with the real photos able to block (the owner, 2026-12-18). Five runs each; versions and jobs are compared on averaged models, with the single runs beside them.
 
 1. **The version** (`all` against `base`): no loss of 3 points or more with the range clear of zero on the fixed rendered tests, none on 3.6.2's module test, and each new test part at least +7 with the range clear of zero.
-2. **The real photos:** `all` against `base`, and against version 3.2's averaged model (70.4%), reported. `compare_rules.json` says they decide nothing. Whether a loss there stops the version is the owner's to say (plan, "For the owner", 2); it is asked before the scoring.
+2. **The real photos can block it** (the owner, 2026-12-18: "Yes, let it block"): a clear loss (the whole 95% range below zero) stops the version; the real photos never pass, pick or tune anything. Checked for `all` against `base`, and against version 3.2 (`cls_v3.2_a_192`; averaged `cls_v3.2_a_soup4_192`, 70.4%). Read on the single runs and on the averaged models; a clear loss on either blocks. Version 3.6 is why: −6.9 (−14 to −1) on its single runs, but −1.4 (−7 to 4) averaged, and a single run is what flies. `tools/audit/compare_versions.py` prints it as REAL PHOTOS.
 3. **To go on the drone:** one single run at 128 px (the node's size: wiki finding 238), through the node's whole chain on the real clips with its answers as trained: on the wearer at least today's 67.7% of the time, on others at most today's 29 s plus about 6 s; then video test set 2 and the look-alike crossings in Gazebo (L13).
 4. **The mix, counted before training; a miss stops it:** the wearer from behind in 30 to 40% of the plain stills; at least 100 firm training crops of the wearer for each job; 150 in the test for `follow` and for `plain`; blue tops under a quarter of the other people in the whole training set; at least half of the wearer's firm crops plain (upright, nothing worn, uncovered, nobody beside, any side).
 5. **Steadiness:** the spread between runs on the real photos reported, not wider than the base's.
