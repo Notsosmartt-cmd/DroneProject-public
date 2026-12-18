@@ -24,7 +24,7 @@ Take one before anything is written to the radio (H12). `--compare` lists what h
 - **A checked, timestamped backup before every change or batch of changes** (the owner, 2026-12-15: with that, writing needs no separate yes). Run `radio_backup.py`, see "backed up and checked", then write, then `--compare`: only the files meant to change may be listed. Name the backup folder in the note of the change.
 - No backup, no change. Propellers off and the drone's battery unplugged while the radio is written to; the owner is told what changed.
 - **The firmware is not updated.** It works now. The factory file on the card could probably put this build back, but that has not been tried.
-- The take-off logic goes into a **copy** of the model in use, in a free slot. The present model is never edited. The copy keeps its protocol and receiver number, so it talks to the same receiver.
+- The take-off logic goes into a **copy** of the model in use, in a free slot. The present model is never edited. Since 2026-12-18 TAKEOFF is in slot 1 (`model00.yml`), the one the radio loads, and POCKET is in slot 5 (`model04.yml`); backups from before have them the other way round, so put back both or neither. The copy keeps its protocol and receiver number, so it talks to the same receiver.
 - `RADIO/radio.yml` is never replaced by a file from the PC, except its own backup.
 - Files from EdgeTX Companion 2.12 are not written to this radio: its format is newer. The files on the radio say format 2.10.0.
 

@@ -1,6 +1,6 @@
 # Flight card: the one-button take-off
 
-**NOT RELEASED. The settings are on the Pixhawk since 2026-12-18, read back 27 of 27. The radio holds the model TAKEOFF, not selected. Use it only when this line says released (wiki: S28, H12).**
+**NOT RELEASED. The settings are on the Pixhawk since 2026-12-18, read back 27 of 27. The radio loads the model TAKEOFF (slot 1) since 2026-12-18; POCKET is in slot 5. Use it only when this line says released (wiki: S28, H12).**
 
 **The model and the settings go together.** With these settings on the Pixhawk, the old model POCKET **arms the drone with SC** (its channel 7) and switches Follow on with SD at any time. To fly POCKET again, put the saved Pixhawk settings back first (`data/bench-2026-12-18/pixhawk-before-load-1354.params`).
 
