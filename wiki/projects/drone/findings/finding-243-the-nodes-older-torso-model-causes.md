@@ -58,7 +58,18 @@ The three runs that hesitate on the fleece are the three that lock on it. On the
 
 **3. Neither model has seen a patterned top that is not blue.** Rendered strangers wear plain coloured tops or blue ones ([[projects/drone/problems/C30-nobody-in-the-stills-wears-a-patterned|C30]]). That this is why the fleece is taken for the shirt is inferred, not tested: blurring or recolouring the fleece on the crops moved the shirt models' answers both ways.
 
-**4. Today's model was version 3.2's best run of five on the real photos:** 64% of the wearer found at 2% of others let through, against 59, 51, 58 and 47% (version 3.7 at 128 px: 59, 59, 68, 67, 66%). Through the chain version 3.2's run 2 gives 63.7% and 20 s, run 3 61.5% and 31 s: both are on the wearer less than today's model, as version 3.7's runs are.
+**4. Today's model was version 3.2's best run of five on the real photos:** 64% of the wearer found at 2% of others let through, against 59, 51, 58 and 47% (version 3.7 at 128 px: 59, 59, 68, 67, 66%). Through the node's chain (18:11) it is the best of the five as well:
+
+| Run | 3.2: on the wearer | on others | 3.7: on the wearer | on others |
+|---|---|---|---|---|
+| 1 | **67.7% (today's)** | **29 s** | 54.5% | 149 s |
+| 2 | 63.7% | 20 s | 59.0% | 48 s |
+| 3 | 61.5% | 31 s | 66.9% | 46 s |
+| 4 | 58.0% | 114 s | 62.8% | 87 s |
+| 5 | 58.7% | 76 s | 59.0% | 101 s |
+| Mean | 61.9% | 54 s | 60.4% | 86 s |
+
+So mark 3 asked version 3.7 to equal a lucky run: none of version 3.2's other four runs passes it on the wearer either. Run against run the two versions are level on the wearer; version 3.7 is longer on others, with overlapping ranges (20 to 114 s, 46 to 149 s). Run 4 of version 3.2, the one that hesitates on the fleece (point 2), was expected to do badly before it was run, and has the most seconds on others of its version. Version 3.7's averaged 128 px model: 60.0% and 38 s.
 
 **5. Mark 5 (steadiness) was missed upwards.** Single runs at 192 px on the real photos: version 3.7 79, 70, 66, 57, 57%, version 3.6 54, 54, 50, 57, 57%. The worst run of version 3.7 equals the best of version 3.6; the wider spread is from better runs. At 128 px version 3.7's runs are closer together than version 3.2's (9 points against 17).
 
@@ -71,7 +82,7 @@ The three runs that hesitate on the fleece are the three that lock on it. On the
 ## Record
 
 - 2026-12-18, 17:38 to 17:50. `python tools/audit/torso_overrule.py`, output `tools/audit/results/2026-12-18/v37_torso_overrule.txt` (processor only). Who the stranger is was looked at by eye on 25 crops, not kept in git (faces).
-- Chain of version 3.2's other runs: `tools/audit/results/2026-12-18/v37_real_chain_why.log` (running); without the torso model: `v37_real_chain_notorso.log` (queued).
+- Chain of version 3.2's other runs: `tools/audit/results/2026-12-18/v37_real_chain_why.log` (17:29 to 18:11); without the torso model: `v37_real_chain_notorso.log` (started 18:11).
 
 ## Leads to
 
