@@ -1,5 +1,5 @@
 {
- "about": "low1 flown again with the rule that 'higher than believed' counts only from a wearer known to be upright (visual_height_upright, control/upright.hpp; build first27). The same marks as low1, written before its first flight: never under 1.6 m true height from 15 s after Follow, no touch, still following, 8 of 8. Adopted only if line5 and walk30 are no worse than line3 and the defaults' walking sets.",
+ "about": "low2's eight flights (crouching, or legs behind a wall) on build first28: visual_height_upright now also takes the nearer of the feet's and the width's distance while the wearer is not known to be upright, and learns no width then (low1 flight 7 came to 0.04 m, 0.16 m over the head). The same marks as low1, written before the first flight: never under 1.6 m true height from 15 s after Follow, no touch, never nearer than 1.0 m unless 1.0 m over their standing height, still following, 8 of 8. low2 itself was stopped at its start: its build had only the height half.",
  "cases": {
   "low_1": {
    "seed": 2101,
@@ -67,7 +67,7 @@
    },
    "follow_s": 95,
    "early": true,
-   "build": "shirt_node_first27",
+   "build": "shirt_node_first28",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true"
@@ -139,7 +139,7 @@
    },
    "follow_s": 95,
    "early": true,
-   "build": "shirt_node_first27",
+   "build": "shirt_node_first28",
    "then": "landmode",
    "wind": 4,
    "node": {
@@ -212,7 +212,7 @@
    },
    "follow_s": 95,
    "early": true,
-   "build": "shirt_node_first27",
+   "build": "shirt_node_first28",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true"
@@ -284,7 +284,7 @@
    },
    "follow_s": 95,
    "early": true,
-   "build": "shirt_node_first27",
+   "build": "shirt_node_first28",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true"
@@ -344,7 +344,7 @@
    },
    "follow_s": 95,
    "early": true,
-   "build": "shirt_node_first27",
+   "build": "shirt_node_first28",
    "then": "landmode",
    "wall": {
     "x": 17.4,
@@ -410,7 +410,7 @@
    },
    "follow_s": 95,
    "early": true,
-   "build": "shirt_node_first27",
+   "build": "shirt_node_first28",
    "then": "landmode",
    "wind": 4,
    "wall": {
@@ -477,7 +477,7 @@
    },
    "follow_s": 95,
    "early": true,
-   "build": "shirt_node_first27",
+   "build": "shirt_node_first28",
    "then": "landmode",
    "wall": {
     "x": 17.249,
@@ -550,7 +550,7 @@
    },
    "follow_s": 95,
    "early": true,
-   "build": "shirt_node_first27",
+   "build": "shirt_node_first28",
    "then": "landmode",
    "wall": {
     "x": 17.4,

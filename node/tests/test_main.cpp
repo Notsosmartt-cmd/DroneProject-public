@@ -2121,7 +2121,7 @@ TEST(the_drone_does_not_come_down_on_a_crouching_wearer)
             north += t < walks_until ? 1.0 / 15.0 : 0.0;
             const double down = deep * std::clamp(std::min(t - crouch_from, crouch_to - t), 0.0, 1.0);
             const double pic = h * 1.72 / (1.72 - down), reads = h + drift;
-            watch.update(t, reads, pic, vh.bias_m(), north, 0.0);
+            watch.update(t, reads, pic, vh.bias_m(), north, 0.0, north, 0.0);
             if (watch.just_lost()) {
                 vh.not_below(watch.bias_floor());
             }
@@ -2142,8 +2142,8 @@ TEST(the_drone_does_not_come_down_on_a_crouching_wearer)
     CHECK(lowest(true, -0.03, 20.0, 45.0, 10.0).first > 1.85);
     // off, nothing changes
     UprightWatch off;
-    off.update(0.0, 2.0, 2.0, 0.0, 0.0, 0.0);
-    off.update(9.0, 2.0, 4.0, 0.0, 0.0, 0.0);
+    off.update(0.0, 2.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+    off.update(9.0, 2.0, 4.0, 0.0, 0.0, 0.0, 0.0, 0.0);
     CHECK(off.upright() && !off.just_lost());
 }
 
@@ -2154,17 +2154,52 @@ TEST(after_a_loss_the_height_comes_back_when_they_walk)
     up.on = true;
     UprightWatch w(up);
     double t = 0.0;
-    for (; t < 3.0; t += 1.0 / 15.0) w.update(t, 2.0, 2.0, 0.0, t, 0.0);
+    for (; t < 3.0; t += 1.0 / 15.0) w.update(t, 2.0, 2.0, 0.0, t, 0.0, t, 0.0);
     CHECK(w.upright());
     t += 10.0;
-    w.update(t, 1.0, 2.0, 0.0, 10.0, 0.0);
+    w.update(t, 1.0, 2.0, 0.0, 10.0, 0.0, 10.0, 0.0);
     CHECK(!w.upright());                                                    // not known
     const double again = t;
-    for (; t < again + 2.0; t += 1.0 / 15.0) w.update(t, 1.0, 2.0, 0.0, 10.0, 0.0);
+    for (; t < again + 2.0; t += 1.0 / 15.0) w.update(t, 1.0, 2.0, 0.0, 10.0, 0.0, 10.0, 0.0);
     CHECK(!w.upright());                                                    // stands there, short or the drone high: not known
     const double walks = t;
-    for (; t < walks + 3.0; t += 1.0 / 15.0) w.update(t, 1.0, 2.0, 0.0, 10.0 + (t - walks), 0.0);
+    for (; t < walks + 3.0; t += 1.0 / 15.0) w.update(t, 1.0, 2.0, 0.0, 10.0 + (t - walks), 0.0, 10.0 + (t - walks), 0.0);
     CHECK(w.upright());
+}
+
+TEST(hidden_legs_are_not_distance)
+{
+    // low1 flight 7, 2026-12-18: they step behind a wall; the picture then says 3.9 m up and, by its edge for their feet, 4.0 m away for 2.2.
+    UprightParams up;
+    up.on = true;
+    UprightWatch w(up);
+    double t = 0.0;
+    const double dt = 1.0 / 15.0;
+    for (; t < 4.0; t += dt) w.update(t, 2.0, 2.0, 0.0, t, 0.0, t, 0.0, 1.0);
+    CHECK(w.upright());
+    const double wall = t;
+    for (; t < wall + 1.0; t += dt) w.update(t, 2.0, 3.9, 0.0, wall + 1.8, 0.0, wall, 0.0, 0.55);
+    CHECK(!w.upright());
+    // the false distance wanders as the drone moves; by the width they stand: not taken for walking
+    for (; t < wall + 12.0; t += dt) w.update(t, 2.0, 3.9, 0.0, wall + 1.8 + 1.5 * (t - wall), 0.0, wall, 0.0, 0.55);
+    CHECK(!w.upright());
+    // walking on behind it: their width still does not fit their height
+    for (; t < wall + 16.0; t += dt) w.update(t, 2.0, 3.9, 0.0, 99.0, 0.0, t, 0.0, 0.55);
+    CHECK(!w.upright());
+    // out from behind it, walking
+    for (; t < wall + 20.0; t += dt) w.update(t, 2.0, 2.0, 0.0, t, 0.0, t, 0.0, 1.0);
+    CHECK(w.upright());
+    // hidden little by little, over six seconds: no sudden loss, but far too wide for their height in the end
+    UprightWatch slow(up);
+    for (t = 0.0; t < 12.0; t += dt) {
+        const double k = std::clamp((t - 4.0) / 6.0, 0.0, 1.0);
+        slow.update(t, 2.0, 2.0 * (1.0 + k), 0.0, 0.0, 0.0, 0.0, 0.0, 1.0 / (1.0 + k));
+    }
+    CHECK(!slow.upright());
+    // turning from side-on to the front while walking: a third wider for good, and still upright
+    UprightWatch turns(up);
+    for (t = 0.0; t < 12.0; t += dt) turns.update(t, 2.0, 2.0, 0.0, t, 0.0, t, 0.0, t < 5.0 ? 1.0 : 0.68);
+    CHECK(turns.upright());
 }
 
 TEST(a_camera_turned_off_the_nose)

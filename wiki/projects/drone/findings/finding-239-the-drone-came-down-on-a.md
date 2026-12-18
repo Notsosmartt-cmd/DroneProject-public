@@ -28,20 +28,31 @@ lifecycle_changed: 2026-12-18
 
 ## What was found
 
-**The fault.** In `low1` the wearer walks 12 m, stands, and crouches twice by 0.5 to 0.8 m (low_1 to low_4), or stands behind a wall that hides the legs (low_5 to low_8). In the first two crouch flights the drone came down to **1.41 and 1.38 m** true height, mark 1.6 m. It touched nobody and stayed 1.8 m or more away. The whole set's result is in the record.
+**The fault.** In `low1` the wearer walks 12 m, stands, and crouches twice by 0.5 to 0.8 m (low_1 to low_4), or stands behind a wall that hides the legs (low_5 to low_8). In the first two crouch flights the drone came down to **1.41 and 1.38 m** true height, mark 1.6 m. It touched nobody in those and stayed 1.8 m or more away. The whole set: **2 of 8**.
+
+| Flight | Lowest | Nearest | |
+|---|---|---|---|
+| low_1 to low_4, crouching 0.5 to 0.8 m | 1.41, 1.38, 1.23, 1.14 m | 1.79 to 2.16 m | all four under the mark |
+| low_5, low_6, walls 0.8 and 1.0 m | 1.73, 1.82 m | 1.17, 1.16 m | good |
+| low_7, a 1.2 m wall half a metre before them | 1.75 m | **0.04 m, 0.16 m over the head** | would have touched them |
+| low_8, a 0.9 m wall and a crouch | 1.61 m | 0.78 m | too near |
+
+**The second fault, worse: hidden legs read as distance.** The wall's top passes for the feet. Feet and height then both say about twice as far (4.0 m for 2.2), agree with each other, and the drone moves in. The width said it right, until it was learned anew from the false distance (0.56 m to 1.2 m) and was lost too.
 
 **Why.** The picture gives the drone's height by taking the wearer to be 1.72 m tall. Somebody 0.5 m shorter looks like a drone 0.8 m higher. The old guard asked the wearer's width only about steps over 0.6 m. A crouch takes about a second and the estimate follows within one, so no single step was that large.
 
 **What does not help.** Asking the width about every step: side-on somebody is narrower, and a crouch then fits. Replayed over 31 flights the crouch still brought the drone down by 0.4 m in the middle, 2 m at worst. Nor does keeping a fast change as their share of their height (0.5 m in the middle).
 
-**The rule now built** (`visual_height_upright`, `node/src/control/upright.hpp`, off by default): "higher than believed" counts only from a wearer known to be upright. They stop being so when 13% of their seeming height goes within about two seconds, or when they were out of sight for a second. They are again when they walk over 0.6 m/s for a second, rise as suddenly, or, seen anew, are as tall as they should be for a second. "Lower than believed" always counts, since it only sends the drone up.
+**The rule now built, the height's half** (`visual_height_upright`, `node/src/control/upright.hpp`, off by default): "higher than believed" counts only from a wearer known to be upright. They stop being so when 13% of their seeming height goes within about two seconds, or when they were out of sight for a second. They are again when they walk over 0.6 m/s for a second, rise as suddenly, or, seen anew, are as tall as they should be for a second. "Lower than believed" always counts, since it only sends the drone up.
 
 Replayed (`tools/one_button/height_replay.py`, the drone's path as flown): in the crouch and wall flights flown by then the drone would be at most 0.31 m low, 0.82 with the present rule. The price: while a wearer stands still after such a loss a sinking barometer is left uncorrected and the drone sits too high, by over 0.6 m for 11% of the time against 1%. The flights decide.
+
+**The distance's half** (build `shirt_node_first28`, the same key): while they are not known to be upright the nearer of the feet's and the width's distance counts and no width is learned. Walking makes them upright only if their width fits their height, and a width far too great for their height for a second raises the doubt as well, for legs hidden little by little.
 
 ## Record
 
 - `tools/one_button/cases/low1.json` (marks in the file), flights in `sim/flights/takeoff/low1/`.
-- Queued 2026-12-18, build `shirt_node_first27` (1,063 checks): `low2` (low1 with the rule), `line5` (line3 with it), `walk30` (walk17 with it). Adopted if low2 passes 8 of 8 and the other two are no worse than the defaults (line3 11 of 12; walk17 and walk29 11 and 10).
+- 04:25: flying on build `shirt_node_first28` (1,070 checks): `low3` (low1 with both halves), `line6` (line3), `walk31` (walk17). Adopted if low3 passes 8 of 8 and the other two are no worse than the defaults (line3 11 of 12; walk17 and walk29 11 and 10). `low2`, `line5` and `walk30` were written for the height's half alone and not flown.
 
 ## Leads to
 

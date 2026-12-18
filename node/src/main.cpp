@@ -719,8 +719,12 @@ int main(int argc, char** argv)
                                                                                         rp.body_mid_frac * rp.person_height_m) : -1.0;
                             if (upp.on && last_range.ground_m > 0.0) {
                                 const double at = (pcap.yaw_deg + bearing_deg(s.error_x, cam, vo.box.y2, pcap.pitch_deg)) * 3.14159265358979323846 / 180.0;
-                                upright.update(tc, cam_h_read, h_pic, seen_height.bias_m(), pcap.north_m + last_range.ground_m * std::cos(at),
-                                               pcap.east_m + last_range.ground_m * std::sin(at));
+                                const double by_width = rp.person_width_m > 0.0 ? width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, cam_h, pcap.pitch_deg, cam,
+                                                                                                rp.body_mid_frac * rp.person_height_m) : -1.0;
+                                const double g = last_range.ground_m, near_m = by_width > 0.0 ? std::min(g, by_width) : g;
+                                upright.update(tc, cam_h_read, h_pic, seen_height.bias_m(), pcap.north_m + g * std::cos(at), pcap.east_m + g * std::sin(at),
+                                               pcap.north_m + near_m * std::cos(at), pcap.east_m + near_m * std::sin(at),
+                                               tall > 0.0 && wide > 0.0 ? wide / tall : 0.0);
                                 if (upright.just_lost()) {
                                     seen_height.not_below(upright.bias_floor());
                                     say(t, "the wearer lost height at once: the drone does not come down for it");
@@ -731,8 +735,18 @@ int main(int argc, char** argv)
                         }
                     }
                 }
+                // Crouching, or their legs hidden behind something whose edge passes for their feet: the nearer of that and what their width says.
+                const bool not_upright = upp.on && !upright.upright();
+                if (not_upright && last_range.ground_m > 0.0 && rp.person_width_m > 0.0 && vo.box.y2 < cam.height - rp.edge_px && vo.box.x1 > rp.edge_px &&
+                    vo.box.x2 < cam.width - rp.edge_px) {
+                    const double by_width = width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, cam_h, pcap.pitch_deg, cam, rp.body_mid_frac * rp.person_height_m);
+                    if (by_width > 0.0 && by_width < last_range.ground_m + rp.feet_offset_m) {
+                        last_range.range_m = by_width;
+                        last_range.source = "width";
+                    }
+                }
                 // The person's width, while the feet-row range is good: the range when the frame later cuts them.
-                if (learn_width && last_range.source == "ground") {
+                if (learn_width && !not_upright && last_range.source == "ground") {
                     // from the feet's row itself, not the box height's range that takes over far off (range_far_height_*)
                     widths.push_back(width_from_range_m(vo.box.x2 - vo.box.x1, last_range.ground_m + rp.feet_offset_m, cam_h, pcap.pitch_deg,
                                                         cam, rp.body_mid_frac * rp.person_height_m));
@@ -778,7 +792,7 @@ int main(int argc, char** argv)
                         feet_gone_t = tc;
                     }
                     feet_now = !cut;
-                    const bool from_feet = last_range.source == "ground" || last_range.source == "ground_only";
+                    const bool from_feet = last_range.source == "ground" || last_range.source == "ground_only" || (!cut && last_range.source == "width");
                     const bool sides = vo.box.x1 > rp.edge_px && vo.box.x2 < cam.width - rp.edge_px;
                     if (cut || from_feet) {
                         const double wide = (cut || crp.mistrust > 0.0) && sides ? width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, cam_h, pcap.pitch_deg, cam,

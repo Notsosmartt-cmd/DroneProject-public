@@ -46,3 +46,4 @@ On the recordings the width agrees in 71 to 98% of the whole pictures, and never
 
 - Found and built 2026-12-16 (`shirt_node_first14`, 1,006 checks).
 - 2026-12-18: **the crouching wearer failed** ([[projects/drone/findings/finding-239-the-drone-came-down-on-a|finding 239]]): the drone came down to 1.41 and 1.38 m, mark 1.6. The rule above stands, but small steps passed it by. A further rule is built, `visual_height_upright`, off until `low2`, `line5` and `walk30` are flown. **No real follow before this is settled.**
+- 2026-12-18, 04:25: `low1` in full: **2 of 8** ([[projects/drone/findings/finding-239-the-drone-came-down-on-a|finding 239]]). Besides the crouch, a wall that hid the wearer's legs brought the drone over them, 0.04 m away and 0.16 m over the head. Both halves of the rule fly in `low3`.

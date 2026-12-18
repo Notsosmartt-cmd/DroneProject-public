@@ -6,13 +6,13 @@ tags: [drone, problem, follow]
 node: problem
 id: F14
 area: follow
-status: found
+status: done
 track: software
 found_in: 2026-12-11
 sources:
   - "conversation"
 created: 2026-12-12T02:01:29Z
-updated: 2026-12-12T02:01:29Z
+updated: 2026-12-18T09:25:44Z
 summary: >-
   The camera looks a little left of the nose
 provenance:
@@ -25,6 +25,8 @@ lifecycle_changed: 2026-12-12
 ---
 
 # F14: The camera looks a little left of the nose
+
+**Status:** done 2026-12-18: it costs the follow nothing, up to 10 degrees.
 
 ## Problem and evidence
 
@@ -44,3 +46,4 @@ A unit test of the turned bearing, and a Gazebo follow with the camera turned 5 
 
 - 2026-12-11: found while checking what the camera's mount changes ([[projects/drone/plan/camera-mount-changes]]).
 - 2026-12-11 23:00: how to measure it without a protractor: `docs/CAMERA_ANGLE_GUIDE.md` (five marks on a wall, a string along the nose, one picture; `tools/pi_camera_view/mount_angle.py`).
+- 2026-12-18, 04:22: **measured in the simulator: the turn costs the follow nothing.** `turn1`, four of line3's straight-line flights each flown four ways (`tools/one_button/cases/turn1.json`): the camera straight 3 of 4 good and 81% of the time in range; turned 10 degrees left and the node not told, 4 of 4 and 90%; turned 10 and told (`camera_yaw_deg`), 4 of 4 and 88%; turned 5 and told, 4 of 4 and 89%. The one miss is a straight-camera flight (too far for 17 s), so the differences are the spread between runs. The setting is in the node (build first26, unit tests), 0 by default, and the angle need not be measured for the follow. Not flown: the turned camera with GPS off, where the ground speed from the picture would be turned with it.

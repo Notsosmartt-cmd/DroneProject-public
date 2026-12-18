@@ -5,6 +5,10 @@
 // The width does not settle it either: side-on they are narrower, and a crouch then fits. What does: a person loses height within a second
 // or two, the barometer over tens of seconds; and nobody walks at an ordinary pace while crouching. So "higher than believed" counts only
 // while they are known to be upright. "Lower than believed" always counts: it only ever sends the drone up.
+//
+// The same watch catches legs that are hidden (low1 flight 7: a wall 1.2 m high, half a metre before them). The wall's top then passes for
+// their feet, feet and height both say "twice as far", and the drone came in to 0.04 m, 0.16 m over the head. The width, learned while all
+// was well, still tells the distance; main.cpp takes the nearer of the two and learns no new width until they are known to be upright.
 #pragma once
 
 #include <algorithm>
@@ -21,6 +25,9 @@ struct UprightParams {
     double gap_s = 1.0;        // out of sight for longer: not known
     double agree_m = 0.15;     // seen anew: upright when for agree_s the picture does not say "higher" by more than this
     double agree_s = 1.0;
+    double too_wide = 0.62;    // their width's distance under this share of their height's for too_wide_s: legs hidden little by little ...
+    double too_wide_s = 1.0;   // (front and side differ by a third at most, so turning round does not do it)
+    double fits = 0.75;        // ... and walking makes them upright only with the width's distance at least this share of the height's
 };
 
 class UprightWatch {
@@ -28,8 +35,10 @@ public:
     explicit UprightWatch(const UprightParams& p = UprightParams{}) : p_(p) {}
 
     // One whole picture of them: the autopilot's camera height, the picture's, the difference in use (VisualHeight::bias_m) and where they
-    // stand. After it upright() is current; bias_floor() is the difference of before a sudden loss, to go back to, when just_lost().
-    void update(double t, double autopilot_h, double picture_h, double bias, double north_m, double east_m)
+    // stand: by their feet, and by the nearer of feet and width, used while they are not upright; width_share: the width's distance over the
+    // height's, 0 when not known. After it upright() is current; bias_floor() is the difference of before a sudden loss, to go back to, when just_lost().
+    void update(double t, double autopilot_h, double picture_h, double bias, double north_m, double east_m, double near_north_m, double near_east_m,
+                double width_share = 0.0)
     {
         just_lost_ = false;
         if (!p_.on || picture_h <= 0.0) {
@@ -39,9 +48,9 @@ public:
             q_.clear();
             upright_ = false;
             after_gap_ = true;
-            walks_since_ = agrees_since_ = -1.0;
+            walks_since_ = agrees_since_ = wide_since_ = -1.0;
         }
-        q_.push_back({t, picture_h, autopilot_h, bias, north_m, east_m});
+        q_.push_back({t, picture_h, autopilot_h, bias, upright_ ? north_m : near_north_m, upright_ ? east_m : near_east_m});
         while (q_.front().t < t - 4.0) {
             q_.pop_front();
         }
@@ -60,7 +69,7 @@ public:
         if (now.size() >= 3 && step.size() >= 3) {
             const double v = std::hypot(median(now, [](const One& o) { return o.n; }) - median(step, [](const One& o) { return o.n; }),
                                         median(now, [](const One& o) { return o.e; }) - median(step, [](const One& o) { return o.e; })) / 1.3;
-            since(walks_since_, v > p_.walk_m_s, t);
+            since(walks_since_, v > p_.walk_m_s && (width_share <= 0.0 || width_share >= p_.fits), t);
         }
         if (now.size() >= 3 && then.size() >= 5) {
             // how tall they seem, as a share of their height, with the difference held still over the window
@@ -68,19 +77,20 @@ public:
             const auto seem = [b0](const One& o) { return std::log(std::max(0.3, o.autopilot - b0) / o.picture); };
             const double is = median(now, seem), was = median(then, seem);
             if (upright_ && is - was < -p_.drop) {
-                upright_ = false;
-                just_lost_ = true;
-                floor_ = b0;
-                walks_since_ = -1.0;
+                lose(b0);
             } else if (!upright_ && is - was > p_.drop && is > -p_.rise_fit) {
                 upright_ = true;
             }
         }
+        since(wide_since_, width_share > 0.0 && width_share < p_.too_wide, t);
+        if (upright_ && wide_since_ >= 0.0 && t - wide_since_ >= p_.too_wide_s) {
+            lose(q_.front().bias);
+        }
         since(agrees_since_, autopilot_h - picture_h > bias - p_.agree_m, t);
-        if (!upright_ && after_gap_ && agrees_since_ >= 0.0 && t - agrees_since_ >= p_.agree_s) {
+        if (!upright_ && !just_lost_ && after_gap_ && agrees_since_ >= 0.0 && t - agrees_since_ >= p_.agree_s) {
             upright_ = true;
         }
-        if (walks_since_ >= 0.0 && t - walks_since_ >= p_.walk_s) {
+        if (!just_lost_ && walks_since_ >= 0.0 && t - walks_since_ >= p_.walk_s) {
             upright_ = true;
         }
         after_gap_ = after_gap_ && !upright_;
@@ -90,6 +100,14 @@ public:
     double bias_floor() const { return floor_; }
 
 private:
+    void lose(double floor)
+    {
+        upright_ = false;
+        just_lost_ = true;
+        floor_ = floor;
+        walks_since_ = -1.0;
+        q_.clear();  // places by the feet and by the width do not mix: the step between them is no walk
+    }
     struct One {
         double t, picture, autopilot, bias, n, e;
     };
@@ -109,5 +127,5 @@ private:
     UprightParams p_;
     std::deque<One> q_;
     bool upright_ = true, just_lost_ = false, after_gap_ = false;
-    double walks_since_ = -1.0, agrees_since_ = -1.0, floor_ = 0.0;
+    double walks_since_ = -1.0, agrees_since_ = -1.0, wide_since_ = -1.0, floor_ = 0.0;
 };
