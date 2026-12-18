@@ -1,0 +1,62 @@
+{
+ "name": "cls_q_all_s25",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Version 3.7 (approved 2026-12-18) added to versions 3.2 and 3.6.2. A quarter of the first batch (growth).",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  },
+  {
+   "pool": "v3.7",
+   "split": "train",
+   "batches": [
+    "first"
+   ],
+   "share": 0.25
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  },
+  {
+   "pool": "v3.7",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ]
+}

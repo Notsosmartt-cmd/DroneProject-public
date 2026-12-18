@@ -1,4 +1,5 @@
-"""Who each shirt model accepts and misses on the real photos of 2026-12-12, from the saved answers (finding 224).   python -I tools/audit/real_accepts.py"""
+"""Who each shirt model accepts and misses on the real photos of 2026-12-12, from the saved answers (finding 224).   python -I tools/audit/real_accepts.py [NAME ...]
+NAME: scoreboard entries in place of finding 224's four; the first two are compared crop by crop at the end where finding 224 did."""
 import os
 import csv,sys,collections,numpy as np,cv2
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -19,7 +20,7 @@ ht=np.array([float(r['height']) for r in rows]); ov=np.array([float(r['overlap']
 W,O=kind==1,kind==0
 print('real 12-12: wearer',W.sum(),'other',O.sum(),'| others by top:',dict(collections.Counter(col[O])))
 def load(n): return [np.load(f'{S}{n}/answers_seed{i}.npz') for i in range(1,6)]
-M={'version 3.2 (cls_p_base)':load('cls_p_base_192'),'with 3.6 (cls_p_all)':load('cls_p_all_192'),'with 3.6, averaged':load('cls_p_all_soup4_192'),'3.2 averaged':load('cls_p_base_soup4_192')}
+M={'version 3.2 (cls_p_base)':load('cls_p_base_192'),'with 3.6 (cls_p_all)':load('cls_p_all_192'),'with 3.6, averaged':load('cls_p_all_soup4_192'),'3.2 averaged':load('cls_p_base_soup4_192')} if len(sys.argv)<3 else {n:load(n) for n in sys.argv[1:]}
 def cut_of(z,rate=.02):
     o=np.sort(z['val other'])[::-1]; return o[int(rate*len(o))]
 R={}
@@ -32,7 +33,7 @@ for n,Z in M.items():
     print('   wearer found, by place: '+'; '.join(f'{c} {100*acc[W&(clip==c)].mean():.0f}% of {int((W&(clip==c)).sum())}' for c in ('mall','park','playground','parking lot')))
     print('   wearer found, by size: '+'; '.join(f'{a}-{b} px {100*acc[W&(ht>=a)&(ht<b)].mean():.0f}% of {int((W&(ht>=a)&(ht<b)).sum())}' for a,b in ((0,150),(150,400),(400,9999))))
     print('   wearer found: overlapped by somebody %.0f%% of %d, hidden by an object %.0f%% of %d, cut by the edge %.0f%% of %d, none of these %.0f%%'%(100*acc[W&(ov>.2)].mean(),(W&(ov>.2)).sum(),100*acc[W&hid].mean(),(W&hid).sum(),100*acc[W&edge].mean(),(W&edge).sum(),100*acc[W&~hid&~edge&(ov<=.2)].mean()))
-a,b=R['version 3.2 (cls_p_base)'],R['with 3.6 (cls_p_all)']
+a,b=list(R.values())[:2]
 print('\nat equal wrong accepts (2% of the REAL others), found by size:')
 for n,Z in M.items():
     f=[]

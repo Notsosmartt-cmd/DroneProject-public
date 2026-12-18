@@ -27,10 +27,12 @@
  "confidence": 0.95,
  "bootstrap": 4000,
  "module_tests": {
-  "module test": "sim/shirt_render/synthetic_data/v3.6.2_2026-12-16_one_job_a_still/batches/modtest/crops"
+  "module test": "sim/shirt_render/synthetic_data/v3.6.2_2026-12-16_one_job_a_still/batches/modtest/crops",
+  "module test 3.7": "sim/shirt_render/synthetic_data/v3.7_2026-12-18_every_side_and_follow/batches/modtest/crops"
  },
  "notes": [
   "2026-12-16: module_tests added with the owner's new process (wiki plan page data-version-process); the judge and its marks are unchanged.",
-  "2026-12-18: the owner: \"Yes, let it block\" (asked: should a clear loss on the real photos stop version 3.7?). real_photos_block added before anything of version 3.7 was trained. The fixed rendered tests stay the judge; earlier versions' verdicts are not changed."
+  "2026-12-18: the owner: \"Yes, let it block\" (asked: should a clear loss on the real photos stop version 3.7?). real_photos_block added before anything of version 3.7 was trained. The fixed rendered tests stay the judge; earlier versions' verdicts are not changed.",
+  "2026-12-18: version 3.7's own test added to module_tests before it was rendered (the approved plan, row 8); the judge is unchanged."
  ]
 }

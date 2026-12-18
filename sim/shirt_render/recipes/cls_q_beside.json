@@ -1,0 +1,111 @@
+{
+ "name": "cls_q_beside",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Version 3.7 (approved 2026-12-18) added to versions 3.2 and 3.6.2. The job beside.",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  },
+  {
+   "pool": "v3.7",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  },
+  {
+   "pool": "v3.7",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "relabel": [
+  {
+   "pool": "v3.7",
+   "from": "target",
+   "to": "drop",
+   "where": {
+    "job": [
+     "plain",
+     "follow",
+     "close"
+    ]
+   },
+   "why": "only the job beside",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.7",
+   "from": "not_target",
+   "to": "drop",
+   "where": {
+    "job": [
+     "plain",
+     "follow",
+     "close"
+    ]
+   },
+   "why": "only the job beside",
+   "roles": [
+    "train"
+   ]
+  },
+  {
+   "pool": "v3.7",
+   "from": "cant_tell",
+   "to": "drop",
+   "where": {
+    "job": [
+     "plain",
+     "follow",
+     "close"
+    ]
+   },
+   "why": "only the job beside",
+   "roles": [
+    "train"
+   ]
+  }
+ ]
+}

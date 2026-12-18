@@ -10,7 +10,7 @@ batch.json records them). --pin puts each Blender process on its own performance
 For each scene it finds the still numbers not yet recorded (meta.json plus meta_part_*.json, env_render.py) and cuts them
 into runs of at most --chunk consecutive stills. Each run is one Blender process (env_render.py --start N --stills K
 --seed SEED), so a process lives for minutes, not hours: Blender's memory grows over a long run and crashed batch `a`
-twice. Runs go heaviest scene first. A new process starts only while there is room: at least 12 GB of free memory, 18 GB
+twice. Runs go heaviest scene first. A new process starts only while there is room: more than MORE_FREE_GB of free memory, 18 GB
 of commit headroom and 4 GB of free video memory, and not within 45 s of the last start (a new process takes that long
 to reach full size). A run that exits with an error is queued again (it skips the stills it finished), at most 3 times.
 Logs: BATCH_DIR/logs/<scene>_<start>.txt.
@@ -39,6 +39,11 @@ ENVS = HERE.parent / "environments"
 HEAVY = ["grassland", "grass_trees", "winter_forest", "summer_garden", "city_day", "pine_ridge", "desert_highway"]
 SCENE_FILE = {"yard": "grass_trees", "yard_test": "grass_trees", "woodland": "grass_trees",   # composed places (env_compose_v32.py)
               "street": "grass_trees", "street_test": "grass_trees", "woodland_test": "grass_trees"}   # (env_compose_v33.py)
+
+
+# a second process starts only with this much free: a grass-heavy place grows to about 10 GB, and two of them beside other work ran the PC
+# under the 10 GB stop within minutes (2026-12-18; 12 until then)
+MORE_FREE_GB = 21
 
 
 class MemoryStatus(ctypes.Structure):
@@ -170,13 +175,13 @@ def main():
         pick = None
         if queue and time.time() - last_start > 45 and (n_rtx < opts["--workers"] or n_hip < opts["--hip-workers"]):
             free, commit, vram = room()
-            if n_hip < opts["--hip-workers"] and (not running or (free > 12 and commit > 18)) and not simulator_running():
+            if n_hip < opts["--hip-workers"] and (not running or (free > MORE_FREE_GB and commit > 18)) and not simulator_running():
                 k = next((k for k, j in enumerate(queue) if j[0] in hip_prefer), None)
                 if k is None:
                     k = next((k for k, j in enumerate(queue) if j[0] not in hip_skip), None)
                 if k is not None:
                     pick = (k, True)
-            if pick is None and n_rtx < opts["--workers"] and (not running or (free > 12 and commit > 18 and vram > 4)):
+            if pick is None and n_rtx < opts["--workers"] and (not running or (free > MORE_FREE_GB and commit > 18 and vram > 4)):
                 k = next((k for k, j in enumerate(queue) if j[0] not in hip_prefer), 0) if opts["--hip-workers"] else 0
                 pick = (k, False)
         if (pick is None and not running and queue and opts["--workers"] == 0
