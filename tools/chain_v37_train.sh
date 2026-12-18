@@ -32,5 +32,7 @@ for r in $R; do [ -d "$S/cls_q_${r}_soup4_192" ] || python -P tools/audit/soup.p
   pair cls_p_all cls_q_beside "change 5: 520 beside stills against 240"
   pair cls_p_all cls_q_all_s25 "growth: a quarter"; pair cls_p_all cls_q_all_s50 "growth: half"
   echo; echo "######## every model on one measure"; python -I tools/audit/variants_table.py 2>&1 | grep -v "^answers" | grep -E "^model|cls_p_all|cls_p_base|cls_v3.2_a_(128|192|soup)|cls_q_"
+  echo; echo "######## change 3: real strangers let in, by the colour of their top"
+  python -I tools/audit/real_accepts.py cls_p_all_192 cls_q_all_192 cls_p_all_soup4_192 cls_q_all_soup4_192 2>&1 | grep -E "own cut-off|by their top|others let in"
 } > "$OUT" 2>&1
 echo "$(date +%H:%M) scored: $OUT"; grep -E "^########|VERDICT|REAL PHOTOS" "$OUT"
