@@ -14,12 +14,17 @@ train() {      # RECIPE SIZE
     && touch "$d/trained.ok" && echo "$(date +%H:%M) $1 at $2 trained" || { echo "$(date +%H:%M) $1 at $2 FAILED (see $S/$1_$2.train.log)"; failed=1; }
 }
 R="all swap follow plain60 close plain50 beside plain40 core all_s50 all_s25"
+pair() { echo; echo "######## $3"; $C "$1_192" "$2_192" 2>&1 | grep -v "^answers"; $C "$1_soup4_192" "$2_soup4_192" 2>&1 | grep -v "^answers"; }
 train cls_q_all 192; train cls_q_all 128
+[ $failed = 0 ] || exit 1
+# the version itself first: its verdict does not wait for the ten comparison sets
+E=${OUT%.txt}_first.txt; [ -d "$S/cls_q_all_soup4_192" ] || python -P tools/audit/soup.py cls_q_all_192 > /dev/null || exit 1
+[ -s "$E" ] || { pair cls_p_all cls_q_all "the version against its base (marks 1, 2, 5)"; pair cls_p_base cls_q_all "the version against version 3.2, same validation set (mark 2)"
+  echo; echo "######## at the node's size"; $C cls_v3.2_a_128 cls_q_all_128 2>&1 | grep -v "^answers"; } > "$E.part" 2>&1 && mv "$E.part" "$E"; echo "$(date +%H:%M) first verdict: $E"; grep -E "^########|VERDICT|REAL PHOTOS" "$E"
 for r in $R; do train cls_q_$r 192; done
 [ $failed = 0 ] || exit 1
 for r in $R; do [ -d "$S/cls_q_${r}_soup4_192" ] || python -P tools/audit/soup.py "cls_q_${r}_192" > /dev/null || exit 1; done
 {
-  pair() { echo; echo "######## $3"; $C "$1_192" "$2_192" 2>&1 | grep -v "^answers"; $C "$1_soup4_192" "$2_soup4_192" 2>&1 | grep -v "^answers"; }
   pair cls_p_all cls_q_all "the version against its base (marks 1, 2, 5)"
   pair cls_p_base cls_q_all "the version against version 3.2, same validation set (mark 2)"
   echo; echo "######## at the node's size"; $C cls_v3.2_a_128 cls_q_all_128 2>&1 | grep -v "^answers"
