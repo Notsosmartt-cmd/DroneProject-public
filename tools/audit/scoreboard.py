@@ -81,7 +81,15 @@ def train(recipe_path, seeds, imgsz):
     only = os.environ.get("SCOREBOARD_SEED")
     if only is None and len(seeds) > 1:
         for s in seeds:
-            subprocess.run([sys.executable, "-I", *sys.argv], env=dict(os.environ, SCOREBOARD_SEED=str(s)), check=True)
+            # Windows ends a process now and then with a fault of its own (0xC0000005 and the like; problem S9), on 2026-12-18 just after a run was
+            # finished and saved. Such a run is started again: a finished one is kept, an unfinished one begins anew. Any other error still stops all
+            for left in (3, 2, 1, 0):
+                code = subprocess.run([sys.executable, "-I", *sys.argv], env=dict(os.environ, SCOREBOARD_SEED=str(s))).returncode
+                if code == 0:
+                    break
+                if code & 0xFFFFFFFF < 0xC0000000 or not left:
+                    sys.exit(f"{name} run {s}: ended with code {code & 0xFFFFFFFF:#x}")
+                print(f"RUN {s} CRASHED ({code & 0xFFFFFFFF:#x}), started again", flush=True)
         return
     for s in seeds if only is None else [int(only)]:
         # a run that was finished before the job was started again (tools/run_watched.py) is not done twice; trained with the same list
