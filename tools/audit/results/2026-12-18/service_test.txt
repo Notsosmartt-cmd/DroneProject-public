@@ -1,0 +1,18 @@
+start to ready: 6.4 s
+kill 1 to ready again: 7.6 s, restarts counted 1
+kill 2 to ready again: 7.6 s, restarts counted 2
+kill 3 to ready again: 7.7 s, restarts counted 3
+stop: 1.1 s, result success, still running: 0
+[    4.52] announced: ready
+[    7.62] stop requested: asking PX4 for Hold
+[    8.62] PX4 mode Altctl, altitude nan m
+[    3.32] vision: camera 1280x960 at 14 fps, on-camera detector /home/drone/models/yolo11
+[    4.09] connected to PX4 on serial:///dev/serial0:921600, mode Altctl
+[    4.14] vision: camera 1280x960 at 14 fps, on-camera detector /home/drone/models/yolo11
+[    4.38] connected to PX4 on serial:///dev/serial0:921600, mode Altctl
+[    3.31] vision: camera 1280x960 at 14 fps, on-camera detector /home/drone/models/yolo11
+[    4.32] connected to PX4 on serial:///dev/serial0:921600, mode Altctl
+[    3.32] vision: camera 1280x960 at 14 fps, on-camera detector /home/drone/models/yolo11
+[    3.84] connected to PX4 on serial:///dev/serial0:921600, mode Altctl
+Startup finished in 6.113s (kernel) + 9.575s (userspace) = 15.689s 
+throttled=0x0
