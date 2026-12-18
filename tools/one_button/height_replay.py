@@ -59,7 +59,8 @@ def replay(F, rule, crouch=()):
     tol, tau = rule.get("tol", 0.2), 1.0
     n, bias, last, low = 0, 0.0, None, None
     widths, width, err = [], 0.0, []
-    past, upright, walked, shown, agree, after_gap = [], True, 0, [], 0, False
+    past, upright, walked, shown, agree, after_gap, alarms = [], True, 0, [], 0, False, 0
+    mid = lambda Q, i: float(np.median([q[i] for q in Q]))  # noqa: E731
     for t, auto, true, pitch, cx, cy, w, h, north, east, yaw, _walks in F:
         y1, y2 = cy - h / 2, cy + h / 2
         tilt = pitch + MOUNT
@@ -87,19 +88,23 @@ def replay(F, rule, crouch=()):
                         past, upright, after_gap = [], False, True
                     here = max(0.3, auto - bias) / math.tan(feet)
                     az = math.radians(yaw) + math.atan2((cx - W / 2) / FX, math.cos(-math.radians(tilt)) - (y2 - H / 2) / FX * math.sin(-math.radians(tilt)))
-                    past.append((t, pic, auto, bias, north + here * math.cos(az), east + here * math.sin(az)))
+                    past.append((t, pic, auto, bias, north + here * math.cos(az), east + here * math.sin(az), math.log((y2 - y1) / max(1.0, w))))
                     while past[0][0] < t - 4.0:
                         past.pop(0)
                     now, then = [q for q in past if q[0] >= t - 0.4], [q for q in past if q[0] <= t - 1.5]
                     then_w = [q for q in past if t - 1.7 <= q[0] <= t - 1.3]
                     if len(now) >= 3 and len(then_w) >= 3:
-                        mid = lambda Q, i: float(np.median([q[i] for q in Q]))  # noqa: E731
                         v = math.hypot(mid(now, 4) - mid(then_w, 4), mid(now, 5) - mid(then_w, 5)) / 1.3
                         walked = walked + 1 if v > rule.get("walk", 0.6) else 0
                     if upright and len(now) >= 3 and len(then) >= 5:
                         b0 = then[-1][3]
                         seem = lambda Q: float(np.median([math.log(max(0.3, q[2] - b0) / q[1]) for q in Q]))  # noqa: E731
-                        if seem(now) - seem(then) < -fast:
+                        # their shape, height over width: the barometer, the pitch and the distance do not change it, turning round does not change
+                        # the height they show; a crouch or hidden legs change both
+                        lately = [q for q in past if q[0] >= t - rule.get("shape_s", 0.7)]
+                        squat = mid(then, 6) - mid(lately, 6) if rule.get("shape") else 9.0
+                        if seem(now) - seem(then) < -fast and squat > rule.get("shape", 0.0):
+                            alarms += 1
                             upright, bias, walked = False, max(bias, b0), 0
                     elif not upright and rule.get("rise") and len(now) >= 3 and len(then) >= 5:
                         # stood up again: as sudden as the crouch, and the height they show fits what is believed
@@ -149,13 +154,19 @@ def replay(F, rule, crouch=()):
                         width = float(np.median(widths))
         if n >= 15:
             err.append((t, auto - bias - true, down))
+    replay.alarms = alarms
     replay.short = 100.0 * float(np.mean(shown)) if shown else 0.0
     return np.array(err)
 
 
-RULES = {"as it is": {}, "A walks 1 s": {"fast": 0.14, "for": 15}, "B and stands up": {"fast": 0.14, "for": 15, "rise": 0.15},
-         "C and agrees": {"fast": 0.14, "for": 15, "rise": 0.15, "agree": 15}, "D as C, 18%": {"fast": 0.165, "for": 15, "rise": 0.15, "agree": 15},
-         "E as C, 22%": {"fast": 0.2, "for": 15, "rise": 0.15, "agree": 15}}
+RULES = {"as it is": {}, "flown: height 13%": {"fast": 0.14, "for": 15, "rise": 0.15, "agree": 15},
+         "height 0.14, shape 0.1": {"fast": 0.14, "shape": 0.1, "for": 15, "rise": 0.15, "agree": 15},
+         "height 0.14, shape 0.15": {"fast": 0.14, "shape": 0.15, "for": 15, "rise": 0.15, "agree": 15},
+         "height 0.14, shape 0.2": {"fast": 0.14, "shape": 0.2, "for": 15, "rise": 0.15, "agree": 15},
+         "height 0.18, shape 0.15": {"fast": 0.18, "shape": 0.15, "for": 15, "rise": 0.15, "agree": 15},
+         "height 0.18, shape 0.2": {"fast": 0.18, "shape": 0.2, "for": 15, "rise": 0.15, "agree": 15},
+         "height 0.1, shape 0.2": {"fast": 0.1, "shape": 0.2, "for": 15, "rise": 0.15, "agree": 15},
+         }
 # tried first, 2026-12-18, and not enough (the crouch still added 0.4 to 0.7 m in the middle, 2 m at worst: side-on somebody is narrower, so the
 # width agrees with the crouch): {"small": 1}, with "tol" 0.15 or 0.12, "tau_down" 3, "keep" 300; then a fast change of their seeming height
 # kept as a share of it (0.5 m in the middle, 2 m at worst: the ordinary averaging let the rest through)
@@ -201,9 +212,10 @@ if __name__ == "__main__":
             print("left out", d, repr(e)[:90])
     print(len(data), "flights; how far the drone would be below its height (+) as flown, and what an added crouch adds, m")
     for name, rule in RULES.items():
-        plain, took = [], []
-        for F in data.values():
+        plain, took, false, real = [], [], [], []
+        for n_, F in data.items():
             plain.append(sink(replay(F, rule)))
+            (real if n_.startswith("low") else false).append(replay.alarms)
             took.append(replay.short)
         short = []
         for F in data.values():
@@ -219,6 +231,7 @@ if __name__ == "__main__":
         print(f"{name:24s} as flown: middle {np.median(A):+.2f}, 5-95% {np.percentile(A, 5):+.2f} {np.percentile(A, 95):+.2f}, worst {A.max():+.2f}, over 0.6 too high {100 * (A < -0.6).mean():.1f}%"
               f" | the crouch adds: middle {np.median(short):+.2f}, worst {max(short):+.2f}, over 0.3 in {sum(s > 0.3 for s in short)} of {len(short)}; taken for short as flown: {np.median(took):.0f}% of the time, {max(took):.0f}% at most")
         if rule:
+            print(f"      false alarms, nobody crouched: {sum(false)} in {len(false)} flights ({sum(a > 0 for a in false)} with any); in crouch and wall flights: {real}")
             print("      most time over 0.6 m too high:", ", ".join(f"{n} {v:.0f}%" for v, n in high))
             print("      worst:", ", ".join(f"{n} {v:+.2f}" for v, n in sorted(zip(short, [n for n, F in data.items() if stands(F)]), reverse=True)[:5]))
     for k, F in data.items():

@@ -26,7 +26,17 @@ lifecycle_changed: 2026-12-18
 
 *2026-12-18, from 03:20 EST. Simulator, the drone's own model with the measured faults, the early take-off and the follow as in line3, build `shirt_node_first26`. The last test of [[projects/drone/problems/F21-the-height-from-the-picture-locks-up|F21]], owed before its rule went on the drone; the rule was already in `bench.conf`.*
 
-## What was found
+## Corrected, 2026-12-18, 05:30: the crouch flights do not show a crouch
+
+**The four crouch flights of `low1`, `low3` and `low4` say nothing about crouching.** The wearer was sunk into the ground to look shorter, but the simulator's ground is half see-through (its colour has an opacity of 0.5) and hid nothing. The box kept its shape (logarithm of height over width 1.11 standing, 1.12 sunk by 0.6 m; legs really hidden take a third off). The drone saw a whole person standing in a pit and held 2 m over their feet, as it should: lowest 1.41, 1.38, 1.23 and 1.14 m against 2 m less the sinking, 1.5, 1.3, 1.4 and 1.2.
+
+What stands: **the wall flights** (a solid wall; the shape falls from 1.1 to 0.3 to 0.7 there), so the second fault below is real; and that the old guard lets a real crouch by in small steps, which the unit test and the replay with a drawn crouch show, but no flight has yet.
+
+The rule as flown also failed on its own: in `line6` (the straight line, nobody crouching) 2 of the first 4 were good, against a mark of 11 of 12, and the set was stopped. It raised a false alarm 1 to 3 times a flight, because the autopilot's own height slipped by up to 0.15 m in two seconds. Now their shape must change too: a barometer, the pitch and the distance leave it as it is, turning round leaves the height they show. Replayed over 41 flights in which nobody crouched: 1 false alarm for 89.
+
+Next: a crouch over ground that hides the legs, first on the defaults, to see whether the fault is there at all.
+
+## What was found (as written before the correction)
 
 **The fault.** In `low1` the wearer walks 12 m, stands, and crouches twice by 0.5 to 0.8 m (low_1 to low_4), or stands behind a wall that hides the legs (low_5 to low_8). In the first two crouch flights the drone came down to **1.41 and 1.38 m** true height, mark 1.6 m. It touched nobody in those and stayed 1.8 m or more away. The whole set: **2 of 8**.
 

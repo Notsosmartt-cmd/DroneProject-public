@@ -22,7 +22,8 @@ The drone flies the Pixhawk's own saved settings (real_params.py) plus ADDED, an
                    walking all the time: {"path": [[ahead, right], ...] m from the take-off spot, "speed": m/s, "stops": {"2": 4}}, a closed
                    loop from the simulator's start on; stops: seconds standing at a point of the path (its number), facing as they came.
                    "crouch": [[from, to, down], ...]: between these simulator seconds they are sunk this many metres into the ground, over 1 s:
-                   shorter in the picture and as wide as ever, as somebody who crouches (problem F21)
+                   shorter in the picture and as wide as ever, as somebody who crouches (problem F21). The world's ground is half see-through and
+                   hid nothing (low1 to low4, 2026-12-18): a solid patch of ground now lies where they stand, 6 m square
   camera_tilt      the camera this far down on the frame, degrees (22 as measured; problem F18)
   camera_yaw       the camera turned this far off the nose, degrees clockwise (ours looks a little left: negative; problem F14). Only the
                    simulated camera turns; the Pi's program is told with "node": {"camera_yaw_deg": ...}
@@ -167,6 +168,10 @@ def world_file(c, rnd):
                   '<collision name="c"><geometry><box><size>16 16 0.02</size></box></geometry></collision>'
                   '<visual name="v"><geometry><box><size>16 16 0.02</size></box></geometry></visual></link></model>')
         pose = f"0,0,0.23,{roll:.4f},{pitch:.4f},0"
+    if c.get("person", {}).get("crouch"):
+        x, y = c["person"]["path"][-1][0], -c["person"]["path"][-1][1]
+        extra += (f'<model name="patch"><static>true</static><pose>{x:.3f} {y:.3f} 0.005 0 0 0</pose><link name="link"><visual name="v"><cast_shadows>false</cast_shadows>'
+                  '<geometry><box><size>6 6 0.02</size></box></geometry><material><ambient>0.3 0.5 0.13 1</ambient><diffuse>0.3 0.5 0.13 1</diffuse></material></visual></link></model>')
     if c.get("wall"):
         w = c["wall"]
         extra += (f'<model name="wall"><static>true</static><pose>{w["x"]:.3f} {w["y"]:.3f} {w["h"] / 2:.3f} 0 0 {math.radians(w.get("turned", 0)):.4f}</pose><link name="link">'

@@ -1,0 +1,286 @@
+{
+ "about": "Does the drone come down on a wearer who crouches? low1's four crouch flights on TODAY'S DEFAULTS (visual_height_upright off), with solid ground that hides the sunken legs; in low1 to low4 the ground was half see-through and the flights showed a pit, not a crouch. Checked first on each flight: the shape of the box must lose about a third while they are down, or the flight does not count. MARKS as low1: never under 1.6 m true height from 15 s after Follow, no touch, never nearer than 1.0 m. Build first30.",
+ "cases": {
+  "low_1": {
+   "seed": 2101,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      18.0,
+      0.0
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true,
+    "crouch": [
+     [
+      70,
+      80,
+      0.5
+     ],
+     [
+      95,
+      120,
+      0.5
+     ]
+    ]
+   },
+   "other": {
+    "bearing": -36,
+    "away": 6.8,
+    "turned": 48
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first30",
+   "then": "landmode",
+   "node": {}
+  },
+  "low_2": {
+   "seed": 2102,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      17.74,
+      2.49
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true,
+    "crouch": [
+     [
+      70,
+      80,
+      0.7
+     ],
+     [
+      95,
+      120,
+      0.7
+     ]
+    ]
+   },
+   "other": {
+    "bearing": 62,
+    "away": 7.0,
+    "turned": 9
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first30",
+   "then": "landmode",
+   "wind": 4,
+   "node": {}
+  },
+  "low_3": {
+   "seed": 2103,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      17.74,
+      -2.49
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true,
+    "crouch": [
+     [
+      60,
+      78,
+      0.6
+     ],
+     [
+      90,
+      120,
+      0.6
+     ]
+    ]
+   },
+   "other": {
+    "bearing": 38,
+    "away": 8.1,
+    "turned": 3
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first30",
+   "then": "landmode",
+   "node": {}
+  },
+  "low_4": {
+   "seed": 2104,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      18.0,
+      0.0
+     ]
+    ],
+    "speed": 0.8,
+    "stops": {
+     "0": 45,
+     "1": 400
+    },
+    "face_drone": true,
+    "crouch": [
+     [
+      50,
+      56,
+      0.5
+     ],
+     [
+      75,
+      120,
+      0.8
+     ]
+    ]
+   },
+   "other": {
+    "bearing": -37,
+    "away": 7.5,
+    "turned": 38
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first30",
+   "then": "landmode",
+   "node": {}
+  }
+ }
+}
