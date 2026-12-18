@@ -1,8 +1,11 @@
-"""Read every setting off the Pixhawk (USB, or the Pi's serial lead) into a QGroundControl .params file, or compare it with one. Reads only.
+"""Read every setting off the Pixhawk (USB, or the Pi's serial lead) into a QGroundControl .params file, or compare it with one. Only `load` writes.
 
 python tools/px4_params.py save COM3 OUT.params
 python tools/px4_params.py compare COM3 WANTED.params     each line of WANTED against the Pixhawk; exit 1 if any differs
 python tools/px4_params.py diff A.params B.params         two files, no Pixhawk
+python tools/px4_params.py load COM3 WANTED.params BEFORE.params
+        first saves every setting to BEFORE.params (a new file), then writes WANTED's and reads each back. Propellers off, the owner's yes
+        (wiki H12). Never while armed. To go back: load BEFORE.params, into another new file. Some settings count only after a restart.
 
 Needs pymavlink and pyserial and the port free. The PC has neither package (2026-12-18); the Pi has both, over its lead to TELEM2:
     scp tools/px4_params.py to the Pi, then ~/venvs/mavproxy/bin/python px4_params.py save /dev/serial0 OUT.params"""
@@ -62,6 +65,47 @@ def read_all(port):
     return {n: (v, t) for n, v, t in got.values()}
 
 
+def write(port, want, have):
+    from pymavlink import mavutil
+    missing = [n for n in want if n not in have or have[n][1] != want[n][1]]
+    if missing:
+        sys.exit(f"not on this Pixhawk, or of another type: {missing}; nothing written")
+    m = mavutil.mavlink_connection(port, baud=921600 if "serial0" in port else 115200, source_system=255, source_component=190)
+    hb = m.wait_heartbeat(timeout=10)
+    while hb is not None and hb.autopilot != mavutil.mavlink.MAV_AUTOPILOT_PX4:
+        hb = m.recv_match(type="HEARTBEAT", blocking=True, timeout=10)
+    if hb is None or hb.base_mode & mavutil.mavlink.MAV_MODE_FLAG_SAFETY_ARMED:
+        sys.exit("no PX4 heartbeat, or armed: nothing written")
+    bad = 0
+    for n, (v, kind) in want.items():
+        if same(v, have[n][0]):
+            continue
+        raw = struct.unpack("<f", struct.pack("<i", int(v)))[0] if kind in (1, 2, 3, 4, 5, 6) else v
+        back = None
+        for _ in range(5):
+            m.mav.param_set_send(hb.get_srcSystem(), hb.get_srcComponent(), n.encode(), raw, kind)
+            end = time.time() + 1.5
+            while time.time() < end and (back is None or not same(back, v)):
+                p = m.recv_match(type="PARAM_VALUE", blocking=True, timeout=0.3)
+                if p is not None and p.param_id == n:
+                    back = value(p)
+            if back is not None and same(back, v):
+                break
+        ok = back is not None and same(back, v)
+        bad += not ok
+        print(f"  {n:18} {have[n][0]:>12.6g} -> {v:<10.6g} {'ok' if ok else f'NOT TAKEN, reads {back}'}")
+    m.close()
+    print(f"{bad} not taken")
+    return 1 if bad else 0
+
+
+def save(got, port, path):
+    with open(path, "x", encoding="utf-8", newline="\n") as f:
+        f.write(f"# Pixhawk settings read over {port}, {time.strftime('%Y-%m-%d %H:%M')} (tools/px4_params.py)\n")
+        for n in sorted(got):
+            f.write(f"1\t1\t{n}\t{got[n][0]:.9g}\t{got[n][1]}\n")
+
+
 def show(a, b, only_wanted):
     names = sorted(a) if only_wanted else sorted(set(a) | set(b))
     bad = [(n, a.get(n, (None,))[0], b.get(n, (None,))[0]) for n in names if n not in a or n not in b or not same(a[n][0], b[n][0])]
@@ -73,14 +117,14 @@ def show(a, b, only_wanted):
 
 def main(a):
     if a[:1] == ["save"] and len(a) == 3:
-        got = read_all(a[1])
-        with open(a[2], "x", encoding="utf-8", newline="\n") as f:
-            f.write(f"# Pixhawk settings read over {a[1]}, {time.strftime('%Y-%m-%d %H:%M')} (tools/px4_params.py)\n")
-            for n in sorted(got):
-                f.write(f"1\t1\t{n}\t{got[n][0]:.9g}\t{got[n][1]}\n")
+        save(read_all(a[1]), a[1], a[2])
         return 0
     if a[:1] == ["compare"] and len(a) == 3:
         return show(load(a[2]), read_all(a[1]), True)
+    if a[:1] == ["load"] and len(a) == 4:
+        want, got = load(a[2]), read_all(a[1])
+        save(got, a[1], a[3])
+        return write(a[1], want, got)
     if a[:1] == ["diff"] and len(a) == 3:
         return show(load(a[1]), load(a[2]), False)
     print(__doc__)

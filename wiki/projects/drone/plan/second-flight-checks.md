@@ -5,7 +5,8 @@ category: projects
 tags: [drone, plan]
 node: plan
 id: second-flight-checks
-status: current
+status: superseded
+superseded_by: "H12"
 sources:
   - "conversation:2026-12-12"
   - "data/flight-review-2026-12-12-1333/report.html"
@@ -25,6 +26,8 @@ lifecycle_changed: 2026-12-12
 ---
 
 # Checks after SecondManualFlight
+
+**Superseded 2026-12-18** (the owner): no check for crash damage and no manual flight first. The next flight is the automatic take-off: [[projects/drone/problems/H12-the-take-off-settings-and-the-radios|H12]].
 
 ## After ThirdManualFlight
 

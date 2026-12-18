@@ -1,14 +1,14 @@
 # Flight card: the one-button take-off
 
-**NOT RELEASED. The settings are not on the Pixhawk. The radio holds the model TAKEOFF since 2026-12-18, not selected. Use it only when this line says released (wiki: S28, H12).**
+**NOT RELEASED. The settings are on the Pixhawk since 2026-12-18, read back 27 of 27. The radio holds the model TAKEOFF, not selected. Use it only when this line says released (wiki: S28, H12).**
 
-**The model and the settings go together.** With these settings on the Pixhawk, the old model POCKET **arms the drone with SC** (its channel 7) and switches Follow on with SD at any time. To fly POCKET again, put the saved Pixhawk settings back first.
+**The model and the settings go together.** With these settings on the Pixhawk, the old model POCKET **arms the drone with SC** (its channel 7) and switches Follow on with SD at any time. To fly POCKET again, put the saved Pixhawk settings back first (`data/bench-2026-12-18/pixhawk-before-load-1354.params`).
 
 ## Before the first flight, propellers off
 
-1. Save the Pixhawk's settings and a checked backup of the radio's card.
-2. Load `pixhawk-takeoff.params`, restart, read every line back.
-3. Drone standing level on a table: the Pixhawk's pitch must read about **-10 degrees** (nose down). If it reads +10, stop: the level setting has the wrong sign.
+1. Done 2026-12-18: the Pixhawk's settings saved, the radio's card backed up and checked.
+2. Done 2026-12-18: `pixhawk-takeoff.params` loaded, restarted, every line read back.
+3. Done 2026-12-18, read -10.1; again if the board is moved. Drone standing level on a table: the Pixhawk's pitch must read about **-10 degrees** (nose down). If it reads +10, stop: the level setting has the wrong sign.
 4. Radio: choose the model TAKEOFF and read that name on its screen. In QGroundControl's radio page:
 
 | Do | Must show |

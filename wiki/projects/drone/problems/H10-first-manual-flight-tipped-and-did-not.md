@@ -6,7 +6,7 @@ tags: [drone, problem, bench]
 node: problem
 id: H10
 area: bench
-status: open
+status: dropped
 track: hardware
 sources:
   - "conversation"
@@ -99,3 +99,5 @@ A read-only review on 2026-12-11 matched the first-flight `actuator_motors` and 
 The 60 fps video and log 7 have a plausible offset: video time is log time plus about 7.7 seconds, supported by audio power-off around video 44.3 s and the logged kill at +36.58 s, along with similar motor/audio and movement/gyro patterns. This supersedes the earlier unaligned review; the offset is approximate. Log 6's kill would predate the clip.
 
 At video 23.5–33.3 s the craft appears nearly stationary on or very close to carpet, while PX4 reports neither landed nor maybe-landed. The roll integral rises to its configured +0.30 limit and Motor 2 remains near maximum. The logged firmware permits integral updates when not landed or maybe-landed: ground interaction and accumulated correction could explain part of the imbalance, but cannot establish its initiating cause. ^[inferred] Video 33.4–34.1 and 39.9–41.2 s shows tilts; image blur and perspective prevent identification of a particular stopped or contacting propeller. Timing, audio, frames, firmware logic, limitations and reproducible evidence: `data/first-flight-review/video-review/review.md`.
+
+- 2026-12-18: dropped by the owner: the check for crash damage is taken off the list; the next flight is the automatic take-off ([[projects/drone/problems/H12-the-take-off-settings-and-the-radios|H12]]).
