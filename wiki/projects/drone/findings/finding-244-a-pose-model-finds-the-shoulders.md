@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-18
 
 ## What was found
 
-[[projects/drone/findings/finding-242-shoulders-give-the-distance-and-a|Finding 242]] needed shoulder points good to about 5% of the shoulder width. `yolo11n-pose.pt` (Ultralytics' release v8.4.0, 6.3 MB, downloaded with the owner's yes, checksum as published) gives about that on rendered people. **Measured on rendered pictures only: no real photo, no crouch, no wall and not the Gazebo figure yet. Nothing has flown.**
+[[projects/drone/findings/finding-242-shoulders-give-the-distance-and-a|Finding 242]] needed shoulder points good to about 5% of the shoulder width. `yolo11n-pose.pt` (Ultralytics' release v8.4.0, 6.3 MB, downloaded with the owner's yes, checksum as published) gives about that on rendered people. **Distances are checked on rendered pictures only, proportions on real ones; no crouch, no wall and not the Gazebo figure yet. Nothing has flown.**
 
 **How exact.** The wearer in the eight rendered follow clips (every third picture, 1,040 crops, 2% of them or less covered), shoulder width found against the true one, turned 30 degrees at most:
 
@@ -53,13 +53,23 @@ lifecycle_changed: 2026-12-18
 
 The wearer was locked and seen in only 202 of back_hold_25's pictures, hence the fewer looks. In the node's own chain the width found was 0.98 to 0.99 of the true one, and none of 13 side-on readings passed.
 
+**On real photos.** The wearer in the clips of 2026-12-12, uncovered and uncut, 150 px and taller: 336 crops, both shoulders found in 328. There is no true distance. Of the 244 in which they stand, shoulder width over their height in the picture:
+
+| Wide over torso from | Used | Middle | 5 to 95% |
+|---|---|---|---|
+| 0.60 | 113 (46%) | 0.199 | 0.178 to 0.252 |
+| **0.65 (set)** | **63 (26%)** | **0.204** | **0.182 to 0.256** |
+
+The program takes 0.20. A sheet of 40 looked at by eye: no side view passes 0.65, nor do two front views whose shoulders were put far too close together (0.23 and 0.26), but about ten good front and back views at 0.58 to 0.65 are refused too. So on this wearer the shoulders will be used less often than on rendered people. 0.65 stays: these clips are a reference and nothing is tuned on them.
+
 **Built in, off:** `shoulder_model` names the model, empty is off. A thread of its own; `shoulder_size` 160, `shoulder_threads` 1, `shoulder_period_s` 0.13, `shoulder_facing` 0.65. While shoulders are fresh (0.35 s) they give distance and height; for 5 s after, the whole box's height only as far as it fits; then as before. Node checks on the Pi: 1,157 and 787, 0 failed; no check covers the new joining code in `main.cpp`, the flights have to.
 
 Next: two trial flights (`low12p`), then `low12` (8 of 8) and `line12` (11 of 12) on `shirt_node_first35`.
 
 ## Record
 
-- Two mistakes on the way: a first table of the stills read 17% too wide, because their distance is to the feet and was taken as to the chest; back_hold_25's first run had no detections (two runs on one port) and is left out.
+- Real crops are padded with grey to a square: the first real table was made with the padding in the box and is thrown away. The copies on the Pi are deleted.
+- Two more mistakes on the way: a first table of the stills read 17% too wide, because their distance is to the feet and was taken as to the chest; back_hold_25's first run had no detections (two runs on one port) and is left out.
 - Model: `sources/downloads/yolo_pose/` and, for the node, `sources/downloads/yolo/ncnn/yolo11n_pose_160_ncnn_model`; on the Pi `~/pose_work`, the test build in `~/shoulder_work`. The drone's own program on the Pi is unchanged.
 
 ## Leads to
