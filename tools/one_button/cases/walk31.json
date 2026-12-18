@@ -1,5 +1,5 @@
 {
- "about": "walk17's twelve walks with visual_height_upright on build first28. The same marks; the defaults scored 11 (walk17) and 10 (walk29). Not under 10 to be adopted. walk30 was never flown (older build).",
+ "about": "walk17's twelve walks with visual_height_upright on build first29. The same marks; the defaults scored 11 (walk17) and 10 (walk29). Not under 10 to be adopted.",
  "cases": {
   "walk_01": {
    "seed": 701,
@@ -143,7 +143,7 @@
     "find_again_deg_s": 40,
     "visual_height_upright": "true"
    },
-   "build": "shirt_node_first28"
+   "build": "shirt_node_first29"
   },
   "walk_02": {
    "seed": 702,
@@ -303,7 +303,7 @@
     "find_again_deg_s": 40,
     "visual_height_upright": "true"
    },
-   "build": "shirt_node_first28"
+   "build": "shirt_node_first29"
   },
   "walk_03": {
    "seed": 703,
@@ -361,7 +361,7 @@
     "find_again_deg_s": 40,
     "visual_height_upright": "true"
    },
-   "build": "shirt_node_first28"
+   "build": "shirt_node_first29"
   },
   "walk_04": {
    "seed": 704,
@@ -417,7 +417,7 @@
     "find_again_deg_s": 40,
     "visual_height_upright": "true"
    },
-   "build": "shirt_node_first28"
+   "build": "shirt_node_first29"
   },
   "walk_05": {
    "seed": 705,
@@ -473,7 +473,7 @@
     "find_again_deg_s": 40,
     "visual_height_upright": "true"
    },
-   "build": "shirt_node_first28"
+   "build": "shirt_node_first29"
   },
   "walk_06": {
    "seed": 706,
@@ -531,7 +531,7 @@
     "find_again_deg_s": 40,
     "visual_height_upright": "true"
    },
-   "build": "shirt_node_first28"
+   "build": "shirt_node_first29"
   },
   "walk_07": {
    "seed": 707,
@@ -595,7 +595,7 @@
     "find_again_deg_s": 40,
     "visual_height_upright": "true"
    },
-   "build": "shirt_node_first28"
+   "build": "shirt_node_first29"
   },
   "walk_08": {
    "seed": 708,
@@ -673,7 +673,7 @@
     "find_again_deg_s": 40,
     "visual_height_upright": "true"
    },
-   "build": "shirt_node_first28"
+   "build": "shirt_node_first29"
   },
   "walk_09": {
    "seed": 709,
@@ -735,7 +735,7 @@
     "find_again_deg_s": 40,
     "visual_height_upright": "true"
    },
-   "build": "shirt_node_first28"
+   "build": "shirt_node_first29"
   },
   "walk_10": {
    "seed": 710,
@@ -815,7 +815,7 @@
     "find_again_deg_s": 40,
     "visual_height_upright": "true"
    },
-   "build": "shirt_node_first28"
+   "build": "shirt_node_first29"
   },
   "walk_11": {
    "seed": 711,
@@ -900,7 +900,7 @@
     "find_again_deg_s": 40,
     "visual_height_upright": "true"
    },
-   "build": "shirt_node_first28"
+   "build": "shirt_node_first29"
   },
   "walk_12": {
    "seed": 712,
@@ -1078,7 +1078,7 @@
     "find_again_deg_s": 40,
     "visual_height_upright": "true"
    },
-   "build": "shirt_node_first28"
+   "build": "shirt_node_first29"
   }
  }
 }
