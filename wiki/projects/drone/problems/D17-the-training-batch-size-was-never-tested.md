@@ -33,10 +33,14 @@ Every shirt model was trained with 256 pictures a step, and nothing in the train
 - The library picks the learning rate by itself (AdamW, 0.00143) without looking at the batch size, and multiplies the weight decay by batch / 64, so four times at 256. A smaller batch is therefore a change of recipe, not only of speed.
 - With the epochs fixed, a larger training set gets more steps: 18 an epoch for version 3.2's stills, 51 with version 3.6.2's, 81 with version 3.7's (450, 1,275 and 2,025 in 25 epochs). Longer training did not help on version 3.2's stills (50 and 100 epochs, [[projects/drone/findings/finding-223-longer-training-does-not-help-the|finding 223]]), so this is not shown to matter.
 
-Test, once version 3.7 is scored: 64 and 128 against 256 on the best set, five runs each, averaged too; the marks of the training tests. Held fixed inside version 3.7.
-
 ## Fix
+
+After version 3.7 is scored, two recipes on the best training set with `train_overrides` `batch` 64 and 128, nothing else changed. Inside version 3.7 the size stays at 256 for every model, so its comparisons are fair.
 
 ## Test and pass mark
 
+Five runs each against the same five at 256, single and averaged: at least 5 points better on the real photos with the range clear of zero, and no loss of 3 points or more on the fixed rendered tests. Time a run reported beside it.
+
 ## History
+
+- 2026-12-18, 14:47: found when the owner asked whether the batch size had been taken into consideration. It had not been tested.

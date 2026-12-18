@@ -73,6 +73,7 @@ Problems logged while working on something else, not yet weighed against the lis
 
 The chain of 2026-12-10 was evaluated on 2026-12-11 (round R024's page). Since then:
 
+- **The training batch size was never tested** ([[projects/drone/problems/D17-the-training-batch-size-was-never-tested|D17]], 2026-12-18): 256 everywhere; to try after version 3.7 is scored.
 - **The camera's mount** ([[projects/drone/plan/camera-mount-changes|what the mount changes]]): the page with the order of work for D11 and the next three.
 - **The camera looks a little left of the nose** ([[projects/drone/problems/F14-the-camera-looks-a-little-left-of|F14]], found 2026-12-11).
 - **The follow reads the wearer 0.3 m too close** ([[projects/drone/problems/F11-the-follow-reads-the-wearer-0-3-m|F11]], found 2026-12-11): the camera offset is a setting, not adopted; the height's 0.1 m is left.
