@@ -53,7 +53,7 @@ Replayed (`tools/one_button/height_replay.py`, the drone's path as flown): in th
 
 - `tools/one_button/cases/low1.json` (marks in the file), flights in `sim/flights/takeoff/low1/`.
 - 04:50: **`low3` (low1 with both halves, build `shirt_node_first28`): 7 of 8, the mark not met.** What was dangerous is gone: never under 1.73 m (1.14 before), never nearer than 1.84 m (0.04 before). The miss is low_7: the wearer went behind the 1.2 m wall while the drone was still 7.7 m off; only head and shoulders showed, the shirt check could not tell, and the drone looked round, held its place and went to Hold. The rule never came into it there. The price: it hung back, too far for 17 to 47 s at a time in five flights. Mostly because feet and height did not agree about a crouching wearer, which left no distance at all. The width's distance was right all that time (0.92 to 1.00 of the true one in the middle of each flight).
-- 04:58: build `shirt_node_first29` (1,075 checks): when the two do not agree, the width's distance counts. Flying: `low4` (low3 again), `line6` (line3), `walk31` (walk17). Adopted if low4 passes 8 of 8 and the other two are no worse than the defaults (line3 11 of 12; walk17 and walk29 11 and 10). `low2`, `line5` and `walk30` were written for earlier builds and not flown.
+- 04:53: build `shirt_node_first29` (1,075 checks): when the two do not agree, the width's distance counts. Flying: `low4` (low3 again), `line6` (line3), `walk31` (walk17). Adopted if low4 passes 8 of 8 and the other two are no worse than the defaults (line3 11 of 12; walk17 and walk29 11 and 10). `low2`, `line5` and `walk30` were written for earlier builds and not flown.
 
 ## Leads to
 
