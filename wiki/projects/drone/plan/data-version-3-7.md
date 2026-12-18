@@ -131,7 +131,10 @@ In cards for 50 training stills: plain 20, close from behind 12, close 10, besid
 7. The trainings; averaged models; the scores of Part C, with the video test set.
 8. Results into the `MANIFEST.md`; what joins the base; the candidates closed or kept.
 
-**Where it stands (2026-12-18, 03:15):** steps 1 to 3 done but for the smoke test; the paired stills were sent to the owner. The generator's switches: `--v37 --jobs plain,follow,close,beside`, `--strangers v37`, `--cloth-gain 1.0,1.9`. The renders: `bash tools/chain_v37.sh smoke`, `calib`, `first`; the count: `tools/audit/mix_v37.py`. Results go into the version's `MANIFEST.md`.
+**Where it stands (2026-12-18, 12:17):** steps 1 to 5 done, and the training half of step 6: the paired stills, the smoke test (26 of 26), the calibration batch, which led to three corrections (fewer blue strangers, one more stranger in a plain group, the cloth's brightness held where it turns pale), and the 1,748 training stills, with every mark of their count met. The 750 test stills are rendering after a stop of the PC; the training and the scoring follow by themselves if the test's count passes. Numbers: the version's `MANIFEST.md`.
+
+- The generator's switches: `--v37 --jobs plain,follow,close,beside`. Renders: `bash tools/chain_v37.sh smoke`, `calib`, `first`; the count: `tools/audit/mix_v37.py`; training and scores: `tools/chain_v37_train.sh`; the node's chain on the real clips (mark 3): `tools/audit/chain_v37_node.sh`.
+- Row 1's comparison changed: the base already holds all 522 plain stills of version 3.6.2, so "base + as many of version 3.6's" could not be made. In its place 3.6.2's plain stills are taken out and as many of 3.7's put in (`cls_q_swap`), against the base.
 
 ## Not in this version, and where it goes
 
