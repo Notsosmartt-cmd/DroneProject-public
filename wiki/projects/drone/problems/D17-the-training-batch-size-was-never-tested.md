@@ -1,0 +1,42 @@
+---
+title: >-
+  D17: The training batch size was never tested
+category: projects
+tags: [drone, problem, data]
+node: problem
+id: D17
+area: data
+status: found
+track: software
+found_in: version 3.7's training
+sources:
+  - "conversation"
+created: 2026-12-18T19:46:58Z
+updated: 2026-12-18T19:46:58Z
+summary: >-
+  The training batch size was never tested
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-18
+---
+
+# D17: The training batch size was never tested
+
+## Problem and evidence
+
+Every shirt model was trained with 256 pictures a step, and nothing in the training tests ([[projects/drone/findings/finding-230-changing-the-training-recipe-on-version|finding 230]]) changed it. It matters in two ways:
+
+- The library picks the learning rate by itself (AdamW, 0.00143) without looking at the batch size, and multiplies the weight decay by batch / 64, so four times at 256. A smaller batch is therefore a change of recipe, not only of speed.
+- With the epochs fixed, a larger training set gets more steps: 18 an epoch for version 3.2's stills, 51 with version 3.6.2's, 81 with version 3.7's (450, 1,275 and 2,025 in 25 epochs). Longer training did not help on version 3.2's stills (50 and 100 epochs, [[projects/drone/findings/finding-223-longer-training-does-not-help-the|finding 223]]), so this is not shown to matter.
+
+Test, once version 3.7 is scored: 64 and 128 against 256 on the best set, five runs each, averaged too; the marks of the training tests. Held fixed inside version 3.7.
+
+## Fix
+
+## Test and pass mark
+
+## History
