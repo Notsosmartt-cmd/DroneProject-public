@@ -58,5 +58,8 @@
     "modtest"
    ]
   }
- ]
+ ],
+ "train_overrides": {
+  "workers": 8
+ }
 }

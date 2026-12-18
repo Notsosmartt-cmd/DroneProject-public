@@ -13,12 +13,19 @@ def drop(pool, jobs, why):
     return [{"pool": pool, "from": c, "to": "drop", "where": {"job": list(jobs)}, "why": why, "roles": ["train"]} for c in ("target", "not_target", "cant_tell")]
 
 
+# the owner, 2026-12-18 ("Use eight helpers"): the pictures were prepared slower than the card trains (four helper processes at a full core each).
+# Only the sets not yet begun; cls_q_all and the older models had four. The settings of the training are the same, its random draws are not
+HELPERS = {"train_overrides": {"workers": 8}}
+
+
 def write(tag, about, share=None, only=None, more=()):
     src = {"pool": "v3.7", "split": "train", "batches": ["first"], **({"share": share} if share else {})}
     rules = [*more, *(drop("v3.7", [j for j in JOBS if j not in only], f"only the job {', '.join(only)}") if only else [])]
     d = {**BASE, "name": f"cls_q_{tag}", "about": "Version 3.7 (approved 2026-12-18) added to versions 3.2 and 3.6.2. " + about, "train": [*BASE["train"], src],
-         "test": [*BASE["test"], {"pool": "v3.7", "split": "test", "batches": ["modtest"]}], **({"relabel": rules} if rules else {})}
-    (R / f"cls_q_{tag}.json").write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
+         "test": [*BASE["test"], {"pool": "v3.7", "split": "test", "batches": ["modtest"]}], **({"relabel": rules} if rules else {}), **({} if tag == "all" else HELPERS)}
+    text, f = json.dumps(d, indent=1) + "\n", R / f"cls_q_{tag}.json"
+    if not f.exists() or f.read_text(encoding="utf-8") != text:          # a recipe in use is not touched when nothing changes
+        f.write_text(text, encoding="utf-8", newline="\n")
     print(d["name"])
 
 

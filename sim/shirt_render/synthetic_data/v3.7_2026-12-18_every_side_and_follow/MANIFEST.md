@@ -79,3 +79,5 @@ Rules and ranges: `sim/shirt_render/compare_rules.json`, with the real photos ab
 - Camera distance (`tools/audit/results/2026-12-18/v37_distance.txt`): 42% of the wearer's crops at 2 to 4 m, where the follow spends 74% of its time, 280 of them back views; the camera 2 to 3 m up in 35%.
 
 **First batch, the test half (750 stills, 11:44 to 14:40; crops 14:41):** 182 firm wearer crops for `follow` (all from behind, 652 px) and 230 for `plain` (52 from behind, 112 px); 150 wanted for each. **Every mark of mark 4 is met;** training started at 14:41.
+
+**Training:** `cls_q_all` with four processes preparing its pictures, as every model before it; the ten comparison sets with eight (the owner, 2026-12-18), because the card waited for pictures. The training settings are the same, the random draws of the augmentation are not; a comparison with an older model (`cls_p_all` against `swap`, `core`, `close`, `beside`, the growth sets) therefore has four on one side and eight on the other.
