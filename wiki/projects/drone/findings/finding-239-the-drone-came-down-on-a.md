@@ -34,7 +34,16 @@ What stands: **the wall flights** (a solid wall; the shape falls from 1.1 to 0.3
 
 The rule as flown also failed on its own: in `line6` (the straight line, nobody crouching) 2 of the first 4 were good, against a mark of 11 of 12, and the set was stopped. It raised a false alarm 1 to 3 times a flight, because the autopilot's own height slipped by up to 0.15 m in two seconds. Now their shape must change too: a barometer, the pitch and the distance leave it as it is, turning round leaves the height they show. Replayed over 41 flights in which nobody crouched: 1 false alarm for 89.
 
-Next: a crouch over ground that hides the legs, first on the defaults, to see whether the fault is there at all.
+**05:54, the crouch flown properly: the fault is real.** `low5` is the same four crouch flights on today's defaults (build `shirt_node_first30`, the new rule off) over solid ground. First the check that failed before: their shape must lose what a crouch takes off.
+
+| Flight | Down by | Shape lost, of a true crouch's | Lowest, mark 1.6 m | Nearest, mark 1.0 m |
+|---|---|---|---|---|
+| low_1 | 0.5 m | 34%, 29% | 1.32 m | 1.38 m |
+| low_2 | 0.7 m | 47%, 41% | 1.15 m | 0.80 m |
+| low_3 | 0.6 m | 40%, 35% | 1.22 m | 0.91 m |
+| low_4 | 0.8 m | 48%, 47% | 1.51 m | 1.78 m |
+
+**0 of 4.** (In `low1` the shape lost 1 and 2%.) Nobody was touched. Next: `low6`, `line7` and `walk32` with the rule, each flown only if the one before it met its mark (8 of 8, 11 of 12, 10 of 12).
 
 ## What was found (as written before the correction)
 
