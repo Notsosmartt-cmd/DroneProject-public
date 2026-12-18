@@ -2222,6 +2222,30 @@ TEST(feet_leaving_the_picture_do_not_keep_a_standing_wearer_unknown)
     CHECK(known(1.6 * 1.72 / 1.22, 1.0) == 0.0);  // and side-on
 }
 
+TEST(coming_down_from_a_climb_is_not_sinking)
+{
+    // walk34 flight 9, 2026-12-18: up out of their way, out of sight for over a second, seen anew from above and as wide as a crouch; the
+    // drone comes down by itself at half a metre a second, and the picture and the autopilot agree all the way.
+    const auto raised = [](double still_m_s) {
+        UprightParams up;
+        up.on = true;
+        up.sink_still_m_s = still_m_s;
+        UprightWatch w(up);
+        double t = 0.0, sum = 0.0;
+        for (; t < 4.0; t += 1.0 / 15.0) w.update(t, 2.0, 2.0, 0.0, t, 0.0, t, 0.0, 1.0);
+        t += 2.0;
+        const double again = t;
+        for (; t < again + 4.0; t += 1.0 / 15.0) {
+            const double h = 4.0 - 0.5 * (t - again);
+            w.update(t, h, h, 0.0, 5.0, 0.0, 5.0, 0.0, 0.62);
+            sum += w.lower_m();
+        }
+        return sum;
+    };
+    CHECK(raised(99.0) > 0.15);  // what it did
+    CHECK(raised(UprightParams{}.sink_still_m_s) < 0.01);
+}
+
 TEST(hidden_legs_are_not_distance)
 {
     // low1 flight 7, 2026-12-18: they step behind a wall; the picture then says 3.9 m up and, by its edge for their feet, 4.0 m away for 2.2.

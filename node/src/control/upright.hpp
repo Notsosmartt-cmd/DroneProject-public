@@ -50,6 +50,9 @@ struct UprightParams {
     double sink_m = 0.12;
     double sink_max_m = 1.0;
     double sink_m_s = 0.15;    // and no faster: the autopilot's height wanders by under 0.1 m/s, somebody who stands up rises by 0.5
+    // Not while the drone itself climbs or comes down faster than this: climbing out of their way it lost them for a moment, they were seen
+    // anew from above, as wide as a crouch, and the descent was then taken for sinking: 0.55 m too high (walk34 flights 9 and 11).
+    double sink_still_m_s = 0.3;
 };
 
 // How far a wearer is who is not known to be upright, from whole boxes: by_feet and by_height as measured, by_width from the width learned
@@ -147,6 +150,11 @@ public:
         after_gap_ = after_gap_ && !upright_;
         if (upright_) {
             sunk_ = 0.0;
+        } else if (moves_up_or_down(t, autopilot_h)) {
+            last_sink_t_ = t;
+            if (!have_base_) {
+                no_base(t);
+            }
         } else {
             sinks(t, autopilot_h, picture_h, bias, width_share);
         }
@@ -163,6 +171,16 @@ private:
         base_t0_ = t;
         have_base_ = false;
         tall_.clear();
+    }
+    // over the last half second, by the autopilot
+    bool moves_up_or_down(double t, double autopilot_h) const
+    {
+        for (auto o = q_.rbegin(); o != q_.rend(); ++o) {
+            if (t - o->t >= 0.45) {
+                return std::fabs(autopilot_h - o->autopilot) > p_.sink_still_m_s * (t - o->t);
+            }
+        }
+        return false;
     }
     void sinks(double t, double autopilot_h, double picture_h, double bias, double width_share)
     {

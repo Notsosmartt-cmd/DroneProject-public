@@ -67,6 +67,19 @@ Replayed over 108 flights: in 72 without a crouch or a wall the drone would be o
 
 `low9`, `line9` and `walk34` fly it, with the same marks. In `line9` the wearer sets off at 60 s of the simulator instead of 45, once the drone is up after one press or two. `line8`'s result stands as it is.
 
+**12:56: first32: `low9` 8 of 8 and `line9` 12 of 12, both met; `walk34` 8 of 12, the mark of 10 not met.** The rule stays off. All 32 flights are steady; ten disturbed tries of walk34 were flown again, and the PC stopped once in between ([[projects/drone/problems/S9-programs-crash-on-this-pc-under-load|S9]]), with no flight lost. The same twelve walks on the defaults: 11 (`walk17`) and 10 (`walk29`).
+
+| Missed | What happened | The rule's doing? |
+|---|---|---|
+| walk_06 | 3.41 m up in the middle of the last 20 s | misses on the defaults too ([[projects/drone/problems/F20-the-drone-comes-on-too-fast-when|F20]]); the rule added up to 0.87 m here, against 0.25 without it (replayed) |
+| walk_09 | 2.34 m up, mark 2.3 | yes, 0.50 m too high against 0.19 |
+| walk_11 | 2.35 m up, mark 2.3 | in part, 0.40 m against 0.28; the defaults came to 2.24 and 2.29 m |
+| walk_12 | too far for 16.2 s, mark 10 | no: it climbed out of their way and they were out of sight for 14 s |
+
+The fault: the drone climbs out of the wearer's way, loses them for a moment, and sees them anew from above, as wide as if they crouched. The look-out for sinking starts from that, and the drone's own descent then passes for sinking. Build `shirt_node_first33` (1,091 checks) does not look for sinking while the drone climbs or comes down faster than 0.3 m/s. Replayed over 140 flights: walk_09 0.19 m too high, walk_06 0.34, walk_11 0.35; the crouch and wall flights replay the same. Leaving the look-out away after every gap was tried and not taken: the crouch flights then sink further (12 of 43 by over 0.4 m, against 7).
+
+Next: `walk35`, `low10` and `line10`, the same flights and marks on first33; all three must meet their marks.
+
 ## What was found (as written before the correction)
 
 **The fault.** In `low1` the wearer walks 12 m, stands, and crouches twice by 0.5 to 0.8 m (low_1 to low_4), or stands behind a wall that hides the legs (low_5 to low_8). In the first two crouch flights the drone came down to **1.41 and 1.38 m** true height, mark 1.6 m. It touched nobody in those and stayed 1.8 m or more away. The whole set: **2 of 8**.
