@@ -32,10 +32,13 @@ struct UprightParams {
     double too_wide_s = 1.0;   // (front and side differ by a third at most, so turning round does not do it)
     double fits = 0.75;        // ... and walking makes them upright only with the width's distance at least this share of the height's
     // Seen anew, standing still, and the autopilot's height had wandered: the picture went on saying "higher", agree_m never came, and the
-    // drone flew by a height half a metre wrong (low7 flight 4). So also upright when their width fits their height this well for agree_s, and
-    // they seem no shorter than this: a crouch of half a metre is 0.34, the autopilot's wandering there was 0.2.
+    // drone flew by a height half a metre wrong (low7 flight 4). So also upright when their width fits their height this well for anew_s, and
+    // they seem no shorter than this: a crouch of half a metre is 0.34, the autopilot's wandering there was 0.2, and 0.28 in line4 flight 8.
+    // A second of this was too long: close by, their feet leave the picture every few seconds, each return was "anew", and the drone flew up
+    // to 1.0 m too high in three straight-line flights that were good without the watch (replayed: line3 flight 11, line4 flights 8 and 11).
     double anew_fits = 0.85;
-    double anew_short = 0.25;
+    double anew_short = 0.30;
+    double anew_s = 0.3;
     // While they are not upright the drone still has to notice that it sinks: the autopilot's height wandered 0.6 m in 8 s of a crouch, and
     // the drone came down to 1.35 m (low7 flight 2). How tall they seem from base_from_s to base_to_s after is then their height; seeming
     // taller than that by more than sink_m is the drone lower than believed (or they, rising: up is the safe answer), sink_max_m in all.
@@ -135,7 +138,7 @@ public:
             upright_ = true;
         }
         since(fits_since_, width_share >= p_.anew_fits && std::log(std::max(0.3, autopilot_h - bias) / picture_h) > -p_.anew_short, t);
-        if (!upright_ && !just_lost_ && (after_gap_ || sunk_ > 0.2) && fits_since_ >= 0.0 && t - fits_since_ >= p_.agree_s) {
+        if (!upright_ && !just_lost_ && (after_gap_ || sunk_ > 0.2) && fits_since_ >= 0.0 && t - fits_since_ >= p_.anew_s) {
             upright_ = true;
         }
         if (!just_lost_ && walks_since_ >= 0.0 && t - walks_since_ >= p_.walk_s) {

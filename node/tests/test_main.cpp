@@ -2195,6 +2195,33 @@ TEST(seen_anew_and_standing_is_upright_though_the_height_wandered)
     CHECK(!after(1.9 * 1.72 / 1.22, 0.95));  // half a metre short, side-on: the width fits, and still a crouch
 }
 
+TEST(feet_leaving_the_picture_do_not_keep_a_standing_wearer_unknown)
+{
+    // line4 flight 8, 2026-12-18: close by their feet leave the picture for over a second and come back for under one, again and again, while
+    // the autopilot's height is 0.45 m short. Each return must give the height from the picture its turn.
+    UprightParams up;
+    up.on = true;
+    const auto known = [&](double pic, double width_share) {
+        UprightWatch w(up);
+        double t = 0.0;
+        for (; t < 4.0; t += 1.0 / 15.0) w.update(t, 2.0, 2.0, 0.0, t, 0.0, t, 0.0, 1.0);
+        int yes = 0, all = 0;
+        for (int k = 0; k < 6; ++k) {
+            t += 1.3;
+            const double back = t;
+            for (; t < back + 0.8; t += 1.0 / 15.0) {
+                w.update(t, 1.6, pic, 0.0, 5.0, 0.0, 5.0, 0.0, width_share);
+                yes += w.upright();
+                ++all;
+            }
+        }
+        return static_cast<double>(yes) / all;
+    };
+    CHECK(known(2.05, 1.1) > 0.5);
+    CHECK(known(1.6 * 1.72 / 1.22, 0.7) == 0.0);  // crouched half a metre, the same way out and back
+    CHECK(known(1.6 * 1.72 / 1.22, 1.0) == 0.0);  // and side-on
+}
+
 TEST(hidden_legs_are_not_distance)
 {
     // low1 flight 7, 2026-12-18: they step behind a wall; the picture then says 3.9 m up and, by its edge for their feet, 4.0 m away for 2.2.
