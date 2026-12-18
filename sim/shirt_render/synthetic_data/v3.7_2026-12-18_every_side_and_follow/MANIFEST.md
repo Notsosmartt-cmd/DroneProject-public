@@ -28,7 +28,7 @@ Rules and ranges: `sim/shirt_render/compare_rules.json`, unchanged. Five runs ea
 
 1. **The version** (`all` against `base`): no loss of 3 points or more with the range clear of zero on the fixed rendered tests, none on 3.6.2's module test, and each new test part at least +7 with the range clear of zero.
 2. **The real photos:** `all` against `base`, and against version 3.2's averaged model (70.4%), reported. `compare_rules.json` says they decide nothing. Whether a loss there stops the version is the owner's to say (plan, "For the owner", 2); it is asked before the scoring.
-3. **To go on the drone:** one single run, through the node's whole chain on the real clips with its answers as trained: on the wearer at least today's 67.7% of the time, on others at most today's 29 s plus about 6 s; then video test set 2 and the look-alike crossings in Gazebo (L13).
+3. **To go on the drone:** one single run at 128 px (the node's size: wiki finding 238), through the node's whole chain on the real clips with its answers as trained: on the wearer at least today's 67.7% of the time, on others at most today's 29 s plus about 6 s; then video test set 2 and the look-alike crossings in Gazebo (L13).
 4. **The mix, counted before training; a miss stops it:** the wearer from behind in 30 to 40% of the plain stills; at least 100 firm training crops of the wearer for each job; 150 in the test for `follow` and for `plain`; blue tops under a quarter of the other people in the whole training set; at least half of the wearer's firm crops plain (upright, nothing worn, uncovered, nobody beside, any side).
 5. **Steadiness:** the spread between runs on the real photos reported, not wider than the base's.
 
