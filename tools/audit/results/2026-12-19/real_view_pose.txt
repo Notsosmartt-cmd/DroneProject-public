@@ -1,0 +1,39 @@
+729 real crops of the wearer; version 3.7 misses 160 of them
+by view:
+  front                               329 crops | found 3.2  83% 3.6  84% 3.7  90% | of version 3.7's misses  20%
+  side                                234 crops | found 3.2  67% 3.6  59% 3.7  76% | of version 3.7's misses  36%
+  back                                154 crops | found 3.2  30% 3.6  35% 3.7  60% | of version 3.7's misses  38%
+  view not to be told                  12 crops | found 3.2  17% 3.6  17% 3.7  28% | of version 3.7's misses   5%
+by pose:
+  upright                             644 crops | found 3.2  68% 3.6  67% 3.7  79% | of version 3.7's misses  83%
+  bent over                            43 crops | found 3.2  50% 3.6  40% 3.7  76% | of version 3.7's misses   6%
+  low (crouch, sit)                    27 crops | found 3.2  47% 3.6  59% 3.7  67% | of version 3.7's misses   6%
+  on or climbing something             15 crops | found 3.2  27% 3.6  27% 3.7  44% | of version 3.7's misses   5%
+  not upright, all                     85 crops | found 3.2  45% 3.6  44% 3.7  68% | of version 3.7's misses  17%
+by what is in the crop:
+  the heart in view                   314 crops | found 3.2  90% 3.6  91% 3.7  95% | of version 3.7's misses  10%
+  the heart not in view               415 crops | found 3.2  47% 3.6  44% 3.7  65% | of version 3.7's misses  90%
+  less than half the body             148 crops | found 3.2  46% 3.6  49% 3.7  64% | of version 3.7's misses  33%
+  somebody over 20% of the box        243 crops | found 3.2  67% 3.6  63% 3.7  77% | of version 3.7's misses  35%
+the heart not in view, by view and size (px):
+  side, 0-150                          37 crops | found 3.2  50% 3.6  50% 3.7  58% | of version 3.7's misses  10%
+  side, 150-400                       105 crops | found 3.2  64% 3.6  52% 3.7  75% | of version 3.7's misses  16%
+  side, 400-9999                       66 crops | found 3.2  72% 3.6  63% 3.7  78% | of version 3.7's misses   9%
+  back, 0-150                          13 crops | found 3.2   5% 3.6  12% 3.7  48% | of version 3.7's misses   4%
+  back, 150-400                        71 crops | found 3.2  24% 3.6  25% 3.7  54% | of version 3.7's misses  21%
+  back, 400-9999                       70 crops | found 3.2  41% 3.6  50% 3.7  69% | of version 3.7's misses  14%
+upright, whole body, nobody over the box, by view:
+  front                               154 crops | found 3.2  96% 3.6  94% 3.7  97% | of version 3.7's misses   3%
+  side                                 97 crops | found 3.2  82% 3.6  69% 3.7  88% | of version 3.7's misses   7%
+  back                                110 crops | found 3.2  30% 3.6  37% 3.7  60% | of version 3.7's misses  27%
+  everything else                     368 crops | found 3.2  59% 3.6  59% 3.7  73% | of version 3.7's misses  62%
+
+the drone's pair, top answers (today's main classifier; the torso classifier answers from 200 px where the main one can't tell): called target
+  old torso classifier: all 73% | front 85% (87% from 200 px, 77% under); side 72% (77% from 200 px, 58% under); back 54% (60% from 200 px, 17% under) | not upright 48% | main alone 69%, back 36%
+  new torso classifier: all 71% | front 85% (87% from 200 px, 77% under); side 72% (76% from 200 px, 58% under); back 42% (47% from 200 px, 17% under) | not upright 47% | main alone 69%, back 36%
+
+what version 3.7's training set holds (wearer's crops; view from the true heading: front under 60 degrees, back from 120):
+  front   1030 crops of the wearer: labelled target  1026 (100%), can't tell     4 | share of all target crops 45%; real crops: 45%
+  side     858 crops of the wearer: labelled target   813 (95%), can't tell    45 | share of all target crops 36%; real crops: 32%
+  back     793 crops of the wearer: labelled target   425 (54%), can't tell   368 | share of all target crops 19%; real crops: 21%
+  states of the wearer in training: {'walk': 1451, 'stand': 588, 'turn': 570, 'sit': 19, 'bend': 19, 'crouch': 17, 'kneel': 17}
