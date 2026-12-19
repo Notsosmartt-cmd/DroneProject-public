@@ -3342,6 +3342,29 @@ TEST(lost_turn_goes_to_the_side_they_left_by_and_stops)
     CHECK(off.rate(0.05) == 0.0);                    // off by default
 }
 
+TEST(follow_catches_up_with_more_room_than_it_keeps_pace)
+{
+    const auto run = [](double catch_floor, double away, double walking) {
+        FollowParams p;
+        p.standoff_m = 2.5;
+        p.gain = 1.2;
+        p.brake_floor_m = 1.3;
+        p.max_forward_m_s = 2.5;
+        p.max_backward_m_s = 2.0;
+        p.catch_floor_m = catch_floor;
+        Follow f(p);
+        for (int i = 0; i <= 12; ++i) {
+            f.measure(0.1 * i, away + walking * (0.1 * i - 1.2), 0.0, Pose{});
+        }
+        return f.command(1.2, Pose{}, 0.0).forward_m_s;
+    };
+    CHECK(run(1.9, 3.6, 1.3) < run(0.0, 3.6, 1.3) - 0.3);              // hurrying after them: slower than before ...
+    CHECK(run(1.9, 3.6, 1.3) > 1.45);                                  // ... and still faster than they walk
+    CHECK(near(run(1.9, 2.9, 1.4), std::min(run(0.0, 2.9, 1.4), 1.6), 0.05));   // keeping pace: their speed and a little
+    CHECK(near(run(1.9, 8.0, 1.3), run(0.0, 8.0, 1.3), 1e-6));         // far off there is room enough
+    CHECK(near(run(1.9, 2.0, 0.0), run(0.0, 2.0, 0.0), 1e-6));         // backing away is not touched
+}
+
 TEST(follow_brakes_earlier_for_a_person_walking_up)
 {
     for (const bool closing : {false, true}) {

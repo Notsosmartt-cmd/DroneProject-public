@@ -93,6 +93,8 @@ def one(job):
         open(f"{a.trace}/{name}.txt", "w").write(out)
         for f in glob.glob(keys["log_dir"] + "/*.csv"):
             shutil.move(f, f"{a.trace}/{name}_{'vision' if f.endswith('_vision.csv') else 'node'}.csv")
+    for f in glob.glob(f"{folder}/{name}/*.csv") + [f"{folder}/{name}.case"]:        # its own files only: thousands of flights would fill the memory they lie in
+        os.unlink(f)
     m = re.search(r"^FAST (\{.*\})", out, re.M)
     if not m:
         return {"set": s, "case": k, "seed": seed, "error": (out + p.stderr)[-300:]}

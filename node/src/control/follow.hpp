@@ -31,6 +31,12 @@ struct FollowParams {
     double brake_floor_m = 0.0;
     double brake_accel_m_s2 = 2.0;
     double brake_react_s = 0.5;
+    // Catching up needs more room than keeping pace (problem F22, 2026-12-19): the drone came on at 2 m/s from behind when they turned round,
+    // and the two met 1.3 s later. Speed beyond their own (and catch_extra_m_s) is kept to what still stops catch_floor_m short of them; their
+    // own speed stays under brake_floor_m alone. With 1.6 m for both, the turning walks went from 60 to 72% good and the straight line from 95
+    // to 74%: at a brisk walk it could not keep up. 0 = off.
+    double catch_floor_m = 0.0;
+    double catch_extra_m_s = 0.2;
     // The rule above is for a person who stops dead. One who walks towards the drone closes the gap as well: with this on
     // their own speed is taken off the limit. Flown 2026-12-12: no gain shown (finding 151); off.
     bool brake_closing = false;

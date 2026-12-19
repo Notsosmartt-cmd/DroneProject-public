@@ -195,6 +195,11 @@ FollowOut Follow::command(double t, const Pose& now, double error_x, double clos
         const double cap = (room > 0.0 ? std::sqrt(2.0 * p_.brake_accel_m_s2 * room) : 0.0) - p_.brake_accel_m_s2 * p_.brake_react_s
                          - (p_.brake_closing ? std::max(0.0, -o.target_along_m_s) : 0.0);
         v = std::min(v, cap);
+        if (p_.catch_floor_m > 0.0) {
+            const double more = nearest - p_.catch_floor_m;
+            const double hurry = (more > 0.0 ? std::sqrt(2.0 * p_.brake_accel_m_s2 * more) : 0.0) - p_.brake_accel_m_s2 * p_.brake_react_s;
+            v = std::min(v, std::max(hurry, std::max(0.0, o.target_along_m_s) + p_.catch_extra_m_s));
+        }
     }
     if (p_.depart_hold_m_s > 0.0 && o.target_along_m_s >= p_.depart_hold_m_s && o.range_now_m >= p_.depart_hold_min_m) {
         v = std::max(v, 0.0);

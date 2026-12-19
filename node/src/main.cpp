@@ -229,6 +229,8 @@ int main(int argc, char** argv)
     fp.ff_fade_m = cfg.num("follow_ff_fade_m", fp.ff_fade_m);
     fp.ff_fade_start_m = cfg.num("follow_ff_fade_start_m", fp.ff_fade_start_m);
     fp.brake_floor_m = cfg.num("follow_brake_floor_m", fp.brake_floor_m);
+    fp.catch_floor_m = cfg.num("follow_catch_floor_m", fp.catch_floor_m);
+    fp.catch_extra_m_s = cfg.num("follow_catch_extra_m_s", fp.catch_extra_m_s);
     fp.brake_accel_m_s2 = cfg.num("follow_brake_accel_m_s2", fp.brake_accel_m_s2);
     fp.brake_react_s = cfg.num("follow_brake_react_s", fp.brake_react_s);
     fp.brake_closing = cfg.flag("follow_brake_closing", fp.brake_closing);

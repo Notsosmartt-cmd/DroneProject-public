@@ -73,3 +73,4 @@ How-to: `tools/fast_sim/README.md`.
 - 2026-12-19: found while looking at why testing is slow; prior work in [[references/drone-faster-simulation-testing-research]].
 - 2026-12-19, 03:20: built, examined and used the same hour on the walls (L19).
 - 2026-12-19, 05:50: a gap found: a person has never more than one box in it. In Gazebo the detector gives them twice now and then, above all in the picture in which a wall comes in; two wall flights were lost to that and it showed neither.
+- 2026-12-19, 07:00: on the PC, when nothing flies there, **106,000 flights an hour** with 20 threads (`tools/fast_sim/on_pc.sh`), the same shares as on the Pi (60% and 94%). With that many settings can be searched together: `tools/fast_sim/search.py`, on 40 random walks (`walkg1`), judged on 40 others that no search sees (`walkg2`). Until then every set of turning walks, in Gazebo too, was the same twelve.
