@@ -7,6 +7,7 @@
 #   - a home folder on which all it writes lands in a layer of the slot's, thrown away at the next start: PX4's settings, logs, sockets;
 #     --keep DIR (under the home folder): written for real. /tmp, the Gazebo world and camera files and node/config are the slot's own copies too.
 # So: copy what is to be kept out to /mnt/g (takeoff_case.py does). No internet, no Pi, no QGroundControl from inside.
+# To end one early: pkill -f 'sim_slot.sh SLOT ' as root.
 # From outside everything in a slot can still be seen and killed: never start a flight without a slot beside flights in slots.
 set -eu
 KEEP=()
@@ -18,10 +19,16 @@ case $SLOT in ''|*[!A-Za-z0-9_-]*) echo "a slot is named with letters and digits
 if [ "${SIM_SLOT_IN:-}" != "$SLOT" ]; then
   mkdir -p /var/tmp/sim_slots; exec 9> "/var/tmp/sim_slots/$SLOT.lock"
   flock -n 9 || { echo "slot $SLOT is in use" >&2; exit 3; }
+  # a flight whose caller on Windows was ended lives on (walk38, 2026-12-18): what is left of this slot's is ended first. unshare itself
+  # ignores a plain kill; with -9 all inside ends with it
+  pkill -9 -f "^unshare .*sim_slot.sh (--keep [^ ]+ )*$SLOT " && sleep 1
   rm -rf "$D"; mkdir -p "$D/up" "$D/work"; chown "$USER_:$USER_" "$D/up"
   args=(); for k in "${KEEP[@]}"; do args+=(--keep "$k"); done
   code=0
-  SIM_SLOT_IN=$SLOT unshare --net --ipc --pid --fork --kill-child --mount --mount-proc --propagation private -- bash "$0" "${args[@]}" "$SLOT" "$@" 9>&- || code=$?
+  trap 'kill -9 $child 2>/dev/null; exit 143' TERM INT HUP
+  SIM_SLOT_IN=$SLOT unshare --net --ipc --pid --fork --kill-child --mount --mount-proc --propagation private -- bash "$0" "${args[@]}" "$SLOT" "$@" 9>&- &
+  child=$!
+  wait $child || code=$?
   rm -rf "$D"
   exit $code
 fi
@@ -41,5 +48,8 @@ mount -t tmpfs -o mode=1777 tmpfs /tmp; mkdir -m 1777 /tmp/.X11-unix
 [ ! -d /mnt/wslg/.X11-unix ] || mount --bind /mnt/wslg/.X11-unix /tmp/.X11-unix
 mount -t tmpfs -o mode=1777 tmpfs /dev/shm
 cd "$REPO"
-exec setpriv --reuid=$USER_ --regid=$USER_ --init-groups env -u SIM_SLOT_IN HOME=$HOME_ USER=$USER_ LOGNAME=$USER_ SHELL=/bin/bash SIM_SLOT="$SLOT" GZ_IP=127.0.0.1 \
-  DISPLAY=:0 WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=/run/user/1000/ PATH="$HOME_/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib" "$@"
+# not exec: this shell stays the slot's first process, as root. The change of user takes away the kernel's "end with your parent", and what
+# was inside lived on when the slot was ended (2026-12-18)
+setpriv --reuid=$USER_ --regid=$USER_ --init-groups env -u SIM_SLOT_IN HOME=$HOME_ USER=$USER_ LOGNAME=$USER_ SHELL=/bin/bash SIM_SLOT="$SLOT" GZ_IP=127.0.0.1 \
+  DISPLAY=:0 WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=/run/user/1000/ PATH="$HOME_/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib" "$@" || exit $?
+exit 0
