@@ -66,6 +66,8 @@ The program takes 0.20. A sheet of 40 looked at by eye: no side view passes 0.65
 
 Next: two trial flights (`low12p`), then `low12` (8 of 8) and `line12` (11 of 12) on `shirt_node_first35`.
 
+**Flown since:** the simulator's figure, crouches and walls, in [[projects/drone/findings/finding-245-recognised-by-place-the-wearer-lost|finding 245]].
+
 ## Record
 
 - Real crops are padded with grey to a square: the first real table was made with the padding in the box and is thrown away. The copies on the Pi are deleted.

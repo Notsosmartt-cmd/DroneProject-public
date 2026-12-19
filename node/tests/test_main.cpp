@@ -2847,6 +2847,46 @@ TEST(find_again_by_place)
     CHECK(f.worth_a_look(51.0, 7));                      // followed in between: everybody may be looked at again
 }
 
+TEST(lock_adopted_by_place_takes_the_trust_along)
+{
+    // half of them goes out of sight behind a wall, the tracker starts a new track, and the shirt check leans slightly to "not target"
+    const auto held_for = [](double trust, bool dropped_first, const IdScores& then) {
+        LockParams p;
+        p.per_second = true;
+        p.rate_hz = 4;
+        p.cap = 20;
+        p.half_life_s = 20;
+        p.clip_neg = 1.5;
+        p.drop_at = -6;
+        p.adopt_trust_max = trust;
+        LockManager l(p);
+        const IdScores yes{0.95, 0.01, 0.04, true}, no{0.01, 0.95, 0.04, true};
+        double t = 0.0;
+        for (; t < 6.0; t += 0.1) {
+            l.add_evidence(1, yes, t);
+            l.decide({1}, t);
+        }
+        CHECK(l.locked_id() == 1);
+        for (; dropped_first && l.locked_id() == 1; t += 0.1) {
+            l.add_evidence(1, no, t);
+            l.decide({1}, t);
+        }
+        l.tracks_removed({1}, t);
+        l.adopt(2);
+        const double t0 = t;
+        for (; l.locked_id() == 2 && t - t0 < 30.0; t += 0.1) {
+            l.add_evidence(2, then, t);
+            l.decide({2}, t);
+        }
+        return t - t0;
+    };
+    const IdScores half_hidden{0.08, 0.40, 0.52, true}, stranger{0.01, 0.95, 0.04, true};
+    CHECK(held_for(0.0, false, half_hidden) < 3.0);       // as flown in low12
+    CHECK(held_for(12.0, false, half_hidden) > 6.0);
+    CHECK(held_for(12.0, false, stranger) < 4.0);
+    CHECK(held_for(12.0, true, stranger) < 1.5);          // dropped for "not target" before: no trust to take along
+}
+
 TEST(lock_adopted_by_place_lets_go_of_another_top)
 {
     LockParams p;

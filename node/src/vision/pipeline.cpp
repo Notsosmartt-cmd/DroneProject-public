@@ -284,6 +284,7 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
     }
     lp.per_second = mode == "per_second";
     lp.rate_hz = cfg.num("evidence_rate_hz", lp.rate_hz);
+    lp.adopt_trust_max = cfg.num("find_by_place_trust", lp.adopt_trust_max);
     lock_ = LockManager(lp);
     crossing_doubt_ = cfg.flag("crossing_doubt", false);
     crossing_on_iou_ = cfg.num("crossing_on_iou", crossing_on_iou_);

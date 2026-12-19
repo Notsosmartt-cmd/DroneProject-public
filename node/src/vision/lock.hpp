@@ -50,6 +50,10 @@ struct LockParams {
     // The track that replaces an empty one must have a box itself in this picture (problem L17, 2026-12-16): two tracks that
     // had both lost their person handed the lock back and forth in every picture.
     bool takeover_seen_only = false;
+    // adopt(): so much of the old track's evidence goes with the wearer to the new one. 0: none, and a few seconds of "can't tell" from
+    // behind a wall dropped them in plain view (low12 flights 7 and 8). In 835 flights all 216 taken by place were the wearer; a clear
+    // stranger taken at 12 is let go after 3 s instead of 1 (finding 245). Config find_by_place_trust.
+    double adopt_trust_max = 0.0;
     // After a doubt (a crossing, a range jump, a track regained after a gap), "target" answers count at most this much
     // a second for doubt_window_s, instead of clip (problem L13, 2026-12-11: a doubted track on the print look-alike,
     // answered "target" on some frames among the "not target" ones, hovered above the drop for 7 s). The wearer's own
@@ -116,5 +120,6 @@ private:
     double empty_since_ = -1.0;  // when the locked track last lost its box (takeover_min_empty_s)
     int locks_ = 0;
     int last_dropped_ = -1;
+    double lost_trust_ = 0.0;   // of a locked track that ended, until the next lock; 0 after one dropped for "not target"
     std::string event_;
 };

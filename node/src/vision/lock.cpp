@@ -55,6 +55,7 @@ void LockManager::tracks_removed(const std::vector<int>& ids, double)
     for (int id : ids) {
         if (id == locked_id_) {
             event_ = "drop " + std::to_string(id) + " track lost";
+            lost_trust_ = evidence(id);
             locked_id_ = -1;
         }
         if (id == last_dropped_) {
@@ -77,6 +78,7 @@ void LockManager::decide(const std::vector<int>& alive, double t, const std::vec
             dropped_[locked_id_] = true;
             last_dropped_ = locked_id_;
             locked_id_ = -1;
+            lost_trust_ = 0.0;
         } else if (matched && std::find(matched->begin(), matched->end(), locked_id_) == matched->end()) {
             if (empty_since_ < 0.0) {
                 empty_since_ = t;
@@ -113,6 +115,7 @@ void LockManager::decide(const std::vector<int>& alive, double t, const std::vec
         locked_id_ = best;
         empty_since_ = -1.0;
         last_dropped_ = -1;
+        lost_trust_ = 0.0;
         ++locks_;
         event_ = (event_.empty() ? "" : event_ + "; ") + "lock " + std::to_string(best) +
                  (replacing >= 0 ? " (replaces empty " + std::to_string(replacing) + ")" : "");
@@ -136,8 +139,10 @@ void LockManager::adopt(int track_id)
     if (track_id == locked_id_) {
         return;
     }
+    const double trust = locked_id_ >= 0 ? evidence(locked_id_) : lost_trust_;   // before the new track's entry: it may move the others
     Entry& e = scores_[track_id];
-    e.e = std::max(e.e, 0.0);
+    e.e = std::max(e.e, std::clamp(trust, 0.0, std::max(0.0, p_.adopt_trust_max)));
+    lost_trust_ = 0.0;
     event_ = (event_.empty() ? "" : event_ + "; ") + "lock " + std::to_string(track_id) + " by place";
     locked_id_ = track_id;
     empty_since_ = -1.0;
