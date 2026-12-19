@@ -42,7 +42,7 @@ Round [[projects/drone/rounds/R043-the-classifiers-for-the-drone-the-new|R043]]:
 
 1. **A wearer with their back to the drone at the take-off is found: [[projects/drone/problems/L18-a-wearer-standing-with-their-back-to|L18]].** With today's pair five of twelve were never locked: "can't tell" for the whole 45 s the drone waits, then it gave up. With the new torso classifier all twelve.
 2. **Nothing got worse in any set.** The turning walks stay at 9 of 12, with other walks missed (4, 11, 12 against 4, 8, 9): their misses come from distance and height, which the classifiers do not touch ([[projects/drone/findings/finding-249-in-turning-walks-the-shoulders-cost|finding 249]]).
-3. **The logic lives less on memory.** On the followed person the answer is "can't tell" in 1 to 20% of the pictures instead of 30 to 71%. Behind walls the long losses stay (longest 23 s against 26 s in `low20`): those are the tracker's ([[projects/drone/findings/finding-254-a-wall-that-hides-the-legs-all|finding 254]]).
+3. **The logic lives less on memory.** On the followed person the answer is "can't tell" in 1 to 20% of the pictures instead of 30 to 71%. Behind walls the long losses stay (longest 23 s against 26 s in `low20`): those are the tracker's ([[projects/drone/findings/finding-254-a-wall-that-hides-the-legs|finding 254]]).
 4. **Version 3.7's run 3 as the main classifier adds no good flight** (21 of 24 either way over `back` and `walk41`; two more were asked for), so today's main classifier stays.
 5. **On the Pi it costs the same:** 16.8 ms a crop against 16.7, in turn, never throttled (`tools/audit/results/2026-12-19/torso_speed_on_pi.txt`).
 
