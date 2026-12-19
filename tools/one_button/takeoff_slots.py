@@ -1,10 +1,12 @@
 """Several flights of a take-off set at once, each in a slot of its own (tools/sim_slot.sh; wiki problem S34). takeoff_set.sh calls this; by hand:
 
-    python -I tools/one_button/takeoff_slots.py OUT_DIR CASES.json [--max N] [--detector auto|card|processor] [--try NAME=VALUE]
+    python -I tools/one_button/takeoff_slots.py OUT_DIR CASES.json [OUT_DIR2 CASES2.json ...] [--max N] [--detector auto|card|processor] [--try NAME=VALUE]
 
 Each flight asks tools/heavy_guard.py for a share of its own (--kind flight) and starts when it fits, so the sets of several agents fill the PC
-together (wiki/AGENTS.md, "Sharing this PC"). --max: no more of this set at once; a disturbed flight lowers it by one for the rest of the set.
-The person finder runs on the graphics card (tools/sim_detector, one for each set) if the case's build knows how; --detector processor: in each
+together (wiki/AGENTS.md, "Sharing this PC"). Several sets: give them all to one call; they fly mixed and
+share one person finder (2 to 3 GB each: five calls for five sets left room for three flights instead of four, 2026-12-19). --max: no more of these
+at once, waiting ones included; a disturbed flight lowers it by one for the rest.
+The person finder runs on the graphics card (tools/sim_detector, one for each call) if the case's build knows how; --detector processor: in each
 flight's own program, where more than two at once do not keep their picture rate. --try: a setting of the environment for every second flight, to
 compare under the same load. Every flight is checked (steady.py: picture rate and waits; here also the simulator against the real clock); a disturbed
 one goes to takeoff/disturbed/ and is flown again, up to 5 times. A case with a flight log is skipped, so the same command resumes. Cases that fly
@@ -13,6 +15,7 @@ lane (the sky has to be emptied for them once, not five times). slots.csv beside
 flights keeps how many simulators were in the air beside each, its picture rate and the simulator's speed."""
 import csv
 import glob
+import itertools
 import json
 import os
 import re
@@ -28,7 +31,7 @@ import steady  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(HERE))
 WSL_REPO = "/mnt/g/DroneProject"
-MAX, TRIES, MIN_SPEED = 8, 5, 0.97      # MAX: the guard lets through what fits; this only keeps the waiting line short
+MAX, TRIES, MIN_SPEED = 6, 5, 0.97      # MAX: the guard lets through what fits; this keeps the waiting line short
 lock = threading.Lock()
 
 
@@ -87,11 +90,16 @@ class Detector:
 
 
 class Set:
-    def __init__(self, out, cases, most, trial=None, detector="auto", in_lane=False):
-        self.out, self.file, self.in_lane = out, cases, in_lane       # in_lane: called by itself, below, in the turn for the real Pi
-        d = json.load(open(cases))
-        self.cases = d.get("cases", d)
-        left = [c for c in self.cases if not os.path.exists(f"{out}/{c}/flight.ulg")]
+    def __init__(self, sets, most, trial=None, detector="auto", in_lane=False):
+        self.sets, self.in_lane = sets, in_lane       # in_lane: called by itself, below, in the turn for the real Pi
+        self.cases, self.of, rows = {}, {}, []        # a flight goes by SET/CASE
+        for out, file in sets:
+            d = json.load(open(file))
+            rows.append([(f"{os.path.basename(out)}/{c}", v, out, file, c) for c, v in d.get("cases", d).items()])
+        for row in itertools.zip_longest(*rows):      # the sets in turn
+            for key, v, *rest in filter(None, row):
+                self.cases[key], self.of[key] = v, rest
+        left = [k for k, (out, _, c) in self.of.items() if not os.path.exists(f"{out}/{c}/flight.ulg")]
         self.queue = [c for c in left if not self.cases[c].get("pi")]
         self.alone = [c for c in left if self.cases[c].get("pi")]
         builds = {self.cases[c].get("build", "") for c in self.queue}
@@ -107,7 +115,8 @@ class Set:
 
     def fly(self, case, trial):
         """one flight, as a job of the guard; its clock runs from when the guard lets it start"""
-        name = re.sub(r"[^A-Za-z0-9_-]", "_", f"{os.path.basename(self.out)}_{case}")
+        out, file, short = self.of[case]
+        name = re.sub(r"[^A-Za-z0-9_-]", "_", case)
         pi = bool(self.cases[case].get("pi"))
         share = ["--kind", "flight" if self.card.get(case) else "flight_processor", "--for", "5"]
         cmd = [] if pi else [sys.executable, "-I", os.path.join(REPO, "tools", "heavy_guard.py"), "run", *share, name, "--"]
@@ -116,7 +125,7 @@ class Set:
             cmd += ["-u", "root", "--", "bash", WSL_REPO + "/tools/sim_slot.sh", name, "env", *([trial] if trial else []), *([f"SIM_DETECTOR={self.detector.socket}"] if self.card.get(case) else [])]
         else:
             cmd += ["--"]
-        cmd += ["timeout", "-k", "10", "420", "python3", "-P", WSL_REPO + "/tools/one_button/takeoff_case.py", self.rel(self.out), self.rel(self.file), case]
+        cmd += ["timeout", "-k", "10", "420", "python3", "-P", WSL_REPO + "/tools/one_button/takeoff_case.py", self.rel(out), self.rel(file), short]
         p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
         late = None
         if pi:
@@ -131,7 +140,7 @@ class Set:
                 say(f"{case}: in the air")
                 late = threading.Timer(520, p.kill)
                 late.start()
-            elif x.startswith(case + " ") or "rror" in x or x.startswith("slot "):
+            elif x.startswith(short + " ") or "rror" in x or x.startswith("slot "):
                 say(x.rstrip()[:400])
         p.wait()
         if late:
@@ -140,7 +149,8 @@ class Set:
             self.flying.discard(case)
 
     def one(self, case, trial=None):
-        d = f"{self.out}/{case}"
+        out, _, short = self.of[case]
+        d = f"{out}/{short}"
         shutil.rmtree(d, ignore_errors=True)
         self.fly(case, trial)
         with lock:
@@ -154,22 +164,22 @@ class Set:
         where = "" if not said else "lost the card" if "detector server lost" in said else "card" if "on the graphics card" in said else "processor"
         bad = m is not None and (steady.disturbed(m) or (v is not None and v < MIN_SPEED))
         with lock:
-            new = not os.path.exists(self.out + "/slots.csv")
-            with open(self.out + "/slots.csv", "a", newline="") as f:
+            new = not os.path.exists(out + "/slots.csv")
+            with open(out + "/slots.csv", "a", newline="") as f:
                 w = csv.writer(f)
                 if new:
                     w.writerow("time case try simulators_on_the_PC detector setting pictures_a_second longest_wait_s simulator_speed disturbed".split())
-                w.writerow([time.strftime("%Y-%m-%d %H:%M:%S"), case, self.tries[case], most, where, trial or "", *([f"{m[0]:.2f}", f"{m[1]:.2f}"] if m else ["", ""]), f"{v:.3f}" if v else "", int(bad)])
+                w.writerow([time.strftime("%Y-%m-%d %H:%M:%S"), short, self.tries[case], most, where, trial or "", *([f"{m[0]:.2f}", f"{m[1]:.2f}"] if m else ["", ""]), f"{v:.3f}" if v else "", int(bad)])
         say(f"{case}: {most} simulators on the PC, person finder: {where or 'none'}" + (f", {trial}" if trial else "") + ", "
             + (f"{m[0]:.1f} pictures a second, longest wait {m[1]:.2f} s, simulator at {v or 0:.3f} of real time" if m else "no follow to check") + (": DISTURBED: set aside, flown again" if bad else ": steady"))
         if bad:
-            aside = os.path.join(steady.ROOT, "disturbed", f"{os.path.basename(self.out)}_{case}_{time.strftime('%m%d_%H%M%S')}")
+            aside = os.path.join(steady.ROOT, "disturbed", f"{os.path.basename(out)}_{short}_{time.strftime('%m%d_%H%M%S')}")
             os.makedirs(os.path.dirname(aside), exist_ok=True)
             shutil.move(d, aside)
             with lock:
                 if self.most > 1:
                     self.most = max(1, min(self.most, len(self.flying) + 1) - 1)
-                    print(f"         at most {self.most} of this set at once from here on", flush=True)
+                    print(f"         at most {self.most} of these at once from here on", flush=True)
             return self.again(case, TRIES)
 
     def again(self, case, most):
@@ -212,10 +222,10 @@ class Set:
         stop.set()
         if self.alone and not self.in_lane:
             n = len(self.alone)
-            return subprocess.call([sys.executable, "-I", os.path.join(REPO, "tools", "heavy_guard.py"), "run", "--lane", "gazebo", "--for", str(5 * n), f"{os.path.basename(self.out)}_the_real_Pi", "--",
-                                    sys.executable, "-I", os.path.abspath(__file__), self.out, self.file, "--in-lane"]) or int(bool(self.failed))
+            return subprocess.call([sys.executable, "-I", os.path.join(REPO, "tools", "heavy_guard.py"), "run", "--lane", "gazebo", "--for", str(5 * n), "_".join(sorted({c.split("/")[0] for c in self.alone})) + "_the_real_Pi", "--",
+                                    sys.executable, "-I", os.path.abspath(__file__), *itertools.chain(*self.sets), "--in-lane"]) or int(bool(self.failed))
         for case in self.alone:
-            while not os.path.exists(f"{self.out}/{case}/flight.ulg") and self.tries.get(case, 0) < TRIES:
+            while not os.path.exists("{0}/{2}/flight.ulg".format(*self.of[case])) and self.tries.get(case, 0) < TRIES:
                 self.one(case)
         if self.failed:
             say("not flown:", *self.failed)
@@ -223,8 +233,17 @@ class Set:
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]
-    if len(a) < 2:
+    a, opt, sets = sys.argv[1:], {}, []
+    while a:
+        x = a.pop(0)
+        if x == "--in-lane":
+            opt[x] = True
+        elif x in ("--max", "--try", "--detector"):
+            opt[x] = a.pop(0)
+        elif not x.startswith("--") and a and a[0].endswith(".json"):
+            sets.append((os.path.abspath(x).replace("\\", "/"), os.path.abspath(a.pop(0)).replace("\\", "/")))
+        else:
+            sys.exit(__doc__)
+    if not sets:
         sys.exit(__doc__)
-    opt = {k: a[a.index(k) + 1] for k in ("--max", "--try", "--detector") if k in a}
-    sys.exit(Set(os.path.abspath(a[0]).replace("\\", "/"), os.path.abspath(a[1]), int(opt.get("--max", MAX)), opt.get("--try"), opt.get("--detector", "auto"), "--in-lane" in a).run())
+    sys.exit(Set(sets, int(opt.get("--max", MAX)), opt.get("--try"), opt.get("--detector", "auto"), "--in-lane" in opt).run())

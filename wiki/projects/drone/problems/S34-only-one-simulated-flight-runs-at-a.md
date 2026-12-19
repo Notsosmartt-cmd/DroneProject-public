@@ -53,3 +53,4 @@ What tied it to one: fixed port numbers (18570, 14540, 15551 and Gazebo's own), 
 - Not measured: training on the card beside the flights.
 - 00:17: the runner takes one share a flight from the guard instead of the simulator for a whole set. `walk39` flies mixed with the other session's flights.
 - 00:18 to 00:52: `walk39` and `walk40` mixed with the other session's flights, four and at the end five simulators on the PC: all 24 of mine steady, 14.9 to 15.0.
+- 01:47 to 01:51: five sets started as five calls: each loaded a person finder of its own, the Python programs held 15.5 GB, and memory let only three flights fly (found by the other session). Since then several sets go into one call and share one; 24 GB free again instead of 17.
