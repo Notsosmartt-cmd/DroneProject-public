@@ -2,3 +2,7 @@
 source=vision                     # the camera, not the scripted stand-in
 forward_enabled=true              # follows; false only turns toward the wearer
 camera_pitch_deg=-11.62          # 22 degrees down on the bench, less the level setting of pixhawk-takeoff.params; only together with it
+# distance and height from the wearer's shoulders, and who they are when a wall hides half of them (F21; low14 and low15 8 of 8, line14 12 of 12)
+shoulder_model=/home/drone/models/yolo11n_pose_160_ncnn_model
+visual_height_upright=true
+find_by_place_trust=12
