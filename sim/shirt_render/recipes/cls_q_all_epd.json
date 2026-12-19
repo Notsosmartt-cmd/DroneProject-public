@@ -1,0 +1,64 @@
+{
+ "name": "cls_q_all_epd",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "D19: as cls_q_all_ep, under a name of its own so that its training pictures are not rebuilt under a run of cls_q_all_ep (the drone's size, 128 px).",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  },
+  {
+   "pool": "v3.7",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  },
+  {
+   "pool": "v3.7",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "train_overrides": {
+  "save_period": 1
+ }
+}

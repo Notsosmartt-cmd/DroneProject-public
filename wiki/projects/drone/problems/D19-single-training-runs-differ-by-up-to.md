@@ -47,6 +47,22 @@ The same recipe and stills, five seeds, the wearer found on the real photos when
 
 The real photos measure here; they pick no model and tune nothing.
 
+## What was found so far (2026-12-19, 09:20; `tools/audit/results/2026-12-19/run_variance.txt`, `epoch_variance.py`, `epoch_average.py`)
+
+| Possible cause | Verdict | The number |
+|---|---|---|
+| Chance in the machine | **no** | seeds 1 and 4 trained again: 78.9 and 56.7% for 78.6 and 56.8%; the answers agree crop by crop 1.00 |
+| The measure's cut-off | **no** | the runs keep their order at 1, 2, 5 and 10% of strangers let through and with no cut-off at all (91.9 to 96.8% of pairs right) |
+| One place or one size | **no** | the best run is best in all four places and all three sizes |
+| The test being small | not for this: the test is the same for every run. Drawn again by clip stretch a score moves with sd 3.4, so 3 to 4 points mean nothing | |
+| **Which epoch is kept** | **yes, most of it** | inside one run the real score moves 9.4 (seed 1) and 4.6 points (seed 4) from one epoch to the next, 58.7 to 81.9 and 56.7 to 70.2 from epoch 6 on, while validation accuracy stays within 77.7 to 86.8 and the rendered tests within 85 to 92. The epoch kept is the best by validation, which says nothing about the real score |
+| **Stopping early** | **yes, it adds** | over 450 runs of 90 recipes: runs stopped by patience lie sd 5.6 from their recipe's mean, runs trained to the last epoch sd 3.6. Version 3.7 at 192 px: stopped early 79, 57, 57; to the end 70, 66. At 128 px: stopped early 59, 59; to the end 68, 67, 66 |
+| The seed itself (a run's own level) | some | two runs' levels over their late epochs: about 70 and 63 |
+
+- **It is not special to version 3.7.** Over the recipes the spread between five runs on the real photos is sd 1.2 to 11.2, mostly 3 to 6, on the rendered tests 0.3 to 6. Version 3.6's base was one of the steady ones.
+- **Where the runs differ is the strangers:** on the wearer their answers agree crop by crop 0.85, on real strangers 0.59, and of the 75 strangers each run answers highest two runs share 24. The renders fix what the model says of rendered people, not of real ones.
+- **A run's last epochs averaged into one model** (no training, the same size on the Pi): seed 4 from 56.7 to 72.2% (last 4 epochs) and 70.6% (last 8), seed 1 from 78.9 to 80.4 and 78.9%; rendered tests 90.3 to 92.7 on average. Two runs; five more and the drone's size are training.
+
 ## Fix
 
 Not chosen. Candidates once the cause is known: the averaged model for the drone (round R044), a steadier way of keeping an epoch.
@@ -58,3 +74,4 @@ The cause named with its share of the spread, and a way of making the drone's mo
 ## History
 
 - 2026-12-19, 09:02: opened at the owner's question; the plan above.
+- 2026-12-19, 09:20: the cause narrowed to the kept epoch and early stopping; averaging a run's last epochs lifts the unlucky run by 14 to 16 points. Being confirmed on five more seeds and at 128 px.

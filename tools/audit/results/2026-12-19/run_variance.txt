@@ -1,0 +1,107 @@
+cls_q_all_192              runs 5 | real found at 2%: 79 70 66 57 57 sd  9.3 | rendered tests sd 3.8 | test's own noise 3.4
+  one line a run:  found at 1 / 2 / 5 / 10% of real others | wearer over a stranger (no cut-off) | answers over 0.5: wearer, others | found at the validation cut-off, others let in
+      71 /   79 /   87 /   92 |  96.8 |   68  0.8 |   72  1.1   cut-off at 2% of real others 0.11, of validation 0.32
+      64 /   70 /   79 /   86 |  95.2 |   69  2.0 |   77  4.2   cut-off at 2% of real others 0.47, of validation 0.10
+      59 /   66 /   77 /   86 |  95.0 |   67  2.2 |   72  3.5   cut-off at 2% of real others 0.55, of validation 0.22
+      51 /   57 /   68 /   78 |  91.9 |   63  3.5 |   72  6.9   cut-off at 2% of real others 0.74, of validation 0.20
+      51 /   57 /   69 /   77 |  93.0 |   63  3.2 |   70  5.1   cut-off at 2% of real others 0.70, of validation 0.30
+  spread between runs, found at 1%: sd 8.50 (least 50.9, most 70.8)
+  spread between runs, found at 2%: sd 9.29 (least 56.5, most 78.6)
+  spread between runs, found at 5%: sd 7.75 (least 67.8, most 86.7)
+  spread between runs, found at 10%: sd 6.27 (least 77.0, most 91.8)
+  spread between runs, wearer over a stranger: sd 1.98 (least 91.8, most 96.8)
+  spread between runs, wearer answered over 0.5: sd 3.10 (least 62.6, most 69.4)
+  spread between runs, the wearer's middle answer, as log-odds: sd 1.53 (least 2.1, most 5.3)
+  spread between runs, the others' top 2% answer, as log-odds: sd 1.24 (least -2.1, most 1.0)
+  the runs' answers agree, crop by crop (correlation): real wearer 0.85, real others 0.59; rendered wearer 0.83
+  the 75 real strangers answered highest: shared by two runs on average 24; by place, a run: mall 62, park 13; mall 52, park 21, playground 2; mall 36, park 39; mall 59, park 15, playground 1; mall 62, park 11, playground 2
+  found at 2%, by place (a run a column):
+    mall          182 crops:   80   71   72   62   73
+    park          332 crops:   81   72   67   60   53
+    playground    156 crops:   67   63   57   43   45
+    parking lot    59 crops:   92   66   69   63   56
+       0- 150 px   109 crops:   64   64   53   45   56
+     150- 400 px   340 crops:   80   69   64   57   49
+     400-9999 px   280 crops:   82   72   74   61   65
+  share of the wearer's crops that beat all but 2% of the strangers: 79 70 66 57 57; all but 0.5%: 64 57 53 44 46; all but 20%: 96 93 93 87 89
+cls_p_all_192              runs 5 | real found at 2%: 54 54 50 57 57 sd  3.1 | rendered tests sd 1.7 | test's own noise 3.4
+  one line a run:  found at 1 / 2 / 5 / 10% of real others | wearer over a stranger (no cut-off) | answers over 0.5: wearer, others | found at the validation cut-off, others let in
+      47 /   54 /   65 /   73 |  88.6 |   53  1.9 |   62  3.7   cut-off at 2% of real others 0.46, of validation 0.17
+      49 /   54 /   64 /   70 |  88.1 |   64  5.6 |   70  9.7   cut-off at 2% of real others 0.96, of validation 0.15
+      45 /   50 /   61 /   70 |  89.6 |   57  3.8 |   65  7.1   cut-off at 2% of real others 0.83, of validation 0.15
+      51 /   57 /   66 /   74 |  90.8 |   58  2.0 |   66  4.9   cut-off at 2% of real others 0.53, of validation 0.11
+      51 /   57 /   66 /   73 |  90.3 |   66  4.9 |   72  9.6   cut-off at 2% of real others 0.90, of validation 0.15
+  spread between runs, found at 1%: sd 2.69 (least 44.7, most 51.2)
+  spread between runs, found at 2%: sd 3.05 (least 49.7, most 57.5)
+  spread between runs, found at 5%: sd 1.98 (least 61.5, most 66.4)
+  spread between runs, found at 10%: sd 1.86 (least 70.1, most 74.3)
+  spread between runs, wearer over a stranger: sd 1.15 (least 88.1, most 90.9)
+  spread between runs, wearer answered over 0.5: sd 5.24 (least 53.4, most 65.8)
+  spread between runs, the wearer's middle answer, as log-odds: sd 1.56 (least 0.9, most 4.5)
+  spread between runs, the others' top 2% answer, as log-odds: sd 1.41 (least -0.2, most 3.2)
+  the runs' answers agree, crop by crop (correlation): real wearer 0.88, real others 0.62; rendered wearer 0.84
+  the 75 real strangers answered highest: shared by two runs on average 26; by place, a run: mall 63, park 9, playground 3; mall 65, park 10; mall 63, park 4, playground 8; mall 48, park 23, playground 4; mall 53, park 18, playground 4
+  found at 2%, by place (a run a column):
+    mall          182 crops:   62   63   61   66   65
+    park          332 crops:   53   54   50   57   56
+    playground    156 crops:   40   38   35   46   44
+    parking lot    59 crops:   69   68   51   66   66
+       0- 150 px   109 crops:   45   47   45   52   53
+     150- 400 px   340 crops:   49   51   46   54   54
+     400-9999 px   280 crops:   63   60   55   64   61
+  share of the wearer's crops that beat all but 2% of the strangers: 54 54 50 57 57; all but 0.5%: 41 43 39 43 44; all but 20%: 81 80 81 85 83
+
+cls_p_all_192              runs 5 | real found at 2%: 54 54 50 57 57 sd  3.1 | rendered tests sd 1.7 | test's own noise 3.4
+cls_p_all_e25np_192        runs 5 | real found at 2%: 54 54 50 57 57 sd  3.1 | rendered tests sd 1.7 | test's own noise 3.3
+cls_p_all_e50_192          runs 5 | real found at 2%: 50 60 57 54 58 sd  3.9 | rendered tests sd 1.3 | test's own noise 3.8
+cls_p_all_s25_192          runs 5 | real found at 2%: 65 56 61 59 54 sd  4.4 | rendered tests sd 1.6 | test's own noise 3.3
+cls_p_all_s50_192          runs 5 | real found at 2%: 58 62 60 61 57 sd  1.9 | rendered tests sd 1.1 | test's own noise 3.2
+cls_p_back_192             runs 5 | real found at 2%: 60 47 58 64 58 sd  6.3 | rendered tests sd 0.9 | test's own noise 3.4
+cls_p_base_192             runs 5 | real found at 2%: 67 63 59 57 60 sd  3.6 | rendered tests sd 1.5 | test's own noise 3.8
+cls_p_base_e100_192        runs 5 | real found at 2%: 53 56 55 61 68 sd  6.0 | rendered tests sd 0.9 | test's own noise 4.3
+cls_p_base_e12_192         runs 5 | real found at 2%: 67 66 64 65 66 sd  1.3 | rendered tests sd 2.8 | test's own noise 3.5
+cls_p_base_e25np_192       runs 5 | real found at 2%: 67 60 59 57 60 sd  3.5 | rendered tests sd 1.5 | test's own noise 3.5
+cls_p_base_e50_192         runs 5 | real found at 2%: 68 66 55 59 54 sd  6.2 | rendered tests sd 1.2 | test's own noise 3.5
+cls_p_base_e50p15_192      runs 5 | real found at 2%: 68 66 64 59 54 sd  5.6 | rendered tests sd 1.7 | test's own noise 3.5
+cls_p_beside_192           runs 5 | real found at 2%: 60 73 62 67 63 sd  5.1 | rendered tests sd 2.6 | test's own noise 3.3
+cls_p_close_192            runs 5 | real found at 2%: 70 59 66 61 70 sd  5.1 | rendered tests sd 1.4 | test's own noise 3.4
+cls_p_control_192          runs 5 | real found at 2%: 54 60 58 56 53 sd  2.6 | rendered tests sd 2.3 | test's own noise 4.3
+cls_p_core_192             runs 5 | real found at 2%: 54 49 54 54 56 sd  2.7 | rendered tests sd 1.5 | test's own noise 3.8
+cls_p_cover_192            runs 5 | real found at 2%: 52 53 57 59 48 sd  4.3 | rendered tests sd 4.6 | test's own noise 3.4
+cls_p_pose_192             runs 5 | real found at 2%: 63 43 57 60 49 sd  8.3 | rendered tests sd 1.6 | test's own noise 3.8
+cls_q_all_128              runs 5 | real found at 2%: 59 59 68 67 66 sd  4.3 | rendered tests sd 0.6 | test's own noise 3.3
+cls_q_all_192              runs 5 | real found at 2%: 79 70 66 57 57 sd  9.3 | rendered tests sd 3.8 | test's own noise 3.3
+cls_q_all_b128_128         runs 5 | real found at 2%: 63 64 64 57 67 sd  3.5 | rendered tests sd 2.4 | test's own noise 3.2
+cls_q_all_b64_128          runs 5 | real found at 2%: 66 66 64 63 65 sd  1.2 | rendered tests sd 0.9 | test's own noise 3.0
+cls_q_all_s25_192          runs 5 | real found at 2%: 65 66 64 64 48 sd  7.5 | rendered tests sd 2.5 | test's own noise 3.2
+cls_q_all_s50_192          runs 5 | real found at 2%: 63 58 64 56 57 sd  3.8 | rendered tests sd 1.5 | test's own noise 3.0
+cls_q_beside_192           runs 5 | real found at 2%: 60 58 53 58 55 sd  2.7 | rendered tests sd 1.4 | test's own noise 3.4
+cls_q_close_192            runs 5 | real found at 2%: 58 56 48 53 56 sd  3.8 | rendered tests sd 1.1 | test's own noise 3.2
+cls_q_core_192             runs 5 | real found at 2%: 64 68 62 59 64 sd  3.4 | rendered tests sd 1.6 | test's own noise 3.0
+cls_q_follow_192           runs 5 | real found at 2%: 53 68 59 56 60 sd  5.4 | rendered tests sd 1.1 | test's own noise 3.6
+cls_q_plain40_192          runs 5 | real found at 2%: 59 52 60 61 54 sd  3.9 | rendered tests sd 0.3 | test's own noise 3.5
+cls_q_plain50_192          runs 5 | real found at 2%: 61 59 56 54 60 sd  2.9 | rendered tests sd 2.4 | test's own noise 3.7
+cls_q_plain60_192          runs 5 | real found at 2%: 55 66 58 61 58 sd  4.2 | rendered tests sd 1.4 | test's own noise 3.4
+cls_q_swap_192             runs 5 | real found at 2%: 67 64 65 65 73 sd  3.5 | rendered tests sd 1.0 | test's own noise 3.2
+cls_v3.2_a_128             runs 5 | real found at 2%: 64 59 51 58 47 sd  6.8 | rendered tests sd 0.4 | test's own noise 3.8
+cls_v3.2_a_192             runs 5 | real found at 2%: 71 60 52 54 57 sd  7.5 | rendered tests sd 1.1 | test's own noise 3.8
+cls_v3.2_a_plus_v3.6_192   runs 5 | real found at 2%: 66 68 64 55 67 sd  5.1 | rendered tests sd 1.9 | test's own noise 3.3
+cls_v3.2_a_s211_192        runs 5 | real found at 2%: 55 51 53 56 48 sd  3.0 | rendered tests sd 3.9 | test's own noise 4.3
+cls_v3.2_a_s422_192        runs 5 | real found at 2%: 64 63 54 65 57 sd  4.8 | rendered tests sd 3.7 | test's own noise 4.4
+cls_v3.2_a_s844_192        runs 5 | real found at 2%: 63 68 52 57 62 sd  5.9 | rendered tests sd 5.7 | test's own noise 3.8
+cls_v3.2_a_share_192       runs 5 | real found at 2%: 64 64 67 64 66 sd  1.2 | rendered tests sd 3.1 | test's own noise 3.5
+cls_v3.2_a_under11_192     runs 5 | real found at 2%: 56 58 49 61 62 sd  5.3 | rendered tests sd 3.6 | test's own noise 3.8
+cls_v3.2_s422_plus_v3.6_192 runs 5 | real found at 2%: 60 59 65 59 55 sd  3.6 | rendered tests sd 6.9 | test's own noise 3.0
+cls_v3.3_pilot1_192        runs 5 | real found at 2%: 60 30 50 41 48 sd 11.2 | rendered tests sd 1.9 | test's own noise 4.5
+cls_v3.5_pilot1_192        runs 5 | real found at 2%: 46 48 41 47 48 sd  3.1 | rendered tests sd 1.2 | test's own noise 3.2
+cls_v3.5_pilot1_nobackrule_192 runs 5 | real found at 2%: 63 54 60 57 64 sd  4.0 | rendered tests sd 4.3 | test's own noise 4.1
+cls_v3.6_pilot1_192        runs 5 | real found at 2%: 65 50 57 61 57 sd  5.6 | rendered tests sd 5.0 | test's own noise 3.7
+cls_v3.6_pilot1_looknew_192 runs 5 | real found at 2%: 59 48 55 53 53 sd  4.2 | rendered tests sd 4.0 | test's own noise 4.5
+cls_v3.6_pilot1_lookold_192 runs 5 | real found at 2%: 55 44 50 45 48 sd  4.2 | rendered tests sd 2.0 | test's own noise 3.7
+cls_v3.6_pilot1_nobacks_192 runs 5 | real found at 2%: 53 49 53 57 45 sd  4.4 | rendered tests sd 2.5 | test's own noise 3.3
+cls_v3.6_pilot1_nobeside_192 runs 5 | real found at 2%: 67 57 50 62 50 sd  7.1 | rendered tests sd 2.5 | test's own noise 3.4
+cls_v3.6_pilot1_nocover_192 runs 5 | real found at 2%: 63 51 56 57 53 sd  4.4 | rendered tests sd 4.1 | test's own noise 3.3
+cls_v3.6_pilot1_notall_192 runs 5 | real found at 2%: 49 42 43 50 45 sd  3.5 | rendered tests sd 6.2 | test's own noise 3.6
+cls_v3.6_pilot1_onlytall_192 runs 5 | real found at 2%: 55 45 48 47 48 sd  4.0 | rendered tests sd 3.2 | test's own noise 3.7
+cls_v3.6_pilot1_s211_192   runs 5 | real found at 2%: 51 46 45 47 40 sd  4.2 | rendered tests sd 2.5 | test's own noise 3.4
+cls_v3.6_pilot1_wearerbacks_192 runs 5 | real found at 2%: 65 52 58 62 58 sd  4.7 | rendered tests sd 2.8 | test's own noise 3.3
