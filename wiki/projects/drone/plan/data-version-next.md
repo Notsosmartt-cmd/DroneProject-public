@@ -9,7 +9,7 @@ sources:
   - "conversation: the owner, 2026-12-17 to 2026-12-19"
 created: 2026-12-19T13:50:00Z
 updated: 2026-12-19T13:50:00Z
-summary: "Proposed, waits for the owner's yes: version 3.7 whole as the base, strangers in printed and patterned tops, more plain stills from every side, the main and the torso classifier trained and judged as a pair; nothing more of the follow, close and beside jobs"
+summary: "Version 3.7 whole is the base (the owner, 2026-12-19). Proposed, waits for the owner's yes: strangers in printed and patterned tops, more plain stills from every side, the main and the torso classifier trained and judged as a pair; nothing more of the follow, close and beside jobs"
 provenance:
   extracted: 0.8
   inferred: 0.15
@@ -21,7 +21,9 @@ lifecycle_changed: 2026-12-19
 
 # Proposed: what the next data version would carry
 
-**Status:** proposed 2026-12-19, nothing started. A version starts only on the owner's word. Built by [[projects/drone/plan/data-version-process|the process]]; what came before: [[projects/drone/plan/data-version-3-7|data version 3.7]].
+**Status:** the base is decided (the owner, 2026-12-19: "Use 3.7 as the base"); the changes are proposed, nothing is started. A version starts only on the owner's word.
+
+**The base:** the training stills of version 3.7 whole, that is versions 3.2, 3.6.2 and 3.7's first batch (recipe `cls_q_all`, 12,549 crops; for the torso classifier `cls_torso2`). New stills are added to it, nothing of it is replaced. What a new version is compared with: `cls_q_all` (averaged 81.2% on the real photos, 93.2% on the fixed rendered tests). Built by [[projects/drone/plan/data-version-process|the process]]; what came before: [[projects/drone/plan/data-version-3-7|data version 3.7]].
 
 ## Proposed changes
 
@@ -36,7 +38,7 @@ lifecycle_changed: 2026-12-19
 
 ## For the owner
 
-1. Is version 3.7, all of it, the base of the next version? Proposed: yes. It finds the wearer on 81.2% of the real photos against 69.0 (3.6) and 70.4% (3.2), and the whole does better than any part.
-2. When to start it, and whether row 3 goes in.
+1. **Decided 2026-12-19:** version 3.7, all of it, is the base. It finds the wearer on 81.2% of the real photos against 69.0 (3.6) and 70.4% (3.2), and the whole does better than any part.
+2. Open: when to start it, with which rows, and whether row 3 goes in.
 
 Nothing in the drone's first flights waits for this version.

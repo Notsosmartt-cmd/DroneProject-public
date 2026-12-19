@@ -99,4 +99,4 @@ Rules and ranges: `sim/shirt_render/compare_rules.json`, with the real photos ab
 
 **The last two checks (2026-12-19, wiki finding 260).** Video test set 2 with run 3 as the main classifier and the torso classifier trained on these stills: 3072 of 3120 frames on the wearer, 2 on others (today's pair 2985; today's main classifier with the new torso classifier 3073). Distance from the real crops: 0.82, told apart 97% (3.6: 0.85, 96%; 3.2: 1.06, 98%).
 
-**Closed.** Its main classifier is not on the drone; the torso classifier trained on it is the simulator's default. Whether it is the base of the next version: wiki plan page `data-version-next`.
+**Closed.** Its main classifier is not on the drone; the torso classifier trained on it is the simulator's default. **The base of the next version** (the owner, 2026-12-19: "Use 3.7 as the base"); wiki plan page `data-version-next`.
