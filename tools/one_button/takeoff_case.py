@@ -193,6 +193,39 @@ def clock_rate():
     return (time.clock_gettime(time.CLOCK_MONOTONIC) - a) / (time.clock_gettime(time.CLOCK_MONOTONIC_RAW) - b)
 
 
+class KeepTime:
+    """Keeps Gazebo on true time while the real Pi is in the loop: Linux's clock does not only run slow, it changes within seconds (0.91 to 1.04
+    in half a minute, 2026-12-19, 08:59; two flights set from one measurement before the start ran at 0.94). Every 2 s it is measured against the raw counter and Gazebo's
+    real-time factor set to match. What it did is in clock.csv."""
+    def __init__(self, world, env, d, rate):
+        import threading
+        self.stop, self.set = threading.Event(), 1 / rate
+        self.ask = ["gz", "service", "-s", f"/world/{world}/set_physics", "--reqtype", "gz.msgs.Physics", "--reptype", "gz.msgs.Boolean", "--timeout", "1500", "--req"]
+        self.env, self.log = env, open(d + "/clock.csv", "w")
+        self.log.write("raw_s,linux_rate,real_time_factor,answer\n")
+        self.thread = threading.Thread(target=self.run, daemon=True)
+        self.thread.start()
+
+    def run(self):
+        now = lambda: (time.clock_gettime(time.CLOCK_MONOTONIC), time.clock_gettime(time.CLOCK_MONOTONIC_RAW))  # noqa: E731
+        a = now()
+        while not self.stop.wait(2):
+            b = now()
+            rate = (b[0] - a[0]) / (b[1] - a[1])
+            a, said = b, ""
+            want = min(1.2, max(0.9, 1 / rate))
+            if abs(want - self.set) > 0.005:
+                try:
+                    q = subprocess.run(self.ask + [f"max_step_size: 0.004, real_time_factor: {want:.4f}"], env=self.env, capture_output=True, text=True, timeout=4)
+                    said = (q.stdout + q.stderr).strip().replace("\n", " ")[:60]
+                    if "true" in said:
+                        self.set = want
+                except subprocess.TimeoutExpired:
+                    said = "no answer"
+            self.log.write(f"{b[1]:.2f},{rate:.4f},{self.set:.4f},{said}\n")
+            self.log.flush()
+
+
 def server_config(c, out, px4):
     """PX4's list of Gazebo systems plus wind, gusts included."""
     t = open(px4 + "/src/modules/simulation/gz_bridge/server.config").read()
@@ -261,6 +294,7 @@ def fly(out, name, c):
     sim = subprocess.Popen(["bash", REPO + "/sim/gazebo/run_sim.sh", "--world", world, "--variant", variant, "--headless", "--no-qgc", *(["--camera", "asbuilt"] if c.get("person") else []), *(["--pi-host", PI] if c.get("pi") else [])],
                            stdout=open(d + "/sim.log", "w"), stderr=subprocess.STDOUT, env=env, start_new_session=True)
     r, pack, node, sender, res = None, None, None, None, {"name": name, "case": c}
+    keeper = None
     try:
         for _ in range(90):
             s = open(d + "/sim.log", errors="replace").read()
@@ -269,6 +303,7 @@ def fly(out, name, c):
             time.sleep(1)
         else:
             raise RuntimeError("PX4 not ready")
+        keeper = KeepTime(world, env, d, rate) if c.get("pi") else None
         t_gps = time.time()
         bad = [k for k in ("MC_ROLLRATE_P", "EKF2_HGT_REF", "COM_FLTMODE2", "MIS_TAKEOFF_ALT", "EKF2_REQ_SACC", *c.get("set", {}))
                if abs(float(ob.px("param", "show", "-q", k).split()[-1]) - float(px[k])) > 1e-4]
@@ -389,6 +424,8 @@ def fly(out, name, c):
     except Exception as e:  # noqa: BLE001
         res["error"] = str(e)
     finally:
+        if keeper:
+            keeper.stop.set()
         if pack:
             pack.terminate()
         if c.get("pi") and node:
