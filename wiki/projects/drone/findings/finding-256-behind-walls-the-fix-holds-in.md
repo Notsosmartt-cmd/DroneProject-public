@@ -12,7 +12,7 @@ sources:
 created: 2026-12-19T08:56:38Z
 updated: 2026-12-19T08:56:38Z
 summary: >-
-  first42 behind walls: 24 of 24 in Gazebo, 8 of them never flown before; straight line 12 of 12. Turning walks 9 of 12 and 16 settings tried on 1,536 fast flights change nothing: they need new behaviour, not tuning.
+  first42 with the new torso classifier behind walls: 24 of 24 in Gazebo, 8 of them never flown before (which of the two did it is being flown); straight line 12 of 12. Turning walks 9 of 12 and 16 settings tried on 1,536 fast flights change nothing: they need new behaviour, not tuning.
 provenance:
   extracted: 0.8
   inferred: 0.15
@@ -26,7 +26,9 @@ lifecycle_changed: 2026-12-19
 
 ## What was found
 
-**Walls: mended.** `shirt_node_first42`: a person whose legs vanish all at once keeps their number (`tracker_same_head`, [[projects/drone/findings/finding-254-a-wall-that-hides-the-legs|finding 254]]), and half hidden, an answer against the one followed counts a quarter (`identity_part_against=0.25`, [[projects/drone/problems/L19-half-hidden-behind-a-wall-the-wearer|L19]]). Both were tried on the fast simulator ([[projects/drone/problems/S36-every-idea-waits-for-flights-in-real|S36]]) first; then 48 flights in Gazebo, 2026-12-19, 03:32 to 04:08, none disturbed:
+**Correction, 04:20: two changes are mixed in the Gazebo column.** The torso classifier in `sim.conf` became the new one at 03:25 (commit e01bd60), and these sets started at 03:32 without naming one. Their "can't tell" on the one followed is 1 to 26%, that of the older sets 30 to 54%. With the new classifier alone `low20` was 8 of 8 too (R043). The fast column is the rules alone: its library holds the old classifier. The rules alone in Gazebo: `low24`, `low25`; neither: `low26`; the classifier alone: `low27`.
+
+**Walls: good with both changes.** `shirt_node_first42`: a person whose legs vanish all at once keeps their number (`tracker_same_head`, [[projects/drone/findings/finding-254-a-wall-that-hides-the-legs|finding 254]]), and half hidden, an answer against the one followed counts a quarter (`identity_part_against=0.25`, [[projects/drone/problems/L19-half-hidden-behind-a-wall-the-wearer|L19]]). Both were tried on the fast simulator ([[projects/drone/problems/S36-every-idea-waits-for-flights-in-real|S36]]) first; then 48 flights in Gazebo, 2026-12-19, 03:32 to 04:08, none disturbed:
 
 | Set | What | Fast: before, after | Gazebo | Mark |
 |---|---|---|---|---|
