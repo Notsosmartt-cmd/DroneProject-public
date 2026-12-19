@@ -47,7 +47,9 @@ Not mended. Tried first, `turned_round.hpp` (first43, off by default): the shoul
 | the same, and 1 m/s at most when side-on | 61% | 10 | 8 | 30 |
 | back at 2 m/s and up, within 4 m | 43% | 11 | **1** | 38 |
 
-Told early, the drone still comes on at 2 m/s and needs its time to stop. Next: not to catch up so fast while they are within 4 m, together with this.
+Told early, the drone still comes on at 2 m/s and needs its time to stop.
+
+**Second, more room for catching up than for keeping pace** (`follow_catch_floor_m`, first45, off by default), and then all settings together, on walks of their own: [[projects/drone/findings/finding-258-on-walks-never-seen-todays-version|finding 258]]. Close passes nearly halved at best; not mended. Settings alone will not do it. Left to try: go out of their way sideways, or follow higher, once they have turned.
 
 ## Test and pass mark
 
@@ -56,3 +58,4 @@ On the fast simulator no flight of 120 under 1 m over the head in `walk41`'s cas
 ## History
 
 - 2026-12-19: found by comparing close passes in both simulators. Until it is mended a real flight is a straight line.
+- 2026-12-19, 07:13: 174 combinations of settings searched; none mends it.
