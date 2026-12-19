@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pairs of shirt classifiers in the simulated follow (wiki round R042; marks there). Git Bash on the PC; run again to resume: a flown part is kept.
-#   bash tools/chain_pair_flights.sh lines | parts AT_ONCE
+#   bash tools/chain_pair_flights.sh [AT_ONCE]
 # Arms: now (today's pair), torso2 (today's main + the new torso classifier), q3 (version 3.7's run 3 + the new one). One build for all.
 #   place_N  the close follow, 2.5 m behind, the camera as mounted, the Pi's detector and speed, 100 s (chain_gazebo_leg.sh place_gps_200_250)
 #   print_N  five hovers of 125 s with the look-alike in another print crossing (scene_phase6.sh, as gt5_print in rounds R027 to R030)
@@ -25,7 +25,7 @@ if [ "${1:-}" = _wsl ]; then      # inside Ubuntu: _wsl KIND ARM N
   else
     export PX4_PARAM_EKF2_GPS_CTRL=7 PX4_PARAM_EKF2_EV_CTRL=0 PX4_PARAM_EKF2_EV_DELAY=0 PX4_PARAM_EKF2_MAG_TYPE=0 PEOPLE=mpfb_print VIDEO_RUN1=0
     # shellcheck disable=SC2046
-    timeout 2400 bash $REPO/tools/scene_phase6.sh grass_trees 5 125 detector_server=$SERVER $(keys "$arm") > "$O/print_$n.log" 2>&1 || { pkill -f "$BUILD/shirt_node"; bash $REPO/sim/gazebo/stop_sim.sh > /dev/null 2>&1; }
+    timeout 2400 bash $REPO/tools/scene_phase6.sh grass_trees 5 125 detector_server=$SERVER vision_min_period_s=0.06 $(keys "$arm") > "$O/print_$n.log" 2>&1 || { pkill -f "$BUILD/shirt_node"; bash $REPO/sim/gazebo/stop_sim.sh > /dev/null 2>&1; }
     logs=$(sed -n 's/^logs in //p' "$O/print_$n.log" | tail -1)
   fi
   if [ -n "$logs" ] && [ "$logs" != - ] && ls "$logs"/run_*_vision.csv > /dev/null 2>&1; then
@@ -37,6 +37,16 @@ fi
 cd "$(dirname "${BASH_SOURCE[0]}")/.."; export MSYS_NO_PATHCONV=1
 if [ "${1:-}" = _one ]; then      # KIND ARM N
   k=$2 a=$3 n=$4 O=sim/flights/pairs/$3
+  if [ "$k" = line ]; then O=sim/flights/takeoff/pair_$a; mkdir -p "$O"
+    for try in 1 2 3 4; do
+      [ -f "$O/$n/result.json" ] && [ -f "$O/$n/flight.ulg" ] && exit 0
+      python -I tools/heavy_guard.py run --kind flight "pair_${a}_$n" -- wsl -d Ubuntu-24.04 -u root -- bash $REPO/tools/sim_slot.sh "pair_${a}_$n" env SIM_DETECTOR=$SERVER \
+        timeout -k 10 420 python3 -P $REPO/tools/one_button/takeoff_case.py "$REPO/$O" "$REPO/tools/one_button/cases/pair_$a.json" "$n" < /dev/null 2>&1 | grep -E "^$n |rror|slot" | tail -2 | sed "s/^/$(date +%H:%M) $a /"
+      [ -f "$O/$n/result.json" ] || { echo "$(date +%H:%M) $a $n: no result"; rm -rf "${O:?}/$n"; continue; }
+      python -I tools/audit/pair_flights.py check "$O/$n" line | sed "s/^/$(date +%H:%M) $a $n: /"; [ "${PIPESTATUS[0]}" = 0 ] && exit 0
+      mkdir -p sim/flights/takeoff/disturbed; mv "$O/$n" "sim/flights/takeoff/disturbed/pair_${a}_${n}_$(date +%m%d_%H%M%S)"
+    done; echo "$(date +%H:%M) $a $n: given up"; exit 1
+  fi
   for try in 1 2 3; do
     [ -f "$O/${k}_$n.done" ] && exit 0
     kind=flight; [ "$k" = place ] && kind=flight_slow
@@ -51,12 +61,8 @@ if [ "${1:-}" = _parts ]; then      # AT_ONCE
   log=sim/flights/pairs/detector.log; : > "$log"; python -u tools/sim_detector/server.py $PORT >> "$log" 2>&1 < /dev/null & server=$!
   trap 'kill $server 2>/dev/null' EXIT
   until grep -q "ready on the graphics card" "$log"; do kill -0 $server 2>/dev/null || { echo "the person finder did not start: $log"; exit 1; }; sleep 1; done
-  for n in 1 2 3; do for k in place print; do for a in now torso2 q3; do echo "$k $a $n"; done; done; done \
+  { for c in 01 02 03 04 05 06 07 08 09 10 11 12; do for a in torso2 q3; do echo "line $a line_$c"; done; done
+    for n in 1 2 3; do for k in place print; do for a in now torso2 q3; do echo "$k $a $n"; done; done; done; } \
     | xargs -P "$2" -L1 "$BASH" tools/chain_pair_flights.sh _one; exit 0
 fi
-case ${1:-} in
-lines) for a in torso2 q3; do bash tools/one_button/takeoff_set.sh "pair_$a" "tools/one_button/cases/pair_$a.json"; sleep 60; done ;;
-parts) bash tools/chain_pair_flights.sh _parts "${2:-6}" ;;
-*) sed -n 2,4p "$0"; exit 2 ;;
-esac
-echo "$(date +%H:%M) $1 done"
+bash tools/chain_pair_flights.sh _parts "${1:-6}"; echo "$(date +%H:%M) all done"

@@ -2,18 +2,62 @@
  "about": "What this PC has and what a job on it takes; read by tools/heavy_guard.py. A number is measured unless it says estimate. Change one when a measurement says so, with where it comes from.",
  "limits": {
   "threads": 28,
-  "threads_with_flights": 16,
+  "threads_with_flights": 17,
   "free_gb": 12,
   "vram_gb": 14
  },
- "limits_from": "i9-13900K: 8 fast cores, 16 slower ones, 32 threads; 64 GB; RTX 5060 Ti 16 GB. threads_with_flights: on 2026-12-18 two flights with the person finder on the processor (about 6 threads each) kept 15.0 pictures a second, three fell to 11.5 to 12.5 (problem S34, round R042). free_gb: the owner's rule of 2026-12-10 (problem S9).",
+ "limits_from": "i9-13900K: 8 fast cores, 16 slower ones, 32 threads; 64 GB; RTX 5060 Ti 16 GB. threads_with_flights: lets 4 flights of 3.5 threads fly, the most that is proven (line14s, 2026-12-19: 14.8 to 15.0 pictures a second, problem S34); five is not measured. With the finder on the processor two flights were the most (2026-12-18, round R042). free_gb: the owner's rule of 2026-12-10 (problem S9).",
  "kinds": {
-  "flight":     {"threads": 6, "gb": 2, "vram": 0, "flies": true, "note": "one simulated flight in a slot (tools/sim_slot.sh), the person finder on the processor: node 3.6 to 4.2 threads, Gazebo 1.3, PX4 0.4, helpers 0.2"},
-  "flight_slow": {"threads": 3, "gb": 2, "vram": 0, "flies": true, "note": "the same at the Pi fallback's speed, one picture in 0.13 s with the 320 px finder: node 1.0"},
-  "training":   {"threads": 5, "gb": 14, "vram": 4, "note": "a shirt classifier, 4 data workers; memory with the pictures kept in it: 14 GB at 192 px"},
-  "render":     {"threads": 8, "gb": 12, "vram": 10, "note": "Blender, the queue's two processes; estimate"},
-  "replay":     {"threads": 13, "gb": 3, "vram": 0, "note": "tools/audit/real_chain_models.sh, two models at a time"},
-  "build":      {"threads": 12, "gb": 4, "vram": 0, "note": "compiling the node; estimate"},
-  "small":      {"threads": 2, "gb": 2, "vram": 1, "note": "a step of a minute or more on one or two threads"}
+  "flight": {
+   "threads": 3.5,
+   "gb": 2,
+   "vram": 1,
+   "flies": true,
+   "note": "one simulated flight in a slot (tools/sim_slot.sh), the person finder on the NVIDIA card (tools/sim_detector, build shirt_node_first38 on): the PC at 34% at most with three in the air"
+  },
+  "flight_slow": {
+   "threads": 3,
+   "gb": 2,
+   "vram": 0,
+   "flies": true,
+   "note": "the same at the Pi fallback's speed, one picture in 0.13 s with the 320 px finder: node 1.0"
+  },
+  "flight_processor": {
+   "threads": 8,
+   "gb": 2,
+   "vram": 0,
+   "flies": true,
+   "note": "one simulated flight in a slot with the person finder on the processor (a build before shirt_node_first38): about 6 threads measured, 8 here so that no more than two fly"
+  },
+  "training": {
+   "threads": 5,
+   "gb": 14,
+   "vram": 4,
+   "note": "a shirt classifier, 4 data workers; memory with the pictures kept in it: 14 GB at 192 px"
+  },
+  "render": {
+   "threads": 8,
+   "gb": 12,
+   "vram": 10,
+   "note": "Blender, the queue's two processes; estimate"
+  },
+  "replay": {
+   "threads": 13,
+   "gb": 3,
+   "vram": 0,
+   "note": "tools/audit/real_chain_models.sh, two models at a time"
+  },
+  "build": {
+   "threads": 12,
+   "gb": 4,
+   "vram": 0,
+   "note": "compiling the node; estimate"
+  },
+  "small": {
+   "threads": 2,
+   "gb": 2,
+   "vram": 1,
+   "note": "a step of a minute or more on one or two threads"
+  }
  }
 }

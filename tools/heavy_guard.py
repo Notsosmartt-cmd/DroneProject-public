@@ -13,7 +13,7 @@ A job starts as soon as what it needs fits beside what runs. What a KIND needs a
             flies, because a simulated flight goes by the real clock
   memory    free now, less what jobs started in the last two minutes have still to take, stays over the limit
   NVIDIA    the card's memory asked for by all jobs
-A job that asks for what another is waiting for may overtake it for 20 minutes, then it waits behind it. Each flight is a job of its own
+Who asked first goes first. A job that fits may overtake one that does not fit yet, for 20 minutes; then it waits behind it. Each flight is a job of its own
 (--kind flight, inside tools/sim_slot.sh), so the sets of two sessions fill the PC together; do not hold a share for a whole set.
 
 --lane is for scripts that need a thing to themselves: gazebo, a simulator WITHOUT a slot (its stop_sim.sh ends every other one, so it flies
@@ -177,8 +177,11 @@ def obstacle(me, run, wait, used, free, now=None):
             continue
         if d.get("alone"):
             return f"{d['name']} waits for a quiet PC"
-        if now - d["asked"] > OVERTAKE_S and obstacle(d, run + [{**me, "started": now}], [], used, free, now) and not me.get("alone"):
-            return f"{d['name']} has waited {(now - d['asked']) / 60:.0f} minutes and goes first"
+        if not me.get("alone") and obstacle(d, run + [{**me, "started": now}], [], used, free, now):
+            if obstacle(d, run, [], used, free, now) is None:
+                return f"{d['name']} asked first"                     # it fits now and would not beside this one
+            if now - d["asked"] > OVERTAKE_S:
+                return f"{d['name']} has waited {(now - d['asked']) / 60:.0f} minutes and goes first"
     return None
 
 
@@ -313,6 +316,8 @@ def test():
     assert "quiet" in o(new("small"), [], [j("small", 5, age=5, alone=True, started=0)])
     big = j("replay", 5, age=30 * 60, started=0, threads=13)
     assert "goes first" in o(new("flight", threads=6), [j("flight", 1, threads=6)], [big]) and o(new("flight", threads=6), [j("flight", 1, threads=6)], [{**big, "asked": now - 60}]) is None
+    same, two = j("flight", 5, age=20, started=0, threads=6), [j("flight", 1, threads=6)]
+    assert "asked first" in o(new("flight", threads=6), two, [same]) and o({**same, "pid": 5}, two, [new("flight", threads=6)]) is None        # equal jobs: in order
     R["limits"].update(keep)
     import tempfile
     with tempfile.TemporaryDirectory() as t:
