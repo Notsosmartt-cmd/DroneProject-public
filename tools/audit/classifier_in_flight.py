@@ -2,7 +2,8 @@
     python -I tools/audit/classifier_in_flight.py SET [SET ...]
 For each set, from the moment Follow is on: flights good by their own follow mark; the answers on the locked person (target / not target /
 can't tell); the lock's trust (evidence, 20 at most): its middle value and the share of time under 5; times the lock was let go or nobody was
-followed, seconds without a lock, and the longest; when the wearer was first locked; how the flights were in range."""
+followed, seconds without a lock, and the longest; when the wearer was first locked; how the flights were in range. "Nearer the other
+person at the end" is the drone's place only, not whom it was locked on: read the vision log for that (R044, walk_10)."""
 import csv
 import glob
 import json
@@ -55,6 +56,6 @@ for s in sys.argv[1:]:
     n = {k: sum(f["T"][k] for f in F) for k in "tnc"}
     tot, tr, g = max(1, sum(n.values())), [x for f in F for x in f["trust"]], [x for f in F for x in f["gaps"]]
     val = lambda k: [f[k] for f in F if f[k] is not None]  # noqa: E731
-    print(f"{s:15s} good {sum(f['ok'] for f in F)} of {len(F)}; locked at all {sum(f['t0'] is not None for f in F)}; with the other person {sum(f['other'] for f in F)} | on the followed person: target {100 * n['t'] / tot:.1f}%, not "
+    print(f"{s:15s} good {sum(f['ok'] for f in F)} of {len(F)}; locked at all {sum(f['t0'] is not None for f in F)}; nearer the other person at the end {sum(f['other'] for f in F)} | on the followed person: target {100 * n['t'] / tot:.1f}%, not "
           f"{100 * n['n'] / tot:.1f}%, can't tell {100 * n['c'] / tot:.1f}% | trust: middle {median(tr) if tr else 0:.1f}, under 5 for {100 * sum(x < 5 for x in tr) / max(1, len(tr)):.1f}% | without a lock {len(g)} times, {sum(g):.0f} s in all, longest "
           f"{max(g, default=0):.1f} s | in range {median(val('band') or [0]):.0f}%, nearest {min(val('near') or [0]):.2f} m, lowest {min(val('low') or [0]):.2f} m | not good: {[f['name'] for f in F if not f['ok']]}")

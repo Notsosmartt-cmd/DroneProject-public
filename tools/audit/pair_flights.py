@@ -79,7 +79,7 @@ def score(out):
     for a, s in (("now", "line14s"), ("torso2", "pair_torso2"), ("q3", "pair_q3")):
         H = [json.load(open(p))["score"]["handover"] for p in sorted(glob.glob(os.path.join(root, "takeoff", s, "line_*", "result.json")))]
         mid = lambda k: sorted(h[k] for h in H)[len(H) // 2]  # noqa: E731
-        say(f"   {a:7s} {sum(bool(h.get('ok')) for h in H)} of {len(H)}; with the other person {sum(bool(h.get('nearer_the_other')) for h in H)}; in range {mid('in_band_pct'):.0f}% of the time (median flight, "
+        say(f"   {a:7s} {sum(bool(h.get('ok')) for h in H)} of {len(H)}; nearer the other person at the end {sum(bool(h.get('nearer_the_other')) for h in H)}; in range {mid('in_band_pct'):.0f}% of the time (median flight, "
             f"least {min(h['in_band_pct'] for h in H):.0f}%); nearest {min(h['nearest_m'] for h in H):.2f} m; too far at most {max(h['too_far_s'] for h in H):.1f} s")
     say("2. close follow, three runs of 100 s")
     for a in ARMS:
