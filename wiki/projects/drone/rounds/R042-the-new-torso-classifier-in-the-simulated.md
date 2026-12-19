@@ -59,6 +59,9 @@ A pair that meets all three is proposed for the drone. If both do, today's main 
 
 - 2026-12-19, 00:02: before the next flight, the build goes to `shirt_node_first38` (first37 plus `detector_server`). The straight-line flights and the look-alike runs find people on the NVIDIA card, all arms and the control `line14s` alike (S34: the same people in 780 of 780 pictures, boxes within 1 px in 99%). The close follow keeps the Pi fallback's 320 px finder on the processor, so its first part (first37) stands.
 
+- 00:15: `line14s`, the control, is flown: 12 of 12 with up to four at once, 14.8 to 15.0 pictures a second. The look-alike runs look at most once in 0.06 s from now on, as every take-off and follow set does (the drone's camera gives 14 a second); unlimited, they took a share of the card and the processor the drone does not have. Decided before any look-alike run was kept.
+- 00:15: all parts still to fly start in one pool, each flight with a share of its own (problem P9).
+
 ## Results
 
 ## Call
