@@ -53,8 +53,24 @@ Met: an averaged model can stand in for a single run, and the next version's mod
 
 - 09:04: this round's flights were pulled back for the other session's flights on the real Pi (the drone's settings after the switch of the torso classifier); they start again when those have landed. The chain's first call never started a model: Git Bash had rewritten the path of the torso classifier; run again at 09:30 with `MSYS_NO_PATHCONV=1`.
 - **Why Gazebo and not the fast simulator** ([[projects/drone/problems/S36-every-idea-waits-for-flights-in-real|S36]]): the fast simulator draws no pictures; the shirt answers come from a library of what the classifiers said in recorded Gazebo flights, and one exists only for today's main classifier with the first and with the second torso classifier. A classifier it has no flights of, like the averaged one, has to fly in Gazebo first. Afterwards this round's flights can be made into libraries (`on_pi.sh library`, one a classifier pair) and the two arms flown some hundreds of times each, which twelve flights a set cannot give. It cannot find a new kind of mistake of a classifier, only repeat those recorded.
+- 10:02: the flights had not started: the loop that waited for the real Pi's flights looked for the words `the_real_Pi` in the guard's status and found them in this session's own note on the board. Stopped and started by hand; nothing had flown.
 
 ## Results
+
+**The node's chain on the real clips** (10:00, `tools/audit/results/2026-12-19/r044_real_chain.log`; reported, picks nothing):
+
+| Main classifier, with the new torso classifier | On the wearer | On others |
+|---|---|---|
+| today's: version 3.2, run 1 (`one`) | 68.3% | 29 s |
+| version 3.7, five runs averaged (`avg`) | 62.0% | 17 s |
+| the same, answers stretched to today's spread | 65.6% | 28 s |
+| version 3.2, five runs averaged | 49.3% | 13 s |
+
+- Today's pair gives the same figures as on 2026-12-18: the chain repeats.
+- The averaged model of version 3.7 is on the wearer 6 points less and on others 12 s less; stretched it comes within 3 points and loses the gain on others. Under mark 3 of version 3.7 (67.7%) either way.
+- Averaging hurts version 3.2 far more than version 3.7 (49 against 62%): an averaged model answers less sharply, and the lock asks for sharp answers.
+
+**The flights:** flying since 10:02.
 
 ## Call
 
