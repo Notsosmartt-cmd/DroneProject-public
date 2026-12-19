@@ -52,3 +52,4 @@ What tied it to one: fixed port numbers (18570, 14540, 15551 and Gazebo's own), 
 - 00:14: **`line14s`, `line14`'s cases again in slots with the card, 12 of 12, as when flown one at a time.** Up to 4 at once, all steady at the first try, 14.8 to 15.0 a second, longest wait 0.24 s, simulator at 0.998 to 1.000 of real time, PC load 34% with three up. 11 minutes instead of 46. Five at once has not been reached yet. `takeoff_set.sh` flies this way from now on; the rule is in the working rules.
 - Not measured: training on the card beside the flights.
 - 00:17: the runner takes one share a flight from the guard instead of the simulator for a whole set. `walk39` flies mixed with the other session's flights.
+- 00:18 to 00:52: `walk39` and `walk40` mixed with the other session's flights, four and at the end five simulators on the PC: all 24 of mine steady, 14.9 to 15.0.

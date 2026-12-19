@@ -12,7 +12,7 @@ sources:
 created: 2026-12-19T05:34:54Z
 updated: 2026-12-19T05:34:54Z
 summary: >-
-  Turning walks 7 of 12 with the shoulders, 10 of 12 without. Side-on for a moment, the wearer read 3 m away at 1.6, and the drone did not back off as they walked under it. first39 no longer believes such a jump; walk40 flies.
+  Turning walks 7 of 12 with the shoulders, 10 of 12 without. Side-on for a moment, the wearer read 3 m away at 1.6, and the drone did not back off as they walked under it. first39 no longer believes such a jump: 9 of 12, mark 10.
 provenance:
   extracted: 0.8
   inferred: 0.15
@@ -50,7 +50,17 @@ Twelve flights a side leave room for chance, but walks 4, 5, 7 and 8 were missed
 
 `walk38` gains little in replay: most of its rest are moments without any shoulders let through. 1,223 checks, 0 failed, on the Pi and the PC.
 
-Next: `walk40`, the same walks on first39 (10 of 12). If it is kept, `line14`, `low14` and `low15` fly again on it before it goes on the drone.
+**00:52: `walk40` (first39) 9 of 12, mark 10, not met.** All steady, four and five simulators at once.
+
+| Walk | `walk38` | `walk39`, off | `walk40` | in `walk40` |
+|---|---|---|---|---|
+| 3 | good | missed | **missed** | too far for 13.9 s: climbed out of their way, lost them below the picture, found them again after 9 s; without the shoulders the same, 13.5 s |
+| 4 | missed | good | **missed** | 0.56 m over the head: came back at 2.2 m/s as they stopped and turned, the climb began at 1.0 m |
+| 5, 6 | missed | good, missed | good | now climbs in time: 1.23 and 1.54 m over the head |
+| 7 | missed | good | good | |
+| 8 | missed | good | **missed** | 0.97 m over the head (mark 1.0), too far for 11.7 s (mark 10) |
+
+So the false distance is dealt with; what is left is [[projects/drone/problems/F20-the-drone-comes-on-too-fast-when|F20]] and finding them again after a climb. **No walks with turns on a real flight.** first39 is kept if `line16`, `low16` and `low17` (the flights of `line14`, `low14`, `low15`) are as good as before.
 
 ## Record
 
