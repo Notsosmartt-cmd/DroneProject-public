@@ -167,7 +167,7 @@ def obstacle(me, run, wait, used, free, now=None):
     if run and me["threads"] + max(asked, used) > most:
         return f"{me['threads']:g} threads beside {max(asked, used):.0f} in use, {most} at most" + (" while something flies" if most != lim["threads"] else "")
     coming = sum(d["gb"] for d in run if now - d["started"] < SETTLE_S)
-    need = max(me.get("min_free", 0), lim["free_gb"])
+    need = max(me.get("min_free", 0), lim["free_gb"], me["gb"] + lim["free_gb"] / 2)        # with its own share taken, half the limit stays
     if free - coming < need:
         return f"{free:.0f} GB of memory free" + (f", {coming:g} of it promised" if coming else "") + f", {need:g} wanted"
     if me["vram"] and me["vram"] + sum(d["vram"] for d in run) > lim["vram_gb"]:
@@ -312,6 +312,7 @@ def test():
     assert "lane" in o(new("training", ["rtx"]), [j("training", 1, ["rtx"])]) and o(new("training", ["rtx"], gb=1), [j("small")]) is None
     assert "threads" in o(new("small"), [j("small")], used=27.) and o(new("small"), [], used=31.) is None           # the first job never waits for other programs
     assert "memory" in o(new("small"), [], free=11.) and "promised" in o(new("small"), [j("training", 1, age=10, gb=14)], free=25.) and o(new("small"), [j("training", 1, gb=14)], free=25.) is None
+    assert "memory" in o(new("training", gb=14), [], free=17.) and o(new("training", gb=14), [], free=21.) is None
     assert "card" in o(new("render", vram=10), [j("training", 1, vram=5)])
     alone = new("small", alone=True)
     assert o(alone, []) is None and "runs" in o(alone, [j("small")]) and "alone" in o(new("small"), [j("small", alone=True)])

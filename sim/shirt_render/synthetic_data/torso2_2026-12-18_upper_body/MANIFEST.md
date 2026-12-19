@@ -45,3 +45,5 @@ The torso run used on the chain is picked on the rendered validation crops alone
 **Marks 3 and 4 (22:12, wiki finding 248),** the node's chain with torso run 3: version 3.7's five runs 62.7% / 62 s, 61.5 / 44, 68.5 / 34, 66.9 / 34, 64.9 / 40, on average 64.9% on the wearer and 43 s on others. **Mark 3 met; the chain half of mark 4 met by run 3.** Today's main classifier with it: 68.3% and 29 s. The simulated follow flights of mark 4 wait for the owner's word on mark 2.
 
 **2026-12-18, the owner: "Accept and fly it".** Mark 2 stays a miss and does not stop the classifier. Mark 4's simulated flights: wiki round R042.
+
+**Mark 4's simulated flights (2026-12-19, wiki round R042, finding 251):** the follows met for both pairs (12 of 12; from behind 99 and 100%), the look-alike crossings missed (5 and 6 of 15 against 4). Not on the drone without the owner's word.

@@ -94,3 +94,5 @@ Rules and ranges: `sim/shirt_render/compare_rules.json`, with the real photos ab
 **The comparison sets (2026-12-18, 21:09; wiki finding 247),** averaged models on the real photos: a quarter of the batch 70.1%, half 73.6%, the whole 81.2% (base 69.0%); 3.6.2's plain stills swapped for 3.7's 75.2%; 700 plain 73.2%; follow 70.3% against 71.5% for as many plain; close 65.3% against 68.6%; beside 67.7% against 71.0%. No job but plain shows a gain of its own. From 20:59 the answers come from `tools/audit/fast_answers.py` on the card (the same scores to 0.06 points).
 
 **With the torso classifier trained again (2026-12-18, 22:12; pool `torso2`, wiki finding 248):** mark 3's chain numbers are met by run 3, 68.5% on the wearer and 34 s on others. The mark was missed with the torso classifier it was first run with, and that stands; the rest of mark 3 (video test set 2, the crossings in Gazebo) is not done.
+
+**Mark 3's crossings (2026-12-19, wiki finding 251):** version 3.7's run 3 with the new torso classifier: 6 of 15 runs with over 1 s on the look-alike in another print, today's pair 4; the straight-line follow 12 of 12. Video test set 2 is not scored.

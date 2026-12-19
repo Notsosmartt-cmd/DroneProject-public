@@ -1,0 +1,12 @@
+1. straight-line follow, flights good by their own follow mark
+   now     12 of 12; with the other person 0; in range 87% of the time (median flight, least 69%); nearest 1.61 m; too far at most 5.8 s
+   torso2  12 of 12; with the other person 0; in range 85% of the time (median flight, least 74%); nearest 1.58 m; too far at most 7.6 s
+   q3      12 of 12; with the other person 0; in range 89% of the time (median flight, least 80%); nearest 1.66 m; too far at most 5.9 s
+2. close follow, three runs of 100 s
+   now     tracked 100, 100, 100 s; wrong stretches over 1 s 0; from behind (289 s): called target 43%, not target 0.5%, can't tell 56%; a run: 43%, 43%, 44%; locked on them 100%
+   torso2  tracked 100, 100, 100 s; wrong stretches over 1 s 0; from behind (288 s): called target 99%, not target 0.6%, can't tell 0%; a run: 99%, 100%, 99%; locked on them 100%
+   q3      tracked 100, 100, 100 s; wrong stretches over 1 s 0; from behind (289 s): called target 100%, not target 0.0%, can't tell 0%; a run: 100%, 100%, 100%; locked on them 100%
+3. look-alike in another print, fifteen runs of 125 s
+   now     runs with over 1 s on somebody else: 4 of 15; the stretches: 8.1 s (crosser_green), 2.6 s (crosser_green), 16.0 s (crosser_green), 5.8 s (crosser_green); all wrong time 33.4 s, on the wearer 1568 s; runs end: {'tracking': 12, 'stopped (target lost for 6.000000 s)': 3}
+   torso2  runs with over 1 s on somebody else: 5 of 15; the stretches: 15.2 s (crosser_green), 8.0 s (crosser_green), 9.1 s (crosser_green), 8.7 s (crosser_green), 6.9 s (crosser_green); all wrong time 49.1 s, on the wearer 1568 s; runs end: {'tracking': 12, 'stopped (target lost for 6.000000 s)': 3}
+   q3      runs with over 1 s on somebody else: 6 of 15; the stretches: 2.2 s (crosser_green), 4.5 s (crosser_green), 1.2 s (crosser_green), 5.0 s (crosser_green), 11.1 s (crosser_green), 1.8 s (crosser_green); all wrong time 19.6 s, on the wearer 1323 s; runs end: {'tracking': 10, 'stopped (target lost for 6.000000 s)': 5}

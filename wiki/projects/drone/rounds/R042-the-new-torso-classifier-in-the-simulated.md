@@ -7,12 +7,13 @@ node: round
 id: R042
 seq: 42
 kind: data
-status: running
+status: done
 prev: "[[projects/drone/rounds/R041-smoke-test-the-moving-portrait-foreground-crossing]]"
+call: needs data
 sources:
   - "conversation"
 created: 2026-12-19T03:26:28Z
-updated: 2026-12-19T04:22:48Z
+updated: 2026-12-19T06:51:24Z
 summary: >-
   The new torso classifier in the simulated follow, with today's main classifier and with version 3.7's run 3
 provenance:
@@ -64,7 +65,22 @@ A pair that meets all three is proposed for the drone. If both do, today's main 
 
 ## Results
 
+| Test | Today's pair (control) | Today's main + new torso | 3.7 run 3 + new torso | Mark |
+|---|---|---|---|---|
+| Straight-line follow, good flights | 12 of 12 | 12 of 12 | 12 of 12 | **met by both** |
+| in range (median flight; least) | 87%; 69% | 85%; 74% | 89%; 80% | |
+| with the other person; nearest | 0; 1.61 m | 0; 1.58 m | 0; 1.66 m | |
+| Close follow, three runs of 100 s | all last, no wrong stretch | the same | the same | **met by both** |
+| from behind, called "target" | 43% | **99%** | **100%** | |
+| from behind, "can't tell" | 56% | 0% | 0% | |
+| Look-alike in another print, runs with over 1 s on it | 4 of 15 | 5 of 15 | 6 of 15 | **missed by both**, by one and by two runs |
+| all time on somebody else | 33 s | 49 s | 20 s | |
+
+The look-alike's three counts cannot be told apart by fifteen runs, and the new torso classifier leaves the answers on the look-alike as they were (17.5% "target" against 17.9%). [[projects/drone/findings/finding-251-in-the-simulated-follow-the-new|finding 251]].
+
 ## Call
+
+Marks 1 and 2 met by both pairs, mark 3 missed by both. By the round's own rule neither is proposed for the drone; what it would take on is no worse than today's on the look-alike as far as 15 runs can show, and much better from behind. The owner decides. Today's main classifier with the new torso classifier comes first, as written before the flights.
 
 ## Problems touched
 
