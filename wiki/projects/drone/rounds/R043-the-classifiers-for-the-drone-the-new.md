@@ -54,6 +54,10 @@ The pair proposed for the drone: the new torso classifier if 1 holds. Version 3.
 
 `tools/one_button/takeoff_set.sh` with the cases `back_*`, `walk41_*`, `low18_torso2`, `low20_torso2` in `tools/one_button/cases/`, beside the other session's sets.
 
+- 02:04: the order changed after 80 seconds of the first flight, which was dropped: the sets that decide the torso classifier first, then `back_q3` and `walk41_q3`.
+- About 02:05, on the Pi: the new torso classifier copied beside the old one (`~/models/shirt_cls_torso2_128_s3_ncnn_model`, `bench.conf` untouched) and timed against it in turn: 16.8 ms a crop against 16.7 (`tools/audit/results/2026-12-19/torso_speed_on_pi.txt`). It costs the Pi nothing more.
+- The flights' session was asked to hold its check with the real Pi (`low_pi1`) and to fly it with the new torso classifier if the first three sets pass.
+
 ## Results
 
 ## Call

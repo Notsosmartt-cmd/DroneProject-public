@@ -1,0 +1,7 @@
+The torso classifier of 2026-12-10 and the new one on the Pi 4, 2026-12-19, about 02:05 by the PC's clock (the Pi's says 01:43). ~/bench/bench_classifier.py, 128 px, 300 calls on 200 crops,
+one crop a call with its preparation, in turn. Beside it only switch_watch.py (about a quarter of one core). 1500 MHz throughout, never throttled.
+round  model                  median ms  95% ms  mean ms  Pi after
+1      shirt_cls_torso1_128_s1  16.85     21.81   17.57   43.3 C
+1      shirt_cls_torso2_128_s3  16.84     19.79   17.22   43.8 C
+2      shirt_cls_torso1_128_s1  16.48     19.83   16.93   45.2 C
+2      shirt_cls_torso2_128_s3  16.78     21.23   17.60   45.7 C
