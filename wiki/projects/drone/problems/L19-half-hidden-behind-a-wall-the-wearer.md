@@ -43,3 +43,4 @@ To be written before anything is changed: the wall flights of `low14` and `low15
 ## History
 
 - 2026-12-18, 21:50: found in `low14`. The program is not changed while `line14`, `low15` and `walk38` fly on first37.
+- 2026-12-18, 21:50: the candidate tried offline on the recorded answers of the flights with shoulders (`low12p` to `low14`, the first of `line14`; crossing alarms left out). Box height over shoulder width, feet in the picture: 4.96 in the middle before the wearer was first taken by place (5 to 95%: 2.89 to 5.43, crouches included), 2.99 after it, behind the walls (1.73 to 3.74). Of 14 times taken by place one was let go of in view; with a "not target" counting half while the ratio is under 3.8, none. One case, and nothing yet on what it costs with strangers: that needs the real clips.
