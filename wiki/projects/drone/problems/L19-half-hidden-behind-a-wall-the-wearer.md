@@ -1,0 +1,45 @@
+---
+title: >-
+  L19: Half hidden behind a wall the wearer is let go of after 20 seconds in plain view
+category: projects
+tags: [drone, problem, lock]
+node: problem
+id: L19
+area: lock
+status: found
+track: software
+found_in: R041
+sources:
+  - "conversation"
+created: 2026-12-19T02:49:09Z
+updated: 2026-12-19T02:49:09Z
+summary: >-
+  Half hidden behind a wall the wearer is let go of after 20 seconds in plain view
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-19
+---
+
+# L19: Half hidden behind a wall the wearer is let go of after 20 seconds in plain view
+
+## Problem and evidence
+
+A wearer with their back to the drone, the legs behind a 1.2 m wall, was let go of after 20 s in plain view (`low14` flight 7, 2026-12-18, `shirt_node_first37`). They had been taken by place with trust 12 ([[projects/drone/findings/finding-245-recognised-by-place-the-wearer-lost|finding 245]]); the shirt check then said "can't tell" 0.56 to 0.84 and "not target" 0.11 to 0.36 against "target" 0.08, and 0.57 at the end, so the evidence ran down to -6. The drone looked right round and had them back after 10.6 s; meanwhile the autopilot's height slipped, and it stood at 2.85 m when it found them.
+
+The same in `low12p` flight 7 (16 s) and, before the trust was carried on, in `low12` flights 7 and 8.
+
+## Fix
+
+Not decided. One candidate: while the shoulders say that a good part of the person is hidden (the box far shorter than five times the shoulder width), a "not target" that leans on the cut figure counts for less. It also holds a stranger for longer, so it has to be judged on the real clips as well as in flight.
+
+## Test and pass mark
+
+To be written before anything is changed: the wall flights of `low14` and `low15` with nobody let go of in view, and on the real clips no more seconds on strangers than today.
+
+## History
+
+- 2026-12-18, 21:50: found in `low14`. The program is not changed while `line14`, `low15` and `walk38` fly on first37.
