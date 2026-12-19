@@ -51,6 +51,9 @@ Met: an averaged model can stand in for a single run, and the next version's mod
 
 `tools/one_button/takeoff_set.sh` with the cases `r44_*`; `tools/audit/real_chain_models.sh shirt_node_first23` with the four models.
 
+- 09:04: this round's flights were pulled back for the other session's flights on the real Pi (the drone's settings after the switch of the torso classifier); they start again when those have landed. The chain's first call never started a model: Git Bash had rewritten the path of the torso classifier; run again at 09:30 with `MSYS_NO_PATHCONV=1`.
+- **Why Gazebo and not the fast simulator** ([[projects/drone/problems/S36-every-idea-waits-for-flights-in-real|S36]]): the fast simulator draws no pictures; the shirt answers come from a library of what the classifiers said in recorded Gazebo flights, and one exists only for today's main classifier with the first and with the second torso classifier. A classifier it has no flights of, like the averaged one, has to fly in Gazebo first. Afterwards this round's flights can be made into libraries (`on_pi.sh library`, one a classifier pair) and the two arms flown some hundreds of times each, which twelve flights a set cannot give. It cannot find a new kind of mistake of a classifier, only repeat those recorded.
+
 ## Results
 
 ## Call
