@@ -7,12 +7,12 @@ node: round
 id: R042
 seq: 42
 kind: data
-status: planned
+status: running
 prev: "[[projects/drone/rounds/R041-smoke-test-the-moving-portrait-foreground-crossing]]"
 sources:
   - "conversation"
 created: 2026-12-19T03:26:28Z
-updated: 2026-12-19T03:26:28Z
+updated: 2026-12-19T04:22:48Z
 summary: >-
   The new torso classifier in the simulated follow, with today's main classifier and with version 3.7's run 3
 provenance:
@@ -51,6 +51,8 @@ A pair that meets all three is proposed for the drone. If both do, today's main 
 ## What ran
 
 `tools/chain_pair_flights.sh` (`lines`, `parts`), several flights at once, each in a slot of its own ([[projects/drone/problems/S34-only-one-simulated-flight-runs-at-a|S34]]); a flight the PC disturbed is set aside by its picture times alone and flown again. Build `shirt_node_first37` for every arm, `node/config/sim.conf` as it stands; the straight-line cases `tools/one_button/cases/pair_torso2.json` and `pair_q3.json`.
+
+- 23:17, at the owner's word: two flights of this round beside two of the other session's `walk38`. With a training beside all four, the other session's fell to 12.0 and 12.3 pictures a second (13.5 needed) and were set aside; this round's first two (close follow, arms `now` and `torso2`) were steady: 7.3 and 7.2 a second where one in 0.13 s is asked for, longest wait 0.34 s, the simulator at 0.996 of real time. The training was stopped at 23:22.
 
 ## Results
 
