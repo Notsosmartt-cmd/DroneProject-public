@@ -1,5 +1,5 @@
 {
- "about": "line14's twelve flights (the same seeds, build and settings) with the new torso classifier (finding 248) and version 3.7's run 3 as the main classifier. Round R042; line14 is the control, the marks are on the round's page, written before the first flight.",
+ "about": "line14s's twelve flights (the same seeds, build shirt_node_first38, settings and person finder on the graphics card) with the new torso classifier (finding 248) and version 3.7's run 3 as the main classifier. Round R042; line14s is the control, the marks are on the round's page, written before the first flight.",
  "cases": {
   "line_01": {
    "seed": 1700,
@@ -56,7 +56,7 @@
    },
    "follow_s": 93,
    "early": true,
-   "build": "shirt_node_first37",
+   "build": "shirt_node_first38",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true",
@@ -121,7 +121,7 @@
    },
    "follow_s": 85,
    "early": true,
-   "build": "shirt_node_first37",
+   "build": "shirt_node_first38",
    "then": "landmode",
    "wind": 4,
    "node": {
@@ -187,7 +187,7 @@
    },
    "follow_s": 80,
    "early": true,
-   "build": "shirt_node_first37",
+   "build": "shirt_node_first38",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true",
@@ -252,7 +252,7 @@
    },
    "follow_s": 76,
    "early": true,
-   "build": "shirt_node_first37",
+   "build": "shirt_node_first38",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true",
@@ -317,7 +317,7 @@
    },
    "follow_s": 93,
    "early": true,
-   "build": "shirt_node_first37",
+   "build": "shirt_node_first38",
    "then": "landmode",
    "wind": 4,
    "node": {
@@ -383,7 +383,7 @@
    },
    "follow_s": 85,
    "early": true,
-   "build": "shirt_node_first37",
+   "build": "shirt_node_first38",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true",
@@ -448,7 +448,7 @@
    },
    "follow_s": 80,
    "early": true,
-   "build": "shirt_node_first37",
+   "build": "shirt_node_first38",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true",
@@ -513,7 +513,7 @@
    },
    "follow_s": 76,
    "early": true,
-   "build": "shirt_node_first37",
+   "build": "shirt_node_first38",
    "then": "landmode",
    "wind": 4,
    "node": {
@@ -579,7 +579,7 @@
    },
    "follow_s": 93,
    "early": true,
-   "build": "shirt_node_first37",
+   "build": "shirt_node_first38",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true",
@@ -644,7 +644,7 @@
    },
    "follow_s": 85,
    "early": true,
-   "build": "shirt_node_first37",
+   "build": "shirt_node_first38",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true",
@@ -709,7 +709,7 @@
    },
    "follow_s": 80,
    "early": true,
-   "build": "shirt_node_first37",
+   "build": "shirt_node_first38",
    "then": "landmode",
    "wind": 4,
    "node": {
@@ -775,7 +775,7 @@
    },
    "follow_s": 76,
    "early": true,
-   "build": "shirt_node_first37",
+   "build": "shirt_node_first38",
    "then": "landmode",
    "node": {
     "visual_height_upright": "true",

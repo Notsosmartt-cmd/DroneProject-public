@@ -9,7 +9,9 @@
 # number by itself; place and print as many at a time as the PC has room for (heavy_guard.py), AT_ONCE at most (the second argument, 6). A part the PC disturbed (tools/audit/pair_flights.py check) is
 # set aside and flown again, three times at most.
 REPO=/mnt/g/DroneProject; BOARD=$REPO/sim/shirt_render/runs/audit/scoreboard
-BUILD_NAME=shirt_node_first37
+BUILD_NAME=shirt_node_first38      # first37 plus detector_server; the close follow of part 1 flew with first37
+PORT=18791                         # this script's own person finder on the NVIDIA card (tools/sim_detector); its socket inside Ubuntu: SERVER
+SERVER=/run/user/1000/sim_detector_$PORT.sock
 T2=classifier_torso_model=$BOARD/cls_torso2_128/seed3/weights/best_ncnn_model
 Q3=classifier_model=$BOARD/cls_q_all_128/seed3/weights/best_ncnn_model
 keys() { case $1 in now) ;; torso2) echo "$T2";; q3) echo "$Q3 $T2";; *) exit 2;; esac; }
@@ -23,7 +25,7 @@ if [ "${1:-}" = _wsl ]; then      # inside Ubuntu: _wsl KIND ARM N
   else
     export PX4_PARAM_EKF2_GPS_CTRL=7 PX4_PARAM_EKF2_EV_CTRL=0 PX4_PARAM_EKF2_EV_DELAY=0 PX4_PARAM_EKF2_MAG_TYPE=0 PEOPLE=mpfb_print VIDEO_RUN1=0
     # shellcheck disable=SC2046
-    timeout 2400 bash $REPO/tools/scene_phase6.sh grass_trees 5 125 $(keys "$arm") > "$O/print_$n.log" 2>&1 || { pkill -f "$BUILD/shirt_node"; bash $REPO/sim/gazebo/stop_sim.sh > /dev/null 2>&1; }
+    timeout 2400 bash $REPO/tools/scene_phase6.sh grass_trees 5 125 detector_server=$SERVER $(keys "$arm") > "$O/print_$n.log" 2>&1 || { pkill -f "$BUILD/shirt_node"; bash $REPO/sim/gazebo/stop_sim.sh > /dev/null 2>&1; }
     logs=$(sed -n 's/^logs in //p' "$O/print_$n.log" | tail -1)
   fi
   if [ -n "$logs" ] && [ "$logs" != - ] && ls "$logs"/run_*_vision.csv > /dev/null 2>&1; then
@@ -45,6 +47,10 @@ if [ "${1:-}" = _one ]; then      # KIND ARM N
   done; echo "$(date +%H:%M) $k $n $a: given up"; exit 1
 fi
 if [ "${1:-}" = _parts ]; then      # AT_ONCE
+  # print looks with the 640 px finder: on the card, one service for all of them; place with the Pi fallback's 320 px one: on the processor
+  log=sim/flights/pairs/detector.log; : > "$log"; python -u tools/sim_detector/server.py $PORT >> "$log" 2>&1 < /dev/null & server=$!
+  trap 'kill $server 2>/dev/null' EXIT
+  until grep -q "ready on the graphics card" "$log"; do kill -0 $server 2>/dev/null || { echo "the person finder did not start: $log"; exit 1; }; sleep 1; done
   for n in 1 2 3; do for k in place print; do for a in now torso2 q3; do echo "$k $a $n"; done; done; done \
     | xargs -P "$2" -L1 "$BASH" tools/chain_pair_flights.sh _one; exit 0
 fi
