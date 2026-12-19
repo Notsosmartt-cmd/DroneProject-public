@@ -12,7 +12,7 @@ sources:
 created: 2026-12-19T13:51:06Z
 updated: 2026-12-19T13:51:06Z
 summary: >-
-  Turning walks, 400 fast flights: 103 end too far for over 10 s, 48 with a close pass. At a loss the wearer is 2 degrees off the middle, 1.7 m away, and the drone turns on past them. A new search and more room for catching up: unseen walks 52 to 56% good, passes 14.6 to 10.0%.
+  Video test set 2: on the wearer 95.7% of the frames with the old torso classifier, 98.5% with the new one, no clip more than 2 frames worse; version 3.7's crops of the wearer are told from real ones 97% of the time, as 3.6's
 provenance:
   extracted: 0.8
   inferred: 0.15
@@ -24,45 +24,48 @@ lifecycle_changed: 2026-12-19
 
 # Finding 260: On the simulated video test the new torso classifier holds the lock in 98 percent of the frames, and version 3.7's crops are no nearer to the real ones
 
+Two checks every data version owes, done late for version 3.7 (2026-12-19, 08:42 to 08:51).
+
 ## What was found
 
-Asked by the owner on 2026-12-19: why does the drone fail when the wearer turns? Fast simulator, new torso classifier; what others do: [[references/drone-follow-when-the-person-turns-prior-work|prior work]].
+**1. Video test set 2, through the node's own pipeline** (as [[projects/drone/findings/finding-117-with-the-nodes-own-pipeline-the|finding 117]]; `vision_replay` of build `shirt_node_first42`). Frames locked on the wearer / on somebody else:
 
-**Which way it fails**, 400 flights of `walkg3`: too far for over 10 s in 103, the height off at the end in 84, a pass under 1 m over the head in 48.
+| Clip (390 frames) | Today's pair | New torso classifier | and 3.7's run 3 as main |
+|---|---|---|---|
+| back hold | 362 / 0 | 385 / 0 | 385 / 0 |
+| close crossing | 382 / 0 | 385 / 0 | 384 / 0 |
+| crossing by the print look-alike | 382 / 0 | 385 / 0 | 385 / 0 |
+| group | 379 / 0 | 385 / 0 | 385 / 0 |
+| stop and go | 337 / 0 | 385 / 0 | 385 / 0 |
+| trees in snow | 382 / 0 | 380 / 0 | 380 / 0 |
+| turn-back | 378 / 0 | 385 / 0 | 385 / 0 |
+| walk-away at 9 m | 383 / 2 | 383 / 2 | 383 / 2 |
+| **all 3120** | **2985** (95.7%) / 2 | **3073** (98.5%) / 2 | **3072** (98.5%) / 2 |
 
-**The turn itself** (263 times they came within 1.2 m; middle values):
-- They turned 3.1 m away while the drone came on at 1.5 m/s.
-- The drone closed 1.1 m of the gap, they 1.0 m.
-- The drone wanted to stop 0.6 s after the turn began and had stopped after 1.1 s. They were there after 1.9 s.
+- The new torso classifier gains most where today's loses the lock or finds it late: stop and go (337 to 385) and the back hold (362 to 385). Trees in snow lose 2 frames.
+- The look-alike in another print takes no frame with any pair here; in [[projects/drone/findings/finding-117-with-the-nodes-own-pipeline-the|finding 117]] today's pair gave it 7, on an older build. In flight it does take the lock ([[projects/drone/findings/finding-251-in-the-simulated-follow-the-new|finding 251]]).
+- Version 3.7's run 3 as the main classifier adds nothing here either.
 
-**After it** (76 losses of over 4 s):
-- When they were lost they stood **2 degrees off the middle of the picture, 1.7 m away**, often still in it.
-- Half a second later the drone began its look right round, at 40 deg/s, past them. Back in the picture they were followed within 0.5 s; it took 10 s in the middle until they were.
-- Two rules did it: lost in the middle counts as no side to turn to; and somebody in view was not kept in view unless the shirt check had answered "can't tell".
+**2. How far the rendered crops of the wearer are from the real ones** (`tools/audit/render_gap.py`; 50% = cannot be told apart):
 
-**A wrong turning on the way:** a prediction of where they walk on to (`walk_on.hpp`) alone changed nothing, since they were not behind the drone but in front of it.
-
-## What was built (off by default)
-
-- `stay_with_s` (first49): somebody in view who is not ruled out is not turned away from, up to 4 s.
-- `walk_on_deg_s` (first48): out of view, turn to where they must be by their last second of walking; the look right round only when they are not there.
-- With them: `follow_catch_floor_m` 2.2 (more room for catching up), `follow_brake_react_s` 0.3, backing away only within 3 m of a turn.
-
-| | As it is | New |
+| Crops | All sizes: distance, told apart | 150 to 400 px |
 |---|---|---|
-| `walkg3`, the walks for choosing, 800 to 1,000 flights | 52% good, 15.4% passes | 62%, 10.2% |
-| **`walkg4`, never used to choose, 240 flights** | **52%, 14.6%** | **56%, 10.0%** |
-| Nearer than 1 m there | 30% | 26% |
-| Too far for over 10 s there | 27% | 31% |
-| Straight line, crouches, walls | 100% | 100% |
-| Back to the drone at the start | 94% | 100% |
+| version 3.2 | 1.06, 98% | 1.30, 93% |
+| version 3.6 | 0.85, 96% | 1.14, 94% |
+| **version 3.7** | **0.82, 97%** | **1.15, 95%** |
+| real, another draw (the floor) | 0.06, 52% | 0.09, 50% |
 
-On `walkg4` flight by flight: good only before 36, only now 46; 1.1 standard errors, so the gain in good flights may be chance. **Not solved.** In Gazebo: `walk46` against `walk45`, `line22`, `low31`, being flown.
+The brighter cloth, the wearer from every side and the strangers' clothes did not bring the pictures nearer by this measure. What raised the real score to 81.2% ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]) was what the stills show, not how real they look.
 
-What is left is mostly rocking: the drone follows but brakes hard and hurries again, 4 to 6 m behind. With a braking room of 1.9 m for all speeds the passes go down to 3.9%, and the straight line to 59%.
+## What this does not show
 
-## Left to try
+- The clips are rendered, with the same generator as the training stills; eight clips.
+- What the gap consists of; most of it is neither the cloth's brightness nor the views.
 
-- Keep to one side of their way instead of behind (PX4 circles, DJI users do it by hand). Their coming back then passes beside the drone.
-- A little more distance with more speed: 2.5 m when slow or standing, about 3 m at 1.4 m/s, within the range of 1.8 to 3.2 m (the owner, 2026-12-19: 2.5 and 2 m stay the goal, small departures are fine).
-- Answer the braking and the hurrying with one smooth rule, not five that switch.
+## Record
+
+- `python tools/video2_clips.py sim/flights/video2_pairs`, then `tools/video2_pairs.sh`: `tools/audit/results/2026-12-19/video2_pairs.txt`. `render_gap_all.txt` and `render_gap_150_400.txt` beside it.
+
+## Leads to
+
+- Version 3.7's checks are complete. [[projects/drone/plan/data-version-next|What the next version would carry]].
