@@ -119,7 +119,7 @@ void World::load()
     rng_.seed(std::atoi(env("FAST_SEED", "1")) * 7919 + 17);
     if (*env("FAST_TRACE")) {
         trace_ = std::fopen(env("FAST_TRACE"), "w");
-        std::fprintf(trace_, "t,distance,height,believed_height,turned,hidden,cut,down,x1,y1,x2,y2,p_t,p_n,p_c,n,e,yaw,pitch,vn,ve,want_f\n");
+        std::fprintf(trace_, "t,distance,height,believed_height,turned,hidden,cut,down,x1,y1,x2,y2,p_t,p_n,p_c,n,e,yaw,pitch,vn,ve,want_f,bearing,want_yaw\n");
     }
     t_ = start_;
 }
@@ -353,8 +353,8 @@ void World::take_picture()
         const Answer& a = answer_[0];
         const Person p = person(0, t_);
         const double y = past_[0].yaw * RAD;
-        std::fprintf(trace_, "%.3f,%.3f,%.3f,%.3f,%.0f,%.2f,%.2f,%.2f,%.0f,%.0f,%.0f,%.0f,%.2f,%.2f,%.2f,%.3f,%.3f,%.1f,%.1f,%.2f,%.2f,%.2f\n", t_ - start_, far[0], c.up - 0.045, -past_[0].d, a.v.turned, a.v.hidden, a.v.cut, p.down,
-                     a.x1, a.y1, a.x2, a.y2, a.p_t, a.p_n, a.p_c, past_[0].n, past_[0].e, past_[0].yaw, past_[0].pitch, d_.v[0], d_.v[1], want_[0] * std::cos(y) + want_[1] * std::sin(y));
+        std::fprintf(trace_, "%.3f,%.3f,%.3f,%.3f,%.0f,%.2f,%.2f,%.2f,%.0f,%.0f,%.0f,%.0f,%.2f,%.2f,%.2f,%.3f,%.3f,%.1f,%.1f,%.2f,%.2f,%.2f,%.1f,%.1f\n", t_ - start_, far[0], c.up - 0.045, -past_[0].d, a.v.turned, a.v.hidden, a.v.cut, p.down,
+                     a.x1, a.y1, a.x2, a.y2, a.p_t, a.p_n, a.p_c, past_[0].n, past_[0].e, past_[0].yaw, past_[0].pitch, d_.v[0], d_.v[1], want_[0] * std::cos(y) + want_[1] * std::sin(y), std::remainder(std::atan2(p.e - c.e, p.n - c.n) / RAD - c.yaw, 360.0), want_[3]);
     }
 }
 

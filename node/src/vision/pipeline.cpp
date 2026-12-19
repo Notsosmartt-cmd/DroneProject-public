@@ -864,7 +864,13 @@ void VisionPipeline::run()
         }
         if (!o.s.seen) {
             int who = -1, open = 0, look = -1;
+            double most = -2.0;
             for (const auto& tr : tracks) {
+                if (tr.matched && lock_.evidence(tr.id) > most) {
+                    most = lock_.evidence(tr.id);
+                    o.there_id = tr.id;
+                    o.there_x = (tr.last_box.cx() - img_w_ / 2.0) / (img_w_ / 2.0);
+                }
                 if (!tr.matched || lock_.evidence(tr.id) <= -3.0) {
                     continue;  // out of view, or found not to be the wearer
                 }

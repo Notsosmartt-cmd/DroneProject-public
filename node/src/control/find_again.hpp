@@ -52,6 +52,21 @@ public:
         }
         return true;
     }
+    // Somebody in view who is not ruled out: not to be turned away from, each for at most this long in a row. In 76 losses of over 4 s in
+    // turning walks (2026-12-19) the wearer stood straight ahead, 2 degrees off and 1.7 m away in the middle, half of them in the picture still,
+    // and the drone turned on past them to look right round.
+    bool stay_with(double t, int track_id, double at_most_s)
+    {
+        if (track_id < 0 || at_most_s <= 0.0) {
+            with_ = -1;
+            return false;
+        }
+        if (track_id != with_) {
+            with_ = track_id;
+            with_since_ = t;
+        }
+        return t - with_since_ <= at_most_s;
+    }
     void reset()
     {
         t_ = -1.0;
@@ -62,6 +77,7 @@ public:
 private:
     FindAgainParams p_;
     double t_ = -1.0, n_ = 0.0, e_ = 0.0, since_ = 0.0;
-    int looking_at_ = -1;
+    int looking_at_ = -1, with_ = -1;
+    double with_since_ = 0.0;
     std::set<int> given_up_;
 };

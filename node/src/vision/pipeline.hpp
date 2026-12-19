@@ -100,6 +100,9 @@ struct VisionOut {
     // to lock): where in the picture. The search turn stops for them instead of sweeping past (problem F17).
     bool maybe = false;
     double maybe_x = 0.0;
+    // The wearer is not in view, but somebody is who has not been found to be another: the one most like them, and where in the picture.
+    int there_id = -1;
+    double there_x = 0.0;
     ShoulderPoints shoulders;     // the newest ones found, of this or an earlier picture
     double true_u = -1.0, true_v = -1.0;  // simulation: the target's true box centre in this frame
 };

@@ -43,6 +43,7 @@
 #include "control/target_geometry.hpp"
 #include "control/shoulders.hpp"
 #include "control/turned_round.hpp"
+#include "control/walk_on.hpp"
 #include "control/upright.hpp"
 #include "link/px4_link.hpp"
 #include "log/csv_log.hpp"
@@ -330,6 +331,12 @@ int main(int argc, char** argv)
     trp.up_within_m = cfg.num("turned_up_within_m", trp.up_within_m);
     TurnedRound turned_round(trp);
     long turned_seq = -1;
+    WalkOnParams wop;        // out of view they walk on (F22)
+    wop.rate_deg_s = cfg.num("walk_on_deg_s", wop.rate_deg_s);
+    wop.for_s = cfg.num("walk_on_s", wop.for_s);
+    wop.stay_s = cfg.num("walk_on_stay_s", wop.stay_s);
+    WalkOn walk_on(wop);
+    const double stay_with_s = cfg.num("stay_with_s", 0.0);   // somebody in view and not ruled out is not turned away from for this long (find_again.hpp); 0 = off
     ap.target_m = cfg.num("hold_alt_m", cfg.num("takeoff_alt_m", ap.target_m));
     ap.gain = cfg.num("alt_gain", ap.gain);
     ap.max_speed = cfg.num("max_vertical_m_s", ap.max_speed);
@@ -951,6 +958,7 @@ int main(int argc, char** argv)
                 if (range_body > 0.0 && vo.evidence > 0.0) {
                     const double a = (pcap.yaw_deg + brg) * 3.14159265358979323846 / 180.0;
                     find_again.seen(tc, pcap.north_m + range_body * std::cos(a), pcap.east_m + range_body * std::sin(a));
+                    walk_on.seen(tc, pcap.north_m + range_body * std::cos(a), pcap.east_m + range_body * std::sin(a));
                 }
             }
         }
@@ -992,11 +1000,25 @@ int main(int argc, char** argv)
         // "Under the drone" for the turn after a loss: the climb is on and they were last read near. Farther, the climb may have been for a
         // turn-round (walk14, flight 9: 2.1 m in front, it turned 330 degrees away from them, 13 s lost). 0 = whenever it climbed, as before.
         const bool under_now = escape.active() && (under_within_m <= 0.0 || (last_range.range_m > 0.0 && last_range.range_m < under_within_m));
+#ifdef HAVE_VISION
+        const bool vo_maybe = source_kind == "vision" && vo.maybe;
+#else
+        const bool vo_maybe = false;
+#endif
         auto search_turn = [&]() {
+            double on = 0.0;
+#ifdef HAVE_VISION
+            if (source_kind == "vision" && !cand_look && find_again.stay_with(t, vo.there_id, stay_with_s)) {
+                return std::clamp(40.0 * vo.there_x, -45.0, 45.0);
+            }
+#endif
+            if (!cand_look && !vo_maybe && !first_look.looking() && have_now && walk_on.turn(t, pnow.north_m, pnow.east_m, pnow.yaw_deg, on)) {
+                return on;
+            }
             // Lost, and the quick turn after them has not found them: look slowly right round, as after the take-off, and come up to them
             // gently again (walking wearer, 2026-12-16)
             if (sp.find_again_s > 0.0 && st == State::Holding && !first_look.looking() && lost_turn.done(under_now)) {
-                first_look.engaged(look_on_after_turn ? lost_turn.side() : 0.0, find_again_deg_s);
+                first_look.engaged(walk_on.way() != 0.0 ? walk_on.way() : look_on_after_turn ? lost_turn.side() : 0.0, find_again_deg_s);
                 first_approach.engaged();
                 say(t, "not found yet: looking round for them");
             }
@@ -1018,6 +1040,7 @@ int main(int argc, char** argv)
 #endif
             return lost_turn.rate(dt, under_now);
         };
+        const double search_most = std::max(cp.max_yaw_rate_deg_s, walk_on.most_deg_s());
         Command cmd;
         if (st == State::Tracking) {
             const double fwd = fo.forward_m_s;
@@ -1050,7 +1073,7 @@ int main(int argc, char** argv)
             cmd.yaw_rate_deg_s = controller.last().yaw_rate_deg_s * k;
             cmd.forward_m_s = controller.last().forward_m_s * k;
             if (const double turn = search_turn(); turn != 0.0) {
-                cmd.yaw_rate_deg_s = std::clamp(turn, -cp.max_yaw_rate_deg_s, cp.max_yaw_rate_deg_s);
+                cmd.yaw_rate_deg_s = std::clamp(turn, -search_most, search_most);
             }
         } else {
             controller.reset();
@@ -1060,7 +1083,7 @@ int main(int argc, char** argv)
             }
 #endif
             if (st == State::Holding) {
-                cmd.yaw_rate_deg_s = std::clamp(search_turn(), -cp.max_yaw_rate_deg_s, cp.max_yaw_rate_deg_s);
+                cmd.yaw_rate_deg_s = std::clamp(search_turn(), -search_most, search_most);
             } else {
                 lost_turn.reset();
             }

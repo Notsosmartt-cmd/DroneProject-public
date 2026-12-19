@@ -30,6 +30,7 @@
 #include "control/target_geometry.hpp"
 #include "control/shoulders.hpp"
 #include "control/turned_round.hpp"
+#include "control/walk_on.hpp"
 #include "control/upright.hpp"
 #include "safety/state_machine.hpp"
 #include "target/sweep_source.hpp"
@@ -1221,6 +1222,56 @@ TEST(steps_aside_for_a_wearer_who_comes_back)
         far.see(t += 0.13, l, 980 - l, 0.9, l == 492. ? 0.1 : 0.7);
     }
     CHECK(far.aside(t, 0.05, 0.1, 7.0) == 0.0);                          // far away: no need
+}
+
+TEST(somebody_in_view_is_not_turned_away_from)
+{
+    FindAgain f;
+    CHECK(!f.stay_with(0.0, -1, 4.0) && !f.stay_with(0.0, 7, 0.0));      // nobody there; off
+    CHECK(f.stay_with(1.0, 7, 4.0) && f.stay_with(4.9, 7, 4.0) && !f.stay_with(5.1, 7, 4.0));
+    CHECK(f.stay_with(5.2, 8, 4.0));                                    // another one gets their own time
+    CHECK(!f.stay_with(5.3, -1, 4.0) && f.stay_with(5.4, 7, 4.0));      // and so does the first, seen anew
+}
+
+TEST(out_of_view_they_walk_on)
+{
+    WalkOnParams p;
+    p.rate_deg_s = 90.0;
+    // the drone at (0, 0) looking north; they come at it from 3 m north at 1.3 m/s, a little to its right, and are lost at 1.2 m
+    for (const double side : {0.3, -0.3}) {
+        WalkOn w(p);
+        double t = 0.0, n = 3.0, rate = 0.0;
+        for (; n > 1.2; t += 1 / 15.0, n -= 1.3 / 15.0) {
+            w.seen(t, n, side);
+        }
+        double gn = 0, ge = 0;
+        CHECK(w.guess(t + 1.7, gn, ge) && near(gn, n - 1.3 * 2.0, 0.15) && near(ge, side, 0.05));
+        // turned by what it asks for, it has them in front once they are past, the shorter way and without going to and fro
+        double yaw = 0.0, turned = 0.0;
+        for (double s = 0.1; s < 3.6; s += 0.05) {
+            if (!w.turn(t + s, 0.0, 0.0, yaw, rate)) {
+                break;
+            }
+            CHECK(rate * side >= -1e-9 || std::fabs(rate) < 25.0);
+            yaw += rate * 0.05;
+            turned += std::fabs(rate) * 0.05;
+        }
+        const double there = std::atan2(side, n - 1.3 * 3.5) * 180.0 / 3.14159265358979323846;
+        CHECK(std::fabs(std::remainder(yaw - there, 360.0)) < 15.0 && turned < 200.0);
+        CHECK(!w.turn(t + 5.5, 0.0, 0.0, yaw, rate));       // there, and nobody: now the look right round
+    }
+    // somebody who stood is looked for where they stood; long ago is no guess; off by default
+    WalkOn still(p);
+    for (int i = 0; i < 15; ++i) {
+        still.seen(i / 15.0, 2.0, 2.0 + 0.01 * (i % 2));
+    }
+    double rate = 0, n = 0, e = 0;
+    CHECK(still.guess(3.0, n, e) && near(n, 2.0, 0.05) && near(e, 2.0, 0.1));
+    CHECK(still.turn(1.1, 0.0, 0.0, 0.0, rate) && rate > 80.0);
+    CHECK(!still.turn(9.0, 0.0, 0.0, 0.0, rate));
+    WalkOn off;
+    off.seen(0.0, 1.0, 1.0);
+    CHECK(!off.turn(0.1, 0.0, 0.0, 0.0, rate));
 }
 
 TEST(half_hidden_an_answer_against_them_counts_less)
