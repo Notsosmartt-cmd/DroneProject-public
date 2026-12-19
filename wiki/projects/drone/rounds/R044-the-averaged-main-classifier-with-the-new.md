@@ -28,7 +28,7 @@ lifecycle_changed: 2026-12-19
 
 ## What changes and why
 
-The owner, 2026-12-19: "Run the check". Averaged over its five runs, version 3.7's main classifier finds the wearer on 81% of the real photos; its single runs on 57 to 79% ([[projects/drone/problems/D19-single-training-runs-differ-by-up|D19]]). On the node's chain averaged models locked poorly ([[projects/drone/findings/finding-235-on-the-drones-whole-chain-no|finding 235]]), but only ever beside the old torso classifier, which is replaced. If the averaged model now locks and flies as well as a single run, a version no longer depends on which run is drawn.
+The owner, 2026-12-19: "Run the check". Averaged over its five runs, version 3.7's main classifier finds the wearer on 81% of the real photos; its single runs on 57 to 79% ([[projects/drone/problems/D19-single-training-runs-differ-by-up-to|D19]]). On the node's chain averaged models locked poorly ([[projects/drone/findings/finding-235-on-the-drones-whole-chain-no|finding 235]]), but only ever beside the old torso classifier, which is replaced. If the averaged model now locks and flies as well as a single run, a version no longer depends on which run is drawn.
 
 | Arm | Main classifier | Torso classifier |
 |---|---|---|
@@ -39,7 +39,7 @@ Simulation and replay only. Nothing goes on the drone by this round.
 
 ## How it is judged
 
-Written 2026-12-19, 09:05, before anything ran.
+Written 2026-12-19, 09:02, before anything ran.
 
 1. **The flights judge.** `line21`'s twelve straight lines, the same twelve with the wearer's back to the drone, `low30`'s eight crouches and walls, both arms flown here; `walk43`'s twelve turning walks for `avg`, with `walk43` as flown this morning as the control (same build, same settings). Mark: `avg` no more than one good flight under `one` in any set, never with the other person more often, and the wearer locked at the take-off as often.
 2. **The node's chain on the real clips** is reported beside it and picks nothing: today's main classifier with the new torso classifier again (68.3% on the wearer and 29 s on others on 2026-12-18), `avg`, version 3.2's five runs averaged, and `avg` with its answers stretched to today's spread (`one_scale.py --stretch`). Version 3.7's mark 3 asked at least 67.7% and at most 35 s.
@@ -57,6 +57,6 @@ Met: an averaged model can stand in for a single run, and the next version's mod
 
 ## Problems touched
 
-[[projects/drone/problems/D19-single-training-runs-differ-by-up|D19]], [[projects/drone/problems/D1-the-next-data-version-3-5-is-not|D1]]
+[[projects/drone/problems/D19-single-training-runs-differ-by-up-to|D19]], [[projects/drone/problems/D1-the-next-data-version-3-5-is-not|D1]]
 
 ## Outputs
