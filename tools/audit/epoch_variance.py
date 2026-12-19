@@ -2,6 +2,13 @@
 ENTRY: a scoreboard entry trained with save_period 1 (default cls_q_all_ep_192). For every kept epoch: the validation accuracy the library
 picks the best epoch by (results.csv), the wearer found at 2% of others on the fixed rendered tests and on the real photos, and without a
 cut-off. Then: the kept epoch against the last one, and the same seed's earlier run (cls_q_all_192) against this one. The real photos pick nothing."""
+import os
+
+# two threads: unbounded, the scoring took 24 threads beside flights while the guard knew of 2 (2026-12-19)
+for _k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_k, "2")
+os.environ.setdefault("ANSWER_THREADS", "2")
+
 import csv
 import glob
 import os

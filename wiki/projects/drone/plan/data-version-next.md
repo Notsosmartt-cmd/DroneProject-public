@@ -51,6 +51,8 @@ lifecycle_changed: 2026-12-19
 | More close, beside or follow stills | their controls | at or under the same number of plain stills |
 | The sizes spread evenly, the shade of blue | | failed before version 3.7 |
 
+**What row 1 is counted by, besides finds:** how often the wearer's back views are answered "not target". In the fast simulator "can't tell" from behind costs the follow nothing and a refusal does ([[projects/drone/findings/finding-266-with-the-shirt-answered-as-on|finding 266]]); every single run refuses 27 to 41% of the real back views, version 3.7 no fewer than version 3.2 ([[projects/drone/findings/finding-267-every-single-run-refuses-a-quarter|finding 267]]). Counted on the rendered back views of the fixed tests first, the real ones beside it.
+
 **How row 1 is sized:** a first batch of 2,500 stills with growth sets at a quarter and a half, so that the curve says whether a second batch is worth rendering. The torso classifier is cut from the same stills: on real back views it finds 35% at 5% of strangers, the old one 6% ([[projects/drone/findings/finding-262-the-real-crops-by-view-and|finding 262]]).
 
 **Each change in a comparison set of its own,** the strangers' clothes too: in version 3.7 they were in every new still and could not be told apart from the rest ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]).

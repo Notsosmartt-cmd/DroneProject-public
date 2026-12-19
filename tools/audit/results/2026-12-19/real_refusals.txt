@@ -1,0 +1,16 @@
+real crops: the wearer 729 (back views 154, 131 of them 200 px and taller), strangers 3739
+main classifier (128 px), with the new torso classifier | back views: target, can't tell, REFUSED | front and side refused | all the wearer's refused | strangers called target
+today's: version 3.2 run 1                     |  42%  31%  27% |  19% |  22% |  2.9%
+version 3.2 run 2                              |  26%  37%  37% |  18% |  23% |  1.9%
+version 3.2 run 3                              |  30%  35%  35% |  27% |  29% |  2.1%
+version 3.2 run 4                              |  39%  34%  27% |  23% |  24% |  2.0%
+version 3.2 run 5                              |  25%  40%  35% |  25% |  29% |  4.8%
+version 3.7 run 1, kept by validation          |  52%  19%  29% |  19% |  21% |  3.6%
+version 3.7 run 2, kept by validation          |  40%  31%  29% |  19% |  22% |  4.3%
+version 3.7 run 3, kept by validation          |  44%  26%  31% |  17% |  21% |  2.3%
+version 3.7 run 4, kept by validation          |  37%  22%  41% |  17% |  22% |  1.9%
+version 3.7 run 5, kept by validation          |  37%  27%  36% |  17% |  22% |  2.4%
+version 3.7 run 3, last 4 epochs averaged      |  44%  26%  30% |  17% |  21% |  2.2%
+version 3.7 run 4, last 4 epochs averaged      |  41%  21%  38% |  15% |  21% |  2.5%
+version 3.7 run 5, last 4 epochs averaged      |  42%  25%  34% |  16% |  21% |  2.4%
+version 3.7, five runs averaged                |  52%  29%  19% |  18% |  19% |  1.2%

@@ -1,6 +1,7 @@
 """compare_versions.py's answers, quicker: each crop is opened and resized once, eight at a time, and kept for every run of a model; the card
 does the rest. The resizing is the library's own (the model's predictor.transforms), so only the card's rounding differs.
     python tools/audit/fast_answers.py check NAME       against the answers already saved: largest difference, and the scores both ways"""
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -21,7 +22,13 @@ def pictures(paths, imgsz, transforms):
         return (transforms(Image.fromarray(cv2.cvtColor(cv2.imread(str(p)), cv2.COLOR_BGR2RGB))) * 255).round().to(torch.uint8)
     key = (imgsz, tuple(map(str, paths)))
     if key not in KEPT:
-        with ThreadPoolExecutor(8) as ex:
+        # ANSWER_THREADS (2026-12-19): beside flights the eight loaders and the library's own threads took 24 threads of the processor
+        # while the guard knew of 2. With it set, that many loaders and one thread each
+        n = int(os.environ.get("ANSWER_THREADS", "0"))
+        if n:
+            torch.set_num_threads(1)
+            cv2.setNumThreads(1)
+        with ThreadPoolExecutor(n or 8) as ex:
             KEPT[key] = torch.stack(list(ex.map(one, paths))) if paths else torch.zeros((0, 3, imgsz, imgsz), dtype=torch.uint8)
     return KEPT[key]
 

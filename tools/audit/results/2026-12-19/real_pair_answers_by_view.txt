@@ -1,0 +1,7 @@
+real crops of the wearer (labelled target by eye): top answers of the main classifier (version 3.2 run 1, 128 px) and of the pair with the new torso classifier (it answers from 200 px where the main one says can't tell)
+  front 200 px and taller   247 crops | main: target  87%, can't tell   0%, not target  13% | pair: target  87%, can't tell   0%, not target  13% | torso alone: target  68%, can't tell  15%, not target  17%
+  front under 200 px         82 crops | main: target  77%, can't tell   1%, not target  22% | pair: target  77%, can't tell   1%, not target  22% | torso alone: target  51%, can't tell  29%, not target  20%
+  side  200 px and taller   174 crops | main: target  74%, can't tell   7%, not target  20% | pair: target  76%, can't tell   4%, not target  20% | torso alone: target  42%, can't tell  36%, not target  22%
+  side  under 200 px         60 crops | main: target  58%, can't tell   2%, not target  40% | pair: target  58%, can't tell   2%, not target  40% | torso alone: target  37%, can't tell  45%, not target  18%
+  back  200 px and taller   131 crops | main: target  40%, can't tell  37%, not target  24% | pair: target  47%, can't tell  30%, not target  24% | torso alone: target  21%, can't tell  58%, not target  21%
+  back  under 200 px         23 crops | main: target  17%, can't tell  35%, not target  48% | pair: target  17%, can't tell  35%, not target  48% | torso alone: target   0%, can't tell  74%, not target  26%
