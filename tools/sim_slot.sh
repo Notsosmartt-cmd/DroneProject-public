@@ -5,7 +5,7 @@
 #   - a network of its own with only the loopback: the same port numbers in every slot, no need to change any script;
 #   - processes of its own: stop_sim.sh, pkill and pgrep reach nothing outside, and all that is left ends with the command;
 #   - a home folder on which all it writes lands in a layer of the slot's, thrown away at the next start: PX4's settings, logs, sockets;
-#     --keep DIR (under the home folder): written for real. /tmp and the Gazebo world and camera files are the slot's own copies too.
+#     --keep DIR (under the home folder): written for real. /tmp, the Gazebo world and camera files and node/config are the slot's own copies too.
 # So: copy what is to be kept out to /mnt/g (takeoff_case.py does). No internet, no Pi, no QGroundControl from inside.
 # From outside everything in a slot can still be seen and killed: never start a flight without a slot beside flights in slots.
 set -eu
@@ -28,15 +28,18 @@ fi
 ip link set lo up multicast on; ip route add 224.0.0.0/4 dev lo
 i=0; for k in "${KEEP[@]}"; do i=$((i+1)); install -d -o $USER_ -g $USER_ "$k"; mkdir -p "/run/sim_keep_$SLOT/$i"; mount --bind "$k" "/run/sim_keep_$SLOT/$i"; done
 # what run_sim.sh and the flight scripts write into the project: the world made for the case, the camera as tilted or turned for it
-for k in worlds camera_models camera_models_asbuilt camera_models_noisy; do
-  [ ! -d "$REPO/sim/gazebo/$k" ] || { mkdir "$D/$k"; cp -r "$REPO/sim/gazebo/$k/." "$D/$k/"; chown -R $USER_:$USER_ "$D/$k"; }
+# (and the program's settings, which flight_profile.py --sync rewrites for a tilted camera)
+OWN=(sim/gazebo/worlds sim/gazebo/camera_models sim/gazebo/camera_models_asbuilt sim/gazebo/camera_models_noisy node/config)
+for k in "${OWN[@]}"; do
+  [ ! -d "$REPO/$k" ] || { mkdir -p "$D/own/$k"; cp -r "$REPO/$k/." "$D/own/$k/"; }
 done
+chown -R $USER_:$USER_ "$D/own"
 mount -t overlay overlay -o "lowerdir=$HOME_,upperdir=$D/up,workdir=$D/work" $HOME_
 i=0; for k in "${KEEP[@]}"; do i=$((i+1)); mount --bind "/run/sim_keep_$SLOT/$i" "$k"; done
-for k in worlds camera_models camera_models_asbuilt camera_models_noisy; do [ ! -d "$D/$k" ] || mount --bind "$D/$k" "$REPO/sim/gazebo/$k"; done
+for k in "${OWN[@]}"; do [ ! -d "$D/own/$k" ] || mount --bind "$D/own/$k" "$REPO/$k"; done
 mount -t tmpfs -o mode=1777 tmpfs /tmp; mkdir -m 1777 /tmp/.X11-unix
 [ ! -d /mnt/wslg/.X11-unix ] || mount --bind /mnt/wslg/.X11-unix /tmp/.X11-unix
 mount -t tmpfs -o mode=1777 tmpfs /dev/shm
 cd "$REPO"
-exec setpriv --reuid=$USER_ --regid=$USER_ --init-groups env -u SIM_SLOT_IN HOME=$HOME_ USER=$USER_ LOGNAME=$USER_ SHELL=/bin/bash SIM_SLOT="$SLOT" \
+exec setpriv --reuid=$USER_ --regid=$USER_ --init-groups env -u SIM_SLOT_IN HOME=$HOME_ USER=$USER_ LOGNAME=$USER_ SHELL=/bin/bash SIM_SLOT="$SLOT" GZ_IP=127.0.0.1 \
   DISPLAY=:0 WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=/run/user/1000/ PATH="$HOME_/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/wsl/lib" "$@"
