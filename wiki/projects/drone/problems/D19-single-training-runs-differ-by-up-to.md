@@ -6,13 +6,13 @@ tags: [drone, problem, data]
 node: problem
 id: D19
 area: data
-status: found
+status: done
 track: software
 found_in: version 3.7's training
 sources:
   - "conversation"
 created: 2026-12-19T14:02:49Z
-updated: 2026-12-19T14:02:49Z
+updated: 2026-12-19T18:10:45Z
 summary: >-
   Version 3.7's five runs at 192 px find 57 to 79% of the wearer on the real photos, version 3.6's 50 to 57%; the cause is being isolated: the measure, the cut-off, the saved epoch, the seed
 provenance:
@@ -73,10 +73,11 @@ Twelve runs with every epoch kept. Inside a run the real score varies with sd 5.
 
 ## Test and pass mark
 
-The cause named with its share of the spread, and a way of making the drone's model whose runs lie no further apart than the measure's own noise. **Met on the real photos** (sd 1.8 and 2.0 against 3.4; rendered tests 92.2 against 91.7%). Still open before a model made this way flies: the node's chain on the real clips, the three 128 px runs both ways (`tools/chain_d19_epochs.sh`, queued behind round R044's flights).
+The cause named with its share of the spread, and a way of making the drone's model whose runs lie no further apart than the measure's own noise. **Met on the real photos** (sd 1.8 and 2.0 against 3.4; rendered tests 92.2 against 91.7%). **No harm to the lock** on the real clips, three runs both ways: on the wearer 67.3% of the time against 66.8% kept by validation, on others 35 against 36 s. A model made this way still goes through the simulated flights before it goes on the drone, as any new model does (rule 26 of the process).
 
 ## History
 
 - 2026-12-19, 09:02: opened at the owner's question; the plan above.
 - 2026-12-19, 09:20: the cause narrowed to the kept epoch and early stopping; averaging a run's last epochs lifts the unlucky run by 14 to 16 points. Being confirmed on five more seeds and at 128 px.
 - 2026-12-19, 10:30: twelve runs scored epoch by epoch; the fix is an option of the training tool; rule 28 of the process. The chain test is queued.
+- 2026-12-19, 13:10: the chain on the real clips, three runs both ways: no harm. Closed.

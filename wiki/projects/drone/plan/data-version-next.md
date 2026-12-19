@@ -57,7 +57,9 @@ lifecycle_changed: 2026-12-19
 
 **Each change in a comparison set of its own,** the strangers' clothes too: in version 3.7 they were in every new still and could not be told apart from the rest ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]).
 
-**Before any render, on the stills there are:** the averaged main classifier with the new torso classifier on the node's chain and in flight ([[projects/drone/rounds/R044-the-averaged-main-classifier-with-the-new|R044]]); how the run that flies is chosen ([[projects/drone/problems/D19-single-training-runs-differ-by-up-to|D19]]).
+**Its runs are trained to the last epoch with the last 4 averaged** (`"keep_last_epochs": 4` in every recipe, [[projects/drone/findings/finding-263-a-run-kept-by-validation-is|finding 263]]), and so is version 3.7's set when it is trained again as the one to beat: a run kept by validation is a draw of 57 to 79%.
+
+**Done before any render, on the stills there are:** the averaged main classifier with the new torso classifier on the node's chain and in flight ([[projects/drone/rounds/R044-the-averaged-main-classifier-with-the-new|R044]]); how the run that flies is chosen ([[projects/drone/problems/D19-single-training-runs-differ-by-up-to|D19]]).
 
 **Kept from version 3.7's way of working:** stills added to the best set; one job a still; a calibration batch and the count before training; marks first, the real photos able to block; growth sets; averaged models for scoring; the main and the torso classifier trained from the same stills and judged as a pair (rules 23 to 27 of the process, [[projects/drone/findings/finding-255-the-new-torso-classifier-locks-a|finding 255]]).
 

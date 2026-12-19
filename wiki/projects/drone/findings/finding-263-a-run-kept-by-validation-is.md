@@ -57,9 +57,21 @@ lifecycle_changed: 2026-12-19
 
 **3. Stopping early widens the spread in every recipe:** over 450 runs of 90 recipes, runs stopped by patience lie sd 5.6 from their recipe's mean, runs trained to the last epoch sd 3.6.
 
+**4. The lock on the real clips is no worse** (13:09; the node's chain, the new torso classifier, `tools/chain_d19_epochs.sh`; no mark had been written for this beforehand, so it is a check for harm only):
+
+| Version 3.7 at 128 px | On the wearer, kept by validation | last 4 epochs averaged | On others, kept | averaged |
+|---|---|---|---|---|
+| run 3 | 68.5% | 69.1% | 34 s | 32 s |
+| run 4 | 66.9% | 65.2% | 34 s | 32 s |
+| run 5 | 64.9% | 67.5% | 40 s | 41 s |
+| **mean** | **66.8%** | **67.3%** | **36 s** | **35 s** |
+
+- The differences go both ways (+0.6, -1.7, +2.6 points): three runs show no harm and no gain.
+- On the chain the runs lie about as far apart either way (3.6 and 3.9 points from best to worst). The steadiness gained is in the score on single photos, not in the lock.
+
 ## What this does not show
 
-- Whether a run made this way locks as well on the node's chain and in flight as one kept by validation: averaging five different runs into one made the lock worse (round R044). The three 128 px runs go through the chain both ways (`tools/chain_d19_epochs.sh`).
+- How a run made this way flies: it has been through the node's chain on the real clips (below), not through simulated flights.
 - Eight full runs of one recipe. Other recipes were not trained again.
 - The level itself (74% at 192 px, 67% at 128 px) is the recipe's; this only removes the draw.
 
