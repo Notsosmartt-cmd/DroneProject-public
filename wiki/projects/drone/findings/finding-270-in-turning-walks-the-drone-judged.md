@@ -73,6 +73,8 @@ Flight by flight 50 were good only before and 116 only now; with refusals 45 and
 
 They keep the drone off the wearer and cost as much in falling behind. **Not adopted.** Crouches and walls 8 of 8 (`low34`), the first real flight's plan 12 of 12 (`first3`).
 
+**Only the part that makes the distance true** (without the earlier brake and the backing after a loss), the same 24 walks, `walk56`: 18 good for 18, nearer than 1 m in 4 for 6, under 1 m over the head in 1 for 3, too far for over 10 s in 4 for 1. No gain either.
+
 **A first comparison was void.** `walk47` and `walk51` were called "the released settings" but had been made from an older set without the package's search and braking settings, and `walk49` and `walk52` lacked them too: 36 pairs. Found at 14:50 from the flights' own records. `tools/one_button/as_released.py` now makes such sets from the package and checks them. The tests before the release are not touched: `first2` and `low33` flew the package's settings to the letter, and `first_pi` the package itself.
 
 **Why the fast simulator promised more:** on the same walks it has the drone lose the wearer for over 6 s in 2% of losses with the fixes, Gazebo in 9 to 11%. Distances and speeds agree between the two; losses do not.
