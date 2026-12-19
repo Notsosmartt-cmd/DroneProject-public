@@ -46,7 +46,9 @@ Round [[projects/drone/rounds/R043-the-classifiers-for-the-drone-the-new|R043]]:
 4. **Version 3.7's run 3 as the main classifier adds no good flight** (21 of 24 either way over `back` and `walk41`; two more were asked for), so today's main classifier stays.
 5. **On the Pi it costs the same:** 16.8 ms a crop against 16.7, in turn, never throttled (`tools/audit/results/2026-12-19/torso_speed_on_pi.txt`).
 
-6. **48 more flights with it, not planned as a test.** The other session's sets of 03:32 (build `shirt_node_first42`) name no torso classifier and so flew with the new default: `line18` 12 of 12, `low21`, `low22` and `low23` 8 of 8 each, `walk42` 9 of 12 (`tools/audit/results/2026-12-19/classifier_in_flight_first42.txt`). Two new rules for walls were on as well (finding 256), so the wall results cannot be put down to the classifier alone; that session flies 32 flights to tell the two apart.
+6. **48 more flights with it, not planned as a test.** The other session's sets of 03:32 (build `shirt_node_first42`) name no torso classifier and so flew with the new default: `line18` 12 of 12, `low21`, `low22` and `low23` 8 of 8 each, `walk42` 9 of 12 (`tools/audit/results/2026-12-19/classifier_in_flight_first42.txt`). Two new rules for walls were on as well ([[projects/drone/findings/finding-256-behind-walls-the-fix-holds-in|finding 256]]), so the wall results cannot be put down to the classifier alone. Flown apart by that session: neither 14 of 16, its rules 15, this classifier 15, both 16 of 16; sixteen flights do not separate them, and its fast simulator gives 71 to 82%, 100%, 94 to 95% and 99%.
+
+7. **With the program on the real Pi (the other session's `low_pi1` and `low_pi2`, the PC playing the camera): 5 of 5 with today's torso classifier and 5 of 5 with this one.** It reports the shirt check at 33 to 38 ms with either, no gap over 0.14 s, 45 C at most, never throttled.
 
 ## What this does not show
 
