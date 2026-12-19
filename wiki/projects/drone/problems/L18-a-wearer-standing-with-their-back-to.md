@@ -6,13 +6,13 @@ tags: [drone, problem, lock]
 node: problem
 id: L18
 area: lock
-status: found
+status: done
 track: software
 found_in: R041
 sources:
   - "conversation"
 created: 2026-12-17T16:57:13Z
-updated: 2026-12-17T18:07:10Z
+updated: 2026-12-19T08:25:33Z
 summary: >-
   A wearer standing with their back to the drone at the take-off is never locked
 provenance:
@@ -44,3 +44,4 @@ line2 as flown (backs to the drone): the wearer locked in 12 of 12.
 
 - 2026-12-17, 11:57: found in line2 ([[projects/drone/findings/finding-237-the-straight-line-follow-and-the|finding 237]]); line3 flies the set again with the wearer facing the drone, as on the flight card.
 - 2026-12-17, 13:05: line3, the wearer facing the drone: seen on the ground before the press in 12 of 12, against 4 of 12 with their back to it. The flight card already has them facing it; the back view itself stays open here (data version 3.7's back views, C29).
+- 2026-12-19, 03:24: solved in the simulator by the torso classifier trained again ([[projects/drone/rounds/R043-the-classifiers-for-the-drone-the-new|R043]], [[projects/drone/findings/finding-255-the-new-torso-classifier-locks-a|finding 255]]): with their back to the drone until they walk the wearer is locked in 12 of 12, with today's in 7. On the drone it holds once that classifier is in its settings.

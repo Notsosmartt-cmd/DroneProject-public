@@ -7,12 +7,13 @@ node: round
 id: R043
 seq: 43
 kind: data
-status: running
+status: done
 prev: "[[projects/drone/rounds/R042-the-new-torso-classifier-in-the-simulated]]"
+call: adopted
 sources:
   - "conversation"
 created: 2026-12-19T07:02:24Z
-updated: 2026-12-19T07:02:24Z
+updated: 2026-12-19T08:25:33Z
 summary: >-
   The classifiers for the drone: the new torso classifier in the flights of the follow logic
 provenance:
@@ -60,7 +61,23 @@ The pair proposed for the drone: the new torso classifier if 1 holds. Version 3.
 
 ## Results
 
+| Set (flights) | Today's pair | New torso classifier | and 3.7's run 3 as main |
+|---|---|---|---|
+| `back`: back to the drone until they walk (12) | 7 | **12** | **12** |
+| `walk41`: walks with turns (12) | 9 | 9 | 9 |
+| `low18`: crouches and walls (8) | 8 | 8 | |
+| `low20`: crouches and walls (8) | 6 | 8 (7 by the follow's own mark) | |
+| **"Can't tell" on the followed person** | | | |
+| `back` / `walk41` | 71% / 30% | 1% / 1% | 3% / 1% |
+| `low18` / `low20` | 53% / 60% | 7% / 20% | |
+| **Seconds without a lock, all flights of the set** | | | |
+| `back` / `walk41` / `low18` / `low20` | 15 / 17 / 24 / 60 | 4 / 13 / 13 / 53 | 0 / 4 |
+
+[[projects/drone/findings/finding-255-the-new-torso-classifier-locks-a|finding 255]].
+
 ## Call
+
+**Adopted:** the new torso classifier (`shirt_cls_torso2_128_s3`) in the simulator's settings; proposed for the drone, where it waits for the owner's yes. Mark 1 (no harm) met in every set, mark 2 met with [[projects/drone/problems/L18-a-wearer-standing-with-their-back-to|L18]]'s own 12 of 12. Version 3.7's run 3 is not two good flights better, so version 3.2's run 1 stays the main classifier.
 
 ## Problems touched
 

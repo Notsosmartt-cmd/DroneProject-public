@@ -47,3 +47,5 @@ The torso run used on the chain is picked on the rendered validation crops alone
 **2026-12-18, the owner: "Accept and fly it".** Mark 2 stays a miss and does not stop the classifier. Mark 4's simulated flights: wiki round R042.
 
 **Mark 4's simulated flights (2026-12-19, wiki round R042, finding 251):** the follows met for both pairs (12 of 12; from behind 99 and 100%), the look-alike crossings missed (5 and 6 of 15 against 4). Not on the drone without the owner's word.
+
+**Adopted in the simulator (2026-12-19, round R043, finding 255):** run 3, as `shirt_cls_torso2_128_s3`. For the drone it waits for the owner's yes.

@@ -6,14 +6,14 @@ tags: [drone, problem, data]
 node: problem
 id: D18
 area: data
-status: in-progress
+status: waiting
 track: software
 found_in: version 3.7's training
-blocked_by: ""
+blocked_by: "the owner's yes"
 sources:
   - "conversation"
 created: 2026-12-18T22:44:22Z
-updated: 2026-12-19T03:26:46Z
+updated: 2026-12-19T08:25:33Z
 summary: >-
   Trained on version 3.2 stills only, the torso model calls a patterned fleece the shirt on 80% of crops and answers wherever a newer shirt model says it cannot tell
 provenance:
@@ -67,3 +67,4 @@ On rendered crops: no loss on the torso pool's test. On the node's chain (a refe
 - 2026-12-18, 22:24: the owner: "Accept and fly it": the loss of 3 points on the real photos does not stop the new torso classifier; its mark 2 stays recorded as missed. The simulated follow: [[projects/drone/rounds/R042-the-new-torso-classifier-in-the-simulated|R042]].
 - 2026-12-19, 01:48: flown ([[projects/drone/rounds/R042-the-new-torso-classifier-in-the-simulated|R042]], [[projects/drone/findings/finding-251-in-the-simulated-follow-the-new|finding 251]]): 12 of 12 straight-line follows with both main classifiers, from behind "target" 99 and 100% against 43%, the look-alike mark missed by one and two runs of 15. Waits for the owner's word on the drone.
 - 2026-12-19: the owner: the look-alike mark is no limiter for the drone. Round R043 flies the new torso classifier in the follow logic's own sets before the choice for the drone.
+- 2026-12-19, 03:25: adopted in `node/config/sim.conf` ([[projects/drone/rounds/R043-the-classifiers-for-the-drone-the-new|R043]], [[projects/drone/findings/finding-255-the-new-torso-classifier-locks-a|finding 255]]): no set of the follow logic worse, the back at the take-off 12 of 12 instead of 7, the same time on the Pi. The drone's settings wait for the owner's yes.
