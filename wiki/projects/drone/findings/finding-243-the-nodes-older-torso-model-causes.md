@@ -87,6 +87,17 @@ So mark 3 asked version 3.7 to equal a lucky run: none of version 3.2's other fo
 
 Runs 3 and 4 then stay under the mark's 35 s on others; no run reaches 67.7% on the wearer, so mark 3 stays missed. Runs 1, 2 and 5 still let in more strangers than today's model. Version 3.2's other four runs were not run without it.
 
+**7. What is left is version 3.7's own: white prints on dark tops (19:05).** Two people in clip 2647, 62 to 83 px, eight labelled seconds each, "target" over five runs:
+
+| Stranger | Version 3.2 | Version 3.7 |
+|---|---|---|
+| A dark sweater with a white graphic across the chest | 9 of 40 (today's model 0 of 8) | **31 of 40** |
+| A dark hoodie with a white print on the back | 3 of 40 (0 of 8) | 15 of 40 |
+
+This is without the torso model, which is not asked under 200 px. While the lock sat on a stranger (torso model off), today's model answered "not target" in 25 of 29 s: the lock had passed to the wrong person and was draining. Version 3.7's runs give about as many such seconds (18 to 31) and add "target" (7 to 17 s against 4) and "can't tell" (1 to 12 s against 0), which keep the lock where it is.
+
+Likely cause, not tested: change 3 dressed 93% of the new long-sleeved strangers in the background in plain tops and 2% in a print (12 to 18% in the versions before), and every print on a stranger was on blue. A white print on a dark top is then something the model has only seen on the wearer.
+
 ## What this does not show
 
 - That the torso model should be switched off: it was adopted because it confirms the wearer from behind at close range in Gazebo ([[projects/drone/rounds/R014-the-torso-crop-only-where-the-whole|R014]]), which these clips hardly show.
@@ -97,6 +108,8 @@ Runs 3 and 4 then stay under the mark's 35 s on others; no run reaches 67.7% on 
 
 - 2026-12-18, 17:38 to 17:50. `python tools/audit/torso_overrule.py`, output `tools/audit/results/2026-12-18/v37_torso_overrule.txt` (processor only). Who the stranger is was looked at by eye on 25 crops, not kept in git (faces).
 - Chain of version 3.2's other runs: `tools/audit/results/2026-12-18/v37_real_chain_why.log` (17:29 to 18:11); without the torso model: `v37_real_chain_notorso.log` (18:11 to 18:57).
+
+- Printed strangers: `python -I tools/audit/printed_strangers.py`, `tools/audit/results/2026-12-18/v37_printed_strangers.txt`.
 
 ## Leads to
 

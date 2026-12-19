@@ -31,7 +31,9 @@ lifecycle_changed: 2026-12-18
 - Every stranger in versions 3.2 to 3.7 wears a plain coloured top, or a blue one, plain or with another print (`env_render.py`, roles `color`, `blue_*`, `navy_long`, `print_long`). A bold light pattern has therefore only ever been seen on blue.
 - On the real clips the torso model calls one person's brown fleece with a white pattern the shirt on 80% of 151 crops, and version 3.7's runs answer "can't tell" on 1 to 56% of them ([[projects/drone/problems/D18-the-torso-model-still-knows-only-version|D18]], 2026-12-18).
 
-One garment in one day's footage: it shows a gap in the stills, not how often it matters. The clips stay a reference; nothing is copied from the fleece.
+- A dark sweater with a white graphic is called the shirt by version 3.7's runs on 31 of 40 looks (version 3.2: 9), a dark hoodie with a white print on the back on 15 of 40 (3). These are the shirt model's own answers, people 62 to 83 px tall (finding 243, point 7).
+
+Three garments in one day's footage: it shows a gap in the stills, not how often it matters. The clips stay a reference; nothing is copied from the garments.
 
 The measurements: [[projects/drone/findings/finding-243-the-nodes-older-torso-model-causes|finding 243]].
 

@@ -1,0 +1,17 @@
+a second each: {'sweater': [25, 26, 27, 29, 30, 31, 32, 33], 'hoodie': [70, 71, 72, 73, 74, 75, 76, 77]}
+  now_notorso     sweater: target on 0 of 8 | hoodie: target on 0 of 8
+  v32_s2          sweater: target on 3 of 8 | hoodie: target on 0 of 8
+  v32_s3          sweater: target on 0 of 8 | hoodie: target on 1 of 8
+  v32_s4          sweater: target on 3 of 8 | hoodie: target on 0 of 8
+  v32_s5          sweater: target on 3 of 8 | hoodie: target on 2 of 8
+  v37_s1_notorso  sweater: target on 8 of 8 | hoodie: target on 5 of 8
+  v37_s2_notorso  sweater: target on 8 of 8 | hoodie: target on 5 of 8
+  v37_s3_notorso  sweater: target on 6 of 8 | hoodie: target on 1 of 8
+  v37_s4_notorso  sweater: target on 5 of 8 | hoodie: target on 1 of 8
+  v37_s5_notorso  sweater: target on 4 of 8 | hoodie: target on 3 of 8
+  locked: now_notorso 29 s locked on others: answer target 4 not target 25 can't tell 0 | small <200px 21 | by clip {'2642': 8, '2643': 5, '2646': 5, '2647': 2, '2648': 9}
+  locked: v37_s1_notorso 63 s locked on others: answer target 17 not target 31 can't tell 12 | small <200px 52 | by clip {'2642': 12, '2643': 11, '2646': 9, '2647': 20, '2648': 11}
+  locked: v37_s2_notorso 44 s locked on others: answer target 16 not target 24 can't tell 1 | small <200px 36 | by clip {'2642': 5, '2643': 8, '2646': 3, '2647': 19, '2648': 9}
+  locked: v37_s3_notorso 34 s locked on others: answer target 7 not target 24 can't tell 3 | small <200px 24 | by clip {'2642': 5, '2643': 7, '2646': 3, '2647': 16, '2648': 3}
+  locked: v37_s4_notorso 33 s locked on others: answer target 7 not target 18 can't tell 8 | small <200px 19 | by clip {'2642': 11, '2643': 9, '2646': 4, '2647': 9, '2648': 0}
+  locked: v37_s5_notorso 45 s locked on others: answer target 12 not target 24 can't tell 8 | small <200px 21 | by clip {'2642': 19, '2643': 10, '2646': 3, '2647': 7, '2648': 6}
