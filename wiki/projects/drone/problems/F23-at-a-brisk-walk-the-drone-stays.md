@@ -47,3 +47,7 @@ Open. It pulls against [[projects/drone/problems/F22-in-turning-walks-the-drone-
 ## Test and pass mark
 
 `line_04` ten times on the fast simulator and the real Pi's `pi_line_04`: too far for at most 10 s every time, and F22 no worse.
+
+## History
+
+- 2026-12-19, 08:22: the cause is the braking room. With 0.4 s to react instead of 0.5 the fast simulator has `line_04` good in 100% instead of 64% ([[projects/drone/findings/finding-259-stepping-aside-halves-the-near-approaches|finding 259]]). Being flown in Gazebo and on the real Pi.
