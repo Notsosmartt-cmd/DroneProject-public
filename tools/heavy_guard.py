@@ -13,7 +13,7 @@ A job starts as soon as what it needs fits beside what runs. What a KIND needs a
             flies, because a simulated flight goes by the real clock
   memory    free now, less what jobs started in the last two minutes have still to take, stays over the limit
   NVIDIA    the card's memory asked for by all jobs
-Who asked first goes first. A job that fits may overtake one that does not fit yet, for 20 minutes; then it waits behind it. Each flight is a job of its own
+Whose agent has fewer jobs running goes first, then who asked first: a long queue of one agent does not keep the other out. A job that fits may overtake one that does not fit yet, for 20 minutes; then it waits behind it. Each flight is a job of its own
 (--kind flight, inside tools/sim_slot.sh), so the sets of two sessions fill the PC together; do not hold a share for a whole set.
 
 --lane is for scripts that need a thing to themselves: gazebo, a simulator WITHOUT a slot (its stop_sim.sh ends every other one, so it flies
@@ -172,14 +172,16 @@ def obstacle(me, run, wait, used, free, now=None):
         return f"{free:.0f} GB of memory free" + (f", {coming:g} of it promised" if coming else "") + f", {need:g} wanted"
     if me["vram"] and me["vram"] + sum(d["vram"] for d in run) > lim["vram_gb"]:
         return f"{me['vram']:g} GB of the NVIDIA card beside {sum(d['vram'] for d in run):g}, {lim['vram_gb']} at most"
-    for d in wait:
-        if d["asked"] >= me["asked"] or d["pid"] == me["pid"]:
+    has = lambda d: sum(q.get("who") == d.get("who") for q in run)       # noqa: E731  jobs this agent has running already
+    for d in wait:                                                    # whoever has fewer running goes first, then whoever asked first
+        long = now - d["asked"] > OVERTAKE_S and d["asked"] < me["asked"]
+        if d["pid"] == me["pid"] or ((has(d), d["asked"]) >= (has(me), me["asked"]) and not long):
             continue
         if d.get("alone"):
             return f"{d['name']} waits for a quiet PC"
         if not me.get("alone") and obstacle(d, run + [{**me, "started": now}], [], used, free, now):
             if obstacle(d, run, [], used, free, now) is None:
-                return f"{d['name']} asked first"                     # it fits now and would not beside this one
+                return f"{d['name']} is next"                          # it fits now and would not beside this one
             if now - d["asked"] > OVERTAKE_S:
                 return f"{d['name']} has waited {(now - d['asked']) / 60:.0f} minutes and goes first"
     return None
@@ -317,7 +319,9 @@ def test():
     big = j("replay", 5, age=30 * 60, started=0, threads=13)
     assert "goes first" in o(new("flight", threads=6), [j("flight", 1, threads=6)], [big]) and o(new("flight", threads=6), [j("flight", 1, threads=6)], [{**big, "asked": now - 60}]) is None
     same, two = j("flight", 5, age=20, started=0, threads=6), [j("flight", 1, threads=6)]
-    assert "asked first" in o(new("flight", threads=6), two, [same]) and o({**same, "pid": 5}, two, [new("flight", threads=6)]) is None        # equal jobs: in order
+    assert "is next" in o(new("flight", threads=6), two, [same]) and o({**same, "pid": 5}, two, [new("flight", threads=6)]) is None        # equal jobs: in order
+    many = [j("flight", 1, who="a"), j("flight", 2, who="a", threads=3)]
+    assert o(new("flight", who="b", threads=3), many, [{**same, "who": "a", "threads": 3}], used=9.) is None       # one agent's queue does not keep the other out
     R["limits"].update(keep)
     import tempfile
     with tempfile.TemporaryDirectory() as t:
