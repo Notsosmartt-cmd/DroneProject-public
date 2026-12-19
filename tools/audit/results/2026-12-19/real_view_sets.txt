@@ -1,0 +1,23 @@
+found on the real crops of the wearer, %, mean of five runs (sd of the five in brackets for back views); averaged models after the slash
+set                             all        front         side         back  not upright     no heart
+cls_p_base                61/ 66      82/ 83      59/ 67      24/ 30    41/ 45      41/ 47     (back sd 4)
+cls_p_all                 54/ 64      79/ 84      46/ 59      18/ 35    33/ 44      30/ 44     (back sd 3)
+cls_p_pose                54          77          48          18        42          32         (back sd 7)
+cls_p_back                58          74          56          27        45          40         (back sd 5)
+cls_p_cover               54          76          49          18        33          32         (back sd 5)
+cls_q_swap                67/ 72      87/ 89      63/ 68      33/ 44    51/ 53      47/ 54     (back sd 5)
+cls_q_all_s25             61/ 67      82/ 84      53/ 62      32/ 40    40/ 42      40/ 48     (back sd 11)
+cls_q_all_s50             60/ 70      80/ 85      51/ 65      33/ 52    41/ 51      40/ 55     (back sd 5)
+cls_q_all                 66/ 78      85/ 90      60/ 76      37/ 60    52/ 68      47/ 65     (back sd 16)
+cls_q_core                63/ 69      84/ 86      56/ 65      35/ 45    43/ 52      43/ 52     (back sd 5)
+cls_q_plain40             57/ 67      82/ 86      48/ 63      22/ 38    36/ 46      33/ 49     (back sd 2)
+cls_q_plain50             58/ 65      80/ 85      51/ 59      26/ 35    38/ 50      36/ 45     (back sd 3)
+cls_q_plain60             60/ 67      81/ 85      52/ 63      28/ 39    38/ 48      38/ 49     (back sd 8)
+cls_q_beside              57/ 62      81/ 82      48/ 57      21/ 32    34/ 41      33/ 42     (back sd 7)
+cls_q_close               54/ 60      78/ 82      45/ 54      21/ 28    31/ 40      31/ 39     (back sd 4)
+cls_q_follow              59/ 66      80/ 83      51/ 63      30/ 37    43/ 50      38/ 48     (back sd 8)
+
+rendered tests: the wearer's crops labelled target, found at 2% of that test's others (version 3.7 averaged / 3.2 averaged)
+   v3.1 test: front 38 crops 100/100%; side 41 crops 100/98%; back 28 crops 96/69%; back 150-400 px 20 crops 100/76%
+   v3.2 test: front 89 crops 99/97%; side 87 crops 97/87%; back 35 crops 62/43%; back 150-400 px 6 crops 70/63%
+   v3.3 pilot test: front 34 crops 94/94%; side 36 crops 91/85%; back 21 crops 68/39%; back 150-400 px 6 crops 83/47%

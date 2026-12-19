@@ -1,0 +1,121 @@
+crop,rule_label,readable_128,side_px,lettering_by_eye
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/city_day__still_0130__b02.jpg,target,44.0,290.0,in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/pine_ridge__still_0207__b08.jpg,cant_tell,23.0,178.0,in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/grassland__still_0094__b06.jpg,cant_tell,26.9,106.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/street__still_0053__b07.jpg,target,46.8,649.0,in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/grass_trees__still_0137__b03.jpg,cant_tell,23.4,173.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/pine_ridge__still_0026__b04.jpg,target,33.2,584.0,in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/city_day__still_0077__b03.jpg,cant_tell,10.3,168.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/street__still_0108__b05.jpg,cant_tell,3.0,634.0,not in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/city_day__still_0283__b03.jpg,cant_tell,19.5,112.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/city_day__still_0273__b08.jpg,cant_tell,28.6,140.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/city_day__still_0001__b04.jpg,target,30.9,707.0,at the edge
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/grassland__still_0108__b07.jpg,target,37.3,70.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/yard__still_0013__b05.jpg,cant_tell,25.6,65.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/pine_ridge__still_0312__b07.jpg,cant_tell,16.0,145.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/city_day__still_0201__b05.jpg,target,54.3,500.0,in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/yard__still_0095__b05.jpg,cant_tell,13.5,185.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/city_day__still_0008__b08.jpg,cant_tell,0.1,612.0,not in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/pine_ridge__still_0163__b05.jpg,cant_tell,27.8,174.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/street__still_0030__b02.jpg,target,50.6,650.0,in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/city_day__still_0148__b04.jpg,target,36.7,79.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/grass_trees__still_0024__b07.jpg,target,47.1,714.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/street__still_0010__b05.jpg,cant_tell,13.8,619.0,not in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/yard__still_0153__b07.jpg,cant_tell,21.5,124.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/woodland__still_0091__b07.jpg,target,71.9,716.0,in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/city_day__still_0042__b06.jpg,cant_tell,15.8,135.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/yard__still_0191__b05.jpg,cant_tell,25.2,538.0,in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/target/city_day__still_0102__b02.jpg,target,36.2,160.0,in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/woodland__still_0192__b01.jpg,target,41.1,96.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/yard__still_0010__b06.jpg,cant_tell,24.5,71.0,at the edge
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/grass_trees__still_0183__b08.jpg,target,45.8,68.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/pine_ridge__still_0205__b08.jpg,cant_tell,3.9,410.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/pine_ridge__still_0308__b07.jpg,target,45.4,494.0,in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/yard__still_0086__b06.jpg,cant_tell,9.8,100.0,not in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/woodland__still_0187__b04.jpg,cant_tell,28.2,116.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/city_day__still_0343__b06.jpg,target,183.6,736.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/grassland__still_0192__b02.jpg,target,42.3,603.0,in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/woodland__still_0098__b08.jpg,cant_tell,9.8,90.0,not in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/city_day__still_0185__b03.jpg,target,32.8,338.0,in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/pine_ridge__still_0036__b07.jpg,cant_tell,2.8,104.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/pine_ridge__still_0111__b07.jpg,target,38.1,644.0,at the edge
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/grassland__still_0035__b07.jpg,cant_tell,20.6,134.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/woodland__still_0073__b07.jpg,target,80.4,632.0,in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/pine_ridge__still_0034__b02.jpg,cant_tell,9.0,250.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/pine_ridge__still_0124__b08.jpg,cant_tell,13.4,645.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/grass_trees__still_0191__b07.jpg,cant_tell,5.6,207.0,not in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/city_day__still_0301__b02.jpg,target,44.7,62.0,at the edge
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/woodland__still_0004__b01.jpg,cant_tell,11.8,120.0,not in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/city_day__still_0372__b08.jpg,cant_tell,20.7,95.0,at the edge
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/pine_ridge__still_0065__b02.jpg,cant_tell,0.0,114.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/city_day__still_0040__b06.jpg,cant_tell,5.2,766.0,at the edge
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/target/city_day__still_0065__b07.jpg,target,49.0,56.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/woodland__still_0128__b01.jpg,cant_tell,5.5,713.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/grass_trees__still_0157__b02.jpg,cant_tell,13.7,592.0,not in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/grassland__still_0039__b04.jpg,target,99.7,154.0,in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/grassland__still_0095__b04.jpg,cant_tell,22.0,107.0,not in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/yard__still_0119__b08.jpg,cant_tell,23.5,91.0,not in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/target/grassland__still_0041__b01.jpg,target,42.6,84.0,not in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/pine_ridge__still_0139__b01.jpg,cant_tell,15.2,80.0,not in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/woodland__still_0001__b04.jpg,cant_tell,18.8,248.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/grass_trees__still_0168__b04.jpg,target,32.3,183.0,at the edge
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/pine_ridge__still_0052__b04.jpg,target,43.8,171.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/street__still_0093__b02.jpg,target,35.8,592.0,in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/grassland__still_0087__b03.jpg,cant_tell,22.5,149.0,at the edge
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/pine_ridge__still_0131__b05.jpg,cant_tell,0.0,133.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/city_day__still_0341__b02.jpg,target,74.1,760.0,in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/street__still_0189__b03.jpg,target,64.5,88.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/yard__still_0163__b08.jpg,target,56.6,134.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/grass_trees__still_0164__b05.jpg,cant_tell,23.6,74.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/woodland__still_0155__b07.jpg,cant_tell,1.4,97.0,not in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/yard__still_0104__b04.jpg,target,145.8,67.0,in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/pine_ridge__still_0097__b06.jpg,cant_tell,2.5,260.0,not in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/city_day__still_0128__b07.jpg,cant_tell,8.7,109.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/grassland__still_0060__b07.jpg,target,45.7,680.0,in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/city_day__still_0229__b03.jpg,cant_tell,7.1,103.0,not in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/target/city_day__still_0298__b03.jpg,target,67.0,55.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/city_day__still_0248__b04.jpg,target,42.9,663.0,in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/pine_ridge__still_0314__b08.jpg,cant_tell,15.0,134.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/grassland__still_0023__b02.jpg,cant_tell,24.8,686.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/pine_ridge__still_0086__b01.jpg,target,50.4,579.0,in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/city_day__still_0231__b08.jpg,cant_tell,21.2,123.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/city_day__still_0041__b01.jpg,cant_tell,4.6,538.0,not in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/grass_trees__still_0137__b01.jpg,cant_tell,12.9,282.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/pine_ridge__still_0057__b02.jpg,target,53.5,672.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/yard__still_0026__b04.jpg,target,37.7,621.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/street__still_0149__b03.jpg,target,42.1,519.0,in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/grass_trees__still_0122__b01.jpg,cant_tell,6.9,57.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/pine_ridge__still_0097__b04.jpg,cant_tell,24.5,559.0,in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/grass_trees__still_0115__b05.jpg,cant_tell,6.8,117.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/city_day__still_0376__b04.jpg,target,44.1,580.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/city_day__still_0039__b08.jpg,cant_tell,21.8,541.0,in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/yard__still_0028__b03.jpg,target,40.6,243.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/pine_ridge__still_0362__b07.jpg,cant_tell,8.3,180.0,at the edge
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/city_day__still_0272__b01.jpg,cant_tell,14.7,62.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/city_day__still_0100__b04.jpg,target,36.4,529.0,in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/grassland__still_0134__b06.jpg,cant_tell,17.8,324.0,in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/city_day__still_0170__b08.jpg,cant_tell,15.9,160.0,at the edge
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/street__still_0029__b06.jpg,cant_tell,21.9,158.0,at the edge
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/yard__still_0170__b07.jpg,target,73.5,319.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/yard__still_0164__b05.jpg,cant_tell,16.5,91.0,not in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/woodland__still_0061__b02.jpg,cant_tell,13.6,107.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/street__still_0155__b03.jpg,target,47.9,678.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/yard__still_0175__b03.jpg,target,47.1,609.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/city_day__still_0368__b06.jpg,cant_tell,22.0,169.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/grassland__still_0168__b08.jpg,target,31.0,124.0,not in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/pine_ridge__still_0151__b01.jpg,cant_tell,14.1,137.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/city_day__still_0369__b06.jpg,target,60.9,97.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/woodland__still_0137__b01.jpg,cant_tell,12.2,162.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/grassland__still_0140__b07.jpg,target,42.4,735.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/city_day__still_0214__b07.jpg,cant_tell,13.3,192.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/grass_trees__still_0061__b05.jpg,cant_tell,14.1,690.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/yard__still_0065__b08.jpg,cant_tell,3.4,502.0,not in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/grassland__still_0106__b02.jpg,cant_tell,3.7,61.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/street__still_0041__b05.jpg,cant_tell,26.8,124.0,at the edge
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/pine_ridge__still_0049__b06.jpg,target,38.1,96.0,in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/grass_trees__still_0093__b04.jpg,cant_tell,14.6,87.0,not in view
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/grass_trees__still_0077__b04.jpg,cant_tell,16.0,114.0,not in view
+v3.2_2026-12-08_camera_grid/batches/a/crops/train/cant_tell/city_day__still_0073__b01.jpg,cant_tell,20.6,107.0,not in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/grass_trees__still_0042__b06.jpg,target,57.9,61.0,at the edge
+v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/cant_tell/city_day__still_0078__b04.jpg,cant_tell,1.1,641.0,not in view
+v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/cant_tell/woodland__still_0169__b08.jpg,cant_tell,8.8,72.0,not in view
