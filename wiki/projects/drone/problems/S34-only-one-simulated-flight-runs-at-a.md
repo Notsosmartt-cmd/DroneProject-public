@@ -6,13 +6,13 @@ tags: [drone, problem, simulator]
 node: problem
 id: S34
 area: simulator
-status: found
+status: in-progress
 track: software
 found_in: R041
 sources:
   - "conversation"
 created: 2026-12-19T03:55:59Z
-updated: 2026-12-19T03:55:59Z
+updated: 2026-12-19T05:15:34Z
 summary: >-
   Only one simulated flight runs at a time on a PC that has room for more
 provenance:
@@ -35,7 +35,8 @@ What tied it to one: fixed port numbers (18570, 14540, 15551 and Gazebo's own), 
 ## Fix
 
 - `tools/sim_slot.sh`: a command in a slot of its own: its own network, processes, `/tmp`, world and camera files, and an overlay over the home folder that is thrown away. No flight script changes; all port numbers stay the same.
-- `tools/one_button/takeoff_slots.py`: flies a set in slots. Two at first, one more after a round in which all were steady and the PC had room, one fewer as soon as one was disturbed. Each flight is checked for its picture rate (13.5 a second), its longest wait (0.5 s) and the simulator's speed (0.97 of real time); a disturbed one is set aside and flown again. `slots.csv` beside the flights says how many flew beside each.
+- `tools/sim_detector/`: the person finder of all flights on the NVIDIA card. On the drone the camera's chip does that work; in the simulator each flight's program did it on the processor, and that, not Gazebo, was the limit.
+- `tools/one_button/takeoff_slots.py` (called by `takeoff_set.sh`, the normal way to fly a set): flies it in slots. Four at first, one more after a round in which all were steady and the PC had room, one fewer as soon as one was disturbed. Each flight is checked for its picture rate (13.5 a second), its longest wait (0.5 s) and the simulator's speed (0.97 of real time); a disturbed one is set aside and flown again. `slots.csv` beside the flights says how many flew beside each.
 
 ## Test and pass mark
 
@@ -44,3 +45,9 @@ What tied it to one: fixed port numbers (18570, 14540, 15551 and Gazebo's own), 
 ## History
 
 - 2026-12-18, 23:00: built. Two slots side by side with the same port, the same file names and the same world file: no interference, nothing left behind.
+- 2026-12-18, 23:18 to 23:30: more than the processor carries. With 4 simulators on the PC a flight of mine had 11.9 to 12.2 pictures a second, with 3 (two of them of the other session) 11.5, limit 13.5; the simulators kept real time (0.997 to 1.000). The person finder took 70 ms a picture instead of 52.
+- 23:34: the vision alone, no simulator, 4 threads each: 1 or 2 at once 15.0 a second (34 and 38 ms), 3 at once 12.5 (70 ms). Two or eight threads, cores of their own for each, and `OMP_WAIT_POLICY=passive` (6.0 in flight) are no better or worse. Why three programs on 12 of 32 threads slow each other so much is not known.
+- 23:38 to 23:58: `walk38`, two at once on the processor: all 12 steady, 14.9 to 15.0. 21 minutes.
+- 2026-12-19, 00:02: the person finder on the card: the same people in all of 780 pictures of two clips, boxes within 1 px in 99% (6 px at most). Vision alone: 4 at once 15.0 (9 ms), 6 at once 14.9, 8 at once 12.0.
+- 00:14: **`line14s`, `line14`'s cases again in slots with the card, 12 of 12, as when flown one at a time.** Up to 4 at once, all steady at the first try, 14.8 to 15.0 a second, longest wait 0.24 s, simulator at 0.998 to 1.000 of real time, PC load 34% with three up. 11 minutes instead of 46. Five at once has not been reached yet. `takeoff_set.sh` flies this way from now on; the rule is in the working rules.
+- Not measured: training on the card beside the flights.

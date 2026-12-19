@@ -3,7 +3,7 @@ its turn of the gazebo lane; by hand, in Git Bash or PowerShell on the PC:
 
     python -I tools/one_button/takeoff_slots.py OUT_DIR CASES.json [--slots auto|N] [--max N] [--detector auto|card|processor] [--try NAME=VALUE]
 
-auto: two at first; one more after a round in which every flight was steady and the PC had room. --max counts every simulator on the PC, those of
+auto: four at first (two with --detector processor); one more after a round in which every flight was steady and the PC had room. --max counts every simulator on the PC, those of
 other agents too (they fly in slots of their own names): no flight starts while so many are in the air, and a disturbed flight lowers that number
 for the rest of the set to one under what was in the air beside it. The person finder runs on the graphics card for all flights (tools/sim_detector, one for each set) if the case's build knows how;
 --detector processor: in each flight's own program, where more than two at once do not keep their picture rate. --try: a setting of the environment for every second slot, to compare under
@@ -27,7 +27,7 @@ import steady  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(HERE))
 WSL_REPO = "/mnt/g/DroneProject"
-START, MAX, MAX_PROCESSOR, TRIES, GROW_BELOW, MIN_SPEED = 2, 4, 2, 5, 80.0, 0.97      # MAX, MAX_PROCESSOR: simulators on the PC, measured (S34)
+START, MAX, MAX_PROCESSOR, TRIES, GROW_BELOW, MIN_SPEED = 4, 6, 2, 5, 80.0, 0.97      # MAX, MAX_PROCESSOR: simulators on the PC, measured (S34)
 lock = threading.Lock()
 
 
