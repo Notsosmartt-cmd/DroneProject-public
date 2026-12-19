@@ -12,7 +12,7 @@ sources:
 created: 2026-12-19T18:28:09Z
 updated: 2026-12-19T18:28:09Z
 summary: >-
-  Three faults of distance and one of giving up too soon behind most bad turning walks. Mended, walks never used for choosing are 72% good instead of 58% in the fast simulator (58 for 41 with refusals as on the real clips), passes under 1 m over the head 6% instead of 12. Gazebo does not confirm it yet: 12 good of 23 for 15.
+  Three faults of distance and one of giving up too soon behind most bad turning walks. Mended, walks never used for choosing are 72% good instead of 58% in the fast simulator (58 for 41 with refusals as on the real clips), passes under 1 m over the head 6% instead of 12. Gazebo has not decided: most of the first comparison lacked the released search settings and is void.
 provenance:
   extracted: 0.8
   inferred: 0.15
@@ -62,22 +62,21 @@ Fast simulator, the settings released for the drone on 2026-12-19 (first51), the
 
 Flight by flight 50 were good only before and 116 only now; with refusals 45 and 129.
 
-**In Gazebo, not confirmed** (13:48). The same walks and seeds, 23 flown both ways (`walk47`, `walk48` with the released settings, `walk49`, `walk50` with the fixes):
+**In Gazebo: not decided yet. Most of the first comparison was void.** `walk47` and `walk51` were called "the released settings" but had been made from an older set without the package's search and braking settings (`stay_with_s`, `walk_on_deg_s`, `follow_brake_react_s` and five more); `walk49` and `walk52`, the same with the fixes, lacked them too. Found at 14:50 from the flights' own records. `tools/one_button/as_released.py` now makes such sets from the package and checks them.
 
-| | Released | With the fixes |
+| Pairs | Released | With the fixes |
 |---|---|---|
-| Good | 15 | 12 |
-| Nearer than 1 m | 10 | 6 |
-| Under 1 m over the head | 3 | 2 |
-| Too far for over 10 s | 3 | 7 |
+| `walk48` and `walk50`, settings right, 11 pairs | 8 good | 8 good |
+| without the search settings (void as a test of the drone), 36 pairs | 25 good | 18 good |
 
-Good only before 6, only now 3: may be chance, but it is no gain. The fast simulator expects 57 and 69% on these very walks. Crouches and walls 8 of 8 (`low34`), the first real flight's plan 12 of 12 (`first3`).
+The tests before the release are not touched: `first2` and `low33` flew the package's settings to the letter, and `first_pi` the package itself. Crouches and walls with the fixes 8 of 8 (`low34`), the first real flight's plan 12 of 12 (`first3`).
 
-Two things Gazebo showed and the fast simulator had not:
+Being flown: the 24 unseen walks again, both versions made from the package (`walk53`, `walk54`).
+
+What the void flights still show, since it does not hang on the search settings:
 - **No distance for 15 s** in `walk50` flight 12: the rule taken out had also covered feet and height that disagree. Put back for that case (walks3).
-- **Looking round for 8 to 18 s** in most of the other bad ones, once round and more. In the fast simulator 9 in 10 such looks end within 8 s.
-
-Being flown next: 24 walks never used for choosing, each with both versions (`walk51` released, `walk52` the fixes with that hole closed).
+- With the fixes the drone judges somebody over 3.5 m away to be nearer than 3 m half as often in the turns it hardly moves (18 to 9%), and comes nearer than 1 m in half as many flights (20 to 10 of 47).
+- In both simulators the long losses are time **out of the camera's view**: 6 of 7 seconds. In view again they are followed within about a second.
 
 ## Tried and left out
 
