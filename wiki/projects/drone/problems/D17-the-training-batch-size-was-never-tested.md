@@ -37,6 +37,8 @@ Every shirt model was trained with 256 pictures a step, and nothing in the train
 
 After version 3.7 is scored, two recipes on the best training set with `train_overrides` `batch` 64 and 128, nothing else changed. Inside version 3.7 the size stays at 256 for every model, so its comparisons are fair.
 
+The torso classifier ([[projects/drone/problems/D18-the-torso-model-still-knows-only-version|D18]]) belongs in the same test: its 2026-12-10 training had 1,553 pictures a pass, so 256 gave it 6 to 7 steps a pass, about 150 in all, against about 80 a pass for version 3.7's main classifier. Its retraining of 2026-12-18 keeps 256 so that only the pictures change.
+
 ## Test and pass mark
 
 Five runs each against the same five at 256, single and averaged: at least 5 points better on the real photos with the range clear of zero, and no loss of 3 points or more on the fixed rendered tests. Time a run reported beside it.
@@ -44,3 +46,4 @@ Five runs each against the same five at 256, single and averaged: at least 5 poi
 ## History
 
 - 2026-12-18, 14:47: found when the owner asked whether the batch size had been taken into consideration. It had not been tested.
+- 2026-12-18, 19:50: the torso classifier added to the test, after the owner asked about its batch size.
