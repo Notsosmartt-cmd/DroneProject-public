@@ -78,3 +78,4 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 ## Links
 
 - Index: [[projects/drone/problems/problems|all problems]] · the bundle it would join: [[projects/drone/plan/data-version-3-5|data version 3.5]] · goes with [[projects/drone/problems/C15-the-same-cloth-without-the-print-is|C15]]
+- 2026-12-19: the owner: the look-alike is to be solved by the data, not as a priority; it does not hold the drone back from flying.
