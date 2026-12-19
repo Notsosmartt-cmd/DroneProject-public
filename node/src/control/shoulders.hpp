@@ -24,6 +24,12 @@ struct ShoulderParams {
     double leave_m_s = 1.8;      // nobody followed walks away faster than this, over the ground ...
     double leave_slack_m = 0.25; // ... beyond this much: a further reading is left out ...
     double leave_again_s = 0.8;  // ... unless it goes on for so long (0: every reading is taken)
+    // Their feet hidden when the shoulders were last let through: for so long after, the box's lower edge is not taken for their feet if it has
+    // them further by more than hidden_jump_m all at once.
+    // A wall's top read 1.5 to 2.5 m too far each time the shoulders dropped out, and the drone rocked between 2.1 and 4.2 m (low17 flight 6).
+    double hidden_after_s = 4.0; // 0: as before
+    double hidden_jump_m = 0.5;
+    double stay_s = 1.0;         // of these, where they were last for so long, then by how wide they are
     double up_gate_m = 0.2;      // side-on, the whole box's height: at most this much higher than believed
     // The filter below. Tuned on 130 recorded flights with 5% error drawn into the true points, checked on 18 others (finding 246).
     double wander = 0.04;        // the autopilot's height slips by about this, m in the first second
@@ -127,6 +133,19 @@ inline ShoulderHeights shoulder_heights(const ShoulderFix& f, double feet_v_px, 
         }
     }
     return h;
+}
+
+// How far they are while the shoulders do not say. since_s: since they last did; hidden: their feet were not in view then;
+// stayed_m: the distance then, less what the drone came on; by_width_m: by their learned width, negative when not known; by_box_m: as without shoulders.
+inline double without_shoulders(double since_s, bool hidden, double stayed_m, double by_width_m, double by_box_m, const ShoulderParams& p)
+{
+    if (!hidden || since_s > p.hidden_after_s || by_box_m <= stayed_m + p.hidden_jump_m) {
+        return by_box_m;
+    }
+    if (since_s <= p.stay_s || by_width_m <= 0.0) {
+        return since_s <= 3.0 * p.stay_s ? std::max(0.3, stayed_m) : by_box_m;
+    }
+    return by_width_m;
 }
 
 // Which of the two, and how low the wearer is: every possibility weighed at once.

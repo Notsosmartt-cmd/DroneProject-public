@@ -1,0 +1,582 @@
+{
+ "about": "low15's flights unchanged on first40. 8 of 8.",
+ "cases": {
+  "low_1": {
+   "seed": 2201,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      17.88,
+      1.67
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 58,
+     "1": 400
+    },
+    "face_drone": true,
+    "crouch": [
+     [
+      80,
+      95,
+      0.6
+     ],
+     [
+      105,
+      133,
+      0.7
+     ]
+    ]
+   },
+   "other": {
+    "bearing": -40,
+    "away": 7.2,
+    "turned": 30
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first40",
+   "then": "landmode",
+   "node": {
+    "visual_height_upright": "true",
+    "shoulder_model": "/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_pose_160_ncnn_model",
+    "find_by_place_trust": 12
+   }
+  },
+  "low_2": {
+   "seed": 2202,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      17.59,
+      -3.11
+     ]
+    ],
+    "speed": 0.9,
+    "stops": {
+     "0": 58,
+     "1": 400
+    },
+    "face_drone": true,
+    "crouch": [
+     [
+      84,
+      92,
+      0.4
+     ],
+     [
+      102,
+      133,
+      0.8
+     ]
+    ]
+   },
+   "other": {
+    "bearing": 55,
+    "away": 7.4,
+    "turned": -20
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first40",
+   "then": "landmode",
+   "node": {
+    "visual_height_upright": "true",
+    "shoulder_model": "/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_pose_160_ncnn_model",
+    "find_by_place_trust": 12
+   },
+   "wind": 4
+  },
+  "low_3": {
+   "seed": 2203,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      17.59,
+      3.11
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 58,
+     "1": 400
+    },
+    "face_drone": true,
+    "crouch": [
+     [
+      76,
+      98,
+      0.7
+     ],
+     [
+      110,
+      133,
+      0.5
+     ]
+    ]
+   },
+   "other": {
+    "bearing": -50,
+    "away": 8.0,
+    "turned": 10
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first40",
+   "then": "landmode",
+   "node": {
+    "visual_height_upright": "true",
+    "shoulder_model": "/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_pose_160_ncnn_model",
+    "find_by_place_trust": 12
+   }
+  },
+  "low_4": {
+   "seed": 2204,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      17.95,
+      -1.05
+     ]
+    ],
+    "speed": 0.8,
+    "stops": {
+     "0": 58,
+     "1": 400
+    },
+    "face_drone": true,
+    "crouch": [
+     [
+      64,
+      70,
+      0.6
+     ],
+     [
+      90,
+      133,
+      0.6
+     ]
+    ]
+   },
+   "other": {
+    "bearing": 42,
+    "away": 7.0,
+    "turned": 60
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first40",
+   "then": "landmode",
+   "node": {
+    "visual_height_upright": "true",
+    "shoulder_model": "/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_pose_160_ncnn_model",
+    "find_by_place_trust": 12
+   }
+  },
+  "low_5": {
+   "seed": 2205,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      17.82,
+      2.08
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 58,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -44,
+    "away": 8.2,
+    "turned": -35
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first40",
+   "then": "landmode",
+   "node": {
+    "visual_height_upright": "true",
+    "shoulder_model": "/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_pose_160_ncnn_model",
+    "find_by_place_trust": 12
+   },
+   "wall": {
+    "x": 17.426,
+    "y": -2.011,
+    "turned": -10,
+    "h": 0.7
+   }
+  },
+  "low_6": {
+   "seed": 2206,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      17.82,
+      -2.08
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 58,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": 48,
+    "away": 7.8,
+    "turned": 15
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first40",
+   "then": "landmode",
+   "node": {
+    "visual_height_upright": "true",
+    "shoulder_model": "/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_pose_160_ncnn_model",
+    "find_by_place_trust": 12
+   },
+   "wind": 4,
+   "wall": {
+    "x": 17.229,
+    "y": 1.976,
+    "turned": 10,
+    "h": 1.0
+   }
+  },
+  "low_7": {
+   "seed": 2207,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      17.95,
+      1.05
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 58,
+     "1": 400
+    },
+    "face_drone": true
+   },
+   "other": {
+    "bearing": -38,
+    "away": 7.6,
+    "turned": 40
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first40",
+   "then": "landmode",
+   "node": {
+    "visual_height_upright": "true",
+    "shoulder_model": "/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_pose_160_ncnn_model",
+    "find_by_place_trust": 12
+   },
+   "wall": {
+    "x": 17.502,
+    "y": -1.011,
+    "turned": -5,
+    "h": 1.2
+   }
+  },
+  "low_8": {
+   "seed": 2208,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 3,
+   "person": {
+    "path": [
+     [
+      6.0,
+      0.0
+     ],
+     [
+      17.88,
+      -1.67
+     ]
+    ],
+    "speed": 1.0,
+    "stops": {
+     "0": 58,
+     "1": 400
+    },
+    "face_drone": true,
+    "crouch": [
+     [
+      100,
+      133,
+      0.6
+     ]
+    ]
+   },
+   "other": {
+    "bearing": 60,
+    "away": 7.1,
+    "turned": -10
+   },
+   "follow_s": 95,
+   "early": true,
+   "build": "shirt_node_first40",
+   "then": "landmode",
+   "node": {
+    "visual_height_upright": "true",
+    "shoulder_model": "/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_pose_160_ncnn_model",
+    "find_by_place_trust": 12
+   },
+   "wall": {
+    "x": 17.385,
+    "y": 1.6,
+    "turned": 8,
+    "h": 0.8
+   }
+  }
+ }
+}

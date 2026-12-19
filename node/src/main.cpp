@@ -348,6 +348,7 @@ int main(int argc, char** argv)
     const double shoulder_tau = cfg.num("shoulder_tau_s", 0.3);        // the height from them is smooth already
     const double box_tau = vhp.tau_s;
     shp.leave_again_s = cfg.num("shoulder_leave_again_s", shp.leave_again_s);
+    shp.hidden_after_s = cfg.num("shoulder_hidden_after_s", shp.hidden_after_s);
     ShoulderHeight shoulder_height(shp);
     ShoulderDistance shoulder_distance(shp);
     long shoulder_seq = -1;
@@ -822,6 +823,18 @@ int main(int argc, char** argv)
                     const double on = (pcap.north_m - shoulder_pose.north_m) * std::cos(a) + (pcap.east_m - shoulder_pose.east_m) * std::sin(a);
                     last_range.range_m = std::max(0.3, shoulder_dist - on);
                     last_range.source = "shoulders";
+                }
+                else if (shp.on && shoulder_dist > 0.0 && vo.box.y2 < cam.height - rp.edge_px) {
+                    const bool hidden = shoulder_height.way() == ShoulderHeight::Way::Kept;
+                    const double a = (pcap.yaw_deg + (yaw_tilt ? bearing_deg(s.error_x, cam, vo.box.cy(), pcap.pitch_deg) : bearing_deg(s.error_x, cam))) * 3.14159265358979323846 / 180.0;
+                    const double on = (pcap.north_m - shoulder_pose.north_m) * std::cos(a) + (pcap.east_m - shoulder_pose.east_m) * std::sin(a);
+                    const bool sides = vo.box.x1 > rp.edge_px && vo.box.x2 < cam.width - rp.edge_px;
+                    const double wide = sides && rp.person_width_m > 0.0 ? width_range_m(vo.box.x2 - vo.box.x1, rp.person_width_m, cam_h, pcap.pitch_deg, cam, rp.body_mid_frac * rp.person_height_m) : -1.0;
+                    const double box = last_range.range_m, d = without_shoulders(tc - shoulder_t, hidden, shoulder_dist - on, wide, box, shp);
+                    if (d > 0.0 && d != box) {
+                        last_range.range_m = d;
+                        last_range.source = "width";    // not "ground": no new width is learned from it, and no jump of it doubts the lock
+                    }
                 }
                 // The person's width, while the feet-row range is good: the range when the frame later cuts them.
                 if (learn_width && !not_upright && (last_range.source == "ground" || (by_shoulders && vo.box.x1 > rp.edge_px && vo.box.x2 < cam.width - rp.edge_px))) {

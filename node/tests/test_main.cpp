@@ -2373,6 +2373,18 @@ TEST(shoulders_give_the_distance)
     CHECK(shoulder_heights(ShoulderFix{}, 900.0, 0.0, cam, 1.72, p).standing_m < 0.0);
 }
 
+TEST(a_walls_edge_is_not_their_feet_when_the_shoulders_drop_out)
+{
+    const ShoulderParams p;
+    CHECK(near(without_shoulders(0.5, true, 2.3, 2.6, 5.2, p), 2.3, 1e-9));    // low17 flight 6: where they were
+    CHECK(near(without_shoulders(2.0, true, 2.3, 2.6, 5.2, p), 2.6, 1e-9));    // then by their width
+    CHECK(near(without_shoulders(2.0, true, 2.3, -1.0, 5.2, p), 2.3, 1e-9));   // no width: a little longer where they were ...
+    CHECK(near(without_shoulders(4.0, true, 2.3, -1.0, 5.2, p), 5.2, 1e-9));   // ... not for good
+    CHECK(near(without_shoulders(0.5, false, 2.3, 2.6, 5.2, p), 5.2, 1e-9));   // feet in view: as ever
+    CHECK(near(without_shoulders(9.0, true, 2.3, 2.6, 5.2, p), 5.2, 1e-9));
+    CHECK(near(without_shoulders(0.5, true, 2.3, 2.0, 2.7, p), 2.7, 1e-9));    // no jump: they walk on
+}
+
 TEST(turning_round_does_not_make_the_wearer_far)
 {
     // walk38 flight 6: 2.2 m, then for half a second 3.3 as they turn side-on, then they come at the drone

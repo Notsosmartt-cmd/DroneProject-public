@@ -45,7 +45,7 @@ int main(int c, char** a)
         ShoulderParams sp; sp.on = mode >= 2;
         if (getenv("APART")) sp.apart_frac = std::atof(getenv("APART"));
         const auto env = [](const char* n, double& v) { if (getenv(n)) v = std::atof(getenv(n)); };
-        env("WANDER", sp.wander); env("SSD", sp.stand_sd); env("FSD", sp.feet_sd); env("JUMP", sp.jump_rate); env("HIDE", sp.hide_rate); env("LEAN", sp.lean); env("COUNT", sp.count); env("CARRY", sp.carry); env("LEAVE", sp.leave_again_s); env("SLACK", sp.leave_slack_m); env("AWAY", sp.leave_m_s); env("SLIP", sp.unseen_slip); env("CARRYS", sp.carry_s); env("HMIN", sp.hidden_min);
+        env("WANDER", sp.wander); env("SSD", sp.stand_sd); env("FSD", sp.feet_sd); env("JUMP", sp.jump_rate); env("HIDE", sp.hide_rate); env("LEAN", sp.lean); env("COUNT", sp.count); env("CARRY", sp.carry); env("LEAVE", sp.leave_again_s); env("HIDDEN", sp.hidden_after_s); env("STAY", sp.stay_s); env("HJUMP", sp.hidden_jump_m); env("SLACK", sp.leave_slack_m); env("AWAY", sp.leave_m_s); env("SLIP", sp.unseen_slip); env("CARRYS", sp.carry_s); env("HMIN", sp.hidden_min);
         const double tau_box = hp.tau_s, tau_sh = getenv("TAU") ? std::atof(getenv("TAU")) : hp.tau_s;
         ShoulderHeight mid(sp);
         ShoulderDistance gate(sp);
@@ -121,6 +121,11 @@ int main(int c, char** a)
                     const double d = !w.upright() ? distance_not_upright(by_feet, r.height_m, byw, r.source != "disagree")
                                      : far_nearer_by_width(by_feet, byw, up.at_once) ? byw : -1;
                     if (d > 0) range = d;
+                }
+                if (sp.on && gd > 0 && y2 < cam.height - edge) {
+                    const double at = (yaw + bearing_deg((cx - 480) / 480, cam, cy, p)) * M_PI / 180;
+                    range = without_shoulders(t - last_fix, mid.way() == ShoulderHeight::Way::Kept,
+                                              gd - (n - gn) * cos(at) - (e - ge) * sin(at), byw, range, sp);
                 }
             }
             if (w.upright() && r.source == "ground") {
