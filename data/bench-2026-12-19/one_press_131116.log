@@ -1,0 +1,67 @@
+   0.01  channels [1488, 1494, 984, 1494, 982, 1749, 982, 982]  at the start
+   1.00  mode Land, disarmed
+ 628.53  channels [1488, 1494, 985, 1494, 982, 2005, 982, 982]  changed: [6]
+ 629.03  mode Position, disarmed
+1123.06  channels [1488, 1494, 985, 1494, 982, 1749, 982, 982]  changed: [6]
+1124.05  mode Land, disarmed
+1126.50  channels [1488, 1494, 985, 1494, 982, 2005, 982, 982]  changed: [6]
+1127.05  mode Position, disarmed
+1134.96  channels [1488, 1494, 985, 1494, 982, 1494, 982, 982]  changed: [6]
+1135.05  mode Altitude, disarmed
+1136.30  channels [1488, 1494, 985, 1494, 982, 982, 982, 982]  changed: [6]
+1137.05  mode Stabilized, disarmed
+1138.40  channels [1488, 1494, 985, 1494, 982, 1494, 982, 982]  changed: [6]
+1139.05  mode Altitude, disarmed
+1140.20  channels [1489, 1494, 985, 1494, 982, 2005, 982, 982]  changed: [6]
+1141.05  mode Position, disarmed
+1892.34  channels [1488, 1494, 985, 1494, 982, 1406, 982, 982]  changed: [6]
+1892.39  channels [1488, 1494, 985, 1494, 982, 1238, 982, 982]  changed: [6]
+1892.59  channels [1488, 1494, 985, 1494, 982, 1238, 2005, 982]  changed: [7]
+1893.09  mode Takeoff, disarmed
+1912.39  channels [1488, 1494, 984, 1494, 982, 1406, 982, 982]  changed: [6, 7]
+1913.09  mode Hold, disarmed
+2023.79  channels [1488, 1494, 985, 1494, 982, 1406, 982, 2005]  changed: [8]
+2024.09  mode Offboard, disarmed
+2027.94  channels [1488, 1494, 985, 1494, 982, 1406, 982, 982]  changed: [8]
+2028.09  mode Hold, disarmed
+2039.20  channels [1488, 1494, 1079, 1494, 982, 1749, 982, 982]  changed: [6]
+2040.09  mode Land, disarmed
+2853.23  channels [1488, 1494, 1079, 1494, 982, 1406, 982, 982]  changed: [6]
+2854.13  mode Hold, disarmed
+2855.78  channels [1489, 1494, 1365, 1494, 982, 1406, 982, 982]  changed: [3]
+2855.88  channels [1489, 1494, 1622, 1494, 982, 1406, 982, 982]  changed: [3]
+2855.98  channels [1488, 1494, 1194, 1494, 982, 1406, 982, 982]  changed: [3]
+2856.48  channels [1488, 1494, 1472, 1491, 982, 1406, 982, 982]  changed: [3]
+2856.53  channels [1488, 1494, 2005, 1494, 982, 1406, 982, 982]  changed: [3]
+2856.78  channels [1488, 1494, 1552, 1494, 982, 1406, 982, 982]  changed: [3]
+2856.83  channels [1488, 1494, 1109, 1494, 982, 1406, 982, 982]  changed: [3]
+2862.18  channels [1488, 1494, 982, 1494, 982, 982, 982, 982]  changed: [6]
+2863.13  mode Stabilized, disarmed
+2867.58  channels [1488, 1494, 982, 1494, 982, 1494, 982, 982]  changed: [6]
+2867.63  channels [1488, 1494, 982, 1494, 982, 2005, 982, 982]  changed: [6]
+2868.13  mode Position, disarmed
+2881.99  channels [1488, 1494, 982, 1494, 982, 1238, 982, 982]  changed: [6]
+2882.13  mode Takeoff, disarmed
+2882.19  channels [1488, 1494, 982, 1494, 982, 1238, 2005, 982]  changed: [7]
+2901.98  channels [1488, 1494, 982, 1494, 982, 1406, 982, 982]  changed: [6, 7]
+2902.13  mode Hold, disarmed
+2902.49  channels [1488, 1494, 982, 1494, 982, 1406, 982, 2005]  changed: [8]
+2903.13  mode Offboard, disarmed
+3215.40  channels [1488, 1494, 1053, 1494, 982, 1749, 982, 982]  changed: [6, 8]
+3216.15  mode Land, disarmed
+3223.90  channels [1488, 1494, 1054, 1494, 982, 1406, 982, 982]  changed: [6]
+3224.15  mode Hold, disarmed
+3228.60  channels [1488, 1494, 1054, 1494, 982, 1494, 982, 982]  changed: [6]
+3228.70  channels [1488, 1494, 1054, 1494, 982, 982, 982, 982]  changed: [6]
+3229.15  mode Stabilized, disarmed
+3233.95  channels [1488, 1494, 1054, 1494, 982, 1494, 982, 982]  changed: [6]
+3234.05  channels [1488, 1494, 1054, 1494, 982, 2005, 982, 982]  changed: [6]
+3234.15  mode Position, disarmed
+3236.75  channels [1489, 1494, 1329, 1494, 982, 2005, 982, 982]  changed: [3]
+3248.70  channels [1488, 1494, 982, 1510, 982, 2005, 982, 982]  changed: [3]
+3308.75  channels [1488, 1494, 1316, 1494, 982, 2005, 982, 982]  changed: [3]
+3309.55  channels [1488, 1494, 1576, 1494, 982, 2005, 982, 982]  changed: [3]
+3314.75  channels [1488, 1494, 1284, 1526, 982, 2005, 982, 982]  changed: [3]
+3314.80  channels [1488, 1494, 982, 1604, 982, 2005, 982, 982]  changed: [3]
+3331.05  channels [1488, 1494, 982, 1494, 2005, 2005, 982, 982]  changed: [5]
+3336.75  channels [1488, 1494, 982, 1494, 982, 2005, 982, 982]  changed: [5]

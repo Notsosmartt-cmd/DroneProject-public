@@ -43,6 +43,7 @@ Stage 2's exit
 ## History
 
 - Entered 2026-12-09 from the roadmap's register (state then: open).
+- 2026-12-19: radio off on the bench, propellers off, on the present settings: noticed in 0.5 s, back when the radio is on ([[projects/drone/problems/H12-the-take-off-settings-and-the-radios|H12]]). The landing that should follow (about 5 s later) and the range are still not checked.
 
 ## Links
 

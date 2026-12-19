@@ -1,0 +1,9 @@
+# 2026-12-19, the owner's order: the GPS checks on the ground softened, so that a press meets a position (wiki H16).
+# Kept: 3D fix, 6 satellites, spoofing. In the air PX4 uses its own far wider limits (gnss_checks.cpp, runSimplifiedChecks).
+1	1	EKF2_REQ_SACC	1.5	9
+1	1	EKF2_REQ_EPH	5.0	9
+1	1	EKF2_REQ_EPV	8.0	9
+1	1	EKF2_REQ_PDOP	4.0	9
+1	1	EKF2_REQ_HDRIFT	1.0	9
+1	1	EKF2_REQ_VDRIFT	1.5	9
+1	1	EKF2_REQ_GPS_H	5.0	9

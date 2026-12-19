@@ -1,0 +1,2 @@
+# 2026-12-19: how fast a stick must move before it takes over from the autopilot, 1.0 -> 2.0 (wiki H15). Bumps while reaching for SC measured up to 1.4, a real grab 2.9 to 17.
+1	1	MAN_OVERRIDE_SPD	2.0	9

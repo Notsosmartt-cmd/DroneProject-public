@@ -45,7 +45,7 @@ An agent can start any of these now, in this order. None needs the drone, the ca
 11. **From the evaluation of 2026-12-11, in this order:**
 
 13. **Flight under GPS error** ([[projects/drone/problems/F9-the-follow-fails-under-gps-error|F9]]): the ground-flow velocity proposal, agreed 2026-12-11; tests 1-5 done and passed (findings 119-123); tests 1-6 passed (findings 119-124 and 128): the estimator is in the node and with GPS off the follow flies on it; test 7 measured (40 ms a frame on the Pi, finding 129); the estimator now runs at the camera's rate (finding 130); at the Pi's speed with GPS off every run lasts with `EKF2_EV_DELAY` 60 ms (finding 133), trailing beyond the band about twice as often as with GPS; next the heading swing that loses the wearer at set-off ([[projects/drone/problems/F12-the-heading-drifts-with-gps-off|F12]], finding 139), then test 8 (the obstacle cue).
-14. **The camera as it is mounted** ([[projects/drone/plan/camera-mount-changes|the page and its order]]; asked for by the owner 2026-12-11): the as-built camera flies in the simulator ([[projects/drone/problems/S15-the-simulated-camera-is-not-the-one|S15]], [[projects/drone/findings/finding-143-with-the-camera-as-mounted-the|finding 143]]); the feet are in the picture again since the camera points 22 degrees down (the cut-off feet: closed). Done but for the owner's tilt to one degree.
+14. **The camera as it is mounted:** done 2026-12-18 ([[projects/drone/plan/camera-mount-changes|the page and its order]]): the as-built camera flies in every simulated follow, and its turn to the left costs nothing up to 10 degrees. The tilt to one degree is on the hardware list.
 15. **The follow at the speed the Pi really has:** done (18 of 18 flights; the detector on the camera's chip, item 16, makes it faster still).
 16. **The detector on the camera's chip, turned to match the sideways mount** ([[projects/drone/plan/turned-detector|the plan]]; the owner's standard, 2026-12-12; [[projects/drone/problems/D11-the-cameras-own-detector-sees-people-sideways|D11]]): turned and as good sideways as upright ([[projects/drone/findings/finding-155-turning-the-detectors-filters-gives-a|finding 155]]); the 8-bit version, its speed on the chip, the node's turn of boxes and cut-outs and the drone's settings are done ([[projects/drone/plan/turned-detector|steps 1 to 6]]); left: the live run on the Pi (hardware list, H11). Step 7 needs nobody: the clips, the real footage and Gazebo's pictures go through the real camera's look ([[projects/drone/findings/finding-156-the-real-cameras-look-measured-and|finding 156]]).
 
@@ -65,6 +65,8 @@ An agent can start any of these now, in this order. None needs the drone, the ca
 28. **What in version 3.6's plain stills lowers the real-photo score:** answered 2026-12-17 ([[projects/drone/findings/finding-231-version-3-6s-plain-stills-make-real|finding 231]]): real strangers score as the wearer; the back stills win back 5 points. D16 waits for the owner's word on the averaged model.
 29. **The training tests** ([[projects/drone/plan/training-tests|the training tests]]): done 2026-12-17, findings 230 to 235: today's training settings stay; the cloth step, the averaged model and the model to fly are in the review list below.
 
+- **Several simulated flights at once** ([[projects/drone/problems/S34-only-one-simulated-flight-runs-at-a|S34]]): built and in use, four to five at once; left to measure is training on the graphics card beside them.
+- **Half hidden behind a wall the wearer is let go of after 20 s** ([[projects/drone/problems/L19-half-hidden-behind-a-wall-the-wearer|L19]]): the rules are built and passed the walls (`low28`, `low29`, 8 of 8 each); left is what they cost with strangers on the real clips.
 
 ## Found while iterating
 
@@ -73,10 +75,14 @@ Problems logged while working on something else, not yet weighed against the lis
 The chain of 2026-12-10 was evaluated on 2026-12-11 (round R024's page). Since then:
 
 - **The camera's mount** ([[projects/drone/plan/camera-mount-changes|what the mount changes]]): the page with the order of work for D11 and the next three.
-- **The camera looks a little left of the nose** ([[projects/drone/problems/F14-the-camera-looks-a-little-left-of|F14]], found 2026-12-11).
-- **The follow reads the wearer 0.3 m too close** ([[projects/drone/problems/F11-the-follow-reads-the-wearer-0-3-m|F11]], found 2026-12-11): the camera offset is a setting, not adopted; the height's 0.1 m is left.
 - **The Gazebo figure's shirt is half as bright and far more saturated than the real one** ([[projects/drone/problems/S30-the-gazebo-figures-shirt-is-half-as|S30]], found 2026-12-15): [[projects/drone/findings/finding-203-the-real-footage-shows-the-renders|finding 203]].
-- **PX4 drops GPS just after arming and the failsafe lands the simulated take-off** ([[projects/drone/problems/S31-px4-drops-gps-just-after-arming-and|S31]], found 2026-12-15): tried inside S28.
+- **In turning walks the drone passes less than a metre over the wearer's head** ([[projects/drone/problems/F22-in-turning-walks-the-drone-passes-less|F22]], found in round R043): turns up to 90 degrees are safe ([[projects/drone/findings/finding-265-the-follow-carries-a-turn-of|finding 265]]), turning right round is not.
+- **At a brisk walk the drone stays half a metre too far behind** ([[projects/drone/problems/F23-at-a-brisk-walk-the-drone-stays|F23]], found in round R043).
+- **Real back views of the wearer are refused one time in four and the follow lets go** ([[projects/drone/problems/L20-real-back-views-of-the-wearer-are|L20]], found in round R044): the largest open question of the straight follow.
+- **Seen at an angle behind a wall the shoulders read too far** ([[projects/drone/problems/F24-seen-at-an-angle-behind-a-wall|F24]], found 2026-12-19): stands before the side step that prevents close passes (F22).
+- [[projects/drone/problems/P10-the-field-cards-up-and-down-are|P10]]: The field card's up and down are the opposite of the owner's; a missing video sounds like a saved one (found in the bench tests, 2026-12-19)
+- [[projects/drone/problems/H15-a-bump-of-the-throttle-while-reaching|H15]]: a bump of the throttle while reaching for Land can take over from the autopilot (found in the bench tests, 2026-12-19)
+- [[projects/drone/problems/S37-the-simulated-drone-stands-on-a-20|S37]]: the simulated drone stands on a 20 cm square, the real one on its narrow body, so the simulator never shows it tipping at the take-off (found 2026-12-19)
 
 ## Waiting for the owner's yes
 

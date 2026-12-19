@@ -1,0 +1,2 @@
+# 2026-12-19: GPS speed accuracy accepted on the ground, 0.5 -> 1.0 m/s (wiki H12). The press at the park met a moment without GPS.
+1	1	EKF2_REQ_SACC	1.0	9

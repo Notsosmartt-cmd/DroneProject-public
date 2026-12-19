@@ -1,0 +1,21 @@
+14:08:30    0.01  SYS_STATUS radio healthy: None -> True
+    timestamp: 5630523603 (0.003561 seconds ago)
+    rssi: 42
+    rssi_dbm: nan
+    rc_lost_frame_count: 0
+    rc_failsafe: False
+    rc_lost: False
+    input_source: 4
+    link_quality: -1
+    timestamp: 5630077601 (0.479502 seconds ago)
+    manual_control_signal_lost: False
+14:08:30    0.11  rc_lost: None -> False
+14:08:30    0.11  rc_failsafe: None -> False
+14:08:30    0.12  manual_control_signal_lost: None -> False
+14:08:31    1.00  mode: None -> (3, 0, False)
+14:12:53  262.90  rc_failsafe: False -> True
+14:12:54  263.45  manual_control_signal_lost: False -> True
+14:12:55  265.22  SYS_STATUS radio healthy: True -> False
+14:13:19  288.55  rc_failsafe: True -> False
+14:13:19  288.62  SYS_STATUS radio healthy: False -> True
+14:13:19  288.66  manual_control_signal_lost: True -> False
