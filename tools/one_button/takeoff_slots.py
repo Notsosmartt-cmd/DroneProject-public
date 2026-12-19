@@ -8,7 +8,8 @@ The person finder runs on the graphics card (tools/sim_detector, one for each se
 flight's own program, where more than two at once do not keep their picture rate. --try: a setting of the environment for every second flight, to
 compare under the same load. Every flight is checked (steady.py: picture rate and waits; here also the simulator against the real clock); a disturbed
 one goes to takeoff/disturbed/ and is flown again, up to 5 times. A case with a flight log is skipped, so the same command resumes. Cases that fly
-the real Pi's program ("pi") need the network and the Pi to themselves: without a slot, with no other flight, at the end. slots.csv beside the
+the real Pi's program ("pi") need the network and the Pi to themselves: without a slot, with no other flight, at the end, all in one turn of the guard's gazebo
+lane (the sky has to be emptied for them once, not five times). slots.csv beside the
 flights keeps how many simulators were in the air beside each, its picture rate and the simulator's speed."""
 import csv
 import glob
@@ -86,8 +87,8 @@ class Detector:
 
 
 class Set:
-    def __init__(self, out, cases, most, trial=None, detector="auto"):
-        self.out, self.file = out, cases
+    def __init__(self, out, cases, most, trial=None, detector="auto", in_lane=False):
+        self.out, self.file, self.in_lane = out, cases, in_lane       # in_lane: called by itself, below, in the turn for the real Pi
         d = json.load(open(cases))
         self.cases = d.get("cases", d)
         left = [c for c in self.cases if not os.path.exists(f"{out}/{c}/flight.ulg")]
@@ -108,8 +109,9 @@ class Set:
         """one flight, as a job of the guard; its clock runs from when the guard lets it start"""
         name = re.sub(r"[^A-Za-z0-9_-]", "_", f"{os.path.basename(self.out)}_{case}")
         pi = bool(self.cases[case].get("pi"))
-        share = ["--lane", "gazebo"] if pi else ["--kind", "flight" if self.card.get(case) else "flight_processor", "--for", "5"]
-        cmd = [sys.executable, "-I", os.path.join(REPO, "tools", "heavy_guard.py"), "run", *share, name, "--", "wsl", "-d", "Ubuntu-24.04"]
+        share = ["--kind", "flight" if self.card.get(case) else "flight_processor", "--for", "5"]
+        cmd = [] if pi else [sys.executable, "-I", os.path.join(REPO, "tools", "heavy_guard.py"), "run", *share, name, "--"]
+        cmd += ["wsl", "-d", "Ubuntu-24.04"]
         if not pi:
             cmd += ["-u", "root", "--", "bash", WSL_REPO + "/tools/sim_slot.sh", name, "env", *([trial] if trial else []), *([f"SIM_DETECTOR={self.detector.socket}"] if self.card.get(case) else [])]
         else:
@@ -117,6 +119,10 @@ class Set:
         cmd += ["timeout", "-k", "10", "420", "python3", "-P", WSL_REPO + "/tools/one_button/takeoff_case.py", self.rel(self.out), self.rel(self.file), case]
         p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
         late = None
+        if pi:
+            say(f"{case}: in the air, with the real Pi")
+            late = threading.Timer(520, p.kill)
+            late.start()
         for x in p.stdout:
             if x.startswith("heavy_guard:") and " starts " in x:
                 with lock:
@@ -204,6 +210,10 @@ class Set:
                 time.sleep(8)          # the starts are the heaviest part: one after another
             time.sleep(1)
         stop.set()
+        if self.alone and not self.in_lane:
+            n = len(self.alone)
+            return subprocess.call([sys.executable, "-I", os.path.join(REPO, "tools", "heavy_guard.py"), "run", "--lane", "gazebo", "--for", str(5 * n), f"{os.path.basename(self.out)}_the_real_Pi", "--",
+                                    sys.executable, "-I", os.path.abspath(__file__), self.out, self.file, "--in-lane"]) or int(bool(self.failed))
         for case in self.alone:
             while not os.path.exists(f"{self.out}/{case}/flight.ulg") and self.tries.get(case, 0) < TRIES:
                 self.one(case)
@@ -217,4 +227,4 @@ if __name__ == "__main__":
     if len(a) < 2:
         sys.exit(__doc__)
     opt = {k: a[a.index(k) + 1] for k in ("--max", "--try", "--detector") if k in a}
-    sys.exit(Set(os.path.abspath(a[0]).replace("\\", "/"), os.path.abspath(a[1]), int(opt.get("--max", MAX)), opt.get("--try"), opt.get("--detector", "auto")).run())
+    sys.exit(Set(os.path.abspath(a[0]).replace("\\", "/"), os.path.abspath(a[1]), int(opt.get("--max", MAX)), opt.get("--try"), opt.get("--detector", "auto"), "--in-lane" in a).run())
