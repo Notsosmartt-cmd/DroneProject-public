@@ -34,6 +34,21 @@ lifecycle_changed: 2026-12-19
 | 3 | The look-alike in another print at close range ([[projects/drone/problems/C22-a-blue-long-sleeve-with-another-print|C22]], [[projects/drone/problems/L13-a-walk-in-takeover-during-the-print|L13]]) | one run in three locks on it whatever the pair ([[projects/drone/findings/finding-251-in-the-simulated-follow-the-new|finding 251]]); the owner, 2026-12-19: for the data side, not a priority, no limiter for flying | 15 crossings in the simulator |
 | 4 | **The main and the torso classifier trained from the same stills and judged as a pair** | an old torso classifier hid what a new main one could do, and the torso classifier alone gave the largest gain in flight so far ([[projects/drone/findings/finding-255-the-new-torso-classifier-locks-a|finding 255]]) | rules 23 to 27 of the process |
 
+## Added from the review of all versions (2026-12-19)
+
+| # | Change | Why | Judged by |
+|---|---|---|---|
+| 5 | **Each change in a comparison set of its own,** the strangers' clothes too | in version 3.7 the strangers' clothes and the cloth's look were in every new still and could not be told apart from the rest ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]) | a set with the old strangers against one with the new, same stills otherwise |
+| 6 | The cloth's range from light to dark | the one look measure still short: 22% against the real 28%; real misses go with bright cloth and dark pictures ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]) | the count before training; paired stills first |
+| 7 | Prints on strangers back to their earlier share (12 to 18% of the long-sleeved), on dark and other colours as well as blue | version 3.7 had 2% and takes white prints on dark tops for the shirt | row 1's test part |
+
+**Before any render, on the stills there are:**
+
+- The averaged main classifier with the new torso classifier through the node's chain and a set of flights. Averaged models found the wearer on 81% of the real photos and single runs on 57 to 79%; they locked poorly on the chain, but that was measured with the old torso classifier only ([[projects/drone/findings/finding-235-on-the-drones-whole-chain-no|finding 235]]).
+- How the run that flies is chosen: by rendered validation and simulated flights, not by the real clips that also judge it.
+
+**What is kept from version 3.7's way of working:** stills added to the best set; one job a still; changes taken from gaps counted on the real crops; a calibration batch and the count before training; marks first, the real photos able to block; a comparison set and growth sets; averaged models for scoring.
+
 **Left out:** more follow, close or beside stills (no gain of their own, finding 247), the sizes row and the shade of blue (failed before 3.7).
 
 ## For the owner
