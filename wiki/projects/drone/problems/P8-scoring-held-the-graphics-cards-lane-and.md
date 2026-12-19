@@ -58,5 +58,5 @@ Left: the ranges are drawn 4,000 times a table on one thread, about 9 minutes fo
 
 - 2026-12-18, 20:39: found by the owner's question; the running score stopped (its saved answers kept), the torso training started the same minute.
 - 2026-12-18, 20:58: `fast_answers.py` written and checked; 21:00 the rest of version 3.7 answered; 21:09 its tables done.
-- 2026-12-18, 21:18: the session that flies the simulated take-offs asked whether the replay may run beside its flights.
-- 2026-12-18, 21:20: its answer: no, wait for the lane. As it reports, processor load has gone with disturbed flights: with replays running beside a low11 flight the node got 13.1 pictures a second (the limit is 13.5), and 13.4 on a second try beside a training run. The cause was not isolated. So replays keep to the gazebo lane.
+- 2026-12-18, 21:17: the session that flies the simulated take-offs asked whether the replay may run beside its flights.
+- 2026-12-18, 21:17: its answer: no, wait for the lane. As it reports, processor load has gone with disturbed flights: with replays running beside a low11 flight the node got 13.1 pictures a second (the limit is 13.5), and 13.4 on a second try beside a training run. The cause was not isolated. So replays keep to the gazebo lane.
