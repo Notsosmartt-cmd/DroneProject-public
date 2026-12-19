@@ -4,11 +4,100 @@
 #include <chrono>
 #include <cmath>
 
+#include <cerrno>
+#include <cstdint>
+#include <cstring>
+#include <iostream>
+
+#include <sys/socket.h>
+#include <sys/time.h>
+#include <sys/un.h>
+#include <unistd.h>
+
 #include <net.h>  // ncnn (its CMake target adds include/ncnn)
 #include <opencv2/imgproc.hpp>
 
 YoloDetector::YoloDetector() = default;
-YoloDetector::~YoloDetector() = default;
+YoloDetector::~YoloDetector()
+{
+    if (server_ >= 0) {
+        close(server_);
+    }
+}
+
+static bool send_all(int fd, const void* data, std::size_t n)
+{
+    const char* p = static_cast<const char*>(data);
+    while (n > 0) {
+        const ssize_t k = ::send(fd, p, n, MSG_NOSIGNAL);
+        if (k <= 0) {
+            return false;
+        }
+        p += k;
+        n -= static_cast<std::size_t>(k);
+    }
+    return true;
+}
+
+static bool receive_all(int fd, void* data, std::size_t n)
+{
+    char* p = static_cast<char*>(data);
+    while (n > 0) {
+        const ssize_t k = ::recv(fd, p, n, 0);
+        if (k <= 0) {
+            return false;
+        }
+        p += k;
+        n -= static_cast<std::size_t>(k);
+    }
+    return true;
+}
+
+std::string YoloDetector::use_server(const std::string& path)
+{
+    sockaddr_un a{};
+    a.sun_family = AF_UNIX;
+    if (path.size() >= sizeof(a.sun_path)) {
+        return "detector_server: the path is too long";
+    }
+    std::memcpy(a.sun_path, path.c_str(), path.size() + 1);
+    server_ = socket(AF_UNIX, SOCK_STREAM, 0);
+    if (server_ < 0 || connect(server_, reinterpret_cast<sockaddr*>(&a), sizeof(a)) != 0) {
+        const std::string why = std::strerror(errno);
+        if (server_ >= 0) {
+            close(server_);
+            server_ = -1;
+        }
+        return "no detector server at " + path + ": " + why;
+    }
+    const timeval wait{2, 0};   // the first picture may have to wait for the card to wake up
+    setsockopt(server_, SOL_SOCKET, SO_RCVTIMEO, &wait, sizeof(wait));
+    setsockopt(server_, SOL_SOCKET, SO_SNDTIMEO, &wait, sizeof(wait));
+    std::vector<float> rows;
+    return ask_server(cv::Mat(size_, size_, CV_8UC3, cv::Scalar(114, 114, 114)), 0.9, rows) ? "" : "the detector server does not answer";
+}
+
+bool YoloDetector::ask_server(const cv::Mat& boxed, double min_score, std::vector<float>& rows)
+{
+    struct {
+        char mark[4];
+        std::int32_t size;
+        float min_score;
+    } head{{'S', 'D', '0', '1'}, size_, static_cast<float>(min_score)};
+    std::int32_t n = -1;
+    bool ok = boxed.isContinuous() && send_all(server_, &head, sizeof(head)) && send_all(server_, boxed.data, boxed.total() * boxed.elemSize()) &&
+              receive_all(server_, &n, sizeof(n)) && n >= 0 && n <= 100000;
+    if (ok) {
+        rows.resize(static_cast<std::size_t>(n) * 5);
+        ok = n == 0 || receive_all(server_, rows.data(), rows.size() * sizeof(float));
+    }
+    if (!ok) {
+        close(server_);
+        server_ = -1;
+        std::cerr << "detector server lost: the detector on the processor from here on" << std::endl;
+    }
+    return ok;
+}
 
 bool YoloDetector::load(const std::string& dir, int size, int threads)
 {
@@ -30,31 +119,35 @@ std::vector<Detection> YoloDetector::detect(const cv::Mat& bgr, double min_score
     cv::resize(bgr, resized, cv::Size(nw, nh), 0, 0, cv::INTER_LINEAR);
     resized.copyTo(boxed(cv::Rect(px, py, nw, nh)));
 
-    ncnn::Mat in = ncnn::Mat::from_pixels(boxed.data, ncnn::Mat::PIXEL_BGR2RGB, size_, size_);
-    const float norm[3] = {1 / 255.f, 1 / 255.f, 1 / 255.f};
-    in.substract_mean_normalize(nullptr, norm);
-    ncnn::Extractor ex = net_->create_extractor();
-    ex.input("in0", in);
-    ncnn::Mat out;
-    ex.extract("out0", out);
-
     std::vector<Detection> dets;
-    if (out.h < 5) {
-        return dets;
-    }
-    const float* cx = out.row(0);
-    const float* cy = out.row(1);
-    const float* w = out.row(2);
-    const float* h = out.row(3);
-    const float* person = out.row(4);
-    for (int i = 0; i < out.w; ++i) {
-        if (person[i] < min_score) {
-            continue;
-        }
+    const auto add = [&](float cx, float cy, float w, float h, float person) {
         Detection d;
-        d.score = person[i];
-        d.box = Box::from_centre((cx[i] - px) / sx, (cy[i] - py) / sy, w[i] / sx, h[i] / sy);
+        d.score = person;
+        d.box = Box::from_centre((cx - px) / sx, (cy - py) / sy, w / sx, h / sy);
         dets.push_back(d);
+    };
+    std::vector<float> rows;
+    if (server_ >= 0 && ask_server(boxed, min_score, rows)) {
+        for (std::size_t i = 0; i + 4 < rows.size(); i += 5) {
+            add(rows[i], rows[i + 1], rows[i + 2], rows[i + 3], rows[i + 4]);
+        }
+    } else {
+        ncnn::Mat in = ncnn::Mat::from_pixels(boxed.data, ncnn::Mat::PIXEL_BGR2RGB, size_, size_);
+        const float norm[3] = {1 / 255.f, 1 / 255.f, 1 / 255.f};
+        in.substract_mean_normalize(nullptr, norm);
+        ncnn::Extractor ex = net_->create_extractor();
+        ex.input("in0", in);
+        ncnn::Mat out;
+        ex.extract("out0", out);
+        if (out.h < 5) {
+            return dets;
+        }
+        const float* person = out.row(4);
+        for (int i = 0; i < out.w; ++i) {
+            if (person[i] >= min_score) {
+                add(out.row(0)[i], out.row(1)[i], out.row(2)[i], out.row(3)[i], person[i]);
+            }
+        }
     }
     std::sort(dets.begin(), dets.end(), [](const Detection& a, const Detection& b) { return a.score > b.score; });
     std::vector<Detection> kept;

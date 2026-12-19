@@ -289,7 +289,9 @@ def fly(out, name, c):
                     "image_width": 960, "image_height": 1280, "camera_fx": 979.8, "camera_pitch_deg": -down, "camera_above_body_m": 0.045, "camera_ahead_of_body_m": 0.08,
                     "person_height_m": 1.72, "follow_standoff_m": 2.5, "hold_alt_m": 2, "engage_height": "goal", "first_look_deg_s": 20, "first_look_s": 45, "first_approach_m_s": 0.8, "takeover_seen_only": "true", "takeover_min_empty_s": 0.5, "find_again_s": 30, "escape_unseen_s": 3,
                     "vision_min_period_s": 0.06, "vision_extra_delay_s": 0.15,          # measured on the Pi 2026-12-16: 95 ms old on arrival, shirt check 14-40 ms
-                    "run_s": 0, "log_dir": d, **c.get("node", {})}
+                    "run_s": 0, "log_dir": d, **c.get("node", {}),
+                    # the person finder on the graphics card, for several flights at once (S34); set by takeoff_slots.py
+                    **({"detector_server": os.environ["SIM_DETECTOR"]} if os.environ.get("SIM_DETECTOR") else {})}
             res["node"] = {k: v for k, v in keys.items() if k != "log_dir"}
             build = os.environ.get("NODE_BUILD", HOME + "/build/" + c.get("build", "shirt_node_first14"))
             if c.get("pi"):

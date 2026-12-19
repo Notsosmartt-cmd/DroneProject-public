@@ -167,6 +167,11 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
             return "unknown detector_resize " + resize + " (letterbox | squeeze)";
         }
         detector_->set_squeeze(resize == "squeeze");
+        if (const std::string at = cfg.str("detector_server", ""); !at.empty()) {
+            if (const std::string wrong = detector_->use_server(at); !wrong.empty()) {
+                return wrong;
+            }
+        }
 #else
         return "this build has no NCNN (detector = yolo); use detector = truth";
 #endif
@@ -317,7 +322,8 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
     std::ostringstream d;
     d << source_->describe() << "; detector " << detector_kind_
       << (detector_kind_ == "yolo" ? " " + cfg.str("detector_model", "") + " at " + cfg.str("detector_size", "320") + " " +
-                                         cfg.str("detector_resize", "letterbox") : "")
+                                         cfg.str("detector_resize", "letterbox") +
+                                         (cfg.str("detector_server", "").empty() ? "" : " on the graphics card (" + cfg.str("detector_server", "") + ")") : "")
       << "; identity " << identity_ << (shoulder_finder_ ? "; shoulders " + cfg.str("shoulder_model", "") : "") << "; log " << log_path;
     if (min_period_s_ > 0 || extra_delay_s_ > 0) {
         d << "; Pi speed: at most one frame per " << min_period_s_ << " s, " << extra_delay_s_ << " s extra delay";

@@ -29,11 +29,17 @@ public:
     // the inference window (imx500_roi = full); default false: letterbox as Ultralytics does. Config detector_resize.
     void set_squeeze(bool squeeze) { squeeze_ = squeeze; }
     bool squeezed() const { return squeeze_; }
+    // Simulation only (config detector_server; tools/sim_detector): the network runs on the PC's graphics card, for several flights at once.
+    // path: a Unix socket. It gets the very picture the network here would get and answers with the same raw boxes; all before and after is
+    // the code below. Empty string: connected, else what is wrong. When it stops answering, the network here takes over, and says so once.
+    std::string use_server(const std::string& path);
 
 private:
     std::unique_ptr<ncnn::Net> net_;
     int size_ = 320;
     bool squeeze_ = false;
+    int server_ = -1;
+    bool ask_server(const cv::Mat& boxed, double min_score, std::vector<float>& rows);  // rows: cx cy w h score
 };
 
 // The shirt classifier (Ultralytics classify export): crop the person, resize the short side to size and cut the

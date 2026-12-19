@@ -1,11 +1,12 @@
 """Several flights of a take-off set at once, each in a slot of its own (tools/sim_slot.sh; wiki problem S34). takeoff_set.sh calls this inside
 its turn of the gazebo lane; by hand, in Git Bash or PowerShell on the PC:
 
-    python -I tools/one_button/takeoff_slots.py OUT_DIR CASES.json [--slots auto|N] [--max N] [--try NAME=VALUE]
+    python -I tools/one_button/takeoff_slots.py OUT_DIR CASES.json [--slots auto|N] [--max N] [--detector auto|card|processor] [--try NAME=VALUE]
 
 auto: two at first; one more after a round in which every flight was steady and the PC had room. --max counts every simulator on the PC, those of
 other agents too (they fly in slots of their own names): no flight starts while so many are in the air, and a disturbed flight lowers that number
-for the rest of the set to one under what was in the air beside it. --try: a setting of the environment for every second slot, to compare under
+for the rest of the set to one under what was in the air beside it. The person finder runs on the graphics card for all flights (tools/sim_detector, one for each set) if the case's build knows how;
+--detector processor: in each flight's own program, where more than two at once do not keep their picture rate. --try: a setting of the environment for every second slot, to compare under
 the same load. Every flight is checked (steady.py: picture rate and waits; here also the simulator against the real clock); a disturbed one
 goes to takeoff/disturbed/ and is flown again, up to 5 times. A case with a flight log is skipped, so the same command resumes. Cases that fly
 the real Pi's program ("pi") need the network and the Pi to themselves: alone, without a slot, at the end. slots.csv beside the flights keeps
@@ -26,7 +27,7 @@ import steady  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(HERE))
 WSL_REPO = "/mnt/g/DroneProject"
-START, MAX, TRIES, GROW_BELOW, MIN_SPEED = 2, 4, 5, 80.0, 0.97
+START, MAX, MAX_PROCESSOR, TRIES, GROW_BELOW, MIN_SPEED = 2, 4, 2, 5, 80.0, 0.97      # MAX, MAX_PROCESSOR: simulators on the PC, measured (S34)
 lock = threading.Lock()
 
 
@@ -54,14 +55,51 @@ def simulators():
         return 0
 
 
+def inside(*cmd):
+    return subprocess.run(["wsl", "-d", "Ubuntu-24.04", "--", *cmd], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+
+
+class Detector:
+    """the person finder on the graphics card, for the flights of this set; it ends with it"""
+    def __init__(self):
+        self.process, self.socket = None, None
+
+    def start(self):
+        import socket
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        log = open(os.path.join(REPO, "sim", "flights", "sim_detector.log"), "a")
+        self.process = subprocess.Popen([sys.executable, os.path.join(REPO, "tools", "sim_detector", "server.py"), str(port)], stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+        self.socket = f"/run/user/1000/sim_detector_{port}.sock"
+        for _ in range(60):
+            time.sleep(2)
+            if self.process.poll() is not None:
+                return False
+            if "yes" in inside("python3", "-I", "-c", f"import socket; s = socket.socket(socket.AF_UNIX); s.connect('{self.socket}'); print('yes')").stdout and "ready on the graphics card" in open(log.name).read():
+                return True
+        return False
+
+    def stop(self):
+        if self.process:
+            self.process.terminate()
+
+
 class Set:
-    def __init__(self, out, cases, slots, most, trial=None):
+    def __init__(self, out, cases, slots, most=None, trial=None, detector="auto"):
         self.out, self.file = out, cases
         d = json.load(open(cases))
         self.cases = d.get("cases", d)
         left = [c for c in self.cases if not os.path.exists(f"{out}/{c}/flight.ulg")]
         self.queue = [c for c in left if not self.cases[c].get("pi")]
         self.alone = [c for c in left if self.cases[c].get("pi")]
+        builds = {self.cases[c].get("build", "") for c in self.queue}
+        knows = {b: "detector_server" in inside("grep", "-ao", "-m1", "detector_server", f"/home/user/build/{b}/shirt_node").stdout for b in builds} if detector != "processor" and self.queue else {}
+        self.card = {c: knows.get(self.cases[c].get("build", ""), False) for c in self.queue}
+        if detector == "card" and not all(self.card.values()):
+            sys.exit("these builds have no detector_server: " + ", ".join(b for b in builds if not knows.get(b)))
+        most = most or (MAX if self.queue and all(self.card.values()) else MAX_PROCESSOR)
+        self.detector = Detector()
         self.auto, self.most, self.trial, self.total = slots == "auto", most, trial, 0
         self.want = min(START, self.most) if self.auto else int(slots)
         self.air, self.beside, self.tries, self.good, self.failed, self.load = {}, {}, {}, 0, [], []
@@ -76,8 +114,7 @@ class Set:
         else:
             cmd += ["--"]
         if slot is not None:
-            if self.trial and slot % 2 == 0:
-                cmd += ["env", self.trial]
+            cmd += ["env", *([self.trial] if self.trial and slot % 2 == 0 else []), *([f"SIM_DETECTOR={self.detector.socket}"] if self.card.get(case) else [])]
         cmd += ["timeout", "-k", "10", "420", "python3", "-P", WSL_REPO + "/tools/one_button/takeoff_case.py", self.rel(self.out), self.rel(self.file), case]
         os.makedirs(self.out, exist_ok=True)
         try:
@@ -99,15 +136,17 @@ class Set:
             say(f"{case}: no result (try {self.tries[case]})")
             return self.again(case, 2)
         m, v = steady.times(d), speed(d)
+        said = open(d + "/node.txt", errors="replace").read() if os.path.exists(d + "/node.txt") else ""
+        where = "" if not said else "lost the card" if "detector server lost" in said else "card" if "on the graphics card" in said else "processor"
         bad = m is not None and (steady.disturbed(m) or (v is not None and v < MIN_SPEED))
         with lock:
             new = not os.path.exists(self.out + "/slots.csv")
             with open(self.out + "/slots.csv", "a", newline="") as f:
                 w = csv.writer(f)
                 if new:
-                    w.writerow("time case try simulators_on_the_PC setting pictures_a_second longest_wait_s simulator_speed disturbed".split())
-                w.writerow([time.strftime("%Y-%m-%d %H:%M:%S"), case, self.tries[case], most, self.trial if self.trial and slot is not None and slot % 2 == 0 else "", *([f"{m[0]:.2f}", f"{m[1]:.2f}"] if m else ["", ""]), f"{v:.3f}" if v else "", int(bad)])
-        say(f"{case}: {most} simulators on the PC" + (f", {self.trial}" if self.trial and slot is not None and slot % 2 == 0 else "") + ", " + (f"{m[0]:.1f} pictures a second, longest wait {m[1]:.2f} s, simulator at {v or 0:.3f} of real time" if m else "no follow to check") + (": DISTURBED: set aside, flown again" if bad else ": steady"))
+                    w.writerow("time case try simulators_on_the_PC detector setting pictures_a_second longest_wait_s simulator_speed disturbed".split())
+                w.writerow([time.strftime("%Y-%m-%d %H:%M:%S"), case, self.tries[case], most, where, self.trial if self.trial and slot is not None and slot % 2 == 0 else "", *([f"{m[0]:.2f}", f"{m[1]:.2f}"] if m else ["", ""]), f"{v:.3f}" if v else "", int(bad)])
+        say(f"{case}: {most} simulators on the PC, person finder: {where or 'none'}" + (f", {self.trial}" if self.trial and slot is not None and slot % 2 == 0 else "") + ", " + (f"{m[0]:.1f} pictures a second, longest wait {m[1]:.2f} s, simulator at {v or 0:.3f} of real time" if m else "no follow to check") + (": DISTURBED: set aside, flown again" if bad else ": steady"))
         if bad:
             aside = os.path.join(steady.ROOT, "disturbed", f"{os.path.basename(self.out)}_{case}_{time.strftime('%m%d_%H%M%S')}")
             os.makedirs(os.path.dirname(aside), exist_ok=True)
@@ -134,6 +173,12 @@ class Set:
                 self.failed.append(case)
 
     def run(self):
+        try:
+            return self.all()
+        finally:
+            self.detector.stop()
+
+    def all(self):
         stop = threading.Event()
 
         def watch():
@@ -144,6 +189,9 @@ class Set:
                     for c in self.beside:
                         self.beside[c] = max(self.beside[c], self.total, len(self.air))
         threading.Thread(target=watch, daemon=True).start()
+        if any(self.card.values()) and not self.detector.start():
+            say("the person finder on the graphics card did not start (sim/flights/sim_detector.log): stopped; --detector processor flies without it")
+            return 1
         self.total = simulators()
         if (self.queue or self.alone) and not self.total and steady.main(["wait", "240"]):   # nobody flies: anything that loads the PC is something else
             say("the PC was not quiet for a minute in 4 hours: stopped")
@@ -178,7 +226,7 @@ class Set:
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    opt = {k: a[a.index(k) + 1] for k in ("--slots", "--max", "--try") if k in a}
+    opt = {k: a[a.index(k) + 1] for k in ("--slots", "--max", "--try", "--detector") if k in a}
     if len(a) < 2:
         sys.exit(__doc__)
-    sys.exit(Set(os.path.abspath(a[0]).replace("\\", "/"), os.path.abspath(a[1]), opt.get("--slots", "auto"), int(opt.get("--max", MAX)), opt.get("--try")).run())
+    sys.exit(Set(os.path.abspath(a[0]).replace("\\", "/"), os.path.abspath(a[1]), opt.get("--slots", "auto"), int(opt["--max"]) if "--max" in opt else None, opt.get("--try"), opt.get("--detector", "auto")).run())
