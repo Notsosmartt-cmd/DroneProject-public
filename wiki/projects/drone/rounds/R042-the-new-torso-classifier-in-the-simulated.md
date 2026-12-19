@@ -54,6 +54,9 @@ A pair that meets all three is proposed for the drone. If both do, today's main 
 
 - 23:17, at the owner's word: two flights of this round beside two of the other session's `walk38`. With a training beside all four, the other session's fell to 12.0 and 12.3 pictures a second (13.5 needed) and were set aside; this round's first two (close follow, arms `now` and `torso2`) were steady: 7.3 and 7.2 a second where one in 0.13 s is asked for, longest wait 0.34 s, the simulator at 0.996 of real time. The training was stopped at 23:22.
 
+- 23:22 to 23:31: without the training, still too many. The other session's walks got 11.9 pictures a second with four simulators on the PC and 11.5 with three; 2 of 5 runs of this round's first look-alike set fell under 13.5, so the set was put aside. Two look-alike sets in the air were stopped at 23:32 and fly again. Kept so far: the close follow's first part, all three arms, steady.
+- Why: the node finds people on the processor with 4 threads. Alone that takes 32 to 46 ms a picture, beside two or three others about 70, and 66 are allowed at 15 a second. With nothing but nodes side by side: 33, 46, 63 and 91 ms with 1, 2, 3 and 4 of them (`tools/audit/results/2026-12-18/detector_threads_bench.txt`). Two flights in all fit this PC as it is set up; fewer threads a node are being measured by the other session.
+
 ## Results
 
 ## Call

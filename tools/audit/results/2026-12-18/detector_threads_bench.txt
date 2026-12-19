@@ -1,0 +1,13 @@
+Finding people in a picture with several nodes side by side: vision_replay on IMG_2645, 2026-12-18, 23:32:15 to 23:35:43, no Gazebo beside them.
+ONLY THE FOUR ROWS WITH 4 THREADS ARE READ: another session's benchmark ran on the same PC from about the fifth row on (the load shows it).
+heavy_guard: detector_threads_bench starts 23:32:15
+4 threads x 1 at once: find people median  33.1 ms, 95%  37.7; slowest 10.0 pictures a second; about 3 of 32 threads busy (1 read)
+4 threads x 2 at once: find people median  45.9 ms, 95%  56.8; slowest 10.0 pictures a second; about 7 of 32 threads busy (2 read)
+4 threads x 3 at once: find people median  62.5 ms, 95%  71.2; slowest 10.0 pictures a second; about 14 of 32 threads busy (3 read)
+4 threads x 4 at once: find people median  90.6 ms, 95% 112.7; slowest 9.2 pictures a second; about 22 of 32 threads busy (4 read)
+2 threads x 1 at once: find people median  66.2 ms, 95%  89.5; slowest 10.0 pictures a second; about 9 of 32 threads busy (1 read)
+2 threads x 2 at once: find people median  99.4 ms, 95% 117.9; slowest 8.9 pictures a second; about 16 of 32 threads busy (2 read)
+2 threads x 4 at once: find people median 137.0 ms, 95% 184.0; slowest 6.3 pictures a second; about 30 of 32 threads busy (4 read)
+2 threads x 6 at once: find people median  95.2 ms, 95% 109.5; slowest 9.3 pictures a second; about 13 of 32 threads busy (6 read)
+3 threads x 4 at once: find people median  76.9 ms, 95%  87.5; slowest 10.0 pictures a second; about 13 of 32 threads busy (4 read)
+heavy_guard: detector_threads_bench ended 23:35:43 (exit 0)
