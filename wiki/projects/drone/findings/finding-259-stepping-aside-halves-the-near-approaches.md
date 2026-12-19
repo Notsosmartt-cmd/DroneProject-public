@@ -51,4 +51,4 @@ A third fewer close passes, half the near approaches, and more falling behind. N
 ## Record
 
 - `tools/fast_sim/search.py` with seeds 1000, 2000 and 3000 on; program of first47 (commit cc70d4d).
-- One of the runs ended with a memory fault in Python itself (08:22); repeated, it ran. No hardware error in either log.
+- One of the runs ended with a memory fault in Python itself (about 08:18); repeated, it ran. No hardware error in either log.

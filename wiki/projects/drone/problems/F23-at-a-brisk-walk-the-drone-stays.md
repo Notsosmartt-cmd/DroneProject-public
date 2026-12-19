@@ -50,4 +50,4 @@ Open. It pulls against [[projects/drone/problems/F22-in-turning-walks-the-drone-
 
 ## History
 
-- 2026-12-19, 08:22: the cause is the braking room. With 0.4 s to react instead of 0.5 the fast simulator has `line_04` good in 100% instead of 64% ([[projects/drone/findings/finding-259-stepping-aside-halves-the-near-approaches|finding 259]]). Being flown in Gazebo and on the real Pi.
+- 2026-12-19, 08:18: the cause is the braking room. With 0.4 s to react instead of 0.5 the fast simulator has `line_04` good in 100% instead of 64% ([[projects/drone/findings/finding-259-stepping-aside-halves-the-near-approaches|finding 259]]). Being flown in Gazebo and on the real Pi.
