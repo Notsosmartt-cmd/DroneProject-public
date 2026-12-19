@@ -51,3 +51,4 @@ Open. It pulls against [[projects/drone/problems/F22-in-turning-walks-the-drone-
 ## History
 
 - 2026-12-19, 08:18: the cause is the braking room. With 0.4 s to react instead of 0.5 the fast simulator has `line_04` good in 100% instead of 64% ([[projects/drone/findings/finding-259-stepping-aside-halves-the-near-approaches|finding 259]]). Being flown in Gazebo and on the real Pi.
+- 2026-12-19, 08:35: Gazebo with 0.4 s, first torso classifier, none disturbed: `line21` 12 of 12, `low30` (crouches and walls) 8 of 8. The real Pi (`low_pi4`) flies with it now. In no settings file yet.
