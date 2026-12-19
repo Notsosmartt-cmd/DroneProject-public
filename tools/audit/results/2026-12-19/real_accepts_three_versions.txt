@@ -1,0 +1,30 @@
+real 12-12: wearer 729 other 3739 | others by top: {np.str_('dark'): 1630, np.str_('another colour'): 1536, np.str_('blue'): 97, np.str_('grey or white'): 476}
+
+cls_p_base_soup4_192: own cut-off (2% of validation others): finds 55% of the wearer, accepts 0.7% of others | answers of the wearer: median 0.54; of others over 0.5: 0.4%
+   others accepted, by their top: blue 1.0% of 97; dark 0.3% of 1630; grey or white 0.5% of 476; another colour 1.1% of 1536
+   others accepted, by place: mall 0.2% of 3261; park 5.1% of 372; playground 0.8% of 106
+   others accepted: box overlaps another person by over 20%: 1.1% of 1196; not: 0.4%
+   wearer found, by place: mall 65% of 182; park 56% of 332; playground 36% of 156; parking lot 74% of 59
+   wearer found, by size: 0-150 px 41% of 109; 150-400 px 54% of 340; 400-9999 px 62% of 280
+   wearer found: overlapped by somebody 55% of 243, hidden by an object 53% of 67, cut by the edge 53% of 33, none of these 55%
+
+cls_p_all_soup4_192: own cut-off (2% of validation others): finds 73% of the wearer, accepts 5.1% of others | answers of the wearer: median 0.64; of others over 0.5: 1.2%
+   others accepted, by their top: blue 7.6% of 97; dark 6.8% of 1630; grey or white 4.6% of 476; another colour 3.3% of 1536
+   others accepted, by place: mall 4.3% of 3261; park 11.6% of 372; playground 5.3% of 106
+   others accepted: box overlaps another person by over 20%: 6.1% of 1196; not: 4.6%
+   wearer found, by place: mall 77% of 182; park 75% of 332; playground 60% of 156; parking lot 85% of 59
+   wearer found, by size: 0-150 px 65% of 109; 150-400 px 70% of 340; 400-9999 px 80% of 280
+   wearer found: overlapped by somebody 72% of 243, hidden by an object 70% of 67, cut by the edge 72% of 33, none of these 73%
+
+cls_q_all_soup4_192: own cut-off (2% of validation others): finds 77% of the wearer, accepts 1.8% of others | answers of the wearer: median 0.63; of others over 0.5: 0.3%
+   others accepted, by their top: blue 4.1% of 97; dark 1.8% of 1630; grey or white 1.7% of 476; another colour 1.6% of 1536
+   others accepted, by place: mall 1.2% of 3261; park 6.9% of 372; playground 2.6% of 106
+   others accepted: box overlaps another person by over 20%: 2.5% of 1196; not: 1.4%
+   wearer found, by place: mall 78% of 182; park 78% of 332; playground 68% of 156; parking lot 91% of 59
+   wearer found, by size: 0-150 px 66% of 109; 150-400 px 76% of 340; 400-9999 px 82% of 280
+   wearer found: overlapped by somebody 76% of 243, hidden by an object 67% of 67, cut by the edge 70% of 33, none of these 78%
+
+at equal wrong accepts (2% of the REAL others), found by size:
+  cls_p_base_soup4_192       all 66% | 0-150 px 50%; 150-400 px 66%; 400-9999 px 72% | mall 72%; park 70%; playground 45%; parking lot 78% | others let in, by top: blue 3.9%; dark 1.2%; grey or white 1.1%; another colour 3.0%
+  cls_p_all_soup4_192        all 64% | 0-150 px 55%; 150-400 px 61%; 400-9999 px 72% | mall 70%; park 65%; playground 51%; parking lot 79% | others let in, by top: blue 2.5%; dark 2.7%; grey or white 2.0%; another colour 1.2%
+  cls_q_all_soup4_192        all 78% | 0-150 px 67%; 150-400 px 77%; 400-9999 px 84% | mall 78%; park 80%; playground 69%; parking lot 91% | others let in, by top: blue 4.3%; dark 2.1%; grey or white 1.8%; another colour 1.7%

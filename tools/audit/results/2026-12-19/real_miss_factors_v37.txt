@@ -1,0 +1,33 @@
+G:\DroneProject\tools\audit\real_miss_factors.py:50: RuntimeWarning: invalid value encountered in divide
+  Z = np.column_stack([np.nan_to_num((X[:, j] - np.nanmean(X[:, j])) / np.nanstd(X[:, j])) for j in range(len(NAMES))] + [m.astype(float) for m in extra.values()])
+
+== cls_q_all_soup4: finds 79% of 729 real crops of the wearer (2% of the real others let through)
+property                          lowest third        middle third       highest third      | real middle half      rendered 3.2          rendered 3.6
+cloth hue, degrees                 82% (to 222.0)    77% (to 226.0)    76% (over 226.0)  | 224.0 (222.0-228.0)  218.0 (214.0-220.0)  218.0 (216.0-222.0)
+cloth saturation, %                75% (to  52.2)    77% (to  62.7)    84% (over  62.7)  |  55.7 ( 50.2- 68.8)   60.4 ( 44.7- 72.9)   50.6 ( 40.0- 66.3)
+cloth brightness, %                78% (to  37.6)    81% (to  48.6)    77% (over  49.0)  |  44.3 ( 31.0- 51.4)   28.6 ( 23.1- 35.7)   36.5 ( 27.8- 47.1)
+light to dark in the cloth, %      73% (to  19.6)    82% (to  36.1)    81% (over  36.1)  |  28.3 ( 16.1- 39.2)   16.9 ( 11.0- 24.3)   21.2 ( 13.7- 31.0)
+blue cloth in the crop, %          79% (to   7.9)    76% (to  12.0)    81% (over  12.0)  |   9.5 (  6.8- 13.7)    6.7 (  2.2- 11.8)    6.7 (  2.2- 11.0)
+contrast of the crop, %            78% (to  13.4)    81% (to  15.8)    77% (over  15.8)  |  14.5 ( 12.9- 16.6)   11.3 (  8.5- 13.6)   11.2 (  8.1- 14.1)
+brightness of the crop, %          73% (to  38.1)    81% (to  41.4)    82% (over  41.4)  |  39.7 ( 37.0- 42.4)   39.5 ( 36.9- 41.9)   42.1 ( 39.2- 44.6)
+sharpness (log)                    77% (to   2.6)    81% (to   3.0)    78% (over   3.0)  |   2.8 (  2.4-  3.1)    2.1 (  1.8-  2.3)    2.2 (  1.9-  2.5)
+size, px                           75% (to 232.0)    77% (to 448.0)    84% (over 449.2)  | 329.0 (203.0-587.0)  133.0 ( 91.0-203.2)  127.5 ( 93.0-233.5)
+width over height                  79% (to   1.0)         -                  -           |   1.0 (  1.0-  1.0)    1.0 (  1.0-  1.0)    1.0 (  1.0-  1.0)
+                                  no blue cloth found in the crop: 10 crops, found  90%
+somebody over 20% of the box      yes  77% of 243   no  79%
+hidden by an object               yes  67% of  67   no  80%
+cut by the picture's edge         yes  79% of  33   no  79%
+   together (change in the odds of being found for one spread of the property, with its range):
+     light to dark in the cloth, %    x1.38 (1.08 to 1.78)
+     brightness of the crop, %        x1.38 (1.06 to 1.79)
+     cloth brightness, %              x0.72 (0.54 to 0.97)
+     hidden by an object              x0.52 (0.28 to 0.95)
+     blue cloth in the crop, %        x1.28 (0.97 to 1.68)   not clear of none
+     cloth saturation, %              x1.22 (0.96 to 1.55)   not clear of none
+     contrast of the crop, %          x0.84 (0.67 to 1.05)   not clear of none
+     size, px                         x1.21 (0.91 to 1.60)   not clear of none
+     cut by the picture's edge        x0.61 (0.24 to 1.52)   not clear of none
+     somebody over 20% of the box     x0.84 (0.56 to 1.26)   not clear of none
+     sharpness (log)                  x1.11 (0.86 to 1.45)   not clear of none
+     cloth hue, degrees               x1.07 (0.84 to 1.37)   not clear of none
+     width over height                x1.00 (0.00 to 2932207911104817097850486784.00)   not clear of none

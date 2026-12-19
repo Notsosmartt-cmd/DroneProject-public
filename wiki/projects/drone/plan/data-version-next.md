@@ -42,6 +42,16 @@ lifecycle_changed: 2026-12-19
 | 6 | The cloth's range from light to dark | the one look measure still short: 22% against the real 28%; real misses go with bright cloth and dark pictures ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]) | the count before training; paired stills first |
 | 7 | Prints on strangers back to their earlier share (12 to 18% of the long-sleeved), on dark and other colours as well as blue | version 3.7 had 2% and takes white prints on dark tops for the shirt | row 1's test part |
 
+**From what version 3.7 still misses on the real photos** ([[projects/drone/findings/finding-261-what-version-3-7-still-misses-on|finding 261]]):
+
+| # | Change | Why | Judged by |
+|---|---|---|---|
+| 8 | **A stranger's crop with a piece of the wearer in it, kept as "not target"** (today the shared-crop rule leaves it out of training) | the strangers version 3.7 answers highest are often somebody with some of the blue shirt in their box | no render: cut again from the stills there are, a recipe with and without; real others let in |
+| 9 | The wearer from behind at middle and far range, where only the sleeve lettering tells, and what the label rule calls such a crop | about 4 in 10 of the real crops no version finds are back views; under 200 px the torso classifier does not answer | the count below first; then a test part of back views by size |
+| 10 | The wearer crouching, bending, sitting and climbing among things that hide part of them | about 1 in 6 of those crops; "hidden by an object" 67% found against 80% | the count below first |
+
+**The count to make first, no render:** the 729 real crops of the wearer labelled by eye for view (front, side, back) and pose, as test labels only, so that misses can be counted by them and rows 9 and 10 sized.
+
 **Before any render, on the stills there are:**
 
 - The averaged main classifier with the new torso classifier through the node's chain and a set of flights. Averaged models found the wearer on 81% of the real photos and single runs on 57 to 79%; they locked poorly on the chain, but that was measured with the old torso classifier only ([[projects/drone/findings/finding-235-on-the-drones-whole-chain-no|finding 235]]).
