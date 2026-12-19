@@ -323,6 +323,11 @@ int main(int argc, char** argv)
     trp.within_m = cfg.num("turned_within_m", trp.within_m);
     trp.climb_within_m = cfg.num("turned_climb_within_m", trp.climb_within_m);
     trp.side_m_s = cfg.num("turned_side_m_s", trp.side_m_s);
+    trp.aside_m_s = cfg.num("turned_aside_m_s", trp.aside_m_s);
+    trp.aside_s = cfg.num("turned_aside_s", trp.aside_s);
+    trp.up_m = cfg.num("turned_up_m", trp.up_m);
+    trp.up_s = cfg.num("turned_up_s", trp.up_s);
+    trp.up_within_m = cfg.num("turned_up_within_m", trp.up_within_m);
     TurnedRound turned_round(trp);
     long turned_seq = -1;
     ap.target_m = cfg.num("hold_alt_m", cfg.num("takeoff_alt_m", ap.target_m));
@@ -1123,6 +1128,8 @@ int main(int argc, char** argv)
                 escape.reset();
             } else if (escape.update(t, st == State::Tracking, own_speed(t, 0.0))) {
                 down = escape.down_speed(alt_used, altitude.target());
+            } else if (const double up = turned_round.up(t, fo.active ? fo.range_now_m : -1.0); up > 0.0) {
+                down = -std::clamp(3.0 * (altitude.target() + up - alt_used), -0.5, ep.speed_m_s);
             }
             if (escape.active() != was) {
                 say(t, was ? "the wearer is clear: back down" : "the wearer is coming at the drone: up");
@@ -1161,6 +1168,12 @@ int main(int argc, char** argv)
         } else if (safety.sends_setpoints()) {
             double fwd = 0.0, right = 0.0;
             along_axis(cmd.forward_m_s, camera_yaw_deg, fwd, right);
+            if (const double aside = turned_round.aside(t, dt, s.error_x, fo.active ? fo.range_now_m : -1.0); aside != 0.0) {
+                double f2 = 0.0, r2 = 0.0;
+                along_axis(aside, camera_yaw_deg + 90.0, f2, r2);
+                fwd += f2;
+                right += r2;
+            }
             row.sent = px4.send_velocity(fwd, cmd.yaw_rate_deg_s, down, right);
             row.command_sent_s = seconds_since(t0);
             row.yaw_rate_cmd = cmd.yaw_rate_deg_s;

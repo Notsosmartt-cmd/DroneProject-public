@@ -1173,6 +1173,56 @@ TEST(tracker_one_person_found_twice_as_the_wall_comes_in)
     CHECK(two.tracks().size() == 2);
 }
 
+TEST(steps_aside_for_a_wearer_who_comes_back)
+{
+    TurnedRoundParams p;
+    p.aside_m_s = 1.5;
+    p.aside_s = 1.6;
+    for (const double x : {0.2, -0.2}) {
+        TurnedRound r(p);
+        double t = 0, furthest = 0, moved = 0;
+        const auto step = [&](double left, double wide) {
+            r.see(t, left, 980 - left, 0.9, wide);
+            for (int i = 0; i < 3; ++i, t += 0.05) {
+                const double v = r.aside(t, 0.05, i ? x : -x, 3.0);      // they cross the middle of the picture meanwhile: no going to and fro
+                furthest = std::fabs(v) > std::fabs(furthest) ? v : furthest;
+                moved += v * 0.05;
+            }
+        };
+        for (int i = 0; i < 10; ++i) {
+            step(440, 0.7);
+        }
+        CHECK(furthest == 0.0);                                          // their back: stay
+        step(492, 0.1);
+        step(492, 0.1);
+        CHECK(furthest == 0.0);                                          // a corner is no reason
+        for (int i = 0; i < 20; ++i) {
+            step(540, 0.7);
+        }
+        CHECK(near(std::fabs(furthest), 1.5, 1e-9) && std::fabs(moved) > 1.8 && std::fabs(moved) < 2.8);
+        CHECK(moved * furthest > 0 && r.aside(t, 0.05, x, 3.0) == 0.0);  // one way, and over
+        CHECK(r.limit(t, 2.0, 3.0) == 2.0);
+    }
+    TurnedRoundParams q;
+    q.up_m = 0.8;
+    TurnedRound u(q);
+    double tu = 0;
+    for (const double l : {440., 440., 440., 440., 492., 492.}) {
+        u.see(tu += 0.13, l, 980 - l, 0.9, l == 492. ? 0.1 : 0.7);
+        CHECK(u.up(tu, 2.5) == 0.0);                                     // not for their back, nor a corner
+    }
+    u.see(tu += 0.13, 540, 440, 0.9, 0.7);
+    CHECK(u.up(tu, 4.0) == 0.0);                                         // not near enough yet
+    CHECK(u.up(tu + 0.2, 2.5) == 0.8 && u.up(tu + 1.0, -1.0) == 0.8);    // up, also while they are out of view under it
+    CHECK(u.up(tu + 2.0, 2.5) == 0.0);                                   // and by itself down again, once a turn
+    TurnedRound far(p);
+    double t = 0;
+    for (const double l : {440., 440., 440., 440., 492., 540., 540.}) {
+        far.see(t += 0.13, l, 980 - l, 0.9, l == 492. ? 0.1 : 0.7);
+    }
+    CHECK(far.aside(t, 0.05, 0.1, 7.0) == 0.0);                          // far away: no need
+}
+
 TEST(half_hidden_an_answer_against_them_counts_less)
 {
     // 50 s behind a wall: "can't tell" 0.86, "not target" 0.11, "target" 0.03 (low20 flight 5, 2026-12-19)

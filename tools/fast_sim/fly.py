@@ -99,7 +99,14 @@ def one(job):
     if not m:
         return {"set": s, "case": k, "seed": seed, "error": (out + p.stderr)[-300:]}
     r = json.loads(m[1])
-    r["seen"] = "tracking engaged" in out and "-> tracking" in out
+    # when they were first found, and from 15 s after that the longest time too near and too far, as takeoff_case.handover() has it
+    e, s0 = re.search(r"\[ *([\d.]+)\].*tracking engaged", out), re.search(r"\[ *([\d.]+)\].*-> tracking", out)
+    r["seen"] = bool(e and s0)
+    r["first_seen_s"] = round(float(s0[1]) - float(e[1]), 1) if r["seen"] else None
+    since, end = (r["first_seen_s"] or 0) + 15, r.get("followed_s", 0)
+    near, far = ([max(0.0, b - max(a, since)) for a, b in r.pop(k, [])] for k in ("near", "far"))
+    r["too_near_s"], r["too_far_s"] = round(max(near, default=0.0), 1), round(max(far, default=0.0), 1)
+    r["in_band_pct"] = round(100 * (1 - (sum(near) + sum(far)) / (end - since)), 1) if end > since else 0.0
     return {"set": s, "case": k, "seed": seed, "start": os.path.basename(start), "ok": verdict(s, r), **r}
 
 

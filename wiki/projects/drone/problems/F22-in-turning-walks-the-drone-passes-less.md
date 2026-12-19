@@ -49,7 +49,20 @@ Not mended. Tried first, `turned_round.hpp` (first43, off by default): the shoul
 
 Told early, the drone still comes on at 2 m/s and needs its time to stop.
 
-**Second, more room for catching up than for keeping pace** (`follow_catch_floor_m`, first45, off by default), and then all settings together, on walks of their own: [[projects/drone/findings/finding-258-on-walks-never-seen-todays-version|finding 258]]. Close passes nearly halved at best; not mended. Settings alone will not do it. Left to try: go out of their way sideways, or follow higher, once they have turned.
+**Second, more room for catching up than for keeping pace** (`follow_catch_floor_m`, first45, off by default), and then all settings together, on walks of their own: [[projects/drone/findings/finding-258-on-walks-never-seen-todays-version|finding 258]]. The shares of good flights in the table above are too low (the fault in finding 258); the passes are right.
+
+**Third, stepping aside** (`turned_aside_m_s`, first46, off by default): their front seen just after the turn, the drone goes to the side for 1.6 s, still turned to them. `walkg3`, 40 random walks, 320 fast flights each:
+
+| | Good | Under 1 m over the head | Nearer than 1 m | Could touch |
+|---|---|---|---|---|
+| as it is | 52% | 43 | 90 | 3 |
+| aside at 2 m/s | 51% | **29** | **50** | 2 |
+| 0.9 m up for 1.5 s | 34% | 66 | 136 | **9** |
+| both | 38% | 35 | 64 | 4 |
+
+- **A climb that ends by itself is dangerous:** the drone comes down while they are still under it. Not to be used (`turned_up_m`, first47, stays off).
+- Of 38 passes left with stepping aside, 25 are still the turn itself: it is known when they are 2.5 m away and a second from the drone, which by then is half a metre aside. 12 happen while the drone has not found them yet or has lost them.
+- Stepping aside is blind: the camera does not look that way. Only where there is room.
 
 ## Test and pass mark
 

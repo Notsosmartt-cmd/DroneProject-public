@@ -383,7 +383,8 @@ void World::check_end()
     }
 }
 
-// The numbers of takeoff_case.handover(), worked out the same way; fly.py judges them as judge.py does.
+// The numbers of takeoff_case.handover(), worked out the same way; fly.py judges them as judge.py does. When they were first found stands only in
+// the node's own words, so the stretches too near and too far go out whole, in seconds since Follow came on, and fly.py counts them from there.
 void World::finish(bool following)
 {
     const int n = int(score_.size() / 4);
@@ -393,10 +394,15 @@ void World::finish(bool following)
         _exit(0);
     }
     const double a = score_[0], b = score_[(n - 1) * 4];
-    double nearest = 1e9, lowest = 1e9, over = 1e9, near_s = 0, far_s = 0, near_from = -1, far_from = -1;
+    double nearest = 1e9, lowest = 1e9, over = 1e9, near_from = -1, far_from = -1;
+    std::string near_list, far_list;
+    const auto put = [&](std::string& to, double from, double until) {
+        char q[48];
+        std::snprintf(q, sizeof q, "%s[%.2f, %.2f]", to.empty() ? "" : ", ", from - a, until - a);
+        to += q;
+    };
     bool touch = false;
     std::vector<float> z, r, o;
-    int in_band = 0, band_n = 0;
     for (int i = 0; i < n; ++i) {
         const double t = score_[i * 4], d = score_[i * 4 + 1], h = score_[i * 4 + 2], head = h - 1.72;
         nearest = std::min(nearest, d);
@@ -406,12 +412,16 @@ void World::finish(bool following)
         touch = touch || (d < 0.5 && head < 0.3);
         if (t > a + 15) {
             lowest = std::min(lowest, h);
-            ++band_n;
-            in_band += d >= 1.8 && d <= 3.2;
-            near_from = d < 1.8 ? (near_from < 0 ? t : near_from) : -1;
-            far_from = d > 3.2 ? (far_from < 0 ? t : far_from) : -1;
-            near_s = near_from >= 0 ? std::max(near_s, t - near_from) : near_s;
-            far_s = far_from >= 0 ? std::max(far_s, t - far_from) : far_s;
+        }
+        for (const bool near : {true, false}) {
+            double& from = near ? near_from : far_from;
+            if (near ? d < 1.8 : d > 3.2) {
+                from = from < 0 ? t : from;
+            }
+            if (from >= 0 && (!(near ? d < 1.8 : d > 3.2) || i == n - 1)) {
+                put(near ? near_list : far_list, from, t);
+                from = -1;
+            }
         }
         if (t > b - 20) {
             z.push_back(float(h));
@@ -419,9 +429,9 @@ void World::finish(bool following)
             o.push_back(score_[i * 4 + 3]);
         }
     }
-    std::printf("\nFAST {\"still_following\": %s, \"lowest_m\": %.2f, \"height_m\": %.2f, \"distance_m\": %.2f, \"other_m\": %.2f, \"nearest_m\": %.2f, \"over_head_m\": %s, \"too_near_s\": %.1f, \"too_far_s\": %.1f, "
-                "\"in_band_pct\": %.1f, \"touch\": %s, \"followed_s\": %.1f}\n", following ? "true" : "false", lowest > 1e8 ? 0.0 : lowest, median(z), median(r), std::min(999.0, median(o)), nearest,
-                over > 1e8 ? "null" : std::to_string(over).c_str(), near_s, far_s, band_n ? 100.0 * in_band / band_n : 0.0, touch ? "true" : "false", b - a);
+    std::printf("\nFAST {\"still_following\": %s, \"lowest_m\": %.2f, \"height_m\": %.2f, \"distance_m\": %.2f, \"other_m\": %.2f, \"nearest_m\": %.2f, \"over_head_m\": %s, \"near\": [%s], \"far\": [%s], "
+                "\"touch\": %s, \"followed_s\": %.1f}\n", following ? "true" : "false", lowest > 1e8 ? 0.0 : lowest, median(z), median(r), std::min(999.0, median(o)), nearest,
+                over > 1e8 ? "null" : std::to_string(over).c_str(), near_list.c_str(), far_list.c_str(), touch ? "true" : "false", b - a);
     std::fflush(stdout);
     if (trace_) {
         std::fclose(trace_);
