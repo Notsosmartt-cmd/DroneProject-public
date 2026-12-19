@@ -74,6 +74,7 @@ Problems logged while working on something else, not yet weighed against the lis
 The chain of 2026-12-10 was evaluated on 2026-12-11 (round R024's page). Since then:
 
 - **The training batch size was never tested** ([[projects/drone/problems/D17-the-training-batch-size-was-never-tested|D17]], 2026-12-18): 256 everywhere; to try after version 3.7 is scored.
+- **Jobs of two agents waited for each other on a PC that had room** ([[projects/drone/problems/P9-jobs-of-two-agents-waited-for-each|P9]], 2026-12-18): shares in place of lanes, notes between agents; built, to be proved with both sessions flying.
 - **Nobody in the stills wears a patterned top that is not blue** ([[projects/drone/problems/C30-nobody-in-the-stills-wears-a-patterned|C30]], 2026-12-18): a candidate for the next version.
 - **The camera's mount** ([[projects/drone/plan/camera-mount-changes|what the mount changes]]): the page with the order of work for D11 and the next three.
 - **The camera looks a little left of the nose** ([[projects/drone/problems/F14-the-camera-looks-a-little-left-of|F14]], found 2026-12-11).

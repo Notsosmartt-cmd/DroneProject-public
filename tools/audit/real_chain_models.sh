@@ -7,7 +7,7 @@
 # every model, so run today's model in the same call. Outputs: sources/downloads/real_lock/models/NAME/x (not in git: faces).
 # The clips are a reference only: nothing is tuned on them.
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
-if [ "${!#}" != _turn ]; then exec python -I tools/heavy_guard.py run --lane gazebo real_chain_models -- "$(cygpath -w "$BASH")" tools/audit/real_chain_models.sh "$@" _turn; fi
+if [ "${!#}" != _turn ]; then exec python -I tools/heavy_guard.py run --kind replay real_chain_models -- "$(cygpath -w "$BASH")" tools/audit/real_chain_models.sh "$@" _turn; fi
 B=$1; shift
 # Up to JOBS models at a time (2; 3 clips each, 2 detector threads a clip, low priority). The replay goes by the clip's own time, not the
 # clock, so running side by side changes the speed and not the answers (checked 2026-12-18: two models run again, the same totals).

@@ -6,8 +6,8 @@
 #   print_N  five hovers of 125 s with the look-alike in another print crossing (scene_phase6.sh, as gt5_print in rounds R027 to R030)
 #   the straight-line follow: line14's twelve flights with only the classifiers changed (cases/pair_torso2.json, pair_q3.json; line14 is the control)
 # Several at once, each in a slot of its own (tools/sim_slot.sh, problem S34): the straight-line sets through takeoff_set.sh, which finds the
-# number by itself; place and print AT_ONCE at a time (the second argument, 2). A part the PC disturbed (tools/audit/pair_flights.py check) is
-# set aside and flown again, three times at most. A minute between turns of the lane so that others get it.
+# number by itself; place and print as many at a time as the PC has room for (heavy_guard.py), AT_ONCE at most (the second argument, 6). A part the PC disturbed (tools/audit/pair_flights.py check) is
+# set aside and flown again, three times at most.
 REPO=/mnt/g/DroneProject; BOARD=$REPO/sim/shirt_render/runs/audit/scoreboard
 BUILD_NAME=shirt_node_first37
 T2=classifier_torso_model=$BOARD/cls_torso2_128/seed3/weights/best_ncnn_model
@@ -33,23 +33,24 @@ if [ "${1:-}" = _wsl ]; then      # inside Ubuntu: _wsl KIND ARM N
   exit 0
 fi
 cd "$(dirname "${BASH_SOURCE[0]}")/.."; export MSYS_NO_PATHCONV=1
-if [ "${1:-}" = _one ]; then      # KIND ARM N, in the lane
+if [ "${1:-}" = _one ]; then      # KIND ARM N
   k=$2 a=$3 n=$4 O=sim/flights/pairs/$3
   for try in 1 2 3; do
     [ -f "$O/${k}_$n.done" ] && exit 0
-    wsl -d Ubuntu-24.04 -u root -- bash $REPO/tools/sim_slot.sh "${k}_${a}_$n" bash $REPO/tools/chain_pair_flights.sh _wsl "$k" "$a" "$n" < /dev/null 2>&1 | grep -v -i bogus
+    kind=flight; [ "$k" = place ] && kind=flight_slow
+    python -I tools/heavy_guard.py run --kind $kind "${k}_${a}_$n" -- wsl -d Ubuntu-24.04 -u root -- bash $REPO/tools/sim_slot.sh "${k}_${a}_$n" bash $REPO/tools/chain_pair_flights.sh _wsl "$k" "$a" "$n" < /dev/null 2>&1 | grep -v -i "bogus\|waiting ("
     [ -f "$O/${k}_$n.done" ] || continue
     python -I tools/audit/pair_flights.py check "$O/${k}_${n}_logs" "$k" | sed "s/^/$(date +%H:%M) $k $n $a: /"; [ "${PIPESTATUS[0]}" = 0 ] && exit 0
     t=$(date +%m%d_%H%M%S); mkdir -p "$O/disturbed"; mv "$O/${k}_${n}_logs" "$O/disturbed/${k}_${n}_$t"; rm -f "$O/${k}_$n.done"
   done; echo "$(date +%H:%M) $k $n $a: given up"; exit 1
 fi
-if [ "${1:-}" = _parts ]; then      # AT_ONCE, in the lane
+if [ "${1:-}" = _parts ]; then      # AT_ONCE
   for n in 1 2 3; do for k in place print; do for a in now torso2 q3; do echo "$k $a $n"; done; done; done \
     | xargs -P "$2" -L1 "$BASH" tools/chain_pair_flights.sh _one; exit 0
 fi
 case ${1:-} in
 lines) for a in torso2 q3; do bash tools/one_button/takeoff_set.sh "pair_$a" "tools/one_button/cases/pair_$a.json"; sleep 60; done ;;
-parts) python -I tools/heavy_guard.py run --lane gazebo pair_parts -- "$(cygpath -w "$BASH")" tools/chain_pair_flights.sh _parts "${2:-2}" ;;
+parts) bash tools/chain_pair_flights.sh _parts "${2:-6}" ;;
 *) sed -n 2,4p "$0"; exit 2 ;;
 esac
 echo "$(date +%H:%M) $1 done"
