@@ -15,7 +15,7 @@ double LockManager::frame_evidence(const IdScores& s, double clip, double clip_n
     return (1.0 - s.p_cant) * std::clamp(llr, -clip_neg, clip);
 }
 
-void LockManager::add_evidence(int track_id, const IdScores& s, double t)
+void LockManager::add_evidence(int track_id, const IdScores& s, double t, double against)
 {
     if (!s.valid) {
         return;
@@ -37,7 +37,8 @@ void LockManager::add_evidence(int track_id, const IdScores& s, double t)
         en.doubt_pending = false;
     }
     const double pos = (p_.doubt_clip_pos > 0.0 && t < en.doubt_until) ? p_.doubt_clip_pos : p_.clip;
-    en.e = std::clamp(en.e + weight * frame_evidence(s, pos, p_.clip_neg), -p_.cap, p_.cap);
+    const double said = frame_evidence(s, pos, p_.clip_neg);
+    en.e = std::clamp(en.e + weight * (said < 0.0 ? said * against : said), -p_.cap, p_.cap);
     if (p_.drop_floor && dropped_.count(track_id)) {
         en.e = std::max(en.e, p_.drop_at);
     }

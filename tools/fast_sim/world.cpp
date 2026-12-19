@@ -66,18 +66,21 @@ void World::load()
             }
         }
     }
-    // the autopilot's error of place: the slow part only. The quick part belongs to what the recorded drone was doing at that moment (its
-    // estimate runs a little behind it), and would shake this one
-    if (const int w = int(50 * std::atof(env("FAST_SMOOTH_S", "3.0"))); w > 0) {
-        for (int c = 0; c < 3; ++c) {
-            std::vector<double> sum(rec_.n + 1, 0.0);
-            for (int i = 0; i < rec_.n; ++i) {
-                sum[i + 1] = sum[i] + rec_.r[std::size_t(i) * C + 1 + c] - rec_.r[std::size_t(i) * C + 7 + c];
+    // The autopilot's errors, from the recorded flight: of place (what the node is told less where the drone is) and of speed. They are not one
+    // the derivative of the other: most of the error of place is the autopilot moving its map to fit the satellites, and nothing moves then.
+    // The speed's is what truly carries the drone off.
+    off_.assign(std::size_t(rec_.n) * 6, 0.0f);
+    const int w = std::max(1, int(50 * std::atof(env("FAST_SMOOTH_S", "0.5"))));
+    for (int c = 0; c < 3; ++c) {
+        for (int i = 0; i < rec_.n; ++i) {
+            const int lo = std::max(0, i - w), hi = std::min(rec_.n - 1, i + w);
+            const auto at = [&](int j, int k) { return double(rec_.r[std::size_t(j) * C + k]); };
+            double v = 0;
+            for (int j = lo; j < hi; ++j) {
+                v += at(j, 4 + c);
             }
-            for (int i = 0; i < rec_.n; ++i) {
-                const int a = std::max(0, i - w), b = std::min(rec_.n, i + w + 1);
-                rec_.r[std::size_t(i) * C + 7 + c] = float(rec_.r[std::size_t(i) * C + 1 + c] - (sum[b] - sum[a]) / (b - a));
-            }
+            off_[std::size_t(i) * 6 + c] = float(at(i, 1 + c) - at(i, 7 + c));
+            off_[std::size_t(i) * 6 + 3 + c] = float(v / (hi - lo) - (at(hi, 7 + c) - at(lo, 7 + c)) / ((hi - lo) * 0.02));
         }
     }
     perfect_ = *env("FAST_PERFECT") != 0;
@@ -130,6 +133,11 @@ double World::rec(double t, int c) const
     return rec_.r[std::size_t(i) * C + c] + (rec_.r[std::size_t(i + 1) * C + c] - rec_.r[std::size_t(i) * C + c]) * (x - i);
 }
 
+double World::off(double t, int c) const
+{
+    return off_[std::size_t(std::clamp(int((t - rec_.r[0]) * 50.0), 0, rec_.n - 1)) * 6 + c];
+}
+
 Person World::person(int who, double t) const
 {
     const auto& p = path_[who];
@@ -149,7 +157,7 @@ void World::advance()
         if (!flying_ && t_ >= off_at_) {
             flying_ = true;
             for (int c = 0; c < 3; ++c) {
-                d_.x[c] = rec(t_, 1 + c);
+                d_.x[c] = rec(t_, 7 + c);
                 d_.v[c] = rec(t_, 4 + c);
                 d_.a[c] = (rec(t_ + 0.02, 4 + c) - rec(t_ - 0.02, 4 + c)) / 0.04;
             }
@@ -160,7 +168,8 @@ void World::advance()
         if (flying_) {
             const double none[3] = {0, 0, 0};
             const bool old = t_ - want_t_ > 0.6;
-            d_.step(fit_, 0.004, old ? none : want_, old ? 0.0 : want_[3]);
+            const double wrong[3] = {off(t_, 3), off(t_, 4), off(t_, 5)};
+            d_.step(fit_, 0.004, old ? none : want_, old ? 0.0 : want_[3], wrong);
         }
         for (int k = 7; k > 0; --k) {
             past_[k] = past_[k - 1];
@@ -168,12 +177,12 @@ void World::advance()
         if (flying_) {
             const double y = d_.yaw * RAD, af = d_.a[0] * std::cos(y) + d_.a[1] * std::sin(y), ar = d_.a[1] * std::cos(y) - d_.a[0] * std::sin(y),
                          vf = d_.v[0] * std::cos(y) + d_.v[1] * std::sin(y);
-            past_[0] = {d_.x[0], d_.x[1], d_.x[2], d_.yaw, fit_.pitch0 + fit_.pitch_a * af + fit_.pitch_v * vf, fit_.roll_a * ar};
+            past_[0] = {d_.x[0] + off(t_, 0), d_.x[1] + off(t_, 1), d_.x[2] + off(t_, 2), d_.yaw, fit_.pitch0 + fit_.pitch_a * af + fit_.pitch_v * vf, fit_.roll_a * ar};
         } else {
             past_[0] = {rec(t_, 1), rec(t_, 2), rec(t_, 3), rec(t_, 10), rec(t_, 11), rec(t_, 12)};
         }
         if (flying_ && int(t_ * 50) != int((t_ - 0.004) * 50)) {
-            const double n = past_[0].n - (rec(t_, 1) - rec(t_, 7)), e = past_[0].e - (rec(t_, 2) - rec(t_, 8)), up = -(past_[0].d - (rec(t_, 3) - rec(t_, 9)));
+            const double n = d_.x[0], e = d_.x[1], up = -d_.x[2];
             const Person w = person(0, t_);
             double other = 1e9;
             if (!path_[1].empty()) {
@@ -189,7 +198,8 @@ Lens World::lens() const
 {
     const Pose& p = past_[0];
     const double yaw = p.yaw - std::remainder(rec(t_, 10) - rec(t_, 13), 360.0), k = yaw * RAD;
-    return {p.n - (rec(t_, 1) - rec(t_, 7)) + 0.08 * std::cos(k), p.e - (rec(t_, 2) - rec(t_, 8)) + 0.08 * std::sin(k), -(p.d - (rec(t_, 3) - rec(t_, 9))) + 0.045, yaw, p.pitch, p.roll};
+    const double x[3] = {flying_ ? d_.x[0] : rec(t_, 7), flying_ ? d_.x[1] : rec(t_, 8), flying_ ? d_.x[2] : rec(t_, 9)};
+    return {x[0] + 0.08 * std::cos(k), x[1] + 0.08 * std::sin(k), -x[2] + 0.045, yaw, p.pitch, p.roll};
 }
 
 World::Pose World::pose()

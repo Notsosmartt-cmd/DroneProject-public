@@ -34,6 +34,8 @@ public:
 private:
     struct Track { std::vector<float> r; int n = 0; };       // the recorded flight the start and the autopilot's errors are from
     double rec(double t, int c) const;
+    double off(double t, int c) const;            // the autopilot's error at that time: place 0 to 2, speed 3 to 5
+    std::vector<float> off_;
     Person person(int who, double t) const;
     void advance();
     Lens lens() const;

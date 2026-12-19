@@ -1,5 +1,5 @@
 // The fast simulator's drone: PX4's speed control (its own saved gains) and a tilt that follows late, fitted to the Gazebo flights' logs (fit.cpp).
-// Believed place and speed in PX4's frame: north, east, down.
+// North, east, down. The speed is the autopilot's belief; the place is where it truly is when step() is told that belief's error.
 #pragma once
 
 #include <algorithm>
@@ -18,7 +18,8 @@ struct DroneFit {
 struct Drone {
     double x[3] = {0, 0, 0}, v[3] = {0, 0, 0}, a[3] = {0, 0, 0}, b[2] = {0, 0}, sum[3] = {0, 0, 0};
     double yaw = 0, yaw_rate = 0;
-    void step(const DroneFit& f, double dt, const double want[3], double want_yaw_rate)
+    // off: how much the autopilot's own speed is wrong; it flies by that one, so the drone truly moves at v less off
+    void step(const DroneFit& f, double dt, const double want[3], double want_yaw_rate, const double* off = nullptr)
     {
         double w[2];
         for (int k = 0; k < 2; ++k) {
@@ -32,13 +33,13 @@ struct Drone {
             b[k] += (w[k] - b[k]) * std::min(1.0, dt / f.tau_rate);
             a[k] += (b[k] - a[k]) * std::min(1.0, dt / f.tau_tilt);
             v[k] += (a[k] - f.drag * v[k]) * dt;
-            x[k] += v[k] * dt;
+            x[k] += (v[k] - (off ? off[k] : 0.0)) * dt;
         }
         const double e = std::clamp(want[2], -3.0, 1.5) - v[2], up = std::clamp(f.pz * e + sum[2], -6.0, 6.0);
         sum[2] = std::clamp(sum[2] + f.iz * e * dt, -3.0, 3.0);
         a[2] += (up - a[2]) * std::min(1.0, dt / f.tau_lift);
         v[2] += a[2] * dt;
-        x[2] += v[2] * dt;
+        x[2] += (v[2] - (off ? off[2] : 0.0)) * dt;
         yaw_rate += (want_yaw_rate - yaw_rate) * std::min(1.0, dt / f.tau_yaw);
         yaw += yaw_rate * dt;
     }

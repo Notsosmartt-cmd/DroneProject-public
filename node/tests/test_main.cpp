@@ -1105,6 +1105,34 @@ TEST(tracker_keeps_somebody_whose_legs_go_behind_a_wall)
     CHECK(!late.find(id)->matched);
 }
 
+TEST(half_hidden_an_answer_against_them_counts_less)
+{
+    // 50 s behind a wall: "can't tell" 0.86, "not target" 0.11, "target" 0.03 (low20 flight 5, 2026-12-19)
+    LockParams p;
+    p.per_second = true;
+    p.cap = 20;
+    p.clip_neg = 1.5;
+    p.drop_at = -6;
+    IdScores yes, half;
+    yes.p_target = 1.0, yes.p_not = 0.0, yes.p_cant = 0.0, yes.valid = true;
+    half.p_target = 0.03, half.p_not = 0.11, half.p_cant = 0.86, half.valid = true;
+    double left[2] = {0, 0};
+    for (const int k : {0, 1}) {
+        LockManager lm(p);
+        double t = 0;
+        for (; t < 8; t += 1 / 15.0) {
+            lm.add_evidence(1, yes, t);
+        }
+        for (; t < 58; t += 1 / 15.0) {
+            lm.add_evidence(1, half, t, k ? 0.25 : 1.0);
+        }
+        left[k] = lm.evidence(1);
+        lm.add_evidence(1, yes, t, k ? 0.25 : 1.0);      // an answer for them always counts in full
+        CHECK(lm.evidence(1) > left[k]);
+    }
+    CHECK(left[0] < p.drop_at && left[1] > p.drop_at + 3.0);     // let go of before; kept now
+}
+
 TEST(tracker_shift_keeps_a_small_person_through_a_camera_tip)
 {
     // A distant person (80 px tall) at the Pi's frame rate; the camera tips and the whole picture moves 60 px down.

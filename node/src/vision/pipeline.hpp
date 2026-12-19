@@ -174,6 +174,7 @@ private:
     double hold_after_drop_s_ = 0.0, held_since_ = -1.0, last_crossing_t_ = -1e9;
     bool skip_cut_ = false, skip_covered_ = false;
     double skip_edge_px_ = 4.0;
+    double part_against_ = 1.0, part_ratio_ = 1.75;   // a box less than this many times as high as wide shows only part of them (whole: 2.0 in mid-step to 3.4)
     int held_id_ = -1;
     bool torso_when_unsure_ = true;
     double torso_min_h_ = 200.0, torso_top_ = 0.10, torso_bottom_ = 0.58;

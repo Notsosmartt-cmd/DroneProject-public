@@ -67,7 +67,7 @@ public:
     explicit LockManager(const LockParams& p = LockParams{}) : p_(p) {}
 
     // Add one identity answer for a track at time t (seconds). Invalid answers are ignored.
-    void add_evidence(int track_id, const IdScores& s, double t);
+    void add_evidence(int track_id, const IdScores& s, double t, double against = 1.0);   // against: what an answer against them counts
     // Forget tracks the tracker removed; drop the lock if its track is among them.
     void tracks_removed(const std::vector<int>& ids, double t);
     // Decide lock-on and drops after the frame's evidence. alive: ids of the tracks that still exist.
