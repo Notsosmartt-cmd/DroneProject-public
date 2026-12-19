@@ -42,6 +42,8 @@ struct TrackerParams {
     // next, and gives them back when they come out. Each time the box was too short (too tall) for their track and got a number of its own,
     // and the lock stayed on the empty one (low20 flights 3 and 5, 2026-12-19, problem L19). With this on, a track that has had a box within
     // same_head_s and finds none of its height takes the one free box with its head row, middle and width, whatever its height. false = off.
+    // In the very picture the wall comes in the detector may give them twice, whole and the part over the wall, or the part and a box that begins
+    // at their chest: the one with their head is theirs, and the second one with the same head is nobody new (low25 and low27 flight 2).
     bool same_head = false;
     double same_head_s = 0.5;
     // The picture's height, px; 0 = off. A person cut by its top or bottom edge has no height to compare: a lost track that
@@ -109,6 +111,7 @@ private:
     void correct(Track& tr, const Detection& d, double t);
     void note_cut(Track& tr, const Box& b) const;
     bool head_alike(const Track& tr, const Box& b) const;
+    static bool same_top(const Box& a, const Box& b, double width);
     void set_box(Track& tr, const Box& b);
     // The track was last seen cut by the top (or bottom) of the picture and so is this box, of about the same width.
     bool cut_alike(const Track& tr, const Box& b) const;

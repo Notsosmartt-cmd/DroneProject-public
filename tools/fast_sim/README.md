@@ -26,7 +26,8 @@ The same seed is the same flight, to the last digit, so two versions can be comp
 ## What it cannot tell
 
 - It knows only errors that were recorded. A new model, another figure, shirt, light or kind of scene needs Gazebo flights first, then `library`.
-- The library holds flights with the classifiers of 2026-12-18 (3.2 run 1 with the first torso classifier). Another classifier needs a library of its own flights.
+- A person has one box or none. In Gazebo the detector sometimes gives them twice, above all as a wall comes in (finding 256).
+- The library holds flights with the classifiers of 2026-12-18 (3.2 run 1 with the first torso classifier). Another classifier needs a library of its own flights: `LIBRARY=torso2` before the command takes the one of the second torso classifier.
 - Take-off, landing, the radio and the other failsafes are not in it, nor how fast the Pi is.
 
 ## Before it is believed after a change here

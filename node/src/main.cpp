@@ -42,6 +42,7 @@
 #include "control/route.hpp"
 #include "control/target_geometry.hpp"
 #include "control/shoulders.hpp"
+#include "control/turned_round.hpp"
 #include "control/upright.hpp"
 #include "link/px4_link.hpp"
 #include "log/csv_log.hpp"
@@ -314,6 +315,14 @@ int main(int argc, char** argv)
     ep.unseen_climb_m = cfg.num("escape_unseen_climb_m", ep.unseen_climb_m);
     ep.carried_near_m = cfg.num("escape_carried_near_m", ep.carried_near_m);
     EscapeClimb escape(ep);
+    TurnedRoundParams trp;   // the wearer turns round, told by their shoulders (F22)
+    trp.back_m_s = cfg.num("turned_back_m_s", trp.back_m_s);
+    trp.keep_s = cfg.num("turned_keep_s", trp.keep_s);
+    trp.within_m = cfg.num("turned_within_m", trp.within_m);
+    trp.climb_within_m = cfg.num("turned_climb_within_m", trp.climb_within_m);
+    trp.side_m_s = cfg.num("turned_side_m_s", trp.side_m_s);
+    TurnedRound turned_round(trp);
+    long turned_seq = -1;
     ap.target_m = cfg.num("hold_alt_m", cfg.num("takeoff_alt_m", ap.target_m));
     ap.gain = cfg.num("alt_gain", ap.gain);
     ap.max_speed = cfg.num("max_vertical_m_s", ap.max_speed);
@@ -725,6 +734,10 @@ int main(int argc, char** argv)
             if (vo.seq != last_frame && have_cap) {
                 last_frame = vo.seq;
                 const double cam_h_read = -pcap.down_m + cam.above_body_m;  // as the autopilot (and any test error) has it
+                if (const ShoulderPoints& q = vo.shoulders; turned_round.on() && q.ok && q.seq != turned_seq && q.track_id == vo.track_id) {
+                    turned_seq = q.seq;
+                    turned_round.see(q.capture_s, q.u1, q.u2, q.sure, q.wide_over_torso);
+                }
                 if (const ShoulderPoints& q = vo.shoulders; shp.on && q.ok && q.seq != shoulder_seq && q.track_id == vo.track_id) {
                     shoulder_seq = q.seq;
                     Pose ps;
@@ -965,6 +978,7 @@ int main(int argc, char** argv)
                     fo.forward_m_s = std::min(fo.forward_m_s, -apr.turn_back_m_s);
                 }
                 fo.forward_m_s = back_away(apr, fo.forward_m_s, escape.theirs(), fo.range_now_m, fp.standoff_m, fp.gain);
+                fo.forward_m_s = turned_round.limit(t, fo.forward_m_s, fo.range_now_m);
             }
         }
 
@@ -1100,6 +1114,9 @@ int main(int argc, char** argv)
         double down = hold_alt ? altitude.down_speed(alt_used - wary.more_m(t, upright.upright() || (shp.on && t - shoulder_t < 1.0))) : 0.0;
         if (ep.near_m > 0.0) {
             const bool was = escape.active();
+            if (!was && st == State::Tracking && turned_round.climb(t, fo.active ? fo.range_now_m : -1.0)) {
+                escape.go();
+            }
             if (st != State::Tracking && st != State::Lost && st != State::Holding) {
                 escape.reset();
             } else if (escape.update(t, st == State::Tracking, own_speed(t, 0.0))) {

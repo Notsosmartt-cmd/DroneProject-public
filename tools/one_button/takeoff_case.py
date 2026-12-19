@@ -185,6 +185,14 @@ def world_file(c, rnd):
     return name, pose
 
 
+def clock_rate():
+    """Linux's second against a true one. WSL's time keeping stretches the clock that everything here runs by (0.925 on 2026-12-19, and it
+    changes); the raw counter is right, and so is the Pi's clock. With the real Pi in the loop the simulator has to keep the Pi's time."""
+    a, b = time.clock_gettime(time.CLOCK_MONOTONIC), time.clock_gettime(time.CLOCK_MONOTONIC_RAW)
+    time.sleep(4)
+    return (time.clock_gettime(time.CLOCK_MONOTONIC) - a) / (time.clock_gettime(time.CLOCK_MONOTONIC_RAW) - b)
+
+
 def server_config(c, out, px4):
     """PX4's list of Gazebo systems plus wind, gusts included."""
     t = open(px4 + "/src/modules/simulation/gz_bridge/server.config").read()
@@ -210,6 +218,12 @@ def fly(out, name, c):
     rnd, alt = random.Random(c.get("seed", 1)), c.get("alt", 1.5)
     variant = VARIANT[c.get("turn", 0.6)] + ("_trim" if c.get("trim") else "")
     world, pose = world_file(c, rnd)
+    rate = clock_rate() if c.get("pi") else 1.0
+    if c.get("pi"):
+        w = f"{REPO}/sim/gazebo/worlds/{world}.sdf"
+        t = open(w, encoding="utf-8").read()
+        assert t.count("<real_time_factor>1.0</real_time_factor>") == 1
+        open(w, "w", encoding="utf-8").write(t.replace("<real_time_factor>1.0<", f"<real_time_factor>{1 / rate:.4f}<"))
     late = c.get("gps_late", 0)
     px = {**load(), **ADDED, "EKF2_EV_CTRL": 0, "MIS_TAKEOFF_ALT": alt, "SIM_GPS_USED": 0 if late else 10, **c.get("set", {})}
     if c.get("gps_zone"):
@@ -296,12 +310,13 @@ def fly(out, name, c):
             build = os.environ.get("NODE_BUILD", HOME + "/build/" + c.get("build", "shirt_node_first14"))
             if c.get("pi"):
                 subprocess.run(PI_SSH + ["pkill -x shirt_node; rm -rf ~/node_logs/loop; mkdir -p ~/node_logs/loop"], capture_output=True, timeout=30)
-                sender = subprocess.Popen([HOME + "/build/shirt_node_pi2/frame_sender", PI, *(["detector_server=" + os.environ["SIM_DETECTOR"]] if os.environ.get("SIM_DETECTOR") else []), "topic=" + keys["camera_topic"], "every=2", "age_s=0.095", "roll=90",
+                sender = subprocess.Popen([HOME + "/build/shirt_node_pi2/frame_sender", PI, *(["detector_server=" + os.environ["SIM_DETECTOR"]] if os.environ.get("SIM_DETECTOR") else []), "topic=" + keys["camera_topic"], "every=2", f"age_s={0.095 * rate:.4f}", "roll=90",
                                            "detector_model=" + REPO + "/sources/downloads/yolo/ncnn/yolo11n_640_ncnn_model"], stdout=open(d + "/sender.txt", "w"), stderr=subprocess.STDOUT, env=env)
                 flown = dict(ln.split("#")[0].strip().split("=", 1) for ln in open(HERE + "/package/pi-follow.txt") if "=" in ln.split("#")[0])
                 if c.get("camera_tilt"):
                     flown["camera_pitch_deg"] = round(-down, 2)
                 mine = {**flown, **PI_ONLY, "log_dir": "/home/drone/node_logs/loop", **c.get("node", {})}
+                res["linux_clock_rate"] = round(rate, 4)
                 res["node"] = {"on": "the Pi", "file": "bench.conf", **mine}
                 node = subprocess.Popen(PI_SSH + ["cd ~/node_src && vcgencmd get_throttled && exec ./build/node/shirt_node node/config/bench.conf " + " ".join(f"{k}={v}" for k, v in mine.items())],
                                         stdout=open(d + "/node.txt", "w"), stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)

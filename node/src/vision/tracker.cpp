@@ -63,8 +63,12 @@ bool Tracker::cut_alike(const Track& tr, const Box& b) const
 
 bool Tracker::head_alike(const Track& tr, const Box& b) const
 {
-    const Box p = tr.predicted();
-    const double w = std::max(1.0, tr.last_box.w()), r = b.w() / w;
+    return same_top(tr.predicted(), b, tr.last_box.w());
+}
+
+bool Tracker::same_top(const Box& p, const Box& b, double width)
+{
+    const double w = std::max(1.0, width), r = b.w() / w;
     // the head's row to 12% of the taller of the two, the middle to a third of the width, the width to a third
     return std::fabs(b.y1 - p.y1) <= 0.12 * std::max(b.h(), p.h()) && std::fabs(b.cx() - p.cx()) <= 0.35 * w && r <= 1.35 && r >= 1.0 / 1.35;
 }
@@ -255,6 +259,34 @@ const std::vector<Track>& Tracker::update(const std::vector<Detection>& dets, do
             }
         }
     }
+    if (p_.same_head) {
+        // a box of their height that begins elsewhere, and one with their head: the latter (pass 1c takes it, when it is the only one)
+        std::vector<std::pair<int, int>> heads;
+        for (int ti = 0; ti < static_cast<int>(tracks_.size()); ++ti) {
+            for (int di : high) {
+                if (!tracks_[ti].covered && t - tracks_[ti].last_seen_t <= p_.same_head_s && head_alike(tracks_[ti], dets[di].box)) {
+                    heads.emplace_back(ti, di);
+                }
+            }
+        }
+        const auto headed = [&](int ti, int di) { return std::find(heads.begin(), heads.end(), std::make_pair(ti, di)) != heads.end(); };
+        pairs.erase(std::remove_if(pairs.begin(), pairs.end(),
+                                   [&](const auto& q) {
+                                       const int ti = std::get<1>(q), di = std::get<2>(q);
+                                       int mine = 0, rivals = 0, its = -1;
+                                       for (const auto& [a, b] : heads) {
+                                           if (a == ti) {
+                                               ++mine;
+                                               its = b;
+                                           }
+                                       }
+                                       for (const auto& [a, b] : heads) {
+                                           rivals += b == its && a != ti;
+                                       }
+                                       return mine == 1 && rivals == 0 && !headed(ti, di);
+                                   }),
+                    pairs.end());
+    }
     std::sort(pairs.begin(), pairs.end(), [](const auto& a, const auto& b) { return std::get<0>(a) > std::get<0>(b); });
     for (const auto& [s, ti, di] : pairs) {
         if (trk_used[ti] || det_used[di]) {
@@ -381,7 +413,7 @@ const std::vector<Track>& Tracker::update(const std::vector<Detection>& dets, do
         }
         bool dup = false;
         for (const auto& tr : tracks_) {
-            if (tr.matched && iou(tr.last_box, dets[di].box) > 0.7) {
+            if (tr.matched && (iou(tr.last_box, dets[di].box) > 0.7 || (p_.same_head && same_top(tr.last_box, dets[di].box, tr.last_box.w())))) {
                 dup = true;
                 break;
             }

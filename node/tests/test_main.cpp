@@ -29,6 +29,7 @@
 #include "control/pose_history.hpp"
 #include "control/target_geometry.hpp"
 #include "control/shoulders.hpp"
+#include "control/turned_round.hpp"
 #include "control/upright.hpp"
 #include "safety/state_machine.hpp"
 #include "target/sweep_source.hpp"
@@ -1103,6 +1104,73 @@ TEST(tracker_keeps_somebody_whose_legs_go_behind_a_wall)
     }
     late.update({person(463, 545, 157, 137)}, 35 / 15.0);
     CHECK(!late.find(id)->matched);
+}
+
+TEST(shoulders_tell_that_the_wearer_turned_round)
+{
+    // looks every 0.133 s: left and right shoulder in the picture, how sure, shoulder to shoulder over shoulders to hips
+    TurnedRoundParams p;
+    p.back_m_s = 2.0;
+    p.climb_within_m = 3.0;
+    TurnedRound r(p);
+    double t = 0;
+    const auto look = [&](double l, double rr, double wide) { r.see(t += 0.133, l, rr, 0.9, wide); };
+    for (int i = 0; i < 12; ++i) {
+        look(440, 540, 0.75);                       // their back: nothing to say
+        CHECK(r.limit(t, 2.2, 4.0) == 2.2);
+    }
+    look(480, 500, 0.15);
+    CHECK(r.limit(t, 2.2, 4.0) == 2.2);             // one look side-on may be a slip
+    look(495, 488, 0.12);
+    CHECK(r.limit(t, 2.2, 4.0) == 0.0);             // a corner, or half a turn: no further forwards
+    CHECK(r.limit(t, -1.0, 4.0) == -1.0);           // never slower backwards than wanted
+    CHECK(r.limit(t, 2.2, 6.0) == 2.2);             // far away it does not matter
+    CHECK(!r.climb(t, 2.5));
+    look(530, 450, 0.7);
+    CHECK(r.limit(t, 2.2, 4.0) == -2.0);            // their front: back
+    CHECK(r.climb(t, 2.5) && !r.climb(t, 3.5));
+    for (int i = 0; i < 12; ++i) {
+        look(540, 440, 0.75);
+    }
+    CHECK(r.limit(t, 2.2, 4.0) == 2.2);             // over; somebody who faces the drone all along is no turn
+    CHECK(!r.climb(t, 2.5));
+    TurnedRound off;                                // off unless asked for
+    for (const double l : {440., 440., 440., 440., 490., 530., 540.}) {
+        off.see(t += 0.133, l, 980 - l, 0.9, l == 490. ? 0.1 : 0.7);
+    }
+    CHECK(off.limit(t, 2.2, 3.0) == 2.2 && !off.climb(t, 2.0));
+}
+
+TEST(tracker_one_person_found_twice_as_the_wall_comes_in)
+{
+    const auto box = [](double cx, double top, double w, double h) { return Detection{Box{cx - w / 2, top, cx + w / 2, top + h}, 0.9}; };
+    // low27 flight 2: whole and the part over the wall in one picture, then the part alone
+    // low25 flight 2: a box that begins at their chest and the part over the wall in one picture, then the part alone
+    for (const auto& twice : {std::vector<Detection>{box(477, 468, 147, 515), box(477, 470, 147, 121)}, std::vector<Detection>{box(462, 604, 134, 335), box(467, 453, 140, 114)}}) {
+        TrackerParams p;
+        p.first_miss_gate_h = 0.4;
+        p.same_head = true;
+        Tracker tk(p);
+        double t = 0;
+        for (int i = 0; i < 20; ++i, t += 1 / 15.0) {
+            tk.update({box(470, 460, 148, 500)}, t);
+        }
+        const int id = tk.tracks().front().id;
+        tk.update(twice, t);
+        CHECK(tk.find(id)->matched);
+        for (int i = 0; i < 20; ++i) {
+            tk.update({box(468, 470 + i, 150, 120)}, t += 1 / 15.0);
+            CHECK(tk.find(id) && tk.find(id)->matched);
+        }
+    }
+    // two people side by side stay two
+    TrackerParams p;
+    p.same_head = true;
+    Tracker two(p);
+    for (int i = 0; i < 10; ++i) {
+        two.update({box(400, 460, 148, 500), box(560, 465, 150, 495)}, i / 15.0);
+    }
+    CHECK(two.tracks().size() == 2);
 }
 
 TEST(half_hidden_an_answer_against_them_counts_less)

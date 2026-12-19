@@ -58,3 +58,7 @@ What tied it to one: fixed port numbers (18570, 14540, 15551 and Gazebo's own), 
   - Cause: the stand-in for the camera found the people on the processor. It now uses the graphics card too (`frame_sender detector_server=`, build `shirt_node_pi2`).
   - A case that is too slow by the same amount twice is no longer flown again: the runner says that it is the setup and stops the Pi's set.
   - The 25 are in `sim/flights/takeoff/disturbed/low_pi1_*`. They are no proof yet: 7% slow gives the drone 7% more time. `low_pi1` flies again at full speed.
+- 2026-12-19, 05:59: **the 7% was no slowness: Linux's clock runs slow.** With the person finder on the graphics card the Pi still saw 0.929. The sender counted 15.0 pictures a second, the Pi 13.9 of the same ones. Over 40 s of Windows' clock: the Pi 1.00004, WSL's monotonic clock **0.925**, its raw counter 1.000. Its time keeping has the tick at 9,179 instead of 10,000, and it changes.
+  - Flights inside the PC: simulator, node and radio script all go by that clock, so their results stand; their programs only had some 7% more time to compute.
+  - Every flight with the real Pi while the tick was off ran slow by as much. When that began is not known.
+  - Not reset: that is a system setting. For a Pi flight the clock is measured against the raw counter just before, and Gazebo's real-time factor is set to make up for it (`takeoff_case.py`, `clock_rate()`); the runner checks the result on the Pi's clock.

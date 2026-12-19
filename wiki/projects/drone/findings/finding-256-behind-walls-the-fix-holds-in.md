@@ -26,7 +26,20 @@ lifecycle_changed: 2026-12-19
 
 ## What was found
 
-**Correction, 04:20: two changes are mixed in the Gazebo column.** The torso classifier in `sim.conf` became the new one at 03:25 (commit e01bd60), and these sets started at 03:32 without naming one. Their "can't tell" on the one followed is 1 to 26%, that of the older sets 30 to 54%. With the new classifier alone `low20` was 8 of 8 too (R043). The fast column is the rules alone: its library holds the old classifier. The rules alone in Gazebo: `low24`, `low25`; neither: `low26`; the classifier alone: `low27`.
+**Correction, 04:20: two changes are mixed in the Gazebo column.** The torso classifier in `sim.conf` became the new one at 03:25 (commit e01bd60), and these sets started at 03:32 without naming one. Their "can't tell" on the one followed is 1 to 26%, that of the older sets 30 to 54%. With the new classifier alone `low20` was 8 of 8 too (R043). The fast column is the rules alone: its library holds the old classifier. 
+
+**Flown apart, 05:25 to 05:48**, 32 flights, none disturbed, every case naming its classifier:
+
+| Walls | Old classifier | New classifier |
+|---|---|---|
+| `low22`'s cases, rules off | `low26`: 8 of 8 | `low27`: 7 of 8 |
+| `low22`'s cases, rules on | `low25`: **7 of 8** | `low22`: 8 of 8 |
+| `low20`'s cases, rules off | `low20`: 6 of 8 | `low20_torso2`: 8 of 8 |
+| `low20`'s cases, rules on | `low24`: 8 of 8 | `low21`: 8 of 8 |
+
+- Rules off 29 of 32, rules on 31 of 32; old classifier 29 of 32, new 31 of 32. Eight flights each cannot tell them apart ([[projects/drone/findings/finding-253-a-passed-set-of-8-or|finding 253]]).
+- On the fast simulator, 96 flights each, they can. `low20`: neither 82%, rules 100%, classifier 95%, both 99%. `low22`: 71%, 100%, 94%, 99%.
+- **But it was too kind to the rules.** Both misses are flight 2, the highest wall (1.35 m), rules off and on. In the picture in which the wall comes in, the detector gave the wearer twice: whole, or from the chest down, and the part over the wall. The second box became a new person, and the first track stayed empty. The fast simulator has never more than one box a person, so it cannot show this. A rule for it is written (two boxes with one head are one person), not flown yet.
 
 **Walls: good with both changes.** `shirt_node_first42`: a person whose legs vanish all at once keeps their number (`tracker_same_head`, [[projects/drone/findings/finding-254-a-wall-that-hides-the-legs|finding 254]]), and half hidden, an answer against the one followed counts a quarter (`identity_part_against=0.25`, [[projects/drone/problems/L19-half-hidden-behind-a-wall-the-wearer|L19]]). Both were tried on the fast simulator ([[projects/drone/problems/S36-every-idea-waits-for-flights-in-real|S36]]) first; then 48 flights in Gazebo, 2026-12-19, 03:32 to 04:08, none disturbed:
 

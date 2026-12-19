@@ -72,3 +72,4 @@ How-to: `tools/fast_sim/README.md`.
 
 - 2026-12-19: found while looking at why testing is slow; prior work in [[references/drone-faster-simulation-testing-research]].
 - 2026-12-19, 03:20: built, examined and used the same hour on the walls (L19).
+- 2026-12-19, 05:50: a gap found: a person has never more than one box in it. In Gazebo the detector gives them twice now and then, above all in the picture in which a wall comes in; two wall flights were lost to that and it showed neither.

@@ -172,6 +172,12 @@ public:
     }
 
     bool active() const { return active_; }
+    // Up now, for another reason than the distance (turned_round.hpp); it lets go as always.
+    void go()
+    {
+        active_ = true;
+        clear_since_ = -1.0;
+    }
     void reset()
     {
         pts_.clear();

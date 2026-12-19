@@ -33,9 +33,21 @@ When the wearer turns round and walks towards the drone, it climbs over them. Of
 - **Fast simulator, `walk41`'s cases:** under 1 m over the head in 17 of 120 flights, under 0.5 m in 9, once near enough to touch. With the rules of first42: 14, 7 and none, so they are not the cause.
 - **Straight line, crouches and walls:** none in 240 and 480 fast flights.
 
+**How it comes about** (five passes traced): the wearer is 3.5 to 5 m ahead and the drone is catching up at about 2 m/s when they turn round. They meet about 1.3 s after the turn began. The shrinking distance tells the drone of it half a second before.
+
 ## Fix
 
-Not decided. The drone goes at most 2 m/s backwards and begins when the wearer is already close. Candidates: climb as soon as they are seen to turn round; sideways out of their way; a higher follow once they have turned.
+Not mended. Tried first, `turned_round.hpp` (first43, off by default): the shoulders tell of the turn. From behind the left one is on the left, side-on they nearly coincide, from the front they have changed sides. In recorded Gazebo walks two looks told of **all 106 turns towards the drone, half of them within 0.26 s** of their beginning. The rule also fires at corners (76 times) and for nothing (23 times). `walk41`'s cases, 120 fast flights each, new torso classifier:
+
+| Once they have turned | Good | Under 1 m over the head | Under 0.5 m | Far over 10 s |
+|---|---|---|---|---|
+| as before | 60% | 11 | 7 | 31 |
+| back at 1 m/s | 59% | 11 | 7 | 29 |
+| back at 2 m/s | 60% | 12 | 9 | 28 |
+| the same, and 1 m/s at most when side-on | 61% | 10 | 8 | 30 |
+| back at 2 m/s and up, within 4 m | 43% | 11 | **1** | 38 |
+
+Told early, the drone still comes on at 2 m/s and needs its time to stop. Next: not to catch up so fast while they are within 4 m, together with this.
 
 ## Test and pass mark
 
