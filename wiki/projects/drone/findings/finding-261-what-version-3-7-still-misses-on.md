@@ -24,7 +24,7 @@ lifecycle_changed: 2026-12-19
 
 # Finding 261: What version 3.7 still misses on the real photos: the wearer from behind, in odd poses and sharing the crop; strangers with prints and patterns
 
-*2026-12-19, 09:35 to 09:50, from saved answers and the real crops of 2026-12-12 (read, not copied; nothing picked or tuned on them). Averaged models of versions 3.2, 3.6 and 3.7 at 192 px, the main classifier alone. Asked by the owner: go on looking at the versions for what to improve.*
+*2026-12-19, 09:33 to 09:37, from saved answers and the real crops of 2026-12-12 (read, not copied; nothing picked or tuned on them). Averaged models of versions 3.2, 3.6 and 3.7 at 192 px, the main classifier alone. Asked by the owner: go on looking at the versions for what to improve.*
 
 ## What was found
 
