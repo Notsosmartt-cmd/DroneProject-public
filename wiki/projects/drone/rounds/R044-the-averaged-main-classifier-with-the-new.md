@@ -9,10 +9,11 @@ seq: 44
 kind: data
 status: done
 prev: "[[projects/drone/rounds/R043-the-classifiers-for-the-drone-the-new]]"
+call: rejected
 sources:
   - "conversation"
 created: 2026-12-19T14:02:48Z
-updated: 2026-12-19T16:29:21Z
+updated: 2026-12-19T16:30:03Z
 summary: >-
   The averaged main classifier with the new torso classifier, on the chain and in flight
 provenance:
