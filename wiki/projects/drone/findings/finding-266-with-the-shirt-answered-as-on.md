@@ -65,6 +65,8 @@ The new search helps in every set, the quicker brake alone does not clearly. Nea
 
 ## Left to do
 
+Problem [[projects/drone/problems/L20-real-back-views-of-the-wearer-are|L20]].
+
 - The drone knows from the shoulders that it sees a back. A "not target" then says less than one from the front and could count less for the one it follows, as half hidden ([[projects/drone/problems/L19-half-hidden-behind-a-wall-the-wearer|L19]]). What that costs with strangers has to be measured on the real clips.
 
 ## Record
