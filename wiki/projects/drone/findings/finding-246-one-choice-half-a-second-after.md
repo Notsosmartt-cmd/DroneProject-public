@@ -12,7 +12,7 @@ sources:
 created: 2026-12-19T02:01:32Z
 updated: 2026-12-19T02:01:32Z
 summary: >-
-  low13 5 of 8. The wearer's own old track set off the crossing rule, and how low they are was chosen once, at the worst moment. Weighed picture by picture, the most sinking in 18 replayed flights falls from 0.86 to 0.31 m, and low14 flew 8 of 8.
+  low13 5 of 8. The wearer's own old track set off the crossing rule, and how low they are was chosen once, at the worst moment. Weighed picture by picture, the most sinking in 18 replayed flights falls from 0.86 to 0.31 m, low14 flew 8 of 8 and line14 12 of 12.
 provenance:
   extracted: 0.8
   inferred: 0.15
@@ -56,7 +56,9 @@ One set of eight proves no build: first32 also had 8 of 8, and its successor, th
 
 **The same program on the Pi**, two clips at 15 pictures a second with the person detections given, twice each, nothing else running: 388 or 389 of 389 pictures worked with and without shoulders; the shirt check 39 to 49 ms in the middle with them, 36 to 40 without.
 
-Next: `line14` (11 of 12), `low15` (8 of 8), `walk38` (10 of 12).
+**22:46: `line14` (first37) 12 of 12, met** (mark 11). Median height over the last 20 s 1.96 to 2.12 m (mark 1.7 to 2.3), nearest 1.66 m, too near for 0.6 s at most (mark 5), too far for 5.5 s at most (mark 10). All twelve steady, 14.5 to 15.0 pictures a second; flight 3 was set aside once at 7.7, beside a replay that took 13 of the PC's 32 threads, and flown again.
+
+Next: `low15` (8 of 8), `walk38` (10 of 12).
 
 ## Record
 
