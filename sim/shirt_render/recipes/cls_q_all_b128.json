@@ -1,0 +1,64 @@
+{
+ "name": "cls_q_all_b128",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "D17, the batch size: cls_q_all with 128 pictures a step in place of 256, nothing else changed.",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  },
+  {
+   "pool": "v3.7",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  },
+  {
+   "pool": "v3.7",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "train_overrides": {
+  "batch": 128
+ }
+}

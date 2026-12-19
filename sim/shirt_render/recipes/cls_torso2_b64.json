@@ -1,0 +1,61 @@
+{
+ "name": "cls_torso2_b64",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "D17, the batch size: cls_torso2 with 64 pictures a step in place of 256, nothing else changed.",
+ "train": [
+  {
+   "pool": "torso1",
+   "split": "train",
+   "batches": [
+    "v3.2_a",
+    "v3.3_pilot1"
+   ]
+  },
+  {
+   "pool": "torso2",
+   "split": "train",
+   "batches": [
+    "v3.6.2_first",
+    "v3.7_first"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "torso2",
+   "split": "val",
+   "batches": [
+    "v3.6_val1"
+   ]
+  },
+  {
+   "pool": "torso1",
+   "split": "val",
+   "batches": [
+    "v3.2_a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "torso2",
+   "split": "test",
+   "batches": [
+    "v3.6.2_modtest",
+    "v3.7_modtest"
+   ]
+  },
+  {
+   "pool": "torso1",
+   "split": "test",
+   "batches": [
+    "v3.2_a",
+    "v3.3_pilot1"
+   ]
+  }
+ ],
+ "train_overrides": {
+  "batch": 64
+ }
+}

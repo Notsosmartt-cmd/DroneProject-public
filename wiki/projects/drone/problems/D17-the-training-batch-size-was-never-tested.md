@@ -41,7 +41,11 @@ The torso classifier ([[projects/drone/problems/D18-the-torso-model-still-knows-
 
 ## Test and pass mark
 
-Five runs each against the same five at 256, single and averaged: at least 5 points better on the real photos with the range clear of zero, and no loss of 3 points or more on the fixed rendered tests. Time a run reported beside it.
+Rewritten 2026-12-18 before anything was trained: the mark of 14:47 had the real photos pass a recipe, which the project's rule does not allow (they may only stop one). Five runs each at 128 px, the node's size, batch 64 and 128 against the same five at 256, nothing else changed; weight decay follows the batch size by the library's own rule.
+
+- **Torso classifier** (`cls_torso2_b64`, `_b128` against `cls_torso2`), judged by the pair on rendered test people 200 px and taller with version 3.7's main classifier (`tools/audit/torso_pair.py`): the wearer called "target" at least 3 points more often with the range clear of zero, strangers not 1 point or more more often with the range clear.
+- **Main classifier** (`cls_q_all_b64`, `_b128` against `cls_q_all`), judged by `compare_versions.py`: at least 3 points better on the fixed rendered tests with the range clear of zero, no such loss on the module tests.
+- **The real photos** stop a size on a clear loss and pass nothing. Time a run reported beside it.
 
 ## History
 

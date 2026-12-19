@@ -1,7 +1,8 @@
 """The main shirt classifier and the torso classifier as the node uses them together (problem D18): the torso's "target" counts where the main
 one's top answer is "can't tell" (identity_rules.cpp, torso_when_unsure), for people 200 px and taller.
     python -I tools/audit/torso_pair.py pick TORSO OUT.txt        the torso run for the chain, by the rendered validation crops alone
-    python -I tools/audit/torso_pair.py score OUT.txt [--device cpu] [--try]      every pair, on rendered test people and on the real photos
+    python -I tools/audit/torso_pair.py score OUT.txt [cpu] [--try] [--of OLD,NEW[,NEW]]   every pair, on rendered test people and on the real photos
+        (--of: torso entries to compare with the first one named; without it, the new torso classifier with the old one and with its control)
 Marks: sim/shirt_render/synthetic_data/torso2_2026-12-18_upper_body/MANIFEST.md. Ranges: 95%, people drawn by still (real: by ten
 seconds of a clip) and runs drawn with them, widened for five runs as compare_versions.py does. The real photos pick nothing."""
 import csv
@@ -26,6 +27,7 @@ TEST = [(T2 / "v3.7_modtest", SYN / "v3.7_2026-12-18_every_side_and_follow/batch
         (T1 / "v3.2_a", SYN / "v3.2_2026-12-08_camera_grid/batches/a/crops")]
 VAL = [T2 / "v3.6_val1/crops", T1 / "v3.2_a/crops"]
 MAINS, TORSOS = ("cls_v3.2_a_128", "cls_q_all_128"), ("cls_torso1_128", "cls_torso2_old_128", "cls_torso2_128")
+PAIRS = (("cls_torso1_128", "cls_torso2_128"), ("cls_torso2_old_128", "cls_torso2_128"))
 NAMES = ("target", "not_target", "cant_tell")
 TOP, BOTTOM, MIN_H, DRAWS = .10, .58, 200, 2000
 
@@ -131,7 +133,7 @@ def score(out, device, trial):
                 if not k.any():
                     continue
                 say(f"   {n} ({k.sum()}): " + "; ".join(f"{t} {np.mean([x[k].mean() for x in P[t]]):.1%}" for t in P))
-                for old, new in (("cls_torso1_128", "cls_torso2_128"), ("cls_torso2_old_128", "cls_torso2_128")):
+                for old, new in PAIRS:
                     if old in P and new in P:
                         a, b, d, lo, hi = change(P[old], P[new], k, group, rng)
                         say(f"        {old} -> {new}: {100 * a:.1f}% -> {100 * b:.1f}%, change {100 * d:+.1f} ({100 * lo:.1f} to {100 * hi:.1f})")
@@ -158,5 +160,8 @@ def test():
 
 
 if __name__ == "__main__":
+    if "--of" in sys.argv:
+        TORSOS = tuple(sys.argv[sys.argv.index("--of") + 1].split(","))
+        PAIRS = tuple((TORSOS[0], t) for t in TORSOS[1:])
     dev = "cpu" if "cpu" in sys.argv else 0
     {"pick": lambda: pick(sys.argv[2], sys.argv[3]), "score": lambda: score(sys.argv[2], dev, "--try" in sys.argv), "test": test}[sys.argv[1]]()
