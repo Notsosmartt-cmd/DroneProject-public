@@ -61,5 +61,6 @@ Round [[projects/drone/rounds/R043-the-classifiers-for-the-drone-the-new|R043]]:
 
 ## Leads to
 
-- Adopted in the simulator's settings (`node/config/sim.conf`) on 2026-12-19, 03:25. The drone's settings (`bench.conf`, the Pi) wait for the owner's yes; the file is on the Pi beside the old one.
+- Adopted in the simulator's settings (`node/config/sim.conf`) on 2026-12-19, 03:25.
+- **In the drone's own settings since 2026-12-19, about 08:50** (the owner's yes, given in the take-off session; `node/config/bench.conf`, commit f0b3df1; the Pi's copy in step, its 1,351 checks pass). Flown with the program on the real Pi from those settings, no case naming a classifier: `low_pi4` 3 of 3 and `low_pi5` 6 of 6 by `judge.py`; "can't tell" on the followed wearer 0.5 and 20% of the pictures, where the old one gave 60%. The old file stays on the Pi beside it.
 - The flights' session flies its check with the real Pi (`low_pi1`) with it.

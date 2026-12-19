@@ -6,14 +6,14 @@ tags: [drone, problem, data]
 node: problem
 id: D18
 area: data
-status: waiting
+status: done
 track: software
 found_in: version 3.7's training
-blocked_by: "the owner's yes"
+blocked_by: ""
 sources:
   - "conversation"
 created: 2026-12-18T22:44:22Z
-updated: 2026-12-19T08:25:33Z
+updated: 2026-12-19T14:31:01Z
 summary: >-
   Trained on version 3.2 stills only, the torso model calls a patterned fleece the shirt on 80% of crops and answers wherever a newer shirt model says it cannot tell
 provenance:
@@ -69,3 +69,4 @@ On rendered crops: no loss on the torso pool's test. On the node's chain (a refe
 - 2026-12-19: the owner: the look-alike mark is no limiter for the drone. Round R043 flies the new torso classifier in the follow logic's own sets before the choice for the drone.
 - 2026-12-19, 03:25: adopted in `node/config/sim.conf` ([[projects/drone/rounds/R043-the-classifiers-for-the-drone-the-new|R043]], [[projects/drone/findings/finding-255-the-new-torso-classifier-locks-a|finding 255]]): no set of the follow logic worse, the back at the take-off 12 of 12 instead of 7, the same time on the Pi. The drone's settings wait for the owner's yes.
 - 2026-12-19: flown with the program on the real Pi by the take-off session: 5 of 5 with it and 5 of 5 with the old one (finding 255, point 7). Only the owner's yes for `bench.conf` is left.
+- 2026-12-19, 09:30: **closed.** The drone's own settings name the torso classifier trained again (the owner's yes; commit f0b3df1 by the take-off session), the Pi is in step, and nine flights with the program on the real Pi from those settings are good (`low_pi4` 3 of 3, `low_pi5` 6 of 6). Checked here from the flights' logs: each flew `bench.conf` with no classifier named. From now on the two classifiers are trained from the same stills and judged as a pair (rule 24 of the data version process).
