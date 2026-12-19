@@ -36,7 +36,7 @@ What tied it to one: fixed port numbers (18570, 14540, 15551 and Gazebo's own), 
 
 - `tools/sim_slot.sh`: a command in a slot of its own: its own network, processes, `/tmp`, world and camera files, and an overlay over the home folder that is thrown away. No flight script changes; all port numbers stay the same.
 - `tools/sim_detector/`: the person finder of all flights on the NVIDIA card. On the drone the camera's chip does that work; in the simulator each flight's program did it on the processor, and that, not Gazebo, was the limit.
-- `tools/one_button/takeoff_slots.py` (called by `takeoff_set.sh`, the normal way to fly a set): flies it in slots. Four at first, one more after a round in which all were steady and the PC had room, one fewer as soon as one was disturbed. Each flight is checked for its picture rate (13.5 a second), its longest wait (0.5 s) and the simulator's speed (0.97 of real time); a disturbed one is set aside and flown again. `slots.csv` beside the flights says how many flew beside each.
+- `tools/one_button/takeoff_slots.py` (called by `takeoff_set.sh`, the normal way to fly a set): flies it in slots. Each flight asks `tools/heavy_guard.py` for a share of its own, so the sets of several agents mix ([[projects/drone/problems/P9-jobs-of-two-agents-waited-for-each|P9]]); one fewer of the set at once as soon as one was disturbed. Each flight is checked for its picture rate (13.5 a second), its longest wait (0.5 s) and the simulator's speed (0.97 of real time); a disturbed one is set aside and flown again. `slots.csv` beside the flights says how many flew beside each.
 
 ## Test and pass mark
 
@@ -51,3 +51,4 @@ What tied it to one: fixed port numbers (18570, 14540, 15551 and Gazebo's own), 
 - 2026-12-19, 00:02: the person finder on the card: the same people in all of 780 pictures of two clips, boxes within 1 px in 99% (6 px at most). Vision alone: 4 at once 15.0 (9 ms), 6 at once 14.9, 8 at once 12.0.
 - 00:14: **`line14s`, `line14`'s cases again in slots with the card, 12 of 12, as when flown one at a time.** Up to 4 at once, all steady at the first try, 14.8 to 15.0 a second, longest wait 0.24 s, simulator at 0.998 to 1.000 of real time, PC load 34% with three up. 11 minutes instead of 46. Five at once has not been reached yet. `takeoff_set.sh` flies this way from now on; the rule is in the working rules.
 - Not measured: training on the card beside the flights.
+- 00:17: the runner takes one share a flight from the guard instead of the simulator for a whole set. `walk39` flies mixed with the other session's flights.

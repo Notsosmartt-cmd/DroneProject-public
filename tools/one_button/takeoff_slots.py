@@ -1,20 +1,20 @@
-"""Several flights of a take-off set at once, each in a slot of its own (tools/sim_slot.sh; wiki problem S34). takeoff_set.sh calls this inside
-its turn of the gazebo lane; by hand, in Git Bash or PowerShell on the PC:
+"""Several flights of a take-off set at once, each in a slot of its own (tools/sim_slot.sh; wiki problem S34). takeoff_set.sh calls this; by hand:
 
-    python -I tools/one_button/takeoff_slots.py OUT_DIR CASES.json [--slots auto|N] [--max N] [--detector auto|card|processor] [--try NAME=VALUE]
+    python -I tools/one_button/takeoff_slots.py OUT_DIR CASES.json [--max N] [--detector auto|card|processor] [--try NAME=VALUE]
 
-auto: four at first (two with --detector processor); one more after a round in which every flight was steady and the PC had room. --max counts every simulator on the PC, those of
-other agents too (they fly in slots of their own names): no flight starts while so many are in the air, and a disturbed flight lowers that number
-for the rest of the set to one under what was in the air beside it. The person finder runs on the graphics card for all flights (tools/sim_detector, one for each set) if the case's build knows how;
---detector processor: in each flight's own program, where more than two at once do not keep their picture rate. --try: a setting of the environment for every second slot, to compare under
-the same load. Every flight is checked (steady.py: picture rate and waits; here also the simulator against the real clock); a disturbed one
-goes to takeoff/disturbed/ and is flown again, up to 5 times. A case with a flight log is skipped, so the same command resumes. Cases that fly
-the real Pi's program ("pi") need the network and the Pi to themselves: alone, without a slot, at the end. slots.csv beside the flights keeps
-how many flew beside each, its picture rate and the simulator's speed."""
+Each flight asks tools/heavy_guard.py for a share of its own (--kind flight) and starts when it fits, so the sets of several agents fill the PC
+together (wiki/AGENTS.md, "Sharing this PC"). --max: no more of this set at once; a disturbed flight lowers it by one for the rest of the set.
+The person finder runs on the graphics card (tools/sim_detector, one for each set) if the case's build knows how; --detector processor: in each
+flight's own program, where more than two at once do not keep their picture rate. --try: a setting of the environment for every second flight, to
+compare under the same load. Every flight is checked (steady.py: picture rate and waits; here also the simulator against the real clock); a disturbed
+one goes to takeoff/disturbed/ and is flown again, up to 5 times. A case with a flight log is skipped, so the same command resumes. Cases that fly
+the real Pi's program ("pi") need the network and the Pi to themselves: without a slot, with no other flight, at the end. slots.csv beside the
+flights keeps how many simulators were in the air beside each, its picture rate and the simulator's speed."""
 import csv
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -27,7 +27,7 @@ import steady  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(HERE))
 WSL_REPO = "/mnt/g/DroneProject"
-START, MAX, MAX_PROCESSOR, TRIES, GROW_BELOW, MIN_SPEED = 4, 6, 2, 5, 80.0, 0.97      # MAX, MAX_PROCESSOR: simulators on the PC, measured (S34)
+MAX, TRIES, MIN_SPEED = 8, 5, 0.97      # MAX: the guard lets through what fits; this only keeps the waiting line short
 lock = threading.Lock()
 
 
@@ -86,7 +86,7 @@ class Detector:
 
 
 class Set:
-    def __init__(self, out, cases, slots, most=None, trial=None, detector="auto"):
+    def __init__(self, out, cases, most, trial=None, detector="auto"):
         self.out, self.file = out, cases
         d = json.load(open(cases))
         self.cases = d.get("cases", d)
@@ -98,37 +98,45 @@ class Set:
         self.card = {c: knows.get(self.cases[c].get("build", ""), False) for c in self.queue}
         if detector == "card" and not all(self.card.values()):
             sys.exit("these builds have no detector_server: " + ", ".join(b for b in builds if not knows.get(b)))
-        most = most or (MAX if self.queue and all(self.card.values()) else MAX_PROCESSOR)
-        self.detector = Detector()
-        self.auto, self.most, self.trial, self.total = slots == "auto", most, trial, 0
-        self.want = min(START, self.most) if self.auto else int(slots)
-        self.air, self.beside, self.tries, self.good, self.failed, self.load = {}, {}, {}, 0, [], []
+        self.detector, self.most, self.trial, self.started = Detector(), most, trial, 0
+        self.threads, self.flying, self.beside, self.tries, self.failed = {}, set(), {}, {}, []
 
     def rel(self, p):
         return WSL_REPO + "/" + os.path.relpath(p, REPO).replace("\\", "/")
 
-    def fly(self, case, slot):
-        cmd = ["wsl", "-d", "Ubuntu-24.04"]
-        if slot is not None:
-            cmd += ["-u", "root", "--", "bash", WSL_REPO + "/tools/sim_slot.sh", f"take{slot}"]
+    def fly(self, case, trial):
+        """one flight, as a job of the guard; its clock runs from when the guard lets it start"""
+        name = re.sub(r"[^A-Za-z0-9_-]", "_", f"{os.path.basename(self.out)}_{case}")
+        pi = bool(self.cases[case].get("pi"))
+        share = ["--lane", "gazebo"] if pi else ["--kind", "flight" if self.card.get(case) else "flight_processor", "--for", "5"]
+        cmd = [sys.executable, "-I", os.path.join(REPO, "tools", "heavy_guard.py"), "run", *share, name, "--", "wsl", "-d", "Ubuntu-24.04"]
+        if not pi:
+            cmd += ["-u", "root", "--", "bash", WSL_REPO + "/tools/sim_slot.sh", name, "env", *([trial] if trial else []), *([f"SIM_DETECTOR={self.detector.socket}"] if self.card.get(case) else [])]
         else:
             cmd += ["--"]
-        if slot is not None:
-            cmd += ["env", *([self.trial] if self.trial and slot % 2 == 0 else []), *([f"SIM_DETECTOR={self.detector.socket}"] if self.card.get(case) else [])]
         cmd += ["timeout", "-k", "10", "420", "python3", "-P", WSL_REPO + "/tools/one_button/takeoff_case.py", self.rel(self.out), self.rel(self.file), case]
-        os.makedirs(self.out, exist_ok=True)
-        try:
-            r = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=520)
-            lines = [x for x in (r.stdout + r.stderr).splitlines() if x.startswith(case + " ") or "rror" in x or "slot" in x]
-        except subprocess.TimeoutExpired:
-            lines = ["no end after 520 s"]
-        for x in lines[-2:]:
-            say(x[:400])
+        p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+        late = None
+        for x in p.stdout:
+            if x.startswith("heavy_guard:") and " starts " in x:
+                with lock:
+                    self.flying.add(case)
+                    self.beside[case] = len(self.flying)
+                say(f"{case}: in the air")
+                late = threading.Timer(520, p.kill)
+                late.start()
+            elif x.startswith(case + " ") or "rror" in x or x.startswith("slot "):
+                say(x.rstrip()[:400])
+        p.wait()
+        if late:
+            late.cancel()
+        with lock:
+            self.flying.discard(case)
 
-    def one(self, case, slot):
+    def one(self, case, trial=None):
         d = f"{self.out}/{case}"
         shutil.rmtree(d, ignore_errors=True)
-        self.fly(case, slot)
+        self.fly(case, trial)
         with lock:
             most = self.beside.pop(case, 1)
             self.tries[case] = self.tries.get(case, 0) + 1
@@ -145,25 +153,18 @@ class Set:
                 w = csv.writer(f)
                 if new:
                     w.writerow("time case try simulators_on_the_PC detector setting pictures_a_second longest_wait_s simulator_speed disturbed".split())
-                w.writerow([time.strftime("%Y-%m-%d %H:%M:%S"), case, self.tries[case], most, where, self.trial if self.trial and slot is not None and slot % 2 == 0 else "", *([f"{m[0]:.2f}", f"{m[1]:.2f}"] if m else ["", ""]), f"{v:.3f}" if v else "", int(bad)])
-        say(f"{case}: {most} simulators on the PC, person finder: {where or 'none'}" + (f", {self.trial}" if self.trial and slot is not None and slot % 2 == 0 else "") + ", " + (f"{m[0]:.1f} pictures a second, longest wait {m[1]:.2f} s, simulator at {v or 0:.3f} of real time" if m else "no follow to check") + (": DISTURBED: set aside, flown again" if bad else ": steady"))
+                w.writerow([time.strftime("%Y-%m-%d %H:%M:%S"), case, self.tries[case], most, where, trial or "", *([f"{m[0]:.2f}", f"{m[1]:.2f}"] if m else ["", ""]), f"{v:.3f}" if v else "", int(bad)])
+        say(f"{case}: {most} simulators on the PC, person finder: {where or 'none'}" + (f", {trial}" if trial else "") + ", "
+            + (f"{m[0]:.1f} pictures a second, longest wait {m[1]:.2f} s, simulator at {v or 0:.3f} of real time" if m else "no follow to check") + (": DISTURBED: set aside, flown again" if bad else ": steady"))
         if bad:
             aside = os.path.join(steady.ROOT, "disturbed", f"{os.path.basename(self.out)}_{case}_{time.strftime('%m%d_%H%M%S')}")
             os.makedirs(os.path.dirname(aside), exist_ok=True)
             shutil.move(d, aside)
             with lock:
-                self.good = 0
-                if self.auto and 1 < most <= self.most:
-                    self.most = most - 1
-                    self.want = min(self.want, self.most)
-                    print(f"         at most {self.most} simulators on the PC from here on", flush=True)
+                if self.most > 1:
+                    self.most = max(1, min(self.most, len(self.flying) + 1) - 1)
+                    print(f"         at most {self.most} of this set at once from here on", flush=True)
             return self.again(case, TRIES)
-        with lock:
-            self.good += 1
-            room = not self.load or max(self.load[-6:]) < GROW_BELOW
-            if self.auto and self.good >= self.want and self.want < self.most and room and len(self.queue) > 0:
-                self.want, self.good = self.want + 1, 0
-                print(f"         all steady: {self.want} at once from here on (PC load lately up to {max(self.load[-6:] or [0]):.0f}%)", flush=True)
 
     def again(self, case, most):
         with lock:
@@ -179,46 +180,33 @@ class Set:
             self.detector.stop()
 
     def all(self):
-        stop = threading.Event()
-
-        def watch():
-            while not stop.is_set():
-                self.load.append(steady.cpu(10))
-                self.total = simulators()
-                with lock:
-                    for c in self.beside:
-                        self.beside[c] = max(self.beside[c], self.total, len(self.air))
-        threading.Thread(target=watch, daemon=True).start()
         if any(self.card.values()) and not self.detector.start():
             say("the person finder on the graphics card did not start (sim/flights/sim_detector.log): stopped; --detector processor flies without it")
             return 1
-        self.total = simulators()
-        if (self.queue or self.alone) and not self.total and steady.main(["wait", "240"]):   # nobody flies: anything that loads the PC is something else
-            say("the PC was not quiet for a minute in 4 hours: stopped")
-            return 1
-        while self.queue or self.air:
-            for c, t in list(self.air.items()):
-                if not t[0].is_alive():
-                    t[0].join()
-                    del self.air[c]
-            if self.queue and len(self.air) < self.want and max(self.total, len(self.air)) < self.most:
-                used = {t[1] for t in self.air.values()}
-                slot = next(i for i in range(1, 99) if i not in used)
-                with lock:
-                    case = self.queue.pop(0)
-                    self.total = max(self.total, len(self.air)) + 1
-                    self.beside[case] = self.total
-                say(f"{case}: starts in slot {slot}; {self.total} simulators on the PC")
-                t = threading.Thread(target=self.one, args=(case, slot))
+        stop = threading.Event()
+
+        def watch():
+            while not stop.wait(15):
+                if self.flying:
+                    n = simulators()
+                    with lock:
+                        for c in self.beside:
+                            self.beside[c] = max(self.beside[c], n, len(self.flying))
+        threading.Thread(target=watch, daemon=True).start()
+        while self.queue or self.threads:
+            self.threads = {c: t for c, t in self.threads.items() if t.is_alive()}
+            with lock:
+                case = self.queue.pop(0) if self.queue and len(self.threads) < self.most else None
+            if case:
+                self.started += 1
+                t = self.threads[case] = threading.Thread(target=self.one, args=(case, self.trial if self.started % 2 == 0 else None))
                 t.start()
-                self.air[case] = (t, slot)
-                time.sleep(12)          # the starts are the heaviest part: one after another
+                time.sleep(8)          # the starts are the heaviest part: one after another
             time.sleep(1)
         stop.set()
         for case in self.alone:
             while not os.path.exists(f"{self.out}/{case}/flight.ulg") and self.tries.get(case, 0) < TRIES:
-                steady.main(["wait", "240"])
-                self.one(case, None)
+                self.one(case)
         if self.failed:
             say("not flown:", *self.failed)
         return int(bool(self.failed))
@@ -226,7 +214,7 @@ class Set:
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    opt = {k: a[a.index(k) + 1] for k in ("--slots", "--max", "--try", "--detector") if k in a}
     if len(a) < 2:
         sys.exit(__doc__)
-    sys.exit(Set(os.path.abspath(a[0]).replace("\\", "/"), os.path.abspath(a[1]), opt.get("--slots", "auto"), int(opt["--max"]) if "--max" in opt else None, opt.get("--try"), opt.get("--detector", "auto")).run())
+    opt = {k: a[a.index(k) + 1] for k in ("--max", "--try", "--detector") if k in a}
+    sys.exit(Set(os.path.abspath(a[0]).replace("\\", "/"), os.path.abspath(a[1]), int(opt.get("--max", MAX)), opt.get("--try"), opt.get("--detector", "auto")).run())
