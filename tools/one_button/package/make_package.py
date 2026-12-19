@@ -47,7 +47,9 @@ files["pi-follow.txt"] = "\n".join([
     "# distance and height from the wearer's shoulders, and who they are when a wall hides half of them (F21; low14 and low15 8 of 8, line14 12 of 12)",
     "shoulder_model=/home/drone/models/yolo11n_pose_160_ncnn_model",
     "visual_height_upright=true",
-    "find_by_place_trust=12"]) + "\n"
+    "find_by_place_trust=12",
+    "tracker_same_head=true            # legs gone behind a wall all at once: still the same person (finding 254)",
+    "identity_part_against=0.25        # half hidden, an answer against the followed person counts a quarter (L19)"]) + "\n"
 card = HERE / "FLIGHT_CARD.md"
 data = {n: t.encode() for n, t in files.items()} | ({card.name: card.read_bytes()} if card.exists() else {})
 data["SHA256SUMS"] = "".join(f"{hashlib.sha256(b).hexdigest()}  {n}\n" for n, b in sorted(data.items())).encode()

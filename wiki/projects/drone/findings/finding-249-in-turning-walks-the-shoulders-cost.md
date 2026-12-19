@@ -69,3 +69,5 @@ So the false distance is dealt with; what is left is [[projects/drone/problems/F
 ## Leads to
 
 [[projects/drone/problems/F21-the-height-from-the-picture-locks-up|F21]], [[projects/drone/problems/F20-the-drone-comes-on-too-fast-when|F20]]
+
+**Later, 2026-12-19:** on the fast simulator the turning walks are as good with the shoulders as without (53% and 52% of 96 flights each). The 7 of 12 against 10 of 12 above was within chance ([[projects/drone/findings/finding-253-a-passed-set-of-8-or|finding 253]]).

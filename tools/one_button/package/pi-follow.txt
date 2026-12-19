@@ -6,3 +6,5 @@ camera_pitch_deg=-11.62          # 22 degrees down on the bench, less the level 
 shoulder_model=/home/drone/models/yolo11n_pose_160_ncnn_model
 visual_height_upright=true
 find_by_place_trust=12
+tracker_same_head=true            # legs gone behind a wall all at once: still the same person (finding 254)
+identity_part_against=0.25        # half hidden, an answer against the followed person counts a quarter (L19)

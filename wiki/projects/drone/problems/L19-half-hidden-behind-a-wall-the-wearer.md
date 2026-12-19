@@ -6,13 +6,13 @@ tags: [drone, problem, lock]
 node: problem
 id: L19
 area: lock
-status: found
+status: in-progress
 track: software
 found_in: R041
 sources:
   - "conversation"
 created: 2026-12-19T02:49:09Z
-updated: 2026-12-19T02:49:09Z
+updated: 2026-12-19T09:09:23Z
 summary: >-
   Half hidden behind a wall the wearer is let go of after 20 seconds in plain view
 provenance:
@@ -45,3 +45,4 @@ To be written before anything is changed: the wall flights of `low14` and `low15
 - 2026-12-18, 21:50: found in `low14`. The program is not changed while `line14`, `low15` and `walk38` fly on first37.
 - 2026-12-18, 21:50: the candidate tried offline on the recorded answers of the flights with shoulders (`low12p` to `low14`, the first of `line14`; crossing alarms left out). Box height over shoulder width, feet in the picture: 4.96 in the middle before the wearer was first taken by place (5 to 95%: 2.89 to 5.43, crouches included), 2.99 after it, behind the walls (1.73 to 3.74). Of 14 times taken by place one was let go of in view; with a "not target" counting half while the ratio is under 3.8, none. One case, and nothing yet on what it costs with strangers: that needs the real clips.
 - 2026-12-19, 02:48: two more on first40, both in `low20`. They began with the tracker: the box two thirds shorter from one picture to the next got a new number, and with it less trust or none ([[projects/drone/findings/finding-254-a-wall-that-hides-the-legs|finding 254]]). A rule for that is built (first41); how fast the trust runs out is still open.
+- 2026-12-19, 03:20: the second half built (first42, `identity_part_against`): for the person followed, an answer against them counts a quarter while their box is less than 1.75 times as high as wide. Chosen on the fast simulator ([[projects/drone/problems/S36-every-idea-waits-for-flights-in-real|S36]]), `low20`, 96 flights each, with the tracker's rule on: weight 1 gives 92%, 0.5 gives 96%, 0.25 gives 100%. On `low22`, walls never flown before, both rules together: 71% to 100% (80 flights each). Crouches 94% to 99%, straight line 95% before and after. What it costs with a stranger who is half hidden is not measured on the real clips yet.
