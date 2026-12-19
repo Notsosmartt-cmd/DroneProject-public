@@ -58,6 +58,13 @@
    "gb": 2,
    "vram": 1,
    "note": "a step of a minute or more on one or two threads"
+  },
+  "background": {
+   "threads": 0,
+   "idle": 4,
+   "gb": 2,
+   "vram": 0,
+   "note": "the fast simulator beside flights (tools/fast_sim/on_pc.sh with BESIDE=1): 4 threads of their own in Linux's idle class, which run only when nothing else wants the time; not counted against flights. One at a time. On trial since 2026-12-19 (problem S36)"
   }
  }
 }

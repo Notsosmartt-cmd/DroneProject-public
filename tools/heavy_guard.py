@@ -163,6 +163,9 @@ def obstacle(me, run, wait, used, free, now=None):
         if ("gazebo" in me["lanes"] and d.get("flies")) or ("gazebo" in d["lanes"] and me.get("flies")):
             return f"{d['name']}: a simulator without a slot flies with no other"
     asked = sum(d["threads"] for d in run)
+    used = max(0.0, used - sum(d.get("idle", 0) for d in run))         # a background job's threads give way at once: no flight waits for them
+    if me.get("idle") and any(d.get("idle") for d in run):
+        return f"{next(d['name'] for d in run if d.get('idle'))}: one background job at a time"
     most = lim["threads_with_flights"] if me.get("flies") or any(d.get("flies") for d in run) else lim["threads"]
     if run and me["threads"] + max(asked, used) > most:
         return f"{me['threads']:g} threads beside {max(asked, used):.0f} in use, {most} at most" + (" while something flies" if most != lim["threads"] else "")
@@ -323,6 +326,10 @@ def test():
     assert "is next" in o(new("flight", threads=6), two, [same]) and o({**same, "pid": 5}, two, [new("flight", threads=6)]) is None        # equal jobs: in order
     many = [j("flight", 1, who="a"), j("flight", 2, who="a", threads=3)]
     assert o(new("flight", who="b", threads=3), many, [{**same, "who": "a", "threads": 3}], used=9.) is None       # one agent's queue does not keep the other out
+    back = j("background", 7)
+    assert o(new("flight", threads=3), [j("flight", i, threads=3) for i in (1, 2, 3)] + [back], used=9. + back["idle"]) is None       # it keeps no flight waiting
+    assert "threads" in o(new("flight", threads=3), [j("flight", i, threads=3) for i in (1, 2, 3)] + [back], used=14. + back["idle"])  # other work still does
+    assert o(new("background"), [j("flight", i, threads=3) for i in (1, 2, 3, 4)], used=13.) is None and "one background" in o(new("background"), [back])
     R["limits"].update(keep)
     import tempfile
     with tempfile.TemporaryDirectory() as t:

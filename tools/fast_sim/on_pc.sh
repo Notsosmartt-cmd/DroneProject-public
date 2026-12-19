@@ -4,7 +4,10 @@
 #   on_pc.sh build NAME [COMMIT]          the node as it is in the working copy, or as of a commit
 #   on_pc.sh fly NAME [fly.py options] SET[/CASE] ...
 # LIBRARY=NAME as in on_pi.sh. The libraries and starts are copied once from sim/flights/fast_sim/torso2, where on_pi.sh's results are kept.
+# BESIDE=1 (with --kind background): beside flights. 4 threads of its own, in the idle class: only when nothing else wants the time.
+# (8 cost four flights some 2% of their picture rate, 14.4 to 14.9 a second for 14.6 to 15.0, none disturbed, 2026-12-19, 10:50 to 10:54.)
 set -e
+if [ -n "${BESIDE:-}" ] && [ -z "${BESIDE_ON:-}" ]; then export BESIDE_ON=1 JOBS=4; exec chrt -i 0 taskset -c 28-31 nice -n 19 bash "$0" "$@"; fi
 repo=$(cd "$(dirname "$0")/../.." && pwd); here=$HOME/fast_sim; pack=$repo/sim/flights/fast_sim/torso2
 what=$1; name=$2; shift 2
 l=${LIBRARY:+_$LIBRARY}; lib=${LIBRARY:-all}.lib
@@ -16,5 +19,5 @@ build)
     if [ -n "${1:-}" ]; then git -C "$repo" archive "$1" node | tar xf - -C "$here/v$name"; else tar cf - -C "$repo" node | tar xf - -C "$here/v$name"; fi
     bash "$repo/tools/fast_sim/build.sh" "$here/v$name/node" "$here/build$name" "${JOBS:-18}" ;;
 fly) python3 -P "$repo/tools/fast_sim/fly.py" "$here/build$name" "$here/$lib" "$here/bin$l" --jobs "${JOBS:-20}" "$@" ;;
-*) sed -n 2,8p "$0"; exit 2 ;;
+*) sed -n 2,9p "$0"; exit 2 ;;
 esac

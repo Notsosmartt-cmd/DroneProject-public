@@ -11,6 +11,14 @@ bash tools/fast_sim/on_pi.sh fly NAME --n 12 low20 --set KEY=VALUE
 bash tools/fast_sim/on_pi.sh library SET ...                  # new Gazebo flights into the library of errors
 ```
 
+On the PC it is some twenty times faster than on the Pi and gives the same shares (`on_pc.sh`). Beside Gazebo flights only isolated, as a background job, which takes time from nobody:
+
+```bash
+MSYS_NO_PATHCONV=1 python -I tools/heavy_guard.py run --kind background NAME -- wsl.exe -d Ubuntu-24.04 -- bash -c 'BESIDE=1 LIBRARY=torso2 bash /mnt/g/DroneProject/tools/fast_sim/on_pc.sh fly BUILD --n 20 SET ...'
+```
+
+`FAST_REAL=0.44` before it: the wearer's shirt answered as on the real photos, not as on Gazebo's easy figure (finding 266). Judge a change of the follow both ways.
+
 The same seed is the same flight, to the last digit, so two versions can be compared flight by flight (`--out FILE.json`). `--trace DIR` keeps every picture of every flight.
 
 ## What is real and what is stood in for
