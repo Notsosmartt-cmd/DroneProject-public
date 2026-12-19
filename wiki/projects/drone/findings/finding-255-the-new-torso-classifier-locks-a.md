@@ -46,6 +46,8 @@ Round [[projects/drone/rounds/R043-the-classifiers-for-the-drone-the-new|R043]]:
 4. **Version 3.7's run 3 as the main classifier adds no good flight** (21 of 24 either way over `back` and `walk41`; two more were asked for), so today's main classifier stays.
 5. **On the Pi it costs the same:** 16.8 ms a crop against 16.7, in turn, never throttled (`tools/audit/results/2026-12-19/torso_speed_on_pi.txt`).
 
+6. **48 more flights with it, not planned as a test.** The other session's sets of 03:32 (build `shirt_node_first42`) name no torso classifier and so flew with the new default: `line18` 12 of 12, `low21`, `low22` and `low23` 8 of 8 each, `walk42` 9 of 12 (`tools/audit/results/2026-12-19/classifier_in_flight_first42.txt`). Two new rules for walls were on as well (finding 256), so the wall results cannot be put down to the classifier alone; that session flies 32 flights to tell the two apart.
+
 ## What this does not show
 
 - The real camera and the real shirt: the simulator's shirt is easier to tell than the real one. On the real photos close up it finds the wearer 3 points less often and takes half as many strangers for them ([[projects/drone/findings/finding-248-the-torso-classifier-trained-on-version|finding 248]]).
