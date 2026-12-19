@@ -6,13 +6,14 @@ tags: [drone, problem, data]
 node: problem
 id: D18
 area: data
-status: found
+status: waiting
 track: software
 found_in: version 3.7's training
+blocked_by: "the owner's yes"
 sources:
   - "conversation"
 created: 2026-12-18T22:44:22Z
-updated: 2026-12-18T22:44:22Z
+updated: 2026-12-19T03:13:32Z
 summary: >-
   Trained on version 3.2 stills only, the torso model calls a patterned fleece the shirt on 80% of crops and answers wherever a newer shirt model says it cannot tell
 provenance:
@@ -53,3 +54,4 @@ On rendered crops: no loss on the torso pool's test. On the node's chain (a refe
 
 - 2026-12-18, 17:43: found while looking for the reason version 3.7 misses mark 3 ([[projects/drone/findings/finding-241-version-3-7-finds-the-wearer-on|finding 241]]). The same runs without the torso model are going through the chain.
 - 2026-12-18, 18:57: confirmed on the chain: with the torso model off version 3.7's runs spend 44 s on strangers on average instead of 86 and are on the wearer 62.6% instead of 60.4%; today's model does not change (29 s, 66.9% for 67.7%). Not a reason to switch it off: the close view from behind needs it (R014).
+- 2026-12-18, 20:39 to 22:12: trained again at the owner's word and tested as a pair ([[projects/drone/findings/finding-248-the-torso-classifier-trained-on-version|finding 248]]): on the chain version 3.7's runs go from 60.4% and 86 s to 64.9% and 43 s, run 3 passes with 68.5% and 34 s; on the real photos the wearer is found 3.0 points less often, a miss of its mark 2. Waits for the owner's word on that, then Gazebo.

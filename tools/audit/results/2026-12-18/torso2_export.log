@@ -1,0 +1,63 @@
+Ultralytics 8.3.228  Python-3.12.10 torch-2.9.1+cu130 CPU (13th Gen Intel Core i9-13900K)
+YOLO11n-cls summary (fused): 47 layers, 1,529,867 parameters, 0 gradients, 3.2 GFLOPs
+
+[34m[1mPyTorch:[0m starting from 'sim\shirt_render\runs\audit\scoreboard\cls_torso2_128\seed3\weights\best.pt' with input shape (1, 3, 128, 128) BCHW and output shape(s) (1, 3) (3.0 MB)
+
+[34m[1mNCNN:[0m starting export with NCNN 1.0.20261020 and PNNX 20261020...
+pnnxparam = sim/shirt_render/runs/audit/scoreboard/cls_torso2_128/seed3/weights/best_ncnn_model/model.pnnx.param
+pnnxbin = sim/shirt_render/runs/audit/scoreboard/cls_torso2_128/seed3/weights/best_ncnn_model/model.pnnx.bin
+pnnxpy = sim/shirt_render/runs/audit/scoreboard/cls_torso2_128/seed3/weights/best_ncnn_model/model_pnnx.py
+pnnxonnx = sim/shirt_render/runs/audit/scoreboard/cls_torso2_128/seed3/weights/best_ncnn_model/model.pnnx.onnx
+ncnnparam = sim/shirt_render/runs/audit/scoreboard/cls_torso2_128/seed3/weights/best_ncnn_model/model.ncnn.param
+ncnnbin = sim/shirt_render/runs/audit/scoreboard/cls_torso2_128/seed3/weights/best_ncnn_model/model.ncnn.bin
+ncnnpy = sim/shirt_render/runs/audit/scoreboard/cls_torso2_128/seed3/weights/best_ncnn_model/model_ncnn.py
+fp16 = 0
+optlevel = 2
+device = cpu
+inputshape = [1,3,128,128]f32
+inputshape2 = 
+input = 
+input2 = 
+customop = 
+moduleop = 
+get inputshape from traced inputs
+inputshape = [1,3,128,128]f32
+############# pass_level0
+inline module = torch.nn.modules.linear.Identity
+inline module = ultralytics.nn.modules.block.Attention
+inline module = ultralytics.nn.modules.block.Bottleneck
+inline module = ultralytics.nn.modules.block.C2PSA
+inline module = ultralytics.nn.modules.block.C3k
+inline module = ultralytics.nn.modules.block.C3k2
+inline module = ultralytics.nn.modules.block.PSABlock
+inline module = ultralytics.nn.modules.conv.Conv
+inline module = ultralytics.nn.modules.head.Classify
+inline module = torch.nn.modules.linear.Identity
+inline module = ultralytics.nn.modules.block.Attention
+inline module = ultralytics.nn.modules.block.Bottleneck
+inline module = ultralytics.nn.modules.block.C2PSA
+inline module = ultralytics.nn.modules.block.C3k
+inline module = ultralytics.nn.modules.block.C3k2
+inline module = ultralytics.nn.modules.block.PSABlock
+inline module = ultralytics.nn.modules.conv.Conv
+inline module = ultralytics.nn.modules.head.Classify
+
+----------------
+
+############# pass_level1
+############# pass_level2
+############# pass_level3
+############# pass_level4
+############# pass_level5
+############# pass_ncnn
+model inputshape = [1,3,128,128]f32
+FLOPS = 129.713M
+memory OPS = 3.534M
+[34m[1mNCNN:[0m export success  2.3s, saved as 'sim\shirt_render\runs\audit\scoreboard\cls_torso2_128\seed3\weights\best_ncnn_model' (5.9 MB)
+
+Export complete (2.3s)
+Results saved to [1mG:\DroneProject\sim\shirt_render\runs\audit\scoreboard\cls_torso2_128\seed3\weights[0m
+Predict:         yolo predict task=classify model=sim\shirt_render\runs\audit\scoreboard\cls_torso2_128\seed3\weights\best_ncnn_model imgsz=128  
+Validate:        yolo val task=classify model=sim\shirt_render\runs\audit\scoreboard\cls_torso2_128\seed3\weights\best_ncnn_model imgsz=128 data=G:\DroneProject\sim\shirt_render\runs\cls_torso2\view  
+Visualize:       https://netron.app
+exported: sim/shirt_render/runs/audit/scoreboard/cls_torso2_128/seed3/weights/best_ncnn_model

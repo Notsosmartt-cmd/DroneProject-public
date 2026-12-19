@@ -41,4 +41,5 @@ The torso run used on the chain is picked on the rendered validation crops alone
 
 - **Mark 1 met,** by far; the control shows it is the new stills, not the validation.
 - **Mark 2 missed as written:** the wearer is found a little less often on the real photos with the whole range below zero, while strangers are taken for them half as often. By itself the old torso classifier calls 29.6% of real strangers the wearer, the new one 5.7% (the wearer 69.3 and 50.8%). The mark did not foresee a trade of one for the other; it stays a miss.
-- Marks 3 and 4: the node's chain is queued.
+
+**Marks 3 and 4 (22:12, wiki finding 248),** the node's chain with torso run 3: version 3.7's five runs 62.7% / 62 s, 61.5 / 44, 68.5 / 34, 66.9 / 34, 64.9 / 40, on average 64.9% on the wearer and 43 s on others. **Mark 3 met; the chain half of mark 4 met by run 3.** Today's main classifier with it: 68.3% and 29 s. The simulated follow flights of mark 4 wait for the owner's word on mark 2.

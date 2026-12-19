@@ -113,6 +113,7 @@ Likely cause, not tested: change 3 dressed 93% of the new long-sleeved strangers
 
 ## Leads to
 
+- [[projects/drone/findings/finding-248-the-torso-classifier-trained-on-version|finding 248]]: the torso classifier trained again, and the pairs on the chain.
 - [[projects/drone/problems/D18-the-torso-model-still-knows-only-version|D18]]: the torso model trained again on the stills version 3.7 trains on, no render; from then on the two models are tested as a pair.
 - [[projects/drone/problems/C30-nobody-in-the-stills-wears-a-patterned|C30]]: strangers in patterned tops, for the next version.
 - Provisional, until both tests are in: today's model stays on the drone, and version 3.7 is proposed as the base of the next version. The decision is the owner's.
