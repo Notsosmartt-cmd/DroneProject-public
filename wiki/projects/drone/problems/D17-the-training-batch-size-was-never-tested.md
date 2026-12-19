@@ -47,7 +47,24 @@ Rewritten 2026-12-18 before anything was trained: the mark of 14:47 had the real
 - **Main classifier** (`cls_q_all_b64`, `_b128` against `cls_q_all`), judged by `compare_versions.py`: at least 3 points better on the fixed rendered tests with the range clear of zero, no such loss on the module tests.
 - **The real photos** stop a size on a clear loss and pass nothing. Time a run reported beside it.
 
+## Results so far
+
+**Torso classifier (2026-12-18, 22:25): no gain, 256 stays.** The pair with version 3.7's main classifier, five runs each, change against 256 (`tools/audit/results/2026-12-18/batch_torso.txt`):
+
+| | 256 | 128 | 64 |
+|---|---|---|---|
+| Rendered: the wearer (wanted +3) | 92.9% | 93.8%, +0.9 (−0.1 to 2.3) | 93.7%, +0.9 (−0.4 to 2.2) |
+| Rendered: the wearer from behind | 91.5% | 93.0%, +1.4 (−0.2 to 3.3) | 92.8%, +1.3 (−0.6 to 3.4) |
+| Rendered: strangers | 1.8% | 1.9% | 1.6% |
+| Real: the wearer | 67.2% | 67.8%, +0.6 (−3.6 to 4.9) | 66.8%, −0.4 (−2.8 to 1.8) |
+| Real: strangers | 4.4% | 3.6%, −0.8 (−2.2 to 0.3) | 4.1%, −0.3 (−1.4 to 0.8) |
+
+Seconds a run, on a PC that was loaded differently each time: 38 to 254 at 256, 83 to 115 at 128, 138 to 315 at 64; they say nothing about speed.
+
+Main classifier: training since 22:25.
+
 ## History
 
 - 2026-12-18, 14:47: found when the owner asked whether the batch size had been taken into consideration. It had not been tested.
 - 2026-12-18, 19:50: the torso classifier added to the test, after the owner asked about its batch size.
+- 2026-12-18, 22:25: the torso classifier's half scored: no gain from 64 or 128.
