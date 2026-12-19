@@ -57,7 +57,7 @@ A pair that meets all three is proposed for the drone. If both do, today's main 
 - 23:22 to 23:31: without the training, still too many. The other session's walks got 11.9 pictures a second with four simulators on the PC and 11.5 with three; 2 of 5 runs of this round's first look-alike set fell under 13.5, so the set was put aside. Two look-alike sets in the air were stopped at 23:32 and fly again. Kept so far: the close follow's first part, all three arms, steady.
 - Why: the node finds people on the processor with 4 threads. Alone that takes 32 to 46 ms a picture, beside two or three others about 70, and 66 are allowed at 15 a second. With nothing but nodes side by side: 33, 46, 63 and 91 ms with 1, 2, 3 and 4 of them (`tools/audit/results/2026-12-18/detector_threads_bench.txt`). Two flights in all fit this PC as it is set up; fewer threads a node are being measured by the other session.
 
-- 2026-12-19, 00:05: before the next flight, the build goes to `shirt_node_first38` (first37 plus `detector_server`). The straight-line flights and the look-alike runs find people on the NVIDIA card, all arms and the control `line14s` alike (S34: the same people in 780 of 780 pictures, boxes within 1 px in 99%). The close follow keeps the Pi fallback's 320 px finder on the processor, so its first part (first37) stands.
+- 2026-12-19, 00:02: before the next flight, the build goes to `shirt_node_first38` (first37 plus `detector_server`). The straight-line flights and the look-alike runs find people on the NVIDIA card, all arms and the control `line14s` alike (S34: the same people in 780 of 780 pictures, boxes within 1 px in 99%). The close follow keeps the Pi fallback's 320 px finder on the processor, so its first part (first37) stands.
 
 ## Results
 
