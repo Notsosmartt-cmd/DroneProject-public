@@ -6,14 +6,14 @@ tags: [drone, problem, data]
 node: problem
 id: D18
 area: data
-status: waiting
+status: in-progress
 track: software
 found_in: version 3.7's training
-blocked_by: "the owner's yes"
+blocked_by: ""
 sources:
   - "conversation"
 created: 2026-12-18T22:44:22Z
-updated: 2026-12-19T03:13:32Z
+updated: 2026-12-19T03:26:46Z
 summary: >-
   Trained on version 3.2 stills only, the torso model calls a patterned fleece the shirt on 80% of crops and answers wherever a newer shirt model says it cannot tell
 provenance:
@@ -50,8 +50,18 @@ So the shirt model is seldom wrong about the fleece; it hesitates, and the torso
 
 On rendered crops: no loss on the torso pool's test. On the node's chain (a reference, nothing tuned on it): the pair at least as often on the wearer as today's pair and at most as long on others.
 
+## Plan
+
+1. **Needs / unblocks:** version 3.7's stills (done). Unblocks mark 3 of version 3.7 and the choice of the pair for the drone.
+2. **Change:** pool `torso2`, recipe `cls_torso2` (done); the node is told of the model by `classifier_torso_model` and `classifier_model` alone, no code.
+3. **Where:** `tools/chain_torso2.sh`, `tools/audit/torso_pair.py`, `tools/chain_pair_flights.sh`.
+4. **Test:** the pair on rendered people, real photos and the node's chain (done, finding 248); the simulated follow in round R042.
+5. **Mark:** the round's, written before the first flight.
+6. **If it fails:** today's pair stays; what the flights show goes to the next version's stills (C22, C30).
+
 ## History
 
 - 2026-12-18, 17:43: found while looking for the reason version 3.7 misses mark 3 ([[projects/drone/findings/finding-241-version-3-7-finds-the-wearer-on|finding 241]]). The same runs without the torso model are going through the chain.
 - 2026-12-18, 18:57: confirmed on the chain: with the torso model off version 3.7's runs spend 44 s on strangers on average instead of 86 and are on the wearer 62.6% instead of 60.4%; today's model does not change (29 s, 66.9% for 67.7%). Not a reason to switch it off: the close view from behind needs it (R014).
 - 2026-12-18, 20:39 to 22:12: trained again at the owner's word and tested as a pair ([[projects/drone/findings/finding-248-the-torso-classifier-trained-on-version|finding 248]]): on the chain version 3.7's runs go from 60.4% and 86 s to 64.9% and 43 s, run 3 passes with 68.5% and 34 s; on the real photos the wearer is found 3.0 points less often, a miss of its mark 2. Waits for the owner's word on that, then Gazebo.
+- 2026-12-18, 22:24: the owner: "Accept and fly it": the loss of 3 points on the real photos does not stop the new torso classifier; its mark 2 stays recorded as missed. The simulated follow: [[projects/drone/rounds/R042-the-new-torso-classifier-in-the-simulated|R042]].

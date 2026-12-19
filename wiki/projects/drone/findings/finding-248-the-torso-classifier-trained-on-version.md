@@ -64,6 +64,6 @@ lifecycle_changed: 2026-12-19
 
 ## Leads to
 
-- The owner's word on mark 2: whether the loss of 3 points on the wearer stops the new torso classifier, when it takes half as many strangers for the wearer.
-- With a yes: the close follow and the look-alike crossings in Gazebo, today's main classifier and version 3.7's run 3, each with the new torso classifier.
+- The owner accepted the miss of mark 2 (2026-12-18, "Accept and fly it").
+- [[projects/drone/rounds/R042-the-new-torso-classifier-in-the-simulated|R042]]: the close follow and the look-alike crossings in Gazebo, today's main classifier and version 3.7's run 3, each with the new torso classifier.
 - The main and the torso classifier are trained from the same stills and tested as a pair from now on.
