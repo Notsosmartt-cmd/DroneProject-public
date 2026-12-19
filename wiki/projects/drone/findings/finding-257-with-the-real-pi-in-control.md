@@ -44,6 +44,15 @@ The program of first42 on the real Pi in Gazebo's loop, with its own settings fi
 - Before them, 25 flights of `low_pi1` with the simulator 7% slow: 25 good. Not counted.
 - The drone's own settings still name today's torso classifier; the new one was named in the cases of `low_pi2` only.
 
+**After the switch, 09:05 to 09:33.** The owner's yes; `bench.conf` names the second torso classifier (f0b3df1). Program of first47, nothing named in the cases, the simulator at 0.986 to 0.999 of true time:
+
+| Set | What | Good |
+|---|---|---|
+| `low_pi5` | two straight lines, crouch, wall, wall and crouch, a wall of 1.35 m | **6 of 6** |
+| `low_pi4` | two straight lines and a crouch with `follow_brake_react_s` 0.4 | **3 of 3** |
+
+At 1.4 m/s the longest time too far was 6.8 s, with 0.4 s to react 3.6 s ([[projects/drone/problems/F23-at-a-brisk-walk-the-drone-stays|F23]]).
+
 ## Record
 
 - `sim/flights/takeoff/low_pi1`, `low_pi2`, with the Pi's own logs and `pi_after.txt`.

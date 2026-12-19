@@ -63,3 +63,4 @@ What tied it to one: fixed port numbers (18570, 14540, 15551 and Gazebo's own), 
   - Every flight with the real Pi while the tick was off ran slow by as much. When that began is not known.
   - Not reset: that is a system setting. For a Pi flight the clock is measured against the raw counter just before, and Gazebo's real-time factor is set to make up for it (`takeoff_case.py`, `clock_rate()`); the runner checks the result on the Pi's clock.
 - 2026-12-19, 09:03: Linux's clock also changes within seconds (0.91 to 1.04 in half a minute): two Pi flights set from one measurement before the start ran at 0.94 and 0.96. During a Pi flight it is now measured every 2 s and Gazebo's real-time factor set to match (`KeepTime` in `takeoff_case.py`, its work in each flight's `clock.csv`); the first flight with it: 0.986.
+- 2026-12-19, 10:40: "lost the card" in `slots.csv` of seven Pi flights: the picture sender's last pictures as the flight is ended, nothing else; they count.

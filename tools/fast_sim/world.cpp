@@ -84,6 +84,7 @@ void World::load()
         }
     }
     perfect_ = *env("FAST_PERFECT") != 0;
+    real_not_ = *env("FAST_REAL") ? std::atof(env("FAST_REAL")) : -1.0;
     for (int i = 0; i < rec_.n && off_at_ < 0; ++i) {
         if (rec_.r[std::size_t(i) * C + 18] > 0) {
             off_at_ = rec_.r[std::size_t(i) * C];
@@ -340,6 +341,20 @@ void World::take_picture()
         a.sure = r.sure > 0 ? r.sure : 0.86;
         a.valid = r.valid > 0;
         a.p_t = r.p_t, a.p_n = r.p_n, a.p_c = r.p_c;
+        if (w == 0 && real_not_ >= 0.0 && a.valid) {
+            // FAST_REAL: the wearer's shirt answered as on the real photos (finding 262: share called target by view and by size, the drone's
+            // pair of classifiers), not as on Gazebo's figure, whose back is target 99 times in 100. An answer stays for about a second. Of the
+            // rest this share is "not target", the others "can't tell"
+            std::uniform_real_distribution<double> u(0.0, 1.0);
+            if (real_draw_ < 0.0 || u(rng_) < 1.0 / 15.0) {
+                real_draw_ = u(rng_);
+                real_rest_ = u(rng_);
+            }
+            const bool large = a.y2 - a.y1 >= 200.0;
+            const double share = a.v.turned < 60 ? (large ? 0.87 : 0.77) : a.v.turned < 120 ? (large ? 0.76 : 0.58) : (large ? 0.47 : 0.17);
+            const int says = real_draw_ < share ? 0 : real_rest_ < real_not_ ? 1 : 2;
+            a.p_t = says == 0 ? 0.92 : 0.03, a.p_n = says == 1 ? 0.85 : 0.04, a.p_c = 1.0 - a.p_t - a.p_n;
+        }
     }
     // the farther one behind the nearer: gone when most of them is covered
     if (answer_[0].seen && answer_[1].seen) {

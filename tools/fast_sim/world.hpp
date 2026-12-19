@@ -57,6 +57,7 @@ private:
     std::vector<std::vector<int>> seen_by_[2], look_by_;
     int at_[2] = {-1, -1}, at_look_ = -1;
     Answer answer_[2];
+    double real_not_ = -1.0, real_draw_ = -1.0, real_rest_ = 0.0;     // FAST_REAL: the shirt's answers as on the real photos
     int tries_ = 80;                  // rows looked at for a new stretch
     unsigned again_ = 90;             // a new stretch at the latest after about this many pictures
     std::mt19937 rng_{1};
