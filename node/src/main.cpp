@@ -347,7 +347,9 @@ int main(int argc, char** argv)
     const double shoulder_keep_s = cfg.num("shoulder_keep_s", 0.35);   // a distance stands this long, moved on with the drone
     const double shoulder_tau = cfg.num("shoulder_tau_s", 0.3);        // the height from them is smooth already
     const double box_tau = vhp.tau_s;
+    shp.leave_again_s = cfg.num("shoulder_leave_again_s", shp.leave_again_s);
     ShoulderHeight shoulder_height(shp);
+    ShoulderDistance shoulder_distance(shp);
     long shoulder_seq = -1;
     double shoulder_t = -1e9, shoulder_dist = -1.0;
     Pose shoulder_pose;
@@ -729,8 +731,21 @@ int main(int argc, char** argv)
                     const auto in = [&](double u, double v) { return u > rp.edge_px && u < cam.width - rp.edge_px && v > rp.edge_px && v < cam.height - rp.edge_px; };
                     if (q.sure >= shoulder_sure && q.wide_over_torso >= shoulder_facing && in(q.u1, q.v1) && in(q.u2, q.v2) && seen_height.settled() && poses.at(ts, ps)) {
                         const ShoulderFix fix = shoulder_fix(q.u1, q.v1, q.u2, q.v2, ps.pitch_deg, cam, rp.person_height_m, shp);
+                        const double read = -ps.down_m + cam.above_body_m;
+                        double believed = -1.0;
                         if (fix.ok) {
-                            const double read = -ps.down_m + cam.above_body_m;
+                            const bool cut = q.box.y2 >= cam.height - rp.edge_px;
+                            const double edge = cut ? ground_range_m(cam.height, read - seen_height.bias_m(), ps.pitch_deg, cam) : -1.0;
+                            const double sx = (0.5 * (q.u1 + q.u2) - cam.width / 2.0) / (cam.width / 2.0), sy = 0.5 * (q.v1 + q.v2);
+                            const double a = (ps.yaw_deg + (yaw_tilt ? bearing_deg(sx, cam, sy, ps.pitch_deg) : bearing_deg(sx, cam))) * 3.14159265358979323846 / 180.0;
+                            believed = shoulder_distance.take(ts, fix.dist_m, edge > 0.0 ? edge + rp.feet_offset_m : -1.0,
+                                                              (ps.north_m - shoulder_pose.north_m) * std::cos(a) + (ps.east_m - shoulder_pose.east_m) * std::sin(a));
+                        }
+                        if (believed > 0.0 && !shoulder_distance.as_measured()) {
+                            shoulder_t = ts;
+                            shoulder_dist = believed;
+                            shoulder_pose = ps;
+                        } else if (believed > 0.0) {
                             const double h = shoulder_height.update(ts, shoulder_heights(fix, q.box.y2 < cam.height - rp.edge_px ? q.box.y2 : -1.0, ps.pitch_deg, cam,
                                                                                         rp.person_height_m, shp), read, read - seen_height.bias_m());
                             if (h > 0.0) {
@@ -740,7 +755,7 @@ int main(int argc, char** argv)
                                 cam_height_pic = h;
                             }
                             shoulder_t = ts;
-                            shoulder_dist = fix.dist_m;
+                            shoulder_dist = believed;
                             shoulder_pose = ps;
                         }
                     }

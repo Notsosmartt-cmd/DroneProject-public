@@ -19,6 +19,11 @@ struct ShoulderParams {
     double height_frac = 0.81;   // and their height above the ground, standing (1.40 of 1.723 m)
     double min_px = 30.0;        // closer together than this in the picture: too coarse
     double feet_ahead_m = 0.3;   // the box's feet row is this far in front of their middle (range_feet_offset_m)
+    // Turning round they are side-on for a moment, the shoulders close up and read far: 3.0 and 3.3 m for 1.6 and 1.8 in walk38 flights 5 and 6. The
+    // drone took them to walk away, did not back off and climbed half a second before they were under it. ShoulderDistance:
+    double leave_m_s = 1.8;      // nobody followed walks away faster than this, over the ground ...
+    double leave_slack_m = 0.25; // ... beyond this much: a further reading is left out ...
+    double leave_again_s = 0.8;  // ... unless it goes on for so long (0: every reading is taken)
     double up_gate_m = 0.2;      // side-on, the whole box's height: at most this much higher than believed
     // The filter below. Tuned on 130 recorded flights with 5% error drawn into the true points, checked on 18 others (finding 246).
     double wander = 0.04;        // the autopilot's height slips by about this, m in the first second
@@ -59,6 +64,41 @@ inline ShoulderFix shoulder_fix(double u1, double v1, double u2, double v2, doub
     f.ok = ahead > 0.0;
     return f;
 }
+
+// Which distances from the shoulders to believe. Nearer: always, at once. Further: no further than a walker gets, and with the feet below the
+// picture no further than where its lower edge meets the ground. What is not believed leaves them where they were: to go by their box instead
+// was worse, behind a wall it reads its edge (replayed, 2026-12-19).
+class ShoulderDistance {
+public:
+    explicit ShoulderDistance(const ShoulderParams& p = ShoulderParams{}) : p_(p) {}
+    // dist_m: measured; edge_m: to their middle when their feet stand at the picture's lower edge, negative with the feet in view; on_m: how far the
+    // drone has come towards them since the last call. The distance to go by.
+    double take(double t, double dist_m, double edge_m, double on_m)
+    {
+        as_measured_ = true;
+        if (p_.leave_again_s <= 0.0) {
+            return dist_m;
+        }
+        const double d = edge_m > 0.0 ? std::min(dist_m, edge_m) : dist_m;
+        const bool known = last_call_ >= 0.0 && t - last_call_ < 2.0;
+        last_call_ = t;
+        ref_ -= on_m;
+        if (known && d > ref_ + p_.leave_slack_m + p_.leave_m_s * (t - ref_t_) && t - ref_t_ < p_.leave_again_s) {
+            as_measured_ = false;
+            return std::max(0.3, ref_);
+        }
+        as_measured_ = d > 0.95 * dist_m;
+        ref_ = d;
+        ref_t_ = t;
+        return d;
+    }
+    bool as_measured() const { return as_measured_; }   // false: held back or cut short, and then it says nothing about the height either
+
+private:
+    ShoulderParams p_;
+    double last_call_ = -1.0, ref_ = 0.0, ref_t_ = 0.0;
+    bool as_measured_ = true;
+};
 
 // A height that takes the wearer to stand, with no feet to bear it out (also the whole box's, side-on).
 inline bool believable_standing(double standing_m, double believed_m, const ShoulderParams& p)

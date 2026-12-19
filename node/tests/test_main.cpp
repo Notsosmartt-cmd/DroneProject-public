@@ -2373,6 +2373,25 @@ TEST(shoulders_give_the_distance)
     CHECK(shoulder_heights(ShoulderFix{}, 900.0, 0.0, cam, 1.72, p).standing_m < 0.0);
 }
 
+TEST(turning_round_does_not_make_the_wearer_far)
+{
+    // walk38 flight 6: 2.2 m, then for half a second 3.3 as they turn side-on, then they come at the drone
+    ShoulderDistance d;
+    double t = 0.0;
+    for (; t < 2.0; t += 0.14) CHECK(near(d.take(t, 2.2, -1.0, 0.0), 2.2, 1e-9) && d.as_measured());
+    CHECK(near(d.take(t, 3.3, -1.0, 0.0), 2.2, 1e-9) && !d.as_measured());
+    CHECK(near(d.take(t + 0.14, 3.3, -1.0, 0.1), 2.1, 1e-9));            // the drone came on by 0.1 m meanwhile
+    CHECK(near(d.take(t + 0.28, 1.9, -1.0, 0.0), 1.9, 1e-9));            // nearer: at once
+    CHECK(near(d.take(t + 0.42, 3.3, 2.0, 0.0), 2.0, 1e-9) && !d.as_measured());   // the feet below the picture: no further than its edge
+    ShoulderDistance w;                                                  // walking away at 1.5 m/s, the drone standing: believed all the way
+    for (double s = 0.0; s < 3.0; s += 0.14) CHECK(near(w.take(s, 2.5 + 1.5 * s, -1.0, 0.0), 2.5 + 1.5 * s, 1e-9));
+    ShoulderDistance far;                                                // it was wrong before: believed again after a while
+    far.take(0.0, 1.5, -1.0, 0.0);
+    double s = 0.14;
+    while (far.take(s, 4.0, -1.0, 0.0) < 2.0 && s < 3.0) s += 0.14;
+    CHECK(s > 0.7 && s < 1.3);
+}
+
 TEST(out_of_view_the_height_slips_and_is_found_again)
 {
     // low7 flight 6: 13 s out of view the autopilot's height slipped 0.9 m, and every picture after it was taken for nonsense

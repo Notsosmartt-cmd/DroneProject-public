@@ -45,9 +45,13 @@ int main(int c, char** a)
         ShoulderParams sp; sp.on = mode >= 2;
         if (getenv("APART")) sp.apart_frac = std::atof(getenv("APART"));
         const auto env = [](const char* n, double& v) { if (getenv(n)) v = std::atof(getenv(n)); };
-        env("WANDER", sp.wander); env("SSD", sp.stand_sd); env("FSD", sp.feet_sd); env("JUMP", sp.jump_rate); env("HIDE", sp.hide_rate); env("LEAN", sp.lean); env("COUNT", sp.count); env("CARRY", sp.carry); env("SLIP", sp.unseen_slip); env("CARRYS", sp.carry_s); env("HMIN", sp.hidden_min);
+        env("WANDER", sp.wander); env("SSD", sp.stand_sd); env("FSD", sp.feet_sd); env("JUMP", sp.jump_rate); env("HIDE", sp.hide_rate); env("LEAN", sp.lean); env("COUNT", sp.count); env("CARRY", sp.carry); env("LEAVE", sp.leave_again_s); env("SLACK", sp.leave_slack_m); env("AWAY", sp.leave_m_s); env("SLIP", sp.unseen_slip); env("CARRYS", sp.carry_s); env("HMIN", sp.hidden_min);
         const double tau_box = hp.tau_s, tau_sh = getenv("TAU") ? std::atof(getenv("TAU")) : hp.tau_s;
         ShoulderHeight mid(sp);
+        ShoulderDistance gate(sp);
+        double gn = 0, ge = 0, gd = -1;
+        int near_far = 0, near_all = 0;
+        double near_worst = 0;
         std::ifstream in(a[f]);
         double t, hgt, tr, p, cx, cy, bw, bh, n, e, yaw, wk, u1, v1, u2, v2, turned, dist, down;
         std::deque<double> ws;
@@ -65,18 +69,25 @@ int main(int c, char** a)
             const double a1 = u1 + s * g(rng), b1 = v1 + s * g(rng), a2 = u2 + s * g(rng), b2 = v2 + s * g(rng);
             const auto inside = [&](double u, double v) { return u > edge && u < cam.width - edge && v > edge && v < cam.height - edge; };
             const bool seen = sp.on && turned <= face && inside(u1, v1) && inside(u2, v2);
-            const ShoulderFix fix = seen ? shoulder_fix(a1, b1, a2, b2, p, cam, rp.person_height_m, sp) : ShoulderFix{};
+            ShoulderFix fix = seen ? shoulder_fix(a1, b1, a2, b2, p, cam, rp.person_height_m, sp) : ShoulderFix{};
             double range = -1.0, chosen = -1.0;
+            bool height_too = true;
+            if (fix.ok && sh.settled()) {
+                const double at = (yaw + bearing_deg((0.5 * (u1 + u2) - 480) / 480, cam, 0.5 * (v1 + v2), p)) * M_PI / 180;
+                const double ed = y2 >= cam.height - edge ? ground_range_m(cam.height, ch, p, cam) : -1.0;
+                gd = gate.take(t, fix.dist_m, ed > 0 ? ed + rp.feet_offset_m : -1.0, (n - gn) * cos(at) + (e - ge) * sin(at));
+                gn = n; ge = e; height_too = gate.as_measured();
+            }
             const char* way = "nothing";
             if (fix.ok && sh.settled()) {
                 ++used;
-                const double h = mid.update(t, shoulder_heights(fix, y2 < cam.height - edge ? y2 : -1.0, p, cam, rp.person_height_m, sp), hgt, ch);
+                const double h = !height_too ? -1.0 : mid.update(t, shoulder_heights(fix, y2 < cam.height - edge ? y2 : -1.0, p, cam, rp.person_height_m, sp), hgt, ch);
                 sh.set_tau(tau_sh);
                 if (h > 0) sh.update(t, hgt, h, true, true);
                 sh.set_tau(tau_box);
                 chosen = h;
                 way = h <= 0 ? "too few" : mid.way() == ShoulderHeight::Way::Stand ? "standing" : mid.way() == ShoulderHeight::Way::Feet ? "feet" : "kept";
-                range = fix.dist_m;
+                range = gd;
                 last_fix = t;
             } else if (whole && mode == 3 && sh.settled() && t - last_fix < 5.0) {
                 const double pic = VisualHeight::camera_height_m(y1, y2, rp.person_height_m, p, cam);
@@ -135,6 +146,7 @@ int main(int c, char** a)
                 double &l = seen2 ? lo : blo, &k = seen2 ? hi : bhi;
                 l = std::min(l, -off); k = std::max(k, -off);
             }
+            if (range > 0 && dist < 3) { ++near_all; near_far += range - dist > 0.5; near_worst = std::max(near_worst, range - dist); }
             if (range > 0 && dist < 8) {
                 (whole ? range_ok : cut_err).push_back(std::fabs(range - dist));
                 if (whole && dist < 4) { far_now.push_back(range - dist); jumped += range - dist > 1.0; }
@@ -143,8 +155,8 @@ int main(int c, char** a)
         if (err.empty()) continue;
         std::string s = a[f];
         s = s.substr(s.rfind('/') + 1);
-        printf("%s height_med %.3f height_p95 %.3f low %.2f high %.2f range_med %.3f range_p95 %.3f far_worst %.2f far_pictures %d cut_med %.3f cut_p95 %.3f used %.2f blind_low %.2f blind_high %.2f\n", s.substr(0, s.size() - 4).c_str(),
+        printf("%s height_med %.3f height_p95 %.3f low %.2f high %.2f range_med %.3f range_p95 %.3f far_worst %.2f far_pictures %d cut_med %.3f cut_p95 %.3f used %.2f blind_low %.2f blind_high %.2f near_far %d near_worst %.2f near_all %d\n", s.substr(0, s.size() - 4).c_str(),
                pct(err, .5), pct(err, .95), lo, hi, pct(range_ok, .5), pct(range_ok, .95), far_now.empty() ? 0.0 : *std::max_element(far_now.begin(), far_now.end()), jumped,
-               pct(cut_err, .5), pct(cut_err, .95), double(used) / all, blo, bhi);
+               pct(cut_err, .5), pct(cut_err, .95), double(used) / all, blo, bhi, near_far, near_worst, near_all);
     }
 }
