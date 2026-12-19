@@ -64,7 +64,7 @@ At 128 px its crop scores are better than version 3.2's (+8.6 on the rendered te
 
 ## What this does not show
 
-- Which of the six changes did it: the ten comparison sets are training.
+- Which of the six changes did it: [[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]].
 - The drone's own camera: the photos and clips are a phone's, on two days, and the wearer is the same person in all of them.
 
 ## Record

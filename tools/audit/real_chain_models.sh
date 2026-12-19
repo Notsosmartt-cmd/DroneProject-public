@@ -9,11 +9,12 @@
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 if [ "${!#}" != _turn ]; then exec python -I tools/heavy_guard.py run --lane gazebo real_chain_models -- "$(cygpath -w "$BASH")" tools/audit/real_chain_models.sh "$@" _turn; fi
 B=$1; shift
-for spec in "$@"; do
-  [ "$spec" = _turn ] && continue
-  IFS=: read -r name dir size <<< "$spec"
-  [ -d "$dir" ] || { echo "$name: no model at $dir"; continue; }
+# Up to JOBS models at a time (2; 3 clips each, 2 detector threads a clip, low priority). The replay goes by the clip's own time, not the
+# clock, so running side by side changes the speed and not the answers (checked 2026-12-18: two models run again, the same totals).
+one() { IFS=: read -r name dir size <<< "$1"
+  [ -d "$dir" ] || { echo "$name: no model at $dir"; return; }
   MSYS_NO_PATHCONV=1 wsl -d Ubuntu-24.04 -- nice -n 19 bash tools/audit/lock_variants.sh "$B" "sources/downloads/real_lock/models/$name" \
-    sources/downloads/real_lock/videos "x:classifier_model=/mnt/g/DroneProject/$dir classifier_size=$size"
-  echo "== $name"; python -I tools/audit/real_lock_score.py "models/$name/x"
-done
+    sources/downloads/real_lock/videos "x:classifier_model=/mnt/g/DroneProject/$dir classifier_size=$size" < /dev/null; }
+S=(); for spec in "$@"; do [ "$spec" = _turn ] || S+=("$spec"); done
+for spec in "${S[@]}"; do while [ "$(jobs -rp | wc -l)" -ge "${JOBS:-2}" ]; do wait -n; done; one "$spec" & done; wait
+for spec in "${S[@]}"; do n=${spec%%:*}; [ -d "sources/downloads/real_lock/models/$n/x" ] && { echo "== $n"; python -I tools/audit/real_lock_score.py "models/$n/x"; }; done

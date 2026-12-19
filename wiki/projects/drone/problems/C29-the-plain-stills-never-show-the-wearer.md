@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-17
 
 # C29: The plain stills never show the wearer from behind, and call look-alikes from behind not target three times as often
 
-**Status:** in data version 3.7, rendered and trained 2026-12-18, its own verdict waits for the comparison sets.
+**Status:** in data version 3.7 (2026-12-18): kept: its plain stills are the one change with a clear gain on the real photos, +6.2 (2 to 11) ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]).
 
 ## Candidate
 

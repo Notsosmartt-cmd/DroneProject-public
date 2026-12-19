@@ -1,0 +1,50 @@
+######## rendered test people, 200 px and taller: 515 of the wearer, 1479 of strangers
+torso classifier alone, called target, five runs: cls_torso1_128: the wearer 64.3%, the wearer from behind 52.2%, of them the follow's view 51.7%, strangers 4.0%; cls_torso2_old_128: the wearer 63.2%, the wearer from behind 50.5%, of them the follow's view 50.3%, strangers 3.8%; cls_torso2_128: the wearer 91.9%, the wearer from behind 91.3%, of them the follow's view 92.8%, strangers 1.6%
+-- main classifier cls_v3.2_a_128: called target by the pair
+   the wearer (515): cls_torso1_128 68.1%; cls_torso2_old_128 67.3%; cls_torso2_128 89.4%; no torso 50.3%
+        cls_torso1_128 -> cls_torso2_128: 68.1% -> 89.4%, change +21.4 (16.3 to 26.2)
+        cls_torso2_old_128 -> cls_torso2_128: 67.3% -> 89.4%, change +22.1 (16.8 to 27.6)
+   the wearer from behind (335): cls_torso1_128 55.4%; cls_torso2_old_128 54.1%; cls_torso2_128 87.8%; no torso 28.5%
+        cls_torso1_128 -> cls_torso2_128: 55.4% -> 87.8%, change +32.4 (24.8 to 40.0)
+        cls_torso2_old_128 -> cls_torso2_128: 54.1% -> 87.8%, change +33.7 (26.1 to 41.4)
+     of them the follow's view (293): cls_torso1_128 55.4%; cls_torso2_old_128 54.7%; cls_torso2_128 89.2%; no torso 29.8%
+        cls_torso1_128 -> cls_torso2_128: 55.4% -> 89.2%, change +33.9 (25.8 to 41.1)
+        cls_torso2_old_128 -> cls_torso2_128: 54.7% -> 89.2%, change +34.5 (26.6 to 42.0)
+   strangers (1479): cls_torso1_128 4.1%; cls_torso2_old_128 4.1%; cls_torso2_128 4.2%; no torso 3.5%
+        cls_torso1_128 -> cls_torso2_128: 4.1% -> 4.2%, change +0.1 (-0.6 to 0.9)
+        cls_torso2_old_128 -> cls_torso2_128: 4.1% -> 4.2%, change +0.2 (-0.4 to 0.9)
+-- main classifier cls_q_all_128: called target by the pair
+   the wearer (515): cls_torso1_128 76.0%; cls_torso2_old_128 76.0%; cls_torso2_128 92.9%; no torso 67.6%
+        cls_torso1_128 -> cls_torso2_128: 76.0% -> 92.9%, change +16.8 (12.9 to 20.9)
+        cls_torso2_old_128 -> cls_torso2_128: 76.0% -> 92.9%, change +16.9 (13.1 to 20.9)
+   the wearer from behind (335): cls_torso1_128 65.8%; cls_torso2_old_128 65.7%; cls_torso2_128 91.5%; no torso 52.8%
+        cls_torso1_128 -> cls_torso2_128: 65.8% -> 91.5%, change +25.7 (19.9 to 32.3)
+        cls_torso2_old_128 -> cls_torso2_128: 65.7% -> 91.5%, change +25.9 (20.5 to 31.3)
+     of them the follow's view (293): cls_torso1_128 66.7%; cls_torso2_old_128 66.9%; cls_torso2_128 93.1%; no torso 55.2%
+        cls_torso1_128 -> cls_torso2_128: 66.7% -> 93.1%, change +26.4 (20.0 to 33.0)
+        cls_torso2_old_128 -> cls_torso2_128: 66.9% -> 93.1%, change +26.2 (20.6 to 32.2)
+   strangers (1479): cls_torso1_128 1.9%; cls_torso2_old_128 1.9%; cls_torso2_128 1.8%; no torso 1.0%
+        cls_torso1_128 -> cls_torso2_128: 1.9% -> 1.8%, change -0.1 (-1.0 to 0.8)
+        cls_torso2_old_128 -> cls_torso2_128: 1.9% -> 1.8%, change -0.0 (-0.7 to 0.7)
+   strangers, blue_long (188), torso alone called target: cls_torso1_128 1.6%; cls_torso2_old_128 2.0%; cls_torso2_128 2.1%
+   strangers, blue_long_exact (327), torso alone called target: cls_torso1_128 3.5%; cls_torso2_old_128 3.9%; cls_torso2_128 2.0%
+   strangers, blue_short (110), torso alone called target: cls_torso1_128 1.8%; cls_torso2_old_128 2.0%; cls_torso2_128 1.8%
+   strangers, color (490), torso alone called target: cls_torso1_128 1.7%; cls_torso2_old_128 1.5%; cls_torso2_128 0.3%
+   strangers, navy_long (200), torso alone called target: cls_torso1_128 5.1%; cls_torso2_old_128 5.0%; cls_torso2_128 1.1%
+   strangers, print_long (164), torso alone called target: cls_torso1_128 14.5%; cls_torso2_old_128 12.6%; cls_torso2_128 4.4%
+######## REAL photos, 200 px and taller: 608 of the wearer, 1479 of strangers
+torso classifier alone, called target, five runs: cls_torso1_128: the wearer 69.3%, strangers 29.6%; cls_torso2_old_128: the wearer 68.9%, strangers 31.4%; cls_torso2_128: the wearer 50.8%, strangers 5.7%
+-- main classifier cls_v3.2_a_128: called target by the pair
+   the wearer (608): cls_torso1_128 67.6%; cls_torso2_old_128 66.9%; cls_torso2_128 63.2%; no torso 55.5%
+        cls_torso1_128 -> cls_torso2_128: 67.6% -> 63.2%, change -4.4 (-8.9 to -0.3)
+        cls_torso2_old_128 -> cls_torso2_128: 66.9% -> 63.2%, change -3.7 (-7.1 to -0.7)
+   strangers (1479): cls_torso1_128 6.6%; cls_torso2_old_128 6.7%; cls_torso2_128 4.1%; no torso 3.5%
+        cls_torso1_128 -> cls_torso2_128: 6.6% -> 4.1%, change -2.5 (-7.2 to -0.4)
+        cls_torso2_old_128 -> cls_torso2_128: 6.7% -> 4.1%, change -2.6 (-6.8 to -0.4)
+-- main classifier cls_q_all_128: called target by the pair
+   the wearer (608): cls_torso1_128 70.2%; cls_torso2_old_128 69.9%; cls_torso2_128 67.2%; no torso 62.9%
+        cls_torso1_128 -> cls_torso2_128: 70.2% -> 67.2%, change -3.0 (-5.6 to -0.5)
+        cls_torso2_old_128 -> cls_torso2_128: 69.9% -> 67.2%, change -2.7 (-5.7 to -0.1)
+   strangers (1479): cls_torso1_128 9.3%; cls_torso2_old_128 9.0%; cls_torso2_128 4.4%; no torso 2.9%
+        cls_torso1_128 -> cls_torso2_128: 9.3% -> 4.4%, change -4.9 (-10.7 to -1.3)
+        cls_torso2_old_128 -> cls_torso2_128: 9.0% -> 4.4%, change -4.6 (-10.0 to -1.7)

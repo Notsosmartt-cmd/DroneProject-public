@@ -28,4 +28,17 @@ The torso run used on the chain is picked on the rendered validation crops alone
 
 ## Results
 
-(filled in after scoring)
+**Cut (20:39 to 20:43) and trained (20:43 to 21:09).** Training crops, the wearer / others / can't tell: 287 / 893 / 108 from version 3.6.2 and 599 / 1,996 / 77 from 3.7, added to 176 / 629 / 132 of torso pool 1. Five runs of `cls_torso2_128` and of the control. Picked on the rendered validation crops: run 3 (90.2%).
+
+**Marks 1 and 2 (21:13, `tools/audit/results/2026-12-18/torso2_pair.txt`),** called "target" by the pair, main classifier version 3.7, five runs:
+
+| | Old torso classifier | Control | New | Change, new against old |
+|---|---|---|---|---|
+| Rendered: the wearer from behind (335) | 65.8% | 65.7% | **91.5%** | +25.7 (20 to 32) |
+| Rendered: strangers (1,479) | 1.9% | 1.9% | 1.8% | −0.1 (−1.0 to 0.8) |
+| Real: the wearer (608) | 70.2% | 69.9% | 67.2% | **−3.0 (−5.6 to −0.5)** |
+| Real: strangers (1,479) | 9.3% | 9.0% | **4.4%** | −4.9 (−10.7 to −1.3) |
+
+- **Mark 1 met,** by far; the control shows it is the new stills, not the validation.
+- **Mark 2 missed as written:** the wearer is found a little less often on the real photos with the whole range below zero, while strangers are taken for them half as often. By itself the old torso classifier calls 29.6% of real strangers the wearer, the new one 5.7% (the wearer 69.3 and 50.8%). The mark did not foresee a trade of one for the other; it stays a miss.
+- Marks 3 and 4: the node's chain is queued.

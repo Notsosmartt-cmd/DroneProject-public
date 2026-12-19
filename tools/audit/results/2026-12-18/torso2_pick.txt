@@ -1,0 +1,7 @@
+cls_torso2_128: validation crops 153 of the wearer, 1112 of others; the wearer found at 2% of others let through
+  run 1: 89.5%
+  run 2: 87.6%
+  run 3: 90.2%
+  run 4: 82.4%
+  run 5: 84.3%
+PICKED run 3

@@ -29,7 +29,7 @@ lifecycle_changed: 2026-12-15
 
 # C25: The rendered shirt is a third darker and flatter than in the real crops
 
-**Status:** in data version 3.7, rendered and trained 2026-12-18, its own verdict waits for the comparison sets.
+**Status:** in data version 3.7 (2026-12-18): the cloth is as bright as the real one now (42% against 44%); not tested apart ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]).
 
 ## Candidate
 

@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-17
 
 # C28: Other people in the stills wear blue far more often and dark far less often than real people
 
-**Status:** in data version 3.7, rendered and trained 2026-12-18, its own verdict waits for the comparison sets.
+**Status:** in data version 3.7 (2026-12-18): its marks missed: dark-topped real strangers let in 2.1% (1.4% wanted), blue-topped 4.3% against 2.5%; prints on strangers became rarer ([[projects/drone/findings/finding-243-the-nodes-older-torso-model-causes|finding 243]], C30).
 
 ## Candidate
 

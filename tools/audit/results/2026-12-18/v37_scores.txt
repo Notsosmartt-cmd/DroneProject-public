@@ -1,0 +1,588 @@
+
+######## the version against its base (marks 1, 2, 5)
+
+cls_p_all_192 -> cls_q_all_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       89.5% (85 to 93) ->  89.9% (85 to 94)   change +0.3 points (-4 to 5)
+      own cut-off, cls_p_all_192: found  87.8% (85 to 90 between runs), wrong accepts   1.7% (1.4 to 2.3)
+      own cut-off, cls_q_all_192: found  89.1% (86 to 93 between runs), wrong accepts   1.7% (1.1 to 2.3)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       58.3% (50 to 65) ->  67.6% (57 to 77)   change +9.3 points (0 to 19)
+      own cut-off, cls_p_all_192: found  71.1% (66 to 75 between runs), wrong accepts   7.0% (3.7 to 9.7)
+      own cut-off, cls_q_all_192: found  75.0% (72 to 79 between runs), wrong accepts   4.1% (1.1 to 6.9)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   92.6% ->  92.5%   change -0.1 points (-2 to 2)
+      back      65 wearer   68.3% ->  71.1%   change +2.8 points (-7 to 11)
+      beside    69 wearer   99.1% ->  95.9%   change -3.2 points (-9 to 2)
+      close     97 wearer   98.4% ->  97.9%   change -0.4 points (-3 to 3)
+      cover     81 wearer   96.3% ->  97.0%   change +0.7 points (-2 to 5)
+      pose     102 wearer   95.3% ->  94.9%   change -0.4 points (-4 to 3)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   88.5% ->  91.0%   change +2.4 points (-2 to 6)
+      follow   182 wearer   83.6% ->  89.2%   change +5.6 points (-2 to 13)
+      plain    230 wearer   92.4% ->  92.3%   change -0.1 points (-4 to 3)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+cls_p_all_soup4_192 -> cls_q_all_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       91.9% (89 to 95) ->  93.2% (90 to 96)   change +1.3 points (-1 to 3)
+      own cut-off, cls_p_all_soup4_192: found  91.7% (91 to 92 between runs), wrong accepts   1.9% (1.7 to 2.1)
+      own cut-off, cls_q_all_soup4_192: found  91.6% (90 to 93 between runs), wrong accepts   1.4% (1.3 to 1.5)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       69.0% (59 to 77) ->  81.2% (73 to 87)   change +12.1 points (8 to 18)
+      own cut-off, cls_p_all_soup4_192: found  77.1% (75 to 79 between runs), wrong accepts   5.1% (3.6 to 7.1)
+      own cut-off, cls_q_all_soup4_192: found  80.2% (78 to 82 between runs), wrong accepts   1.8% (1.3 to 2.2)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   95.5% ->  94.5%   change -1.0 points (-3 to 1)
+      back      65 wearer   77.2% ->  76.0%   change -1.2 points (-7 to 4)
+      beside    69 wearer  100.0% ->  99.4%   change -0.6 points (-3 to 1)
+      close     97 wearer   99.0% -> 100.0%   change +1.0 points (-0 to 4)
+      cover     81 wearer   99.3% ->  97.8%   change -1.5 points (-5 to 2)
+      pose     102 wearer   97.8% ->  95.1%   change -2.7 points (-7 to 0)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   94.5% ->  95.4%   change +0.9 points (-1 to 3)
+      follow   182 wearer   93.6% ->  96.3%   change +2.6 points (-0 to 6)
+      plain    230 wearer   95.2% ->  94.8%   change -0.4 points (-3 to 2)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+######## the version against version 3.2, same validation set (mark 2)
+
+cls_p_base_192 -> cls_q_all_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       84.4% (80 to 89) ->  89.9% (85 to 94)   change +5.5 points (1 to 10)
+      own cut-off, cls_p_base_192: found  74.5% (69 to 80 between runs), wrong accepts   0.6% (0.4 to 0.9)
+      own cut-off, cls_q_all_192: found  89.1% (86 to 93 between runs), wrong accepts   1.7% (1.1 to 2.3)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       65.2% (56 to 73) ->  67.6% (57 to 77)   change +2.4 points (-8 to 13)
+      own cut-off, cls_p_base_192: found  56.8% (52 to 64 between runs), wrong accepts   0.9% (0.6 to 1.8)
+      own cut-off, cls_q_all_192: found  75.0% (72 to 79 between runs), wrong accepts   4.1% (1.1 to 6.9)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   76.6% ->  92.5%   change +15.9 points (10 to 23)
+      back      65 wearer   39.1% ->  71.1%   change +32.0 points (20 to 48)
+      beside    69 wearer   87.8% ->  95.9%   change +8.1 points (0 to 19)
+      close     97 wearer   85.2% ->  97.9%   change +12.8 points (6 to 23)
+      cover     81 wearer   82.7% ->  97.0%   change +14.3 points (7 to 26)
+      pose     102 wearer   79.8% ->  94.9%   change +15.1 points (8 to 23)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   63.3% ->  91.0%   change +27.6 points (22 to 34)
+      follow   182 wearer   42.2% ->  89.2%   change +47.0 points (37 to 56)
+      plain    230 wearer   80.1% ->  92.3%   change +12.3 points (7 to 18)
+  VERDICT: not proven, a close call: train 10 runs a side
+  REAL PHOTOS: no clear loss on the real photos
+
+cls_p_base_soup4_192 -> cls_q_all_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       84.7% (80 to 90) ->  93.2% (90 to 96)   change +8.5 points (4 to 12)
+      own cut-off, cls_p_base_soup4_192: found  77.9% (76 to 79 between runs), wrong accepts   0.5% (0.3 to 0.7)
+      own cut-off, cls_q_all_soup4_192: found  91.6% (90 to 93 between runs), wrong accepts   1.4% (1.3 to 1.5)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       70.4% (60 to 78) ->  81.2% (73 to 87)   change +10.7 points (5 to 17)
+      own cut-off, cls_p_base_soup4_192: found  60.3% (58 to 63 between runs), wrong accepts   0.7% (0.5 to 0.9)
+      own cut-off, cls_q_all_soup4_192: found  80.2% (78 to 82 between runs), wrong accepts   1.8% (1.3 to 2.2)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   79.8% ->  94.5%   change +14.7 points (10 to 26)
+      back      65 wearer   41.5% ->  76.0%   change +34.5 points (21 to 55)
+      beside    69 wearer   91.9% ->  99.4%   change +7.5 points (1 to 23)
+      close     97 wearer   93.6% -> 100.0%   change +6.4 points (2 to 16)
+      cover     81 wearer   84.4% ->  97.8%   change +13.3 points (4 to 33)
+      pose     102 wearer   79.0% ->  95.1%   change +16.1 points (8 to 27)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   69.2% ->  95.4%   change +26.3 points (20 to 33)
+      follow   182 wearer   53.7% ->  96.3%   change +42.5 points (34 to 52)
+      plain    230 wearer   81.4% ->  94.8%   change +13.4 points (7 to 21)
+  VERDICT: BETTER
+  REAL PHOTOS: no clear loss on the real photos
+
+######## at the node's size
+
+cls_v3.2_a_128 -> cls_q_all_128; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       79.4% (74 to 84) ->  88.0% (84 to 92)   change +8.6 points (5 to 13)
+      own cut-off, cls_v3.2_a_128: found  82.1% (80 to 85 between runs), wrong accepts   3.4% (2.1 to 5.3)
+      own cut-off, cls_q_all_128: found  84.6% (82 to 86 between runs), wrong accepts   1.3% (1.0 to 1.6)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       60.1% (51 to 69) ->  65.2% (57 to 72)   change +5.1 points (-3 to 13)
+      own cut-off, cls_v3.2_a_128: found  71.0% (65 to 77 between runs), wrong accepts   6.4% (3.6 to 15.5)
+      own cut-off, cls_q_all_128: found  70.1% (65 to 72 between runs), wrong accepts   3.5% (2.5 to 6.6)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   70.0% ->  90.4%   change +20.5 points (15 to 27)
+      back      65 wearer   25.8% ->  66.5%   change +40.6 points (27 to 53)
+      beside    69 wearer   80.0% ->  95.9%   change +15.9 points (7 to 26)
+      close     97 wearer   83.9% ->  99.0%   change +15.1 points (7 to 25)
+      cover     81 wearer   77.5% ->  92.6%   change +15.1 points (5 to 29)
+      pose     102 wearer   72.0% ->  92.2%   change +20.2 points (11 to 30)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   58.2% ->  89.5%   change +31.4 points (24 to 39)
+      follow   182 wearer   36.9% ->  87.7%   change +50.8 points (40 to 61)
+      plain    230 wearer   75.0% ->  91.0%   change +16.0 points (10 to 23)
+  VERDICT: BETTER
+  REAL PHOTOS: no clear loss on the real photos
+
+######## change 1: 3.6.2's plain stills against as many of 3.7's
+
+cls_p_all_192 -> cls_q_swap_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       89.5% (85 to 93) ->  90.6% (87 to 94)   change +1.1 points (-1 to 5)
+      own cut-off, cls_p_all_192: found  87.8% (85 to 90 between runs), wrong accepts   1.7% (1.4 to 2.3)
+      own cut-off, cls_q_swap_192: found  89.8% (88 to 91 between runs), wrong accepts   1.7% (1.3 to 2.0)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       58.3% (50 to 65) ->  69.8% (62 to 76)   change +11.5 points (6 to 17)
+      own cut-off, cls_p_all_192: found  71.1% (66 to 75 between runs), wrong accepts   7.0% (3.7 to 9.7)
+      own cut-off, cls_q_swap_192: found  75.4% (69 to 79 between runs), wrong accepts   3.7% (2.4 to 5.4)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   92.6% ->  93.9%   change +1.3 points (-1 to 3)
+      back      65 wearer   68.3% ->  75.4%   change +7.1 points (-2 to 15)
+      beside    69 wearer   99.1% ->  98.3%   change -0.9 points (-5 to 2)
+      close     97 wearer   98.4% ->  99.2%   change +0.8 points (-1 to 3)
+      cover     81 wearer   96.3% ->  97.0%   change +0.7 points (-3 to 5)
+      pose     102 wearer   95.3% ->  95.3%   change +0.0 points (-3 to 3)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   88.5% ->  89.7%   change +1.1 points (-3 to 5)
+      follow   182 wearer   83.6% ->  85.1%   change +1.4 points (-5 to 8)
+      plain    230 wearer   92.4% ->  93.3%   change +0.9 points (-2 to 4)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+cls_p_all_soup4_192 -> cls_q_swap_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       91.9% (89 to 95) ->  92.3% (89 to 95)   change +0.4 points (-2 to 3)
+      own cut-off, cls_p_all_soup4_192: found  91.7% (91 to 92 between runs), wrong accepts   1.9% (1.7 to 2.1)
+      own cut-off, cls_q_swap_soup4_192: found  91.2% (90 to 92 between runs), wrong accepts   1.5% (1.3 to 1.7)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       69.0% (59 to 77) ->  75.2% (67 to 83)   change +6.2 points (2 to 11)
+      own cut-off, cls_p_all_soup4_192: found  77.1% (75 to 79 between runs), wrong accepts   5.1% (3.6 to 7.1)
+      own cut-off, cls_q_swap_soup4_192: found  76.8% (75 to 79 between runs), wrong accepts   2.3% (1.6 to 2.9)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   95.5% ->  94.9%   change -0.6 points (-2 to 1)
+      back      65 wearer   77.2% ->  77.5%   change +0.3 points (-5 to 7)
+      beside    69 wearer  100.0% -> 100.0%   change +0.0 points (-1 to 1)
+      close     97 wearer   99.0% ->  99.8%   change +0.8 points (-0 to 3)
+      cover     81 wearer   99.3% ->  97.5%   change -1.7 points (-6 to 1)
+      pose     102 wearer   97.8% ->  95.7%   change -2.2 points (-5 to 1)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   94.5% ->  93.2%   change -1.4 points (-4 to 1)
+      follow   182 wearer   93.6% ->  91.1%   change -2.5 points (-8 to 1)
+      plain    230 wearer   95.2% ->  94.8%   change -0.4 points (-3 to 2)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+######## change 1: all 700 plain stills added
+
+cls_p_all_192 -> cls_q_core_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       89.5% (85 to 93) ->  91.1% (88 to 94)   change +1.5 points (-1 to 5)
+      own cut-off, cls_p_all_192: found  87.8% (85 to 90 between runs), wrong accepts   1.7% (1.4 to 2.3)
+      own cut-off, cls_q_core_192: found  91.4% (90 to 93 between runs), wrong accepts   2.1% (1.5 to 3.4)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       58.3% (50 to 65) ->  66.1% (58 to 73)   change +7.8 points (2 to 13)
+      own cut-off, cls_p_all_192: found  71.1% (66 to 75 between runs), wrong accepts   7.0% (3.7 to 9.7)
+      own cut-off, cls_q_core_192: found  73.8% (68 to 77 between runs), wrong accepts   5.0% (2.1 to 9.1)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   92.6% ->  93.2%   change +0.6 points (-2 to 3)
+      back      65 wearer   68.3% ->  74.2%   change +5.8 points (-3 to 14)
+      beside    69 wearer   99.1% ->  98.3%   change -0.9 points (-4 to 2)
+      close     97 wearer   98.4% ->  98.1%   change -0.2 points (-4 to 3)
+      cover     81 wearer   96.3% ->  95.3%   change -1.0 points (-6 to 4)
+      pose     102 wearer   95.3% ->  95.7%   change +0.4 points (-3 to 4)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   88.5% ->  89.4%   change +0.9 points (-3 to 4)
+      follow   182 wearer   83.6% ->  83.8%   change +0.2 points (-6 to 7)
+      plain    230 wearer   92.4% ->  93.8%   change +1.4 points (-2 to 4)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+cls_p_all_soup4_192 -> cls_q_core_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       91.9% (89 to 95) ->  93.3% (90 to 96)   change +1.4 points (-1 to 4)
+      own cut-off, cls_p_all_soup4_192: found  91.7% (91 to 92 between runs), wrong accepts   1.9% (1.7 to 2.1)
+      own cut-off, cls_q_core_soup4_192: found  93.4% (92 to 94 between runs), wrong accepts   2.0% (1.9 to 2.1)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       69.0% (59 to 77) ->  73.2% (64 to 81)   change +4.2 points (-0 to 9)
+      own cut-off, cls_p_all_soup4_192: found  77.1% (75 to 79 between runs), wrong accepts   5.1% (3.6 to 7.1)
+      own cut-off, cls_q_core_soup4_192: found  80.5% (80 to 81 between runs), wrong accepts   3.8% (3.1 to 5.0)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   95.5% ->  96.3%   change +0.8 points (-1 to 3)
+      back      65 wearer   77.2% ->  82.5%   change +5.2 points (-2 to 13)
+      beside    69 wearer  100.0% -> 100.0%   change +0.0 points (0 to 1)
+      close     97 wearer   99.0% ->  99.8%   change +0.8 points (-0 to 3)
+      cover     81 wearer   99.3% ->  97.8%   change -1.5 points (-5 to 2)
+      pose     102 wearer   97.8% ->  98.0%   change +0.2 points (-3 to 4)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   94.5% ->  95.4%   change +0.9 points (-1 to 3)
+      follow   182 wearer   93.6% ->  94.3%   change +0.7 points (-3 to 5)
+      plain    230 wearer   95.2% ->  96.3%   change +1.1 points (-1 to 4)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+######## change 2: follow against as many plain stills
+
+cls_q_plain60_192 -> cls_q_follow_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       92.0% (88 to 95) ->  90.0% (87 to 94)   change -2.0 points (-4 to 1)
+      own cut-off, cls_q_plain60_192: found  90.2% (89 to 91 between runs), wrong accepts   1.6% (1.4 to 1.7)
+      own cut-off, cls_q_follow_192: found  88.5% (85 to 91 between runs), wrong accepts   1.6% (1.0 to 2.1)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       63.3% (55 to 71) ->  63.1% (54 to 72)   change -0.2 points (-7 to 7)
+      own cut-off, cls_q_plain60_192: found  75.9% (73 to 79 between runs), wrong accepts   6.5% (4.6 to 8.3)
+      own cut-off, cls_q_follow_192: found  75.2% (70 to 78 between runs), wrong accepts   5.8% (4.0 to 7.7)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   92.8% ->  93.0%   change +0.2 points (-2 to 2)
+      back      65 wearer   72.0% ->  75.4%   change +3.4 points (-7 to 12)
+      beside    69 wearer   98.8% ->  97.7%   change -1.2 points (-5 to 2)
+      close     97 wearer   98.4% ->  97.3%   change -1.0 points (-4 to 2)
+      cover     81 wearer   95.8% ->  95.8%   change +0.0 points (-4 to 4)
+      pose     102 wearer   94.1% ->  94.7%   change +0.6 points (-4 to 4)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   89.4% ->  91.1%   change +1.7 points (-2 to 6)
+      follow   182 wearer   83.7% ->  90.1%   change +6.4 points (-0 to 13)
+      plain    230 wearer   93.9% ->  91.9%   change -2.0 points (-5 to 2)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+cls_q_plain60_soup4_192 -> cls_q_follow_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       93.3% (90 to 96) ->  92.7% (89 to 96)   change -0.5 points (-3 to 2)
+      own cut-off, cls_q_plain60_soup4_192: found  91.6% (91 to 92 between runs), wrong accepts   1.4% (1.3 to 1.6)
+      own cut-off, cls_q_follow_soup4_192: found  91.6% (90 to 93 between runs), wrong accepts   1.6% (1.3 to 1.9)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       71.5% (63 to 78) ->  70.3% (61 to 78)   change -1.2 points (-4 to 2)
+      own cut-off, cls_q_plain60_soup4_192: found  78.0% (76 to 80 between runs), wrong accepts   4.0% (3.0 to 5.1)
+      own cut-off, cls_q_follow_soup4_192: found  80.3% (79 to 83 between runs), wrong accepts   5.2% (4.2 to 6.5)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   95.7% ->  94.2%   change -1.6 points (-3 to 1)
+      back      65 wearer   79.1% ->  74.2%   change -4.9 points (-12 to 3)
+      beside    69 wearer  100.0% ->  98.8%   change -1.2 points (-4 to 0)
+      close     97 wearer   99.2% ->  99.0%   change -0.2 points (-1 to 0)
+      cover     81 wearer   98.5% ->  98.3%   change -0.2 points (-4 to 4)
+      pose     102 wearer   98.0% ->  95.9%   change -2.2 points (-6 to 1)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   94.8% ->  94.2%   change -0.6 points (-3 to 2)
+      follow   182 wearer   93.1% ->  94.8%   change +1.8 points (-2 to 5)
+      plain    230 wearer   96.2% ->  93.7%   change -2.5 points (-5 to 0)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+######## change 4: close against as many plain stills
+
+cls_q_plain50_192 -> cls_q_close_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       91.1% (87 to 95) ->  88.9% (85 to 93)   change -2.2 points (-5 to 1)
+      own cut-off, cls_q_plain50_192: found  89.1% (85 to 92 between runs), wrong accepts   1.5% (1.2 to 1.8)
+      own cut-off, cls_q_close_192: found  90.0% (89 to 92 between runs), wrong accepts   2.5% (1.6 to 3.6)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       62.2% (53 to 69) ->  58.5% (49 to 66)   change -3.7 points (-9 to 2)
+      own cut-off, cls_q_plain50_192: found  73.5% (64 to 80 between runs), wrong accepts   6.4% (2.9 to 12.0)
+      own cut-off, cls_q_close_192: found  74.5% (71 to 77 between runs), wrong accepts  11.0% (7.4 to 16.8)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   92.8% ->  92.1%   change -0.6 points (-3 to 2)
+      back      65 wearer   71.7% ->  69.8%   change -1.8 points (-11 to 8)
+      beside    69 wearer   98.6% ->  98.0%   change -0.6 points (-5 to 3)
+      close     97 wearer   98.4% ->  98.8%   change +0.4 points (-2 to 3)
+      cover     81 wearer   95.3% ->  95.1%   change -0.2 points (-5 to 5)
+      pose     102 wearer   94.9% ->  93.7%   change -1.2 points (-5 to 3)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   88.1% ->  87.0%   change -1.1 points (-5 to 3)
+      follow   182 wearer   82.1% ->  81.4%   change -0.7 points (-7 to 5)
+      plain    230 wearer   92.9% ->  91.4%   change -1.5 points (-5 to 3)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+######## change 4: 600 close stills against 250
+
+cls_p_all_192 -> cls_q_close_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       89.5% (85 to 93) ->  88.9% (85 to 93)   change -0.6 points (-3 to 3)
+      own cut-off, cls_p_all_192: found  87.8% (85 to 90 between runs), wrong accepts   1.7% (1.4 to 2.3)
+      own cut-off, cls_q_close_192: found  90.0% (89 to 92 between runs), wrong accepts   2.5% (1.6 to 3.6)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       58.3% (50 to 65) ->  58.5% (49 to 66)   change +0.2 points (-5 to 5)
+      own cut-off, cls_p_all_192: found  71.1% (66 to 75 between runs), wrong accepts   7.0% (3.7 to 9.7)
+      own cut-off, cls_q_close_192: found  74.5% (71 to 77 between runs), wrong accepts  11.0% (7.4 to 16.8)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   92.6% ->  92.1%   change -0.5 points (-3 to 2)
+      back      65 wearer   68.3% ->  69.8%   change +1.5 points (-7 to 9)
+      beside    69 wearer   99.1% ->  98.0%   change -1.2 points (-5 to 1)
+      close     97 wearer   98.4% ->  98.8%   change +0.4 points (-2 to 3)
+      cover     81 wearer   96.3% ->  95.1%   change -1.2 points (-6 to 4)
+      pose     102 wearer   95.3% ->  93.7%   change -1.6 points (-6 to 2)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   88.5% ->  87.0%   change -1.6 points (-6 to 2)
+      follow   182 wearer   83.6% ->  81.4%   change -2.2 points (-9 to 5)
+      plain    230 wearer   92.4% ->  91.4%   change -1.0 points (-5 to 2)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+cls_p_all_soup4_192 -> cls_q_close_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       91.9% (89 to 95) ->  91.6% (88 to 95)   change -0.3 points (-3 to 2)
+      own cut-off, cls_p_all_soup4_192: found  91.7% (91 to 92 between runs), wrong accepts   1.9% (1.7 to 2.1)
+      own cut-off, cls_q_close_soup4_192: found  92.4% (91 to 93 between runs), wrong accepts   2.4% (2.1 to 2.6)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       69.0% (59 to 77) ->  65.3% (56 to 73)   change -3.7 points (-7 to 1)
+      own cut-off, cls_p_all_soup4_192: found  77.1% (75 to 79 between runs), wrong accepts   5.1% (3.6 to 7.1)
+      own cut-off, cls_q_close_soup4_192: found  78.5% (77 to 80 between runs), wrong accepts   8.6% (5.8 to 10.2)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   95.5% ->  95.4%   change -0.1 points (-2 to 1)
+      back      65 wearer   77.2% ->  75.4%   change -1.8 points (-8 to 5)
+      beside    69 wearer  100.0% -> 100.0%   change +0.0 points (-1 to 1)
+      close     97 wearer   99.0% -> 100.0%   change +1.0 points (-0 to 4)
+      cover     81 wearer   99.3% ->  99.0%   change -0.2 points (-3 to 3)
+      pose     102 wearer   97.8% ->  97.6%   change -0.2 points (-3 to 2)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   94.5% ->  90.9%   change -3.6 points (-7 to -1)
+      follow   182 wearer   93.6% ->  88.0%   change -5.6 points (-13 to -1)
+      plain    230 wearer   95.2% ->  93.1%   change -2.1 points (-5 to 1)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+######## change 5: beside against as many plain stills
+
+cls_q_plain40_192 -> cls_q_beside_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       91.2% (88 to 94) ->  90.3% (86 to 93)   change -0.9 points (-4 to 1)
+      own cut-off, cls_q_plain40_192: found  89.9% (89 to 91 between runs), wrong accepts   1.6% (1.1 to 1.9)
+      own cut-off, cls_q_beside_192: found  88.7% (86 to 90 between runs), wrong accepts   1.7% (1.2 to 2.9)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       60.5% (52 to 67) ->  60.8% (52 to 68)   change +0.3 points (-5 to 6)
+      own cut-off, cls_q_plain40_192: found  72.5% (66 to 78 between runs), wrong accepts   6.3% (4.6 to 9.8)
+      own cut-off, cls_q_beside_192: found  74.2% (73 to 77 between runs), wrong accepts   8.0% (5.8 to 13.1)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   92.9% ->  92.2%   change -0.7 points (-3 to 2)
+      back      65 wearer   72.0% ->  67.1%   change -4.9 points (-15 to 6)
+      beside    69 wearer   98.3% ->  98.8%   change +0.6 points (-3 to 5)
+      close     97 wearer   99.0% ->  98.1%   change -0.8 points (-3 to 2)
+      cover     81 wearer   96.5% ->  97.3%   change +0.7 points (-3 to 5)
+      pose     102 wearer   94.1% ->  94.1%   change +0.0 points (-4 to 5)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   88.6% ->  86.6%   change -2.1 points (-8 to 2)
+      follow   182 wearer   83.7% ->  79.8%   change -4.0 points (-14 to 4)
+      plain    230 wearer   92.5% ->  91.9%   change -0.6 points (-4 to 3)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+cls_q_plain40_soup4_192 -> cls_q_beside_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       93.9% (90 to 97) ->  92.3% (89 to 96)   change -1.6 points (-3 to 1)
+      own cut-off, cls_q_plain40_soup4_192: found  90.9% (90 to 92 between runs), wrong accepts   1.4% (1.2 to 1.6)
+      own cut-off, cls_q_beside_soup4_192: found  92.4% (92 to 93 between runs), wrong accepts   2.0% (1.5 to 2.4)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       71.0% (62 to 77) ->  67.7% (58 to 76)   change -3.2 points (-8 to 2)
+      own cut-off, cls_q_plain40_soup4_192: found  74.3% (72 to 76 between runs), wrong accepts   2.9% (2.5 to 3.7)
+      own cut-off, cls_q_beside_soup4_192: found  79.0% (78 to 80 between runs), wrong accepts   6.1% (4.3 to 8.2)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   94.9% ->  95.0%   change +0.0 points (-2 to 2)
+      back      65 wearer   76.6% ->  77.2%   change +0.6 points (-5 to 7)
+      beside    69 wearer   99.4% -> 100.0%   change +0.6 points (-1 to 3)
+      close     97 wearer   99.8% ->  99.4%   change -0.4 points (-3 to 1)
+      cover     81 wearer   98.3% ->  98.8%   change +0.5 points (-3 to 4)
+      pose     102 wearer   96.3% ->  95.7%   change -0.6 points (-4 to 2)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   93.2% ->  91.8%   change -1.3 points (-5 to 2)
+      follow   182 wearer   90.8% ->  88.4%   change -2.4 points (-10 to 2)
+      plain    230 wearer   95.0% ->  94.6%   change -0.4 points (-3 to 3)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+######## change 5: 520 beside stills against 240
+
+cls_p_all_192 -> cls_q_beside_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       89.5% (85 to 93) ->  90.3% (86 to 93)   change +0.7 points (-2 to 4)
+      own cut-off, cls_p_all_192: found  87.8% (85 to 90 between runs), wrong accepts   1.7% (1.4 to 2.3)
+      own cut-off, cls_q_beside_192: found  88.7% (86 to 90 between runs), wrong accepts   1.7% (1.2 to 2.9)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       58.3% (50 to 65) ->  60.8% (52 to 68)   change +2.5 points (-2 to 7)
+      own cut-off, cls_p_all_192: found  71.1% (66 to 75 between runs), wrong accepts   7.0% (3.7 to 9.7)
+      own cut-off, cls_q_beside_192: found  74.2% (73 to 77 between runs), wrong accepts   8.0% (5.8 to 13.1)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   92.6% ->  92.2%   change -0.4 points (-3 to 2)
+      back      65 wearer   68.3% ->  67.1%   change -1.2 points (-12 to 8)
+      beside    69 wearer   99.1% ->  98.8%   change -0.3 points (-4 to 2)
+      close     97 wearer   98.4% ->  98.1%   change -0.2 points (-3 to 3)
+      cover     81 wearer   96.3% ->  97.3%   change +1.0 points (-3 to 4)
+      pose     102 wearer   95.3% ->  94.1%   change -1.2 points (-4 to 2)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   88.5% ->  86.6%   change -2.0 points (-8 to 2)
+      follow   182 wearer   83.6% ->  79.8%   change -3.8 points (-14 to 4)
+      plain    230 wearer   92.4% ->  91.9%   change -0.5 points (-4 to 2)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+cls_p_all_soup4_192 -> cls_q_beside_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       91.9% (89 to 95) ->  92.3% (89 to 96)   change +0.4 points (-2 to 3)
+      own cut-off, cls_p_all_soup4_192: found  91.7% (91 to 92 between runs), wrong accepts   1.9% (1.7 to 2.1)
+      own cut-off, cls_q_beside_soup4_192: found  92.4% (92 to 93 between runs), wrong accepts   2.0% (1.5 to 2.4)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       69.0% (59 to 77) ->  67.7% (58 to 76)   change -1.3 points (-5 to 3)
+      own cut-off, cls_p_all_soup4_192: found  77.1% (75 to 79 between runs), wrong accepts   5.1% (3.6 to 7.1)
+      own cut-off, cls_q_beside_soup4_192: found  79.0% (78 to 80 between runs), wrong accepts   6.1% (4.3 to 8.2)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   95.5% ->  95.0%   change -0.5 points (-3 to 1)
+      back      65 wearer   77.2% ->  77.2%   change +0.0 points (-7 to 7)
+      beside    69 wearer  100.0% -> 100.0%   change +0.0 points (-1 to 1)
+      close     97 wearer   99.0% ->  99.4%   change +0.4 points (-3 to 3)
+      cover     81 wearer   99.3% ->  98.8%   change -0.5 points (-4 to 2)
+      pose     102 wearer   97.8% ->  95.7%   change -2.2 points (-7 to 0)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   94.5% ->  91.8%   change -2.7 points (-7 to 0)
+      follow   182 wearer   93.6% ->  88.4%   change -5.3 points (-13 to -1)
+      plain    230 wearer   95.2% ->  94.6%   change -0.6 points (-4 to 2)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+######## growth: a quarter
+
+cls_p_all_192 -> cls_q_all_s25_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       89.5% (85 to 93) ->  90.0% (85 to 94)   change +0.5 points (-3 to 4)
+      own cut-off, cls_p_all_192: found  87.8% (85 to 90 between runs), wrong accepts   1.7% (1.4 to 2.3)
+      own cut-off, cls_q_all_s25_192: found  88.6% (87 to 90 between runs), wrong accepts   1.7% (1.3 to 2.9)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       58.3% (50 to 65) ->  64.8% (54 to 74)   change +6.4 points (-2 to 14)
+      own cut-off, cls_p_all_192: found  71.1% (66 to 75 between runs), wrong accepts   7.0% (3.7 to 9.7)
+      own cut-off, cls_q_all_s25_192: found  78.0% (75 to 81 between runs), wrong accepts   7.7% (3.2 to 19.8)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   92.6% ->  91.6%   change -1.0 points (-5 to 3)
+      back      65 wearer   68.3% ->  66.5%   change -1.8 points (-16 to 11)
+      beside    69 wearer   99.1% ->  98.6%   change -0.6 points (-4 to 2)
+      close     97 wearer   98.4% ->  99.2%   change +0.8 points (-1 to 4)
+      cover     81 wearer   96.3% ->  95.8%   change -0.5 points (-5 to 4)
+      pose     102 wearer   95.3% ->  92.4%   change -2.9 points (-8 to 2)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   88.5% ->  90.1%   change +1.6 points (-3 to 5)
+      follow   182 wearer   83.6% ->  88.9%   change +5.3 points (-2 to 12)
+      plain    230 wearer   92.4% ->  91.1%   change -1.3 points (-6 to 3)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+cls_p_all_soup4_192 -> cls_q_all_s25_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       91.9% (89 to 95) ->  91.6% (88 to 95)   change -0.2 points (-3 to 2)
+      own cut-off, cls_p_all_soup4_192: found  91.7% (91 to 92 between runs), wrong accepts   1.9% (1.7 to 2.1)
+      own cut-off, cls_q_all_s25_soup4_192: found  91.1% (90 to 92 between runs), wrong accepts   1.7% (1.5 to 1.9)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       69.0% (59 to 77) ->  70.1% (62 to 77)   change +1.1 points (-3 to 6)
+      own cut-off, cls_p_all_soup4_192: found  77.1% (75 to 79 between runs), wrong accepts   5.1% (3.6 to 7.1)
+      own cut-off, cls_q_all_s25_soup4_192: found  79.5% (78 to 81 between runs), wrong accepts   4.9% (4.4 to 5.2)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   95.5% ->  94.2%   change -1.3 points (-4 to 1)
+      back      65 wearer   77.2% ->  74.8%   change -2.5 points (-12 to 5)
+      beside    69 wearer  100.0% -> 100.0%   change +0.0 points (-0 to 1)
+      close     97 wearer   99.0% -> 100.0%   change +1.0 points (-0 to 3)
+      cover     81 wearer   99.3% ->  97.5%   change -1.7 points (-6 to 1)
+      pose     102 wearer   97.8% ->  94.5%   change -3.3 points (-7 to 0)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   94.5% ->  93.1%   change -1.4 points (-4 to 1)
+      follow   182 wearer   93.6% ->  92.9%   change -0.8 points (-4 to 2)
+      plain    230 wearer   95.2% ->  93.3%   change -1.9 points (-5 to 1)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+######## growth: half
+
+cls_p_all_192 -> cls_q_all_s50_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       89.5% (85 to 93) ->  90.4% (87 to 94)   change +0.8 points (-2 to 4)
+      own cut-off, cls_p_all_192: found  87.8% (85 to 90 between runs), wrong accepts   1.7% (1.4 to 2.3)
+      own cut-off, cls_q_all_s50_192: found  88.8% (86 to 90 between runs), wrong accepts   1.6% (1.4 to 2.2)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       58.3% (50 to 65) ->  63.0% (55 to 70)   change +4.7 points (-0 to 10)
+      own cut-off, cls_p_all_192: found  71.1% (66 to 75 between runs), wrong accepts   7.0% (3.7 to 9.7)
+      own cut-off, cls_q_all_s50_192: found  76.9% (72 to 79 between runs), wrong accepts   7.2% (5.3 to 9.1)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   92.6% ->  92.2%   change -0.4 points (-3 to 2)
+      back      65 wearer   68.3% ->  75.7%   change +7.4 points (-2 to 16)
+      beside    69 wearer   99.1% ->  95.1%   change -4.1 points (-10 to 1)
+      close     97 wearer   98.4% ->  99.2%   change +0.8 points (-1 to 4)
+      cover     81 wearer   96.3% ->  95.3%   change -1.0 points (-6 to 4)
+      pose     102 wearer   95.3% ->  91.6%   change -3.7 points (-9 to 0)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   88.5% ->  91.7%   change +3.2 points (-1 to 6)
+      follow   182 wearer   83.6% ->  92.1%   change +8.5 points (2 to 15)
+      plain    230 wearer   92.4% ->  91.4%   change -1.0 points (-5 to 2)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+cls_p_all_soup4_192 -> cls_q_all_s50_soup4_192; 5 and 5 training runs; wearer's crops found when 2% of other people's are accepted
+  fixed rendered tests (the judge): 409 wearer, 2029 other, 852 pictures or stretches
+       91.9% (89 to 95) ->  93.8% (91 to 96)   change +1.9 points (-1 to 4)
+      own cut-off, cls_p_all_soup4_192: found  91.7% (91 to 92 between runs), wrong accepts   1.9% (1.7 to 2.1)
+      own cut-off, cls_q_all_s50_soup4_192: found  92.2% (91 to 94 between runs), wrong accepts   1.4% (1.1 to 1.7)
+  real photos (beside it): 963 wearer, 3739 other, 110 pictures or stretches
+       69.0% (59 to 77) ->  73.6% (65 to 81)   change +4.6 points (0 to 10)
+      own cut-off, cls_p_all_soup4_192: found  77.1% (75 to 79 between runs), wrong accepts   5.1% (3.6 to 7.1)
+      own cut-off, cls_q_all_s50_soup4_192: found  81.2% (80 to 82 between runs), wrong accepts   4.2% (3.1 to 5.2)
+  module test, by job (cut-off: 2% of other people over the whole of it):
+      all      414 wearer   95.5% ->  93.9%   change -1.6 points (-4 to 1)
+      back      65 wearer   77.2% ->  77.2%   change +0.0 points (-8 to 9)
+      beside    69 wearer  100.0% ->  96.5%   change -3.5 points (-8 to 0)
+      close     97 wearer   99.0% ->  99.4%   change +0.4 points (-0 to 3)
+      cover     81 wearer   99.3% ->  98.8%   change -0.5 points (-5 to 3)
+      pose     102 wearer   97.8% ->  93.7%   change -4.1 points (-8 to -0)
+  module test 3.7, by job (cut-off: 2% of other people over the whole of it):
+      all      412 wearer   94.5% ->  96.3%   change +1.7 points (-1 to 4)
+      follow   182 wearer   93.6% ->  97.8%   change +4.2 points (1 to 8)
+      plain    230 wearer   95.2% ->  95.0%   change -0.2 points (-3 to 2)
+  VERDICT: not proven
+  REAL PHOTOS: no clear loss on the real photos
+
+######## every model on one measure
+model                              runs  fixed  real (sd; least-most)   module  cut-off  real others above it
+cls_p_all_192                        5   89.5   58.3 ( 2.4; 54-61)     92.6    0.15     7.0%   
+cls_p_all_e25np_192                  5   89.5   58.3 ( 2.4; 54-61)     92.6    0.15     7.0%   
+cls_p_all_e50_192                    5   89.7   60.2 ( 4.3; 53-65)     93.2    0.13     7.0%   
+cls_p_all_e50_soup4_192              5   92.3   66.2 ( 1.7; 64-69)     94.7    0.32     5.5%   
+cls_p_all_s25_192                    5   86.2   62.3 ( 3.2; 58-66)     87.3    0.47     4.7%   
+cls_p_all_s50_192                    5   86.5   62.8 ( 1.5; 61-65)     88.9    0.19     6.0%   
+cls_p_all_soup4_192                  5   91.9   69.0 ( 1.8; 66-71)     95.5    0.27     5.1%   
+cls_p_base_192                       5   84.4   65.2 ( 2.9; 61-70)     76.6    0.78     0.9%   
+cls_p_base_e100_192                  5   84.9   63.2 ( 4.9; 57-71)     75.3    0.86     1.4%   
+cls_p_base_e12_192                   5   85.1   68.9 ( 0.7; 68-70)     73.7    0.76     1.2%   
+cls_p_base_e25np_192                 5   84.4   64.7 ( 2.8; 61-70)     77.0    0.55     1.0%   
+cls_p_base_e50_192                   5   85.1   65.0 ( 5.3; 58-71)     76.8    0.85     1.4%   
+cls_p_base_e50_soup4_192             5   86.7   66.9 ( 0.8; 66-68)     80.6    0.54     0.5%   
+cls_p_base_e50p15_192                5   84.8   66.3 ( 4.9; 58-71)     75.7    0.89     1.2%   
+cls_p_base_soup4_192                 5   84.7   70.4 ( 0.9; 69-71)     79.8    0.45     0.7%   
+cls_q_all_128                        5   88.0   65.2 ( 3.4; 61-69)     90.4    0.32     3.5%   
+cls_q_all_192                        5   89.9   67.6 ( 8.3; 58-80)     92.5    0.22     4.1%   
+cls_q_all_s25_192                    5   90.0   64.8 ( 8.0; 49-70)     91.6    0.26     7.7%   
+cls_q_all_s25_soup4_192              5   91.6   70.1 ( 1.3; 69-72)     94.2    0.32     4.9%   
+cls_q_all_s50_192                    5   90.4   63.0 ( 3.1; 60-67)     92.2    0.10     7.2%   
+cls_q_all_s50_soup4_192              5   93.8   73.6 ( 2.2; 71-77)     93.9    0.30     4.2%   
+cls_q_all_soup4_192                  5   93.2   81.2 ( 1.7; 78-83)     94.5    0.33     1.8%   
+cls_q_beside_192                     5   90.3   60.8 ( 2.5; 57-63)     92.2    0.33     8.0%   
+cls_q_beside_soup4_192               5   92.3   67.7 ( 2.1; 64-70)     95.0    0.28     6.1%   
+cls_q_close_192                      5   88.9   58.5 ( 3.2; 53-63)     92.1    0.14    11.0%   
+cls_q_close_soup4_192                5   91.6   65.3 ( 1.6; 64-68)     95.4    0.27     8.6%   
+cls_q_core_192                       5   91.1   66.1 ( 3.6; 60-71)     93.2    0.12     5.0%   
+cls_q_core_soup4_192                 5   93.3   73.2 ( 2.1; 69-75)     96.3    0.29     3.8%   
+cls_q_follow_192                     5   90.0   63.1 ( 5.0; 57-72)     93.0    0.20     5.8%   
+cls_q_follow_soup4_192               5   92.7   70.3 ( 1.6; 69-73)     94.2    0.29     5.2%   
+cls_q_plain40_192                    5   91.2   60.5 ( 2.8; 57-64)     92.9    0.24     6.3%   
+cls_q_plain40_soup4_192              5   93.9   71.0 ( 1.7; 69-73)     94.9    0.33     2.9%   
+cls_q_plain50_192                    5   91.1   62.2 ( 3.2; 57-66)     92.8    0.15     6.4%   
+cls_q_plain50_soup4_192              5   92.6   68.6 ( 1.6; 66-70)     95.0    0.31     4.0%   
+cls_q_plain60_192                    5   92.0   63.3 ( 4.0; 57-69)     92.8    0.14     6.5%   
+cls_q_plain60_soup4_192              5   93.3   71.5 ( 1.1; 70-72)     95.7    0.32     4.0%   
+cls_q_swap_192                       5   90.6   69.8 ( 2.7; 67-74)     93.9    0.14     3.7%   
+cls_q_swap_soup4_192                 5   92.3   75.2 ( 1.2; 74-77)     94.9    0.30     2.3%   
+cls_v3.2_a_128                       5   79.4   60.1 ( 5.0; 53-66)     70.0    0.18     6.4%   
+cls_v3.2_a_192                       5   83.8   63.0 ( 6.1; 57-74)     73.4    0.18     3.4%   
+cls_v3.2_a_soup4_192                 5   86.5   67.7 ( 1.3; 66-69)     78.2    0.31     1.9%   
+
+######## change 3: real strangers let in, by the colour of their top
+cls_p_all_192: own cut-off (2% of validation others): finds 67% of the wearer, accepts 7.0% of others | answers of the wearer: median 0.89; of others over 0.5: 3.7%
+   others accepted, by their top: blue 6.8% of 97; dark 7.8% of 1630; grey or white 6.2% of 476; another colour 6.4% of 1536
+cls_q_all_192: own cut-off (2% of validation others): finds 73% of the wearer, accepts 4.1% of others | answers of the wearer: median 0.99; of others over 0.5: 2.3%
+   others accepted, by their top: blue 7.4% of 97; dark 4.1% of 1630; grey or white 4.2% of 476; another colour 3.9% of 1536
+cls_p_all_soup4_192: own cut-off (2% of validation others): finds 73% of the wearer, accepts 5.1% of others | answers of the wearer: median 0.64; of others over 0.5: 1.2%
+   others accepted, by their top: blue 7.6% of 97; dark 6.8% of 1630; grey or white 4.6% of 476; another colour 3.3% of 1536
+cls_q_all_soup4_192: own cut-off (2% of validation others): finds 77% of the wearer, accepts 1.8% of others | answers of the wearer: median 0.63; of others over 0.5: 0.3%
+   others accepted, by their top: blue 4.1% of 97; dark 1.8% of 1630; grey or white 1.7% of 476; another colour 1.6% of 1536
+  cls_p_all_192              all 54% | 0-150 px 48%; 150-400 px 51%; 400-9999 px 60% | mall 63%; park 54%; playground 41%; parking lot 64% | others let in, by top: blue 1.6%; dark 2.3%; grey or white 2.1%; another colour 1.6%
+  cls_q_all_192              all 66% | 0-150 px 57%; 150-400 px 64%; 400-9999 px 71% | mall 71%; park 67%; playground 55%; parking lot 69% | others let in, by top: blue 5.6%; dark 2.0%; grey or white 2.0%; another colour 1.7%
+  cls_p_all_soup4_192        all 64% | 0-150 px 55%; 150-400 px 61%; 400-9999 px 72% | mall 70%; park 65%; playground 51%; parking lot 79% | others let in, by top: blue 2.5%; dark 2.7%; grey or white 2.0%; another colour 1.2%
+  cls_q_all_soup4_192        all 78% | 0-150 px 67%; 150-400 px 77%; 400-9999 px 84% | mall 78%; park 80%; playground 69%; parking lot 91% | others let in, by top: blue 4.3%; dark 2.1%; grey or white 1.8%; another colour 1.7%

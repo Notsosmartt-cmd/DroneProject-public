@@ -102,7 +102,7 @@ Likely cause, not tested: change 3 dressed 93% of the new long-sleeved strangers
 
 - That the torso model should be switched off: it was adopted because it confirms the wearer from behind at close range in Gazebo ([[projects/drone/rounds/R014-the-torso-crop-only-where-the-whole|R014]]), which these clips hardly show.
 - How often such a garment matters: one person, one day, a phone's camera.
-- Which of version 3.7's six changes did what: five of the ten comparison sets were still to train at 17:46.
+- Which of version 3.7's six changes did what: [[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]].
 
 ## Record
 

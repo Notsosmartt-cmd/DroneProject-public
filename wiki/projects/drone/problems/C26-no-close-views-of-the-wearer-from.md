@@ -26,7 +26,7 @@ lifecycle_changed: 2026-12-17
 
 # C26: No close views of the wearer from behind, the follow's own view
 
-**Status:** in data version 3.7, rendered and trained 2026-12-18, its own verdict waits for the comparison sets.
+**Status:** in data version 3.7 (2026-12-18): mark missed: +1.8 (−2 to 5) on its own test part, +7 wanted, no gain on the real photos; the stills stay in the base, no more are planned ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]).
 
 ## Candidate
 

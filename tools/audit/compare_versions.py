@@ -90,17 +90,9 @@ def answers(name):
                 out.append(kept)
                 continue
         import torch
-        from ultralytics import YOLO
+        from fast_answers import target_answers      # each crop opened once for all runs; on the card when there is one (checked 2026-12-18)
         torch.set_num_threads(4)
-        m, a = YOLO(str(weights)), dict(kept)
-        target = next(i for i, n in m.names.items() if n == "target")
-        for k, ps in everything.items():
-            if k in a:
-                continue
-            p = []
-            for i in range(0, len(ps), 64):
-                p += [float(r.probs.data[target]) for r in m.predict([str(x) for x in ps[i:i + 64]], imgsz=imgsz, device="cpu", verbose=False)]
-            a[k] = np.array(p)
+        a = dict(kept) | target_answers(weights, imgsz, {k: ps for k, ps in everything.items() if k not in kept}, "cuda:0" if torch.cuda.is_available() else "cpu")
         np.savez(cache, key=key, **{f"key {k}": part([k]) for k in later}, **a)
         print("answers", name, seed, flush=True)
         out.append(a)
