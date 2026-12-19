@@ -8,11 +8,11 @@ id: L13
 area: lock
 status: waiting
 track: software
-blocked_by: "D1 (version 3.6's trained models)"
+blocked_by: "D1"
 sources:
   - "conversation"
 created: 2026-12-11T10:02:20Z
-updated: 2026-12-15T21:59:17Z
+updated: 2026-12-19T13:43:49Z
 summary: >-
   A walk-in takeover during the print look-alike crossing followed the look-alike
 provenance:

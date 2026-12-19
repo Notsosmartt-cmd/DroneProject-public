@@ -6,19 +6,19 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C10
 area: data-candidate
-status: in-progress
+status: done
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-079-in-closed-loop-with-the-people]]"
     type: derived_from
 track: software
 blocked_by: ""
-taken_into: "3.6"
-verdict_for: "3.6"
+taken_into: "3.6, 3.7"
+verdict_for: "3.6, 3.7"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-18T08:05:04Z
+updated: 2026-12-19T13:43:48Z
 summary: >-
   A person crossing in front of the target in the classifier's crop: a front view turns "not target"
 provenance:
@@ -94,3 +94,4 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 
 - Index: [[projects/drone/problems/problems|all problems]] · the bundle it waits in: [[projects/drone/plan/data-version-3-5|data version 3.5]]
 - Evidence: [[projects/drone/findings/finding-079-in-closed-loop-with-the-people|finding 79]]
+- 2026-12-19, verdict for version 3.7: **done, no more of it:** 280 more beside stills gave nothing (0.0 on its own part, −1.3 on the real photos); the stills stay in the base ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]).

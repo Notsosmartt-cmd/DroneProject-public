@@ -6,7 +6,9 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C15
 area: data-candidate
-status: in-progress
+taken_into: "3.7"
+verdict_for: "3.7"
+status: waiting
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-054-version-3-2-beats-version-3-1-on]]"
@@ -14,11 +16,11 @@ relationships:
   - target: "[[projects/drone/findings/finding-059-at-192-px-version-3-2-is]]"
     type: derived_from
 track: software
-blocked_by: ""
+blocked_by: "D1"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-18T08:05:04Z
+updated: 2026-12-19T13:44:10Z
 summary: >-
   The same cloth without the print accepted too often (12.2% against version 3.1's 5.1%; 11.2% at 192 px with a seed spread of 0.8-17.9%)
 provenance:
@@ -60,3 +62,4 @@ not yet: after a validation batch exists, count these look-alikes by view and di
 
 - Index: [[projects/drone/problems/problems|all problems]] · the bundle it waits in: [[projects/drone/plan/data-version-3-5|data version 3.5]]
 - Evidence: [[projects/drone/findings/finding-054-version-3-2-beats-version-3-1-on|finding 54]], [[projects/drone/findings/finding-059-at-192-px-version-3-2-is|finding 59]]
+- 2026-12-19, verdict for version 3.7: **kept for the next version:** rendered with change 3, not tested apart; the new torso classifier takes the same cloth without the print for the shirt on 2.0% of rendered strangers against 3.5% ([[projects/drone/findings/finding-248-the-torso-classifier-trained-on-version|finding 248]]). Next: [[projects/drone/plan/data-version-next|the next version, proposed]].

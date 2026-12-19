@@ -10,10 +10,11 @@ kind: simulator
 status: done
 prev: "[[projects/drone/rounds/R040-audit-recorded-moving-camera-look-alike-identity]]"
 call: needs data
+next: "[[projects/drone/rounds/R042-the-new-torso-classifier-in-the-simulated]]"
 sources:
   - "conversation"
 created: 2026-12-13T04:54:06Z
-updated: 2026-12-15T17:08:10Z
+updated: 2026-12-19T03:26:28Z
 summary: >-
   Smoke test the moving portrait foreground crossing
 provenance:

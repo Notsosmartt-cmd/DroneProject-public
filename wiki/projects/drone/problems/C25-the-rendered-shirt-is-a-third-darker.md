@@ -6,16 +6,16 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C25
 area: data-candidate
-status: in-progress
+status: done
 track: software
 found_in: the flight and footage review of 2026-12-15
 blocked_by: ""
-taken_into: "3.6"
-verdict_for: "3.6"
+taken_into: "3.6, 3.7"
+verdict_for: "3.6, 3.7"
 sources:
   - "data/real-footage-review-2026-12-15/cloth_look.csv"
 created: 2026-12-15T17:06:10Z
-updated: 2026-12-18T08:05:04Z
+updated: 2026-12-19T13:43:48Z
 summary: >-
   The rendered shirt is a third darker and flatter than in the real crops
 provenance:
@@ -85,3 +85,4 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 - 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); this is its row 7.
 - 2026-12-18, 03:15: version 3.7's paired stills: a gain on the cloth raises its brightness by 8 points (32 to 40% on 8 stills; the shade node alone stops at 2.0); deeper shaded folds do not widen the light-to-dark range (21 to 19%, real 28%).
+- 2026-12-19, verdict for version 3.7: **done:** the rendered cloth is as bright as the real one (42% against 44%) and inside its middle half; what that alone is worth was not tested ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]).

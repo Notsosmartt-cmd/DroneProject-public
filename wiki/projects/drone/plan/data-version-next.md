@@ -1,0 +1,42 @@
+---
+title: "Proposed: what the next data version would carry"
+category: projects
+tags: [drone, plan, data]
+node: plan
+id: data-version-next
+status: proposed
+sources:
+  - "conversation: the owner, 2026-12-17 to 2026-12-19"
+created: 2026-12-19T13:50:00Z
+updated: 2026-12-19T13:50:00Z
+summary: "Proposed, waits for the owner's yes: version 3.7 whole as the base, strangers in printed and patterned tops, more plain stills from every side, the main and the torso classifier trained and judged as a pair; nothing more of the follow, close and beside jobs"
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-19
+---
+
+# Proposed: what the next data version would carry
+
+**Status:** proposed 2026-12-19, nothing started. A version starts only on the owner's word. Built by [[projects/drone/plan/data-version-process|the process]]; what came before: [[projects/drone/plan/data-version-3-7|data version 3.7]].
+
+## Proposed changes
+
+| # | Change | Why | Judged by |
+|---|---|---|---|
+| 1 | **Strangers in printed and patterned tops, not only blue ones** ([[projects/drone/problems/C30-nobody-in-the-stills-wears-a-patterned|C30]], [[projects/drone/problems/C28-other-people-in-the-stills-wear-blue|C28]]) | version 3.7's own weakness: a dark sweater with a white graphic is called the shirt on 31 of 40 looks, version 3.2 9 of 40 ([[projects/drone/findings/finding-243-the-nodes-older-torso-model-causes|finding 243]]) | a test part of its own, 150 crops; seconds on strangers on the node's chain |
+| 2 | **More plain stills, the wearer from every side** ([[projects/drone/problems/C29-the-plain-stills-never-show-the-wearer|C29]]) | the one kind with a clear gain on the real photos, +6.2 (2 to 11); a quarter, half and all of 3.7 gave 70.1, 73.6 and 81.2% on averaged models, not levelled off ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]) | real photos no loss, fixed tests +3 |
+| 3 | The look-alike in another print at close range ([[projects/drone/problems/C22-a-blue-long-sleeve-with-another-print|C22]], [[projects/drone/problems/L13-a-walk-in-takeover-during-the-print|L13]]) | one run in three locks on it whatever the pair ([[projects/drone/findings/finding-251-in-the-simulated-follow-the-new|finding 251]]); the owner, 2026-12-19: for the data side, not a priority, no limiter for flying | 15 crossings in the simulator |
+| 4 | **The main and the torso classifier trained from the same stills and judged as a pair** | an old torso classifier hid what a new main one could do, and the torso classifier alone gave the largest gain in flight so far ([[projects/drone/findings/finding-255-the-new-torso-classifier-locks-a|finding 255]]) | rules 23 to 27 of the process |
+
+**Left out:** more follow, close or beside stills (no gain of their own, finding 247), the sizes row and the shade of blue (failed before 3.7).
+
+## For the owner
+
+1. Is version 3.7, all of it, the base of the next version? Proposed: yes. It finds the wearer on 81.2% of the real photos against 69.0 (3.6) and 70.4% (3.2), and the whole does better than any part.
+2. When to start it, and whether row 3 goes in.
+
+Nothing in the drone's first flights waits for this version.

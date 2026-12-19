@@ -6,13 +6,15 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C26
 area: data-candidate
-status: in-progress
+taken_into: "3.7"
+verdict_for: "3.7"
+status: done
 track: software
 blocked_by: ""
 sources:
   - "conversation"
 created: 2026-12-17T06:18:20Z
-updated: 2026-12-18T08:05:04Z
+updated: 2026-12-19T13:43:48Z
 summary: >-
   No close views of the wearer from behind, the follow's own view
 provenance:
@@ -47,3 +49,4 @@ Nothing trained or rendered for it. The test, when a version takes it up: its ow
 - 2026-12-17: row 2 of [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]], written at the owner's request; not approved yet.
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 - 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); this is its row 2.
+- 2026-12-19, verdict for version 3.7: **done:** the mark on its own test part missed (+1.8, −2 to 5; +7 wanted) and no gain on the real photos, so no more stills of it; those there are went into the new torso classifier with the rest, which confirms the wearer from behind at 2.5 m in 99% of the pictures in flight (finding 251). Which stills gave that was not tested apart ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]).

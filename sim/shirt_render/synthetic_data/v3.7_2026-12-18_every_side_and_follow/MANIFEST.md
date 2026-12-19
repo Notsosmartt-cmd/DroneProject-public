@@ -95,4 +95,8 @@ Rules and ranges: `sim/shirt_render/compare_rules.json`, with the real photos ab
 
 **With the torso classifier trained again (2026-12-18, 22:12; pool `torso2`, wiki finding 248):** mark 3's chain numbers are met by run 3, 68.5% on the wearer and 34 s on others. The mark was missed with the torso classifier it was first run with, and that stands; the rest of mark 3 (video test set 2, the crossings in Gazebo) is not done.
 
-**Mark 3's crossings (2026-12-19, wiki finding 251):** version 3.7's run 3 with the new torso classifier: 6 of 15 runs with over 1 s on the look-alike in another print, today's pair 4; the straight-line follow 12 of 12. Video test set 2 is not scored.
+**Mark 3's crossings (2026-12-19, wiki finding 251):** version 3.7's run 3 with the new torso classifier: 6 of 15 runs with over 1 s on the look-alike in another print, today's pair 4; the straight-line follow 12 of 12. Video test set 2: below.
+
+**The last two checks (2026-12-19, wiki finding 260).** Video test set 2 with run 3 as the main classifier and the torso classifier trained on these stills: 3072 of 3120 frames on the wearer, 2 on others (today's pair 2985; today's main classifier with the new torso classifier 3073). Distance from the real crops: 0.82, told apart 97% (3.6: 0.85, 96%; 3.2: 1.06, 98%).
+
+**Closed.** Its main classifier is not on the drone; the torso classifier trained on it is the simulator's default. Whether it is the base of the next version: wiki plan page `data-version-next`.

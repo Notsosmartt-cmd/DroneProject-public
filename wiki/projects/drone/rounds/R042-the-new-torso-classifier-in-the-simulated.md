@@ -10,10 +10,11 @@ kind: data
 status: done
 prev: "[[projects/drone/rounds/R041-smoke-test-the-moving-portrait-foreground-crossing]]"
 call: needs data
+next: "[[projects/drone/rounds/R043-the-classifiers-for-the-drone-the-new]]"
 sources:
   - "conversation"
 created: 2026-12-19T03:26:28Z
-updated: 2026-12-19T06:51:24Z
+updated: 2026-12-19T07:02:24Z
 summary: >-
   The new torso classifier in the simulated follow, with today's main classifier and with version 3.7's run 3
 provenance:

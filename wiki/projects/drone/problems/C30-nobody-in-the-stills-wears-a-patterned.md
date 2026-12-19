@@ -6,13 +6,14 @@ tags: [drone, problem, data candidate]
 node: problem
 id: C30
 area: data candidate
-status: found
+status: waiting
 track: software
 found_in: version 3.7's training
+blocked_by: "D1"
 sources:
   - "conversation"
 created: 2026-12-18T22:44:23Z
-updated: 2026-12-18T22:44:23Z
+updated: 2026-12-19T13:43:49Z
 summary: >-
   Rendered strangers wear plain or blue tops only, so a bold light pattern has only been seen on the shirt itself
 provenance:

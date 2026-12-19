@@ -6,16 +6,16 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C16
 area: data-candidate
-status: in-progress
+status: waiting
 lane: a data version
 track: software
-blocked_by: ""
-taken_into: "3.5, 3.6"
-verdict_for: "3.5, 3.6"
+blocked_by: "D1"
+taken_into: "3.5, 3.6, 3.7"
+verdict_for: "3.5, 3.6, 3.7"
 sources:
   - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
 created: 2026-12-10T05:48:01Z
-updated: 2026-12-18T08:05:04Z
+updated: 2026-12-19T13:44:10Z
 summary: >-
   In direct sun 26% of target crops are called not target, against 12-13% in overcast and low sun.
 provenance:
@@ -56,3 +56,4 @@ Not yet. First look at a sheet of the sunlit target crops called not target, to 
 ## Links
 
 - Index: [[projects/drone/problems/problems|all problems]] · the bundle it would join: [[projects/drone/plan/data-version-3-5|data version 3.5]]
+- 2026-12-19, verdict for version 3.7: **kept:** rendered with the brighter cloth, not tested apart; next step a count by sun on the tests there are ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]). Next: [[projects/drone/plan/data-version-next|the next version, proposed]].

@@ -6,14 +6,14 @@ tags: [drone, problem, data]
 node: problem
 id: D1
 area: data
-status: in-progress
+status: waiting
 lane: a data version
 track: software
-blocked_by: ""
+blocked_by: "the owner's yes"
 sources:
   - "local: docs/STAGED_PLAN.md (register, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-18T08:05:05Z
+updated: 2026-12-19T13:43:49Z
 summary: >-
   The next data version is not agreed. Waiting for it: the level head (candidate 1), the back-view label rule (2), a validation batch (3), camera places weighted by what was flown (5), a second video test set (6), crossings in the crop (10), near views for the goal (13), the same c
 provenance:
@@ -67,3 +67,4 @@ The loop's stations 2 to 6 against version 3.2's figures
 - 2026-12-17: more stills do not raise the real score and version 3.6's plain stills lower it ([[projects/drone/findings/finding-225-more-stills-do-not-raise-the|finding 225]]); what to try before any render: [[projects/drone/problems/D16-what-in-version-3-6s-plain-stills-lowers|D16]].
 - 2026-12-17: the owner asked for every proposal to be written as version 3.7's plan: [[projects/drone/plan/data-version-3-7|data version 3.7 (proposed)]]. Proposed, not approved; nothing built.
 - 2026-12-17: the approach looked at again at the owner's request ([[projects/drone/findings/finding-226-four-data-versions-since-3-2-added|finding 226]]): mostly variation was added since version 3.2 and the training never changed; version 3.7's Part A now puts the training recipe first (rows A6 to A9).
+- 2026-12-19: version 3.7 closed: its comparison sets ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]), its torso classifier in the simulator ([[projects/drone/findings/finding-255-the-new-torso-classifier-locks-a|finding 255]]). What a next version would carry: [[projects/drone/plan/data-version-next|the next version, proposed]]. Waits for the owner: version 3.7 as the base, and when to start.

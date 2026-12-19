@@ -30,10 +30,11 @@ SR = REPO / "sim/shirt_render/synthetic_data"
 REAL = sorted(glob.glob(str(REPO / "sources/downloads/real_2026-12-12/crops/test/target/*.jpg")))
 V32 = sorted(glob.glob(str(SR / "v3.2_2026-12-08_camera_grid/batches/a/crops/train/target/*.jpg")))
 V36 = sorted(glob.glob(str(SR / "v3.6.2_2026-12-16_one_job_a_still/batches/first/crops/train/target/*.jpg")))
+V37 = sorted(glob.glob(str(SR / "v3.7_2026-12-18_every_side_and_follow/batches/first/crops/train/target/*.jpg")))
 if args.band:
     lo, hi = map(int, args.band.split(","))
     size = lambda f: max(cv2.imread(f).shape[:2])  # noqa: E731
-    REAL, V32, V36 = ([f for f in L if lo <= size(f) <= hi] for L in (REAL, V32, V36))
+    REAL, V32, V36, V37 = ([f for f in L if lo <= size(f) <= hi] for L in (REAL, V32, V36, V37))
 CLOTH = {"step": "cloth", "share": 1.0, "gain": [1.2, 1.9], "shade": [1.0, 1.2]}
 DARK = {"step": "dark", "share": 0.3, "gain": [0.6, 0.9]}
 CAM = {"step": "camera", "share": 0.5, "gain": [1, 8]}
@@ -79,7 +80,7 @@ def told_apart(a, b, k=5):
     return float(((side[nn].mean(1) > 0.5) == side).mean())
 
 
-n = min(args.n, len(REAL) // 2, len(V32), len(V36))           # half the real crops are kept back for the floor
+n = min(args.n, len(REAL) // 2, len(V32), len(V36), len(V37))           # half the real crops are kept back for the floor
 real_files = pick(REAL, n)
 v32 = pick(V32, n)
 sets = {"real, the wearer (2026-12-12)": pictures(real_files),
@@ -94,6 +95,7 @@ F = {k: features(v) for k, v in sets.items()}
 # a second draw of real crops: how far real is from real, the floor of both numbers
 rest = [f for f in REAL if f not in set(real_files)]
 F["real, another draw (the floor)"] = features(pictures(pick(rest, n)))
+F["rendered 3.7 as it is"] = features(pictures(pick(V37, n)))          # drawn last, so that the other sets are the same crops as before
 allf = np.vstack(list(F.values())); mu = allf.mean(0); u, s, vt = np.linalg.svd(allf - mu, full_matrices=False)
 P = {k: (v - mu) @ vt[:32].T for k, v in F.items()}
 real = P["real, the wearer (2026-12-12)"]

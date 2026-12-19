@@ -116,6 +116,14 @@ From [[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 
 21. **A change to the stills has to answer a gap seen on the real crops** (a size, a view, a look that is missing), not add a kind for its own sake; and how far rendered crops are from real ones is measured for every batch (row A9).
 22. **Before a kind of picture is added, the real crops are asked whether it goes with a miss** (`tools/audit/real_miss_factors.py`, [[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]): things in front, people beside and cut people did not; cloth brightness, dark pictures and size did.
 
+## Learned from version 3.7 (2026-12-18 and 19)
+
+23. **A mark on a test part is written after the base has been scored on it.** Version 3.7's +7 on its new parts could not be reached: the base already stood at 93.6 and 95.2% ([[projects/drone/findings/finding-241-version-3-7-finds-the-wearer-on|finding 241]]).
+24. **The main and the torso classifier are trained from the same stills and judged as a pair.** The torso classifier of 2026-12-10 called a patterned fleece the shirt and spoke for every newer main classifier that hesitated ([[projects/drone/findings/finding-243-the-nodes-older-torso-model-causes|finding 243]]); trained again it halved the seconds on strangers ([[projects/drone/findings/finding-248-the-torso-classifier-trained-on-version|finding 248]]).
+25. **All five runs of the standing version go through the same test as the new one's.** Today's main classifier is the best of version 3.2's five on the node's chain (67.7% against 58 to 64): a mark that asks a new version to equal it asks for a lucky run ([[projects/drone/findings/finding-243-the-nodes-older-torso-model-causes|finding 243]]).
+26. **The flights of the follow logic are part of the judgement,** by `tools/one_button/takeoff_set.sh`, about an hour for 76 flights: the crop scores showed a loss of 3 points on real photos, the flights showed five lost take-offs of twelve mended ([[projects/drone/findings/finding-255-the-new-torso-classifier-locks-a|finding 255]]).
+27. **Wrong answers are looked at before they are explained:** which person, which of the two classifiers. The first reading of version 3.7's miss (the new model is fooled by the pattern) was wrong; asking each model by itself on the same crops showed it.
+
 The tests for rules 13 to 20, with recipes and order: [[projects/drone/plan/training-tests|the training tests]].
 
 ## Links

@@ -1,0 +1,26 @@
+heavy_guard: video2_pairs starts 08:47:07
+now back_hold_25 on=362 wrong=0 none=28
+q3 back_hold_25 on=385 wrong=0 none=5
+torso2 back_hold_25 on=385 wrong=0 none=5
+now cross_close_25 on=382 wrong=0 none=8
+q3 cross_close_25 on=384 wrong=0 none=6
+torso2 cross_close_25 on=385 wrong=0 none=5
+now cross_print_25 on=382 wrong=0 none=8
+q3 cross_print_25 on=385 wrong=0 none=5
+torso2 cross_print_25 on=385 wrong=0 none=5
+now group_25 on=379 wrong=0 none=11
+q3 group_25 on=385 wrong=0 none=5
+torso2 group_25 on=385 wrong=0 none=5
+now stop_go_25 on=337 wrong=0 none=53
+q3 stop_go_25 on=385 wrong=0 none=5
+torso2 stop_go_25 on=385 wrong=0 none=5
+now trees_snow_25 on=382 wrong=0 none=8
+q3 trees_snow_25 on=380 wrong=0 none=10
+torso2 trees_snow_25 on=380 wrong=0 none=10
+now turn_back_25 on=378 wrong=0 none=12
+q3 turn_back_25 on=385 wrong=0 none=5
+torso2 turn_back_25 on=385 wrong=0 none=5
+now walk_away_9 on=383 wrong=2 none=5
+q3 walk_away_9 on=383 wrong=2 none=5
+torso2 walk_away_9 on=383 wrong=2 none=5
+heavy_guard: video2_pairs ended 08:50:44 (exit 0)

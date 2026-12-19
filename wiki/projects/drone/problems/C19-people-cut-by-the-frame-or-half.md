@@ -6,16 +6,16 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C19
 area: data-candidate
-status: in-progress
+status: waiting
 lane: a data version
 track: software
-blocked_by: ""
-taken_into: "3.5, 3.6"
-verdict_for: "3.5, 3.6"
+blocked_by: "D1"
+taken_into: "3.5, 3.6, 3.7"
+verdict_for: "3.5, 3.6, 3.7"
 sources:
   - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
 created: 2026-12-10T05:48:01Z
-updated: 2026-12-18T08:05:05Z
+updated: 2026-12-19T13:44:10Z
 summary: >-
   Only 11 of 302 test targets are under half visible and none is cut by the frame, while the close follow cuts the feet on 6-26% of frames and the head on 4-16%.
 provenance:
@@ -80,3 +80,4 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 ## Links
 
 - Index: [[projects/drone/problems/problems|all problems]] · the bundle it would join: [[projects/drone/plan/data-version-3-5|data version 3.5]]
+- 2026-12-19, verdict for version 3.7: **kept:** nothing new rendered for it; no loss on 3.6.2's cover test ([[projects/drone/findings/finding-241-version-3-7-finds-the-wearer-on|finding 241]]). Next: [[projects/drone/plan/data-version-next|the next version, proposed]].

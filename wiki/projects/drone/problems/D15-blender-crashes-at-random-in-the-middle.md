@@ -6,14 +6,14 @@ tags: [drone, problem, data]
 node: problem
 id: D15
 area: data
-status: in-progress
+status: waiting
 track: software
 found_in: version 3.6
-blocked_by: ""
+blocked_by: "S9"
 sources:
   - "conversation"
 created: 2026-12-16T00:24:56Z
-updated: 2026-12-18T08:05:05Z
+updated: 2026-12-19T13:44:39Z
 summary: >-
   Blender crashes at random in the middle of a render run
 provenance:
@@ -56,3 +56,4 @@ A batch of 600 stills with no crash in its logs.
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 - 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); its renders are the test of this one.
 - 2026-12-18, 04:44: none in version 3.7's smoke test and calibration batch (182 stills); the first in its first batch at 04:43 (grassland, the second still of a run, two processes, 24 GB free). The same place in Blender (`BlenderSync::sync_object`, a property read through an empty pointer). The run's log ends with `RNA_pointer_get: Object.cycles not found` (the renderer's own settings of an object), but that line stands in only 6 of 52 earlier crashed logs (versions 3.1 to 3.6.2), so it is no steady sign. Version 3.6.2's first batch had 10 crashed logs of 159. The report is kept in `sim/shirt_render/runs/crashes/` (Blender overwrites its own). The queue started the run again.
+- 2026-12-19: version 3.7's first batch (1,748 stills, 2026-12-18) ended 48 runs in a Blender crash, 2.7 for each 100 stills; every one was made again from its seeds and no picture was damaged. The cause stays with S9.

@@ -1,0 +1,11 @@
+size band: 150,400
+crops of the wearer, against the real ones  distance  told apart   n
+rendered 3.2 as it is                           1.30         93%   157
+rendered 3.6 as it is                           1.14         94%   157
+3.2, cloth brightened (T7)                      1.27         94%   157
+3.2, a third darkened (T7)                      1.30         94%   157
+3.2, both (T7)                                  1.28         93%   157
+3.2, camera look on half (T8)                   1.42         94%   157
+3.2, all three                                  1.40         95%   157
+real, another draw (the floor)                  0.09         50%   157
+rendered 3.7 as it is                           1.15         95%   157
