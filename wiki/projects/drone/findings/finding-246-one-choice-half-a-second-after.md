@@ -12,7 +12,7 @@ sources:
 created: 2026-12-19T02:01:32Z
 updated: 2026-12-19T02:01:32Z
 summary: >-
-  low13 5 of 8. The wearer's own old track set off the crossing rule, and how low they are was chosen once, at the worst moment. Weighed picture by picture, the most sinking in 18 replayed flights falls from 0.86 to 0.31 m; not flown yet.
+  low13 5 of 8. The wearer's own old track set off the crossing rule, and how low they are was chosen once, at the worst moment. Weighed picture by picture, the most sinking in 18 replayed flights falls from 0.86 to 0.31 m, and low14 flew 8 of 8.
 provenance:
   extracted: 0.8
   inferred: 0.15
@@ -50,7 +50,13 @@ Now every possibility is weighed with every picture (`ShoulderHeight`, `node/src
 
 Build `shirt_node_first37`: 1,181 checks, 0 failed on the Pi, the earlier limits unchanged. One new check was written wrongly and put right: feet hidden and 9 s or more out of view, a slipped height and a crouch cannot be told apart, so it asks only that the belief errs to the low side, which sends the drone up.
 
-Next: `low14` (8 of 8), then `line14` (11 of 12).
+**21:33: `low14` (first37) 8 of 8, met.** All eight steady at the first try (15.0 pictures a second). Lowest 1.75 m (mark 1.6), nearest 1.59 m (mark 1.0), none lost. Flight 7, the 1.2 m wall, flew at 2.85 m in the last 20 s; this set has no mark for too high.
+
+One set of eight proves no build: first32 also had 8 of 8, and its successor, the same in all eight by replay, 5 of 8 ([[projects/drone/findings/finding-240-the-crouch-rule-flown-as-builds|finding 240]]). So a second set never flown before was written at 21:45 (`low15`: other directions, depths, times, walls and seeds, the same marks).
+
+**The same program on the Pi**, two clips at 15 pictures a second with the person detections given, twice each, nothing else running: 388 or 389 of 389 pictures worked with and without shoulders; the shirt check 39 to 49 ms in the middle with them, 36 to 40 without.
+
+Next: `line14` (11 of 12), `low15` (8 of 8), `walk38` (10 of 12).
 
 ## Record
 
