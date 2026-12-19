@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Pairs of shirt classifiers in the simulated follow (wiki round R042; marks there). Git Bash on the PC; run again to resume: a flown part is kept.
-#   bash tools/chain_pair_flights.sh
+#   bash tools/chain_pair_flights.sh lines | parts AT_ONCE
 # Arms: now (today's pair), torso2 (today's main + the new torso classifier), q3 (version 3.7's run 3 + the new one). One build for all.
 #   place_N  the close follow, 2.5 m behind, the camera as mounted, the Pi's detector and speed, 100 s (chain_gazebo_leg.sh place_gps_200_250)
 #   print_N  five hovers of 125 s with the look-alike in another print crossing (scene_phase6.sh, as gt5_print in rounds R027 to R030)
 #   the straight-line follow: line14's twelve flights with only the classifiers changed (cases/pair_torso2.json, pair_q3.json; line14 is the control)
-# Every part is its own turn of the gazebo lane, the arms one after another inside it, a minute between turns so that others get the lane.
+# Several at once, each in a slot of its own (tools/sim_slot.sh, problem S34): the straight-line sets through takeoff_set.sh, which finds the
+# number by itself; place and print AT_ONCE at a time (the second argument, 2). A part the PC disturbed (tools/audit/pair_flights.py check) is
+# set aside and flown again, three times at most. A minute between turns of the lane so that others get it.
 REPO=/mnt/g/DroneProject; BOARD=$REPO/sim/shirt_render/runs/audit/scoreboard
 BUILD_NAME=shirt_node_first37
 T2=classifier_torso_model=$BOARD/cls_torso2_128/seed3/weights/best_ncnn_model
@@ -14,7 +16,7 @@ keys() { case $1 in now) ;; torso2) echo "$T2";; q3) echo "$Q3 $T2";; *) exit 2;
 if [ "${1:-}" = _wsl ]; then      # inside Ubuntu: _wsl KIND ARM N
   kind=$2 arm=$3 n=$4; O=$REPO/sim/flights/pairs/$arm; mkdir -p "$O"; done_=$O/${kind}_$n.done
   [ -f "$done_" ] && exit 0
-  export BUILD=$HOME/build/$BUILD_NAME
+  export BUILD=$HOME/build/$BUILD_NAME GZ_IP=127.0.0.1
   if [ "$kind" = place ]; then
     PLACE_ARGS=$(keys "$arm") bash $REPO/tools/chain_gazebo_leg.sh "$O/place_$n" place_gps_200_250_"$n" > "$O/place_$n.log" 2>&1
     logs=$(tail -1 "$O/place_$n/manifest.tsv" | awk -F'\t' '$5 == "done" {print $6}')
@@ -24,19 +26,30 @@ if [ "${1:-}" = _wsl ]; then      # inside Ubuntu: _wsl KIND ARM N
     timeout 2400 bash $REPO/tools/scene_phase6.sh grass_trees 5 125 $(keys "$arm") > "$O/print_$n.log" 2>&1 || { pkill -f "$BUILD/shirt_node"; bash $REPO/sim/gazebo/stop_sim.sh > /dev/null 2>&1; }
     logs=$(sed -n 's/^logs in //p' "$O/print_$n.log" | tail -1)
   fi
-  if [ -n "$logs" ] && [ "$logs" != - ] && ls "$logs"/run_*_vision.csv > /dev/null 2>&1; then echo "$logs" > "$done_"; echo "$(date +%H:%M) $kind $n $arm flown: $logs"
+  if [ -n "$logs" ] && [ "$logs" != - ] && ls "$logs"/run_*_vision.csv > /dev/null 2>&1; then
+    rm -rf "${O:?}/${kind}_${n}_logs"; cp -r "$logs" "$O/${kind}_${n}_logs"          # the slot's home folder is thrown away
+    echo "$logs" > "$done_"; echo "$(date +%H:%M) $kind $n $arm flown: $logs"
   else echo "$(date +%H:%M) $kind $n $arm FAILED (see $O/${kind}_$n.log)"; exit 1; fi
   exit 0
 fi
 cd "$(dirname "${BASH_SOURCE[0]}")/.."; export MSYS_NO_PATHCONV=1
-if [ "${1:-}" = _turn ]; then      # KIND N, in the lane
-  for arm in now torso2 q3; do
-    [ -f "sim/flights/pairs/$arm/$2_$3.done" ] && continue
-    python -I tools/one_button/steady.py wait 60 > /dev/null || { echo "the PC was not quiet for an hour: stopped"; exit 1; }
-    wsl -d Ubuntu-24.04 bash $REPO/tools/chain_pair_flights.sh _wsl "$2" "$arm" "$3" < /dev/null 2>&1 | grep -v bogus
-  done; exit 0
+if [ "${1:-}" = _one ]; then      # KIND ARM N, in the lane
+  k=$2 a=$3 n=$4 O=sim/flights/pairs/$3
+  for try in 1 2 3; do
+    [ -f "$O/${k}_$n.done" ] && exit 0
+    wsl -d Ubuntu-24.04 -u root -- bash $REPO/tools/sim_slot.sh "${k}_${a}_$n" bash $REPO/tools/chain_pair_flights.sh _wsl "$k" "$a" "$n" < /dev/null 2>&1 | grep -v -i bogus
+    [ -f "$O/${k}_$n.done" ] || continue
+    python -I tools/audit/pair_flights.py check "$O/${k}_${n}_logs" "$k" | sed "s/^/$(date +%H:%M) $k $n $a: /"; [ "${PIPESTATUS[0]}" = 0 ] && exit 0
+    t=$(date +%m%d_%H%M%S); mkdir -p "$O/disturbed"; mv "$O/${k}_${n}_logs" "$O/disturbed/${k}_${n}_$t"; rm -f "$O/${k}_$n.done"
+  done; echo "$(date +%H:%M) $k $n $a: given up"; exit 1
 fi
-part() { [ "$(ls sim/flights/pairs/{now,torso2,q3}/$1_$2.done 2>/dev/null | wc -l)" = 3 ] || { python -I tools/heavy_guard.py run --lane gazebo "pair_$1_$2" -- "$(cygpath -w "$BASH")" tools/chain_pair_flights.sh _turn "$1" "$2"; sleep 60; }; }
-line() { bash tools/one_button/takeoff_set.sh "pair_$1" "tools/one_button/cases/pair_$1.json"; sleep 60; }
-part place 1; line torso2; part print 1; line q3; part place 2; part print 2; part place 3; part print 3
-echo "$(date +%H:%M) all parts done"
+if [ "${1:-}" = _parts ]; then      # AT_ONCE, in the lane
+  for n in 1 2 3; do for k in place print; do for a in now torso2 q3; do echo "$k $a $n"; done; done; done \
+    | xargs -P "$2" -L1 "$BASH" tools/chain_pair_flights.sh _one; exit 0
+fi
+case ${1:-} in
+lines) for a in torso2 q3; do bash tools/one_button/takeoff_set.sh "pair_$a" "tools/one_button/cases/pair_$a.json"; sleep 60; done ;;
+parts) python -I tools/heavy_guard.py run --lane gazebo pair_parts -- "$(cygpath -w "$BASH")" tools/chain_pair_flights.sh _parts "${2:-2}" ;;
+*) sed -n 2,4p "$0"; exit 2 ;;
+esac
+echo "$(date +%H:%M) $1 done"

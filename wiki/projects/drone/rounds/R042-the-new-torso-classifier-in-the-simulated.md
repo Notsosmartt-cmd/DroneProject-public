@@ -50,7 +50,7 @@ A pair that meets all three is proposed for the drone. If both do, today's main 
 
 ## What ran
 
-`tools/chain_pair_flights.sh`, build `shirt_node_first37` for every arm, `node/config/sim.conf` as it stands; the straight-line cases `tools/one_button/cases/pair_torso2.json` and `pair_q3.json`.
+`tools/chain_pair_flights.sh` (`lines`, `parts`), several flights at once, each in a slot of its own ([[projects/drone/problems/S34-only-one-simulated-flight-runs-at-a|S34]]); a flight the PC disturbed is set aside by its picture times alone and flown again. Build `shirt_node_first37` for every arm, `node/config/sim.conf` as it stands; the straight-line cases `tools/one_button/cases/pair_torso2.json` and `pair_q3.json`.
 
 ## Results
 

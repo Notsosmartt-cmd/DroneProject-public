@@ -6,15 +6,15 @@ tags: [drone, problem, simulator]
 node: problem
 id: S35
 area: simulator
-status: in-progress
+status: dropped
 track: software
 found_in: R042
 sources:
   - "conversation"
 created: 2026-12-19T03:58:14Z
-updated: 2026-12-19T03:58:14Z
+updated: 2026-12-19T03:59:11Z
 summary: >-
-  The flight scripts share ports, PX4's settings folder, a world file and a stop command that ends every simulator; a flight needs about 4 of 32 threads, so several fit when each has a room of its own (tools/sim_room.sh)
+  Found and built a second time within minutes of S34, which is the one in use
 provenance:
   extracted: 0.8
   inferred: 0.15
@@ -43,12 +43,13 @@ A real limit stays: the node goes by the real clock, so too many flights at once
 
 ## Fix
 
-`tools/sim_room.sh`: each flight in Linux namespaces of its own (processes, network, mounts), with a throw-away layer over the home folder and private copies of `sim/gazebo` and `node/config`. The flight scripts are unchanged, and everything left in a room ends with it. `tools/pair_rooms.sh` flies R042's parts in rooms, several at a time, in one turn of the gazebo lane. Not for flights with the real Pi or with QGroundControl: a room has no way out.
+[[projects/drone/problems/S34-only-one-simulated-flight-runs-at-a|S34]]: the same fix, built by the session that flies the take-offs a few minutes earlier (`tools/sim_slot.sh`, `tools/one_button/takeoff_slots.py`), with a check of the simulator's speed and a number of slots that adjusts itself. This page's own version was removed before it flew.
 
 ## Test and pass mark
 
-Flights of `line14` again in rooms at the same time, three, then four: every one steady by `tools/one_button/steady.py` (at least 13.5 pictures a second, no wait over 0.5 s) and judged as it was alone. The largest number that passes is used.
+[[projects/drone/problems/S34-only-one-simulated-flight-runs-at-a|S34]]'s.
 
 ## History
 
 - 2026-12-18, 22:57: built; without a simulator a room shows its own processes and ports, can be written to, and leaves nothing in the real folders.
+- 2026-12-18, 22:58: dropped for [[projects/drone/problems/S34-only-one-simulated-flight-runs-at-a|S34]]; round R042 flies in its slots.
