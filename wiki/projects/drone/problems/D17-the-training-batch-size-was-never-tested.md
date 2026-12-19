@@ -6,13 +6,13 @@ tags: [drone, problem, data]
 node: problem
 id: D17
 area: data
-status: found
+status: done
 track: software
 found_in: version 3.7's training
 sources:
   - "conversation"
 created: 2026-12-18T19:46:58Z
-updated: 2026-12-18T19:46:58Z
+updated: 2026-12-19T07:11:24Z
 summary: >-
   The training batch size was never tested
 provenance:
@@ -61,10 +61,20 @@ Rewritten 2026-12-18 before anything was trained: the mark of 14:47 had the real
 
 Seconds a run, on a PC that was loaded differently each time: 38 to 254 at 256, 83 to 115 at 128, 138 to 315 at 64; they say nothing about speed.
 
-Main classifier: training since 22:25.
+**Main classifier (2026-12-19, 02:10): not proven, 256 stays.** Version 3.7's stills at 128 px, five runs each, against 256 (`tools/audit/results/2026-12-18/batch_main.txt`):
+
+| | 256 | 128 | 64 |
+|---|---|---|---|
+| Fixed rendered tests (wanted +3) | 88.0% | 88.1%, +0.1 (−3 to 3) | 89.5%, +1.5 (−1 to 5) |
+| Version 3.6's job test | 90.4% | 91.2%, +0.8 (−2 to 4) | 92.8%, +2.3 (0 to 6) |
+| Version 3.7's test | 89.5% | 91.5%, +1.9 (−1 to 6) | 92.0%, +2.5 (−1 to 6) |
+| Real photos | 65.2% | 64.5%, −0.7 (−6 to 5) | 66.7%, +1.6 (−3 to 7) |
+
+64 is ahead on all four, nowhere clearly; its one clear part, the wearer from behind (+8.3, 1 to 19, 65 crops), is one of ten looked at. Time a run: 2.5 to 5 minutes at 256, 4.4 to 7 at 128, about 5 at 64, on a PC loaded differently each time. If a later version wants it settled: ten runs a side at 64.
 
 ## History
 
 - 2026-12-18, 14:47: found when the owner asked whether the batch size had been taken into consideration. It had not been tested.
 - 2026-12-18, 19:50: the torso classifier added to the test, after the owner asked about its batch size.
 - 2026-12-18, 22:25: the torso classifier's half scored: no gain from 64 or 128.
+- 2026-12-19, 02:10: the main classifier's half scored: no mark met. The batch size stays 256 for both classifiers.

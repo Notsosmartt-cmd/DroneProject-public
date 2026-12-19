@@ -52,3 +52,4 @@ The owner, 2026-12-18, about 23:50: let the simulations use the NVIDIA card so t
 
 - 2026-12-18, 23:55: the guard rebuilt and tested; it read the set then flying under the old one. In use by two sessions: not yet.
 - 2026-12-19, 00:18: in use by two sessions: two flights of each in the air at once, 14.9 pictures a second. The flights' session had moved its runner to a share for each flight. Its ten queued flights would have kept the other out for a while, so whoever has fewer jobs running now goes first, then who asked first.
+- 2026-12-19, 02:00 to 02:08: a training (4 data workers, the NVIDIA card shared with the person finder) beside three flights through the guard: none disturbed.
