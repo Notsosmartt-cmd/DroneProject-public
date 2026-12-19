@@ -107,7 +107,9 @@ class Set:
         self.card = {c: knows.get(self.cases[c].get("build", ""), False) for c in self.queue}
         if detector == "card" and not all(self.card.values()):
             sys.exit("these builds have no detector_server: " + ", ".join(b for b in builds if not knows.get(b)))
+        self.card |= {c: detector != "processor" for c in self.alone if in_lane}       # there the picture sender finds the people (frame_sender)
         self.detector, self.most, self.trial, self.started = Detector(), most, trial, 0
+        self.slow, self.setup = {}, False
         self.threads, self.flying, self.beside, self.tries, self.failed = {}, set(), {}, {}, []
 
     def rel(self, p):
@@ -124,7 +126,7 @@ class Set:
         if not pi:
             cmd += ["-u", "root", "--", "bash", WSL_REPO + "/tools/sim_slot.sh", name, "env", *([trial] if trial else []), *([f"SIM_DETECTOR={self.detector.socket}"] if self.card.get(case) else [])]
         else:
-            cmd += ["--"]
+            cmd += ["--", "env", *([f"SIM_DETECTOR={self.detector.socket}"] if self.card.get(case) else [])]
         cmd += ["timeout", "-k", "10", "420", "python3", "-P", WSL_REPO + "/tools/one_button/takeoff_case.py", self.rel(out), self.rel(file), short]
         p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
         late = None
@@ -161,6 +163,8 @@ class Set:
             return self.again(case, 2)
         m, v = steady.times(d), speed(d)
         said = open(d + "/node.txt", errors="replace").read() if os.path.exists(d + "/node.txt") else ""
+        if os.path.exists(d + "/sender.txt"):
+            said += open(d + "/sender.txt", errors="replace").read()
         where = "" if not said else "lost the card" if "detector server lost" in said else "card" if "on the graphics card" in said else "processor"
         bad = m is not None and (steady.disturbed(m) or (v is not None and v < MIN_SPEED))
         with lock:
@@ -180,6 +184,14 @@ class Set:
                 if self.most > 1:
                     self.most = max(1, min(self.most, len(self.flying) + 1) - 1)
                     print(f"         at most {self.most} of these at once from here on", flush=True)
+            if not steady.disturbed(m):
+                # only too slow, and by as much as the time before: that is how this is set up, and flying again changes nothing (low_pi1,
+                # 2026-12-19: 25 good flights set aside in 73 minutes)
+                was, self.slow[case] = self.slow.get(case), v
+                if was and abs(was - v) < 0.03:
+                    self.setup = True
+                    say(f"{case}: {was:.3f} and {v:.3f} of real time: not a disturbance but the setup. Not flown again; mend the cause. The flights are in disturbed/")
+                    return self.again(case, 0)
             return self.again(case, TRIES)
 
     def again(self, case, most):
@@ -225,7 +237,10 @@ class Set:
             return subprocess.call([sys.executable, "-I", os.path.join(REPO, "tools", "heavy_guard.py"), "run", "--lane", "gazebo", "--for", str(5 * n), "_".join(sorted({c.split("/")[0] for c in self.alone})) + "_the_real_Pi", "--",
                                     sys.executable, "-I", os.path.abspath(__file__), *itertools.chain(*self.sets), "--in-lane"]) or int(bool(self.failed))
         for case in self.alone:
-            while not os.path.exists("{0}/{2}/flight.ulg".format(*self.of[case])) and self.tries.get(case, 0) < TRIES:
+            if self.setup:
+                self.failed.append(case)
+                continue
+            while not self.setup and not os.path.exists("{0}/{2}/flight.ulg".format(*self.of[case])) and self.tries.get(case, 0) < TRIES:
                 self.one(case)
         if self.failed:
             say("not flown:", *self.failed)

@@ -296,7 +296,7 @@ def fly(out, name, c):
             build = os.environ.get("NODE_BUILD", HOME + "/build/" + c.get("build", "shirt_node_first14"))
             if c.get("pi"):
                 subprocess.run(PI_SSH + ["pkill -x shirt_node; rm -rf ~/node_logs/loop; mkdir -p ~/node_logs/loop"], capture_output=True, timeout=30)
-                sender = subprocess.Popen([HOME + "/build/shirt_node_pi1/frame_sender", PI, "topic=" + keys["camera_topic"], "every=2", "age_s=0.095", "roll=90",
+                sender = subprocess.Popen([HOME + "/build/shirt_node_pi2/frame_sender", PI, *(["detector_server=" + os.environ["SIM_DETECTOR"]] if os.environ.get("SIM_DETECTOR") else []), "topic=" + keys["camera_topic"], "every=2", "age_s=0.095", "roll=90",
                                            "detector_model=" + REPO + "/sources/downloads/yolo/ncnn/yolo11n_640_ncnn_model"], stdout=open(d + "/sender.txt", "w"), stderr=subprocess.STDOUT, env=env)
                 flown = dict(ln.split("#")[0].strip().split("=", 1) for ln in open(HERE + "/package/pi-follow.txt") if "=" in ln.split("#")[0])
                 if c.get("camera_tilt"):

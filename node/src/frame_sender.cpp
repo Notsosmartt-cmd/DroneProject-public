@@ -10,6 +10,7 @@
 // To play the AI Camera (2026-12-16; wiki finding 216: 14 pictures a second, each 95 ms old on arrival with its boxes):
 //     detector_model =        the person detector's NCNN folder; its boxes go with each picture
 //     detector_size = 640, detector_threads = 4
+//     detector_server =       the person finder on the PC's graphics card (tools/sim_detector): on the processor the simulation ran 7% slow
 //     roll = 0                90: the picture is sent lying on its side, as the mounted camera gives it, the boxes with it
 //     every = 1               use every n-th picture the simulation draws (2 of 30: 15 a second)
 //     age_s = 0               hold each picture so that it arrives this old
@@ -120,6 +121,13 @@ int main(int argc, char** argv)
             return 1;
         }
         det.set_squeeze(true);  // as the camera does with its whole sensor
+        if (kv.count("detector_server") && !kv["detector_server"].empty()) {
+            if (const std::string wrong = det.use_server(kv["detector_server"]); !wrong.empty()) {
+                std::cerr << wrong << "\n";
+                return 1;
+            }
+            std::printf("frame_sender: person finder on the graphics card\n");
+        }
         const auto start = Clock::now();
         auto clock = [start] { return std::chrono::duration<double>(Clock::now() - start).count(); };
         auto cam = make_gazebo_source(topic, clock);
