@@ -264,6 +264,7 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
     tp.cover_min_height = cfg.num("tracker_cover_min_height", tp.cover_min_height);
     tp.cover_guard_s = cfg.num("tracker_cover_guard_s", tp.cover_guard_s);
     tp.first_miss_gate_h = cfg.num("tracker_first_miss_gate_h", tp.first_miss_gate_h);
+    tp.same_head = cfg.flag("tracker_same_head", tp.same_head);
     load_answers(cfg.str("vision_answers", ""));
     tp.image_h = cfg.flag("tracker_cut_regain", false) ? cfg.num("image_height", 960.0) : 0.0;
     tp.frame_rate_hz = cfg.num("camera_hz", 30.0);

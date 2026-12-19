@@ -38,6 +38,12 @@ struct TrackerParams {
     // lock stayed on the empty one (finding 145). 0 = off.
     double first_miss_gate_h = 0.0;
     double first_miss_height_ratio = 1.35;
+    // The same person when the head stays and the rest changes: a wall they step behind takes two thirds of the box from one picture to the
+    // next, and gives them back when they come out. Each time the box was too short (too tall) for their track and got a number of its own,
+    // and the lock stayed on the empty one (low20 flights 3 and 5, 2026-12-19, problem L19). With this on, a track that has had a box within
+    // same_head_s and finds none of its height takes the one free box with its head row, middle and width, whatever its height. false = off.
+    bool same_head = false;
+    double same_head_s = 0.5;
     // The picture's height, px; 0 = off. A person cut by its top or bottom edge has no height to compare: a lost track that
     // was last seen cut is matched by its last whole height and by the edge that was still in the picture. The nose dips as
     // the drone sets off, half of a far person leaves the top, and the whole one coming back was twice the height of the
@@ -102,6 +108,8 @@ private:
     void start_track(const Detection& d, double t);
     void correct(Track& tr, const Detection& d, double t);
     void note_cut(Track& tr, const Box& b) const;
+    bool head_alike(const Track& tr, const Box& b) const;
+    void set_box(Track& tr, const Box& b);
     // The track was last seen cut by the top (or bottom) of the picture and so is this box, of about the same width.
     bool cut_alike(const Track& tr, const Box& b) const;
 

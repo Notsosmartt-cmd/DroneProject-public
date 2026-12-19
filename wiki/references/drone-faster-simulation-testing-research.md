@@ -50,4 +50,4 @@ Two papers were read in their web version (marked R); the others only through se
 
 ## Results that differ between identical runs
 - Simulators for cars gave different verdicts for the same test in up to about a third of cases in one study found by the search. A study that tested PX4 in simulation and in the field found strong but not perfect agreement (arXiv 2601.05449).
-- **For us:** disturbed flights are found by their picture rate and flown again ([[projects/drone/problems/S34-only-one-simulated-flight-runs-at|S34]]).
+- **For us:** disturbed flights are found by their picture rate and flown again ([[projects/drone/problems/S34-only-one-simulated-flight-runs-at-a|S34]]).

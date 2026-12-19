@@ -1057,6 +1057,54 @@ TEST(tracker_keeps_the_number_when_a_box_jumps_sideways)
     }
 }
 
+TEST(tracker_keeps_somebody_whose_legs_go_behind_a_wall)
+{
+    // low20 flight 3 (2026-12-19): 157 px wide, the head's row 545; the wall leaves 137 px of 534 from one picture to the next.
+    const auto person = [](double cx, double top, double w, double h) { return Detection{Box{cx - w / 2, top, cx + w / 2, top + h}, 0.9}; };
+    const auto walked = [&](bool on) {
+        TrackerParams p;
+        p.first_miss_gate_h = 0.4;
+        p.same_head = on;
+        Tracker tk(p);
+        for (int i = 0; i < 20; ++i) {
+            tk.update({person(463, 545, 157, 534)}, i / 15.0);
+        }
+        return tk;
+    };
+    for (const bool on : {false, true}) {
+        Tracker tk = walked(on);
+        const int id = tk.tracks().front().id;
+        tk.update({person(469, 515, 157, 137)}, 20 / 15.0);
+        CHECK(tk.find(id)->matched == on);
+        if (on) {
+            // the box's middle jumped up by 230 px; they did not: the next pictures are found where they are
+            for (int i = 21; i < 40; ++i) {
+                tk.update({person(470, 520, 160, 150)}, i / 15.0);
+                CHECK(tk.tracks().size() == 1 && tk.find(id)->matched);
+            }
+            CHECK(std::fabs(tk.find(id)->predicted().y1 - 520) < 5);
+            tk.update({person(470, 530, 157, 540)}, 40 / 15.0);      // and out from behind it
+            CHECK(tk.tracks().size() == 1 && tk.find(id)->matched);
+        }
+    }
+    // not somebody else: a narrower person farther off, one a step to the side, one whose head is lower, or two it could be
+    for (const auto& dets : {std::vector<Detection>{person(463, 545, 90, 250)}, std::vector<Detection>{person(540, 545, 157, 137)}, std::vector<Detection>{person(463, 700, 157, 200)},
+                             std::vector<Detection>{person(440, 545, 157, 137), person(490, 545, 157, 150)}}) {
+        Tracker tk = walked(true);
+        const int id = tk.tracks().front().id;
+        tk.update(dets, 20 / 15.0);
+        CHECK(!tk.find(id)->matched);
+    }
+    // nor after a second without a box
+    Tracker late = walked(true);
+    const int id = late.tracks().front().id;
+    for (int i = 20; i < 35; ++i) {
+        late.update({}, i / 15.0);
+    }
+    late.update({person(463, 545, 157, 137)}, 35 / 15.0);
+    CHECK(!late.find(id)->matched);
+}
+
 TEST(tracker_shift_keeps_a_small_person_through_a_camera_tip)
 {
     // A distant person (80 px tall) at the Pi's frame rate; the camera tips and the whole picture moves 60 px down.

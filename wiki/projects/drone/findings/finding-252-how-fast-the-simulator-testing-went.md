@@ -37,7 +37,7 @@ Counted from the flight folders, 2026-12-18 00:00 to 2026-12-19 01:57: 298 fligh
 
 Where the time goes:
 1. **Real time.** A case takes 2 to 2.5 minutes of simulator time, plus the start and the copying. In the straight-line and crouch cases the wearer stands until second 58 or 60, and Follow begins at about second 18: some 40 s of standing in each.
-2. **One after another**, until [[projects/drone/problems/S34-only-one-simulated-flight-runs-at|S34]].
+2. **One after another**, until [[projects/drone/problems/S34-only-one-simulated-flight-runs-at-a|S34]].
 3. **An idle simulator.** 9.5 h of the first 20 h: no next set was queued while code was written, replays ran or results were read.
 4. **61 of 359 flights set aside (17%)**, nearly all for their picture rate. 52 of them were flown one at a time, beside other jobs: the same case up to 6 times in a row.
 5. **Set after set for one idea.** Seven crouch sets (`low9` to `low15`) were flown one after another, each waiting for the last one's verdict.

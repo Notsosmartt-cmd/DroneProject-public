@@ -61,6 +61,14 @@ bool Tracker::cut_alike(const Track& tr, const Box& b) const
     return same && r <= p_.max_height_ratio && r >= 1.0 / p_.max_height_ratio;
 }
 
+bool Tracker::head_alike(const Track& tr, const Box& b) const
+{
+    const Box p = tr.predicted();
+    const double w = std::max(1.0, tr.last_box.w()), r = b.w() / w;
+    // the head's row to 12% of the taller of the two, the middle to a third of the width, the width to a third
+    return std::fabs(b.y1 - p.y1) <= 0.12 * std::max(b.h(), p.h()) && std::fabs(b.cx() - p.cx()) <= 0.35 * w && r <= 1.35 && r >= 1.0 / 1.35;
+}
+
 void Tracker::reset()
 {
     tracks_.clear();
@@ -90,17 +98,22 @@ const Track* Tracker::find(int id) const
     return nullptr;
 }
 
+void Tracker::set_box(Track& tr, const Box& b)
+{
+    const double h = std::max(1.0, b.h());
+    const double pv = (2 * kStdPos * h) * (2 * kStdPos * h);
+    const double vv = (10 * kStdVel * h * p_.frame_rate_hz) * (10 * kStdVel * h * p_.frame_rate_hz);
+    tr.kx.init(b.cx(), pv, vv);
+    tr.ky.init(b.cy(), pv, vv);
+    tr.kw.init(b.w(), pv, vv);
+    tr.kh.init(b.h(), pv, vv);
+}
+
 void Tracker::start_track(const Detection& d, double t)
 {
     Track tr;
     tr.id = next_id_++;
-    const double h = std::max(1.0, d.box.h());
-    const double pv = (2 * kStdPos * h) * (2 * kStdPos * h);
-    const double vv = (10 * kStdVel * h * p_.frame_rate_hz) * (10 * kStdVel * h * p_.frame_rate_hz);
-    tr.kx.init(d.box.cx(), pv, vv);
-    tr.ky.init(d.box.cy(), pv, vv);
-    tr.kw.init(d.box.w(), pv, vv);
-    tr.kh.init(d.box.h(), pv, vv);
+    set_box(tr, d.box);
     tr.first_t = tr.last_seen_t = t;
     tr.hits = 1;
     tr.matched = true;
@@ -281,6 +294,30 @@ const std::vector<Track>& Tracker::update(const std::vector<Detection>& dets, do
             if (std::count_if(near.begin(), near.end(), same) == 1) {
                 trk_used[ti] = det_used[di] = true;
                 correct(tracks_[ti], dets[di], t);
+            }
+        }
+    }
+
+    // Pass 1c (same_head): the head where it was, the legs gone behind something or come out from behind it. Only when nobody else could be
+    // meant: one such box for the track, one such track for the box, and no nearer person over them.
+    if (p_.same_head) {
+        std::vector<std::pair<int, int>> near;
+        for (int ti = 0; ti < static_cast<int>(tracks_.size()); ++ti) {
+            if (trk_used[ti] || tracks_[ti].covered || t - tracks_[ti].last_seen_t > p_.same_head_s) {
+                continue;
+            }
+            for (int di : high) {
+                if (!det_used[di] && head_alike(tracks_[ti], dets[di].box)) {
+                    near.emplace_back(ti, di);
+                }
+            }
+        }
+        for (const auto& [ti, di] : near) {
+            const auto same = [&, a = ti, b = di](const auto& q) { return q.first == a || q.second == b; };
+            if (std::count_if(near.begin(), near.end(), same) == 1) {
+                trk_used[ti] = det_used[di] = true;
+                correct(tracks_[ti], dets[di], t);
+                set_box(tracks_[ti], dets[di].box);      // afresh: the jump of the box's middle is no movement of theirs
             }
         }
     }
