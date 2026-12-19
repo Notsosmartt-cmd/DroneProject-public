@@ -30,7 +30,9 @@ lifecycle_changed: 2026-12-19
 
 Found on 2026-12-19 while the drone was made to follow a little to one side ([[projects/drone/problems/F22-in-turning-walks-the-drone-passes-less|F22]]). Fast simulator, `low18` and `low22`, 96 flights: nearer than 1 m in 19, with the released settings in none. Traced (`low18` flight 6): the wearer stops behind a wall, the drone looks at them 25 to 55 degrees off their back. Their shoulders are then that much narrower in the picture: judged 3.2 m, true 2.4; judged 2.7, true 1.7. The nearer it comes, the larger the angle and the error.
 
-The side step brings the angle about, but nothing says that it needs one: every wall set has the wearer walk straight at the wall with the drone behind them. Somebody who turns behind a wall, or walks up to it at a slant, shows the same view. Not tried yet with the released settings.
+The side step brings the angle about, but nothing says that it needs one: every wall set has the wearer walk straight at the wall with the drone behind them. Somebody who turns behind a wall, or walks up to it at a slant, shows the same view.
+
+**The settings on the drone have it too** (`low36`, 18 walls reached at a slant, 360 fast flights): turned by 30 and 50 degrees before the wall 100% good, never nearer than 1.49 m; by 70 degrees 82% good, nearer than 1 m in 10 of 120, 0.20 m the nearest.
 
 ## Fix
 
@@ -44,3 +46,4 @@ Their way is known while they walk (`walk_on.hpp`), so the angle is too: the sho
 ## History
 
 - 2026-12-19: found; no change made. The first real flights are in open ground without walls.
+- 2026-12-19, 16:38: **the fix above tried the plain way fails** (the shoulders' width times the cosine of the angle between their way and our view, their way from `walk_on.hpp`; code thrown away). 320 walks: 9% good instead of 58, the straight line 49% instead of 100, walls 93 instead of 99. Their way is worked out from the distance and the distance is changed by their way: a wrong way in a turn halves the distance, and the jump makes a new wrong way. Another try needs the angle from something that does not hang on the distance: the shoulders against the hips in the same picture, or the bearing alone; or takes the correction only once they stand.
