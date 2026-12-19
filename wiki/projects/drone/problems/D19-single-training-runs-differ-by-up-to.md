@@ -63,15 +63,20 @@ The real photos measure here; they pick no model and tune nothing.
 - **Where the runs differ is the strangers:** on the wearer their answers agree crop by crop 0.85, on real strangers 0.59, and of the 75 strangers each run answers highest two runs share 24. The renders fix what the model says of rendered people, not of real ones.
 - **A run's last epochs averaged into one model** (no training, the same size on the Pi): seed 4 from 56.7 to 72.2% (last 4 epochs) and 70.6% (last 8), seed 1 from 78.9 to 80.4 and 78.9%; rendered tests 90.3 to 92.7 on average. Two runs; five more and the drone's size are training.
 
+## What was found in the end (2026-12-19, 10:30; [[projects/drone/findings/finding-263-a-run-kept-by-validation-is|finding 263]])
+
+Twelve runs with every epoch kept. Inside a run the real score varies with sd 5.7 from epoch to epoch, the runs' own levels with sd 3.0: about three quarters of the spread is the epoch kept. Kept by validation the seven 192 px runs give 57 to 79% (sd 7.5); trained to the last epoch and their last 4 epochs averaged, five runs give 70.8 to 74.8% (sd 1.8), at 128 px three runs 65.6 to 69.5% (sd 2.0). The measure's own noise is sd 3.4. Neither half works alone: a full run kept by validation still drew 62.6, and an early-stopped run averaged stayed at 58.6.
+
 ## Fix
 
-Not chosen. Candidates once the cause is known: the averaged model for the drone (round R044), a steadier way of keeping an epoch.
+`"keep_last_epochs": 4` in a recipe (`tools/audit/scoreboard.py`, 2026-12-19): the run trains to its last epoch, its last 4 epochs are averaged into `best.pt`, the trainer's own choice stays beside it as `best_by_validation.pt`. Without the key nothing changes, so every earlier entry stands as it was. Checked on a copy of a finished run: the same weights as the model scored above.
 
 ## Test and pass mark
 
-The cause named with its share of the spread, and a way of making the drone's model whose runs lie no further apart than the measure's own noise.
+The cause named with its share of the spread, and a way of making the drone's model whose runs lie no further apart than the measure's own noise. **Met on the real photos** (sd 1.8 and 2.0 against 3.4; rendered tests 92.2 against 91.7%). Still open before a model made this way flies: the node's chain on the real clips, the three 128 px runs both ways (`tools/chain_d19_epochs.sh`, queued behind round R044's flights).
 
 ## History
 
 - 2026-12-19, 09:02: opened at the owner's question; the plan above.
 - 2026-12-19, 09:20: the cause narrowed to the kept epoch and early stopping; averaging a run's last epochs lifts the unlucky run by 14 to 16 points. Being confirmed on five more seeds and at 128 px.
+- 2026-12-19, 10:30: twelve runs scored epoch by epoch; the fix is an option of the training tool; rule 28 of the process. The chain test is queued.

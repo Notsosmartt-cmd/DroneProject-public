@@ -1,0 +1,12 @@
+
+1. distance of a run from its recipe's mean on the real photos:
+   trained to the last epoch: 305 runs, sd 3.6, mean +0.2
+   stopped early: 145 runs, sd 5.6, mean -0.5
+   recipes with both kinds: 69; runs to the end score higher on the real photos in 40 of them, by +1.0 points on average
+2. a run's last epochs averaged into one model: real photos, rendered tests (kept epoch: real, rendered)
+   run 1 (16 epochs): kept 59.4, 87.5 | last 4 averaged 69.7, 88.5 | last 8 averaged 68.7, 89.2
+   run 2 (14 epochs): kept 59.5, 87.5 | last 4 averaged 58.6, 88.8 | last 8 averaged 60.9, 90.0
+   run 3 (25 epochs): kept 68.3, 88.5 | last 4 averaged 68.2, 88.8 | last 8 averaged 66.4, 89.5
+   run 4 (25 epochs): kept 67.2, 88.8 | last 4 averaged 65.6, 90.5 | last 8 averaged 63.1, 91.4
+   run 5 (25 epochs): kept 65.7, 87.3 | last 4 averaged 69.5, 88.0 | last 8 averaged 68.9, 89.2
+   over 5 runs: kept epoch real 64.0 (sd 4.3, 59 to 68); last 8 averaged 65.6 (sd 3.5, 61 to 69); rendered 87.9 and 89.9

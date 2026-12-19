@@ -20,6 +20,7 @@ Writes sim/shirt_render/runs/audit/scoreboard/<NAME>/ (git-ignored) and scoreboa
 import csv
 import json
 import os
+import re
 import statistics
 import subprocess
 import sys
@@ -105,11 +106,38 @@ def train(recipe_path, seeds, imgsz):
                               **{**TRAIN, **recipe["first_stage"], **({"epochs": 1} if os.environ.get("SCOREBOARD_DRY_RUN") else {})})
             start = str(out / f"seed{s}_first" / "weights" / "last.pt")
         # a recipe may change training settings by name ("train_overrides", e.g. {"hsv_h": 0.03} for candidate C14)
-        YOLO(start).train(data=str(view), imgsz=imgsz, project=str(out), name=f"seed{s}", exist_ok=True, seed=s,
-                              **{**TRAIN, **recipe.get("train_overrides", {}),
-                                 **({"epochs": 1} if os.environ.get("SCOREBOARD_DRY_RUN") else {})})
+        # "keep_last_epochs": N in a recipe (problem D19, 2026-12-19): the run trains to its last epoch (no early stop) and the model kept
+        # is its last N epochs averaged, not the best epoch by validation. Without it nothing changes
+        keep = recipe.get("keep_last_epochs")
+        args = {**TRAIN, **recipe.get("train_overrides", {}), **({"epochs": 1} if os.environ.get("SCOREBOARD_DRY_RUN") else {})}
+        if keep:
+            args.update(patience=args["epochs"], save_period=1)
+        YOLO(start).train(data=str(view), imgsz=imgsz, project=str(out), name=f"seed{s}", exist_ok=True, seed=s, **args)
+        if keep:
+            average_last(out / f"seed{s}" / "weights", keep)
         done.write_text(json.dumps(same))
         print("TRAINED", name, s, flush=True)
+
+
+def average_last(weights, n):
+    """A run's last n epochs averaged into best.pt (the weights the trainer smooths as it goes); the trainer's own choice, the best epoch
+    by validation, stays as best_by_validation.pt. Why: inside one run the score on real photos moves by 5 points and more from one epoch
+    to the next while validation is level, so the epoch kept by validation is a draw; runs trained to the end and averaged over their
+    last 4 epochs lie sd 1.8 apart on the real photos, runs kept by validation sd 7.5 (problem D19)."""
+    import torch
+    ep = sorted(weights.glob("epoch*.pt"), key=lambda p: int(re.search(r"epoch(\d+)", p.name)[1]))
+    if len(ep) < n:
+        sys.exit(f"{weights}: {len(ep)} epochs saved, {n} wanted")
+    cks = [torch.load(p, map_location="cpu", weights_only=False) for p in ep[-n:]]
+    ms = [(c.get("ema") or c["model"]).float() for c in cks]
+    sd = [m.state_dict() for m in ms]
+    with torch.no_grad():
+        ms[0].load_state_dict({k: (torch.stack([s[k] for s in sd]).mean(0) if sd[0][k].is_floating_point() else sd[0][k]) for k in sd[0]})
+    cks[0]["model"], cks[0]["ema"] = ms[0].half(), None
+    (weights / "best.pt").replace(weights / "best_by_validation.pt")
+    torch.save(cks[0], weights / "best.pt")
+    for p in ep[:-n]:
+        p.unlink()
 
 
 def probs(model, paths, imgsz):
