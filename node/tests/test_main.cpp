@@ -2373,6 +2373,35 @@ TEST(shoulders_give_the_distance)
     CHECK(shoulder_heights(ShoulderFix{}, 900.0, 0.0, cam, 1.72, p).standing_m < 0.0);
 }
 
+TEST(out_of_view_the_height_slips_and_is_found_again)
+{
+    // low7 flight 6: 13 s out of view the autopilot's height slipped 0.9 m, and every picture after it was taken for nonsense
+    CameraModel cam;
+    cam.width = 960; cam.height = 1280; cam.fx = cam.fy = 979.8; cam.cx = 480; cam.cy = 640; cam.mount_pitch_deg = -11.62;
+    for (const double gap : {3.0, 9.0, 13.0}) {
+        for (const double slip : {-0.9, 0.9}) {
+            for (const bool feet : {true, false}) {
+                ShoulderHeight w;
+                double diff = 0.4, got = 0.0;
+                for (double t = 0.0; t < 10.0 + gap; t += 1.0 / 7.0) {
+                    if (t > 8.0 && t < 8.0 + gap) {
+                        continue;
+                    }
+                    const double autopilot = 2.4 + (t > 8.0 ? slip * gap / 13.0 : 0.0);
+                    const Shoulders s = draw_shoulders(2.5, 2.0, 0.0, 0.0, cam);
+                    got = w.update(t, shoulder_heights(shoulder_fix(s.u1, s.v1, s.u2, s.v2, 0.0, cam, 1.72, ShoulderParams{}), feet ? s.feet : -1.0, 0.0, cam, 1.72, ShoulderParams{}), autopilot, autopilot - diff);
+                    diff = autopilot - got;
+                }
+                if (feet || slip > 0.0 || gap < 5.0) {
+                    CHECK(near(got, 2.0, 0.15));
+                } else {
+                    CHECK(got > 1.4 && got < 2.05);  // no feet, and it looks as if they crouched meanwhile: not to be told apart; lower is the safe belief
+                }
+            }
+        }
+    }
+}
+
 TEST(the_drone_keeps_its_height_whatever_the_wearer_does)
 {
     CameraModel cam;
@@ -2885,6 +2914,26 @@ TEST(lock_adopted_by_place_takes_the_trust_along)
     CHECK(held_for(12.0, false, half_hidden) > 6.0);
     CHECK(held_for(12.0, false, stranger) < 4.0);
     CHECK(held_for(12.0, true, stranger) < 1.5);          // dropped for "not target" before: no trust to take along
+}
+
+TEST(the_wearers_old_track_is_their_ghost)
+{
+    LockParams p;
+    p.per_second = true;
+    LockManager l(p);
+    const IdScores yes{0.95, 0.01, 0.04, true};
+    double t = 0.0;
+    for (; t < 6.0; t += 0.1) {
+        l.add_evidence(1, yes, t);
+        l.decide({1, 7}, t);
+    }
+    CHECK(l.locked_id() == 1 && !l.was_wearer(1) && !l.was_wearer(7));
+    l.adopt(2);
+    CHECK(l.was_wearer(1) && !l.was_wearer(2) && !l.was_wearer(7));   // 7 is somebody else: their crossing still counts
+    l.pass_to(1);                                                     // and back again
+    CHECK(!l.was_wearer(1) && l.was_wearer(2));
+    l.tracks_removed({2}, t);
+    CHECK(!l.was_wearer(2));
 }
 
 TEST(lock_adopted_by_place_lets_go_of_another_top)

@@ -63,6 +63,7 @@ void LockManager::tracks_removed(const std::vector<int>& ids, double)
         }
         scores_.erase(id);
         dropped_.erase(id);
+        was_wearer_.erase(id);
     }
 }
 
@@ -130,6 +131,8 @@ void LockManager::pass_to(int track_id)
     Entry& e = scores_[track_id];
     e.e = std::max(e.e, std::min(p_.lock_on, evidence(locked_id_)));
     event_ = (event_.empty() ? "" : event_ + "; ") + "rejoin " + std::to_string(track_id) + " for " + std::to_string(locked_id_);
+    was_wearer_[locked_id_] = true;
+    was_wearer_.erase(track_id);
     locked_id_ = track_id;
     empty_since_ = -1.0;
 }
@@ -144,6 +147,10 @@ void LockManager::adopt(int track_id)
     e.e = std::max(e.e, std::clamp(trust, 0.0, std::max(0.0, p_.adopt_trust_max)));
     lost_trust_ = 0.0;
     event_ = (event_.empty() ? "" : event_ + "; ") + "lock " + std::to_string(track_id) + " by place";
+    if (locked_id_ >= 0) {
+        was_wearer_[locked_id_] = true;
+    }
+    was_wearer_.erase(track_id);
     locked_id_ = track_id;
     empty_since_ = -1.0;
     last_dropped_ = -1;

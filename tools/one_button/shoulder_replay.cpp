@@ -3,6 +3,7 @@
 //   S=node/src; g++ -O2 -std=c++17 -I$S tools/one_button/shoulder_replay.cpp $S/control/{altitude_hold,target_geometry,controller}.cpp -o /tmp/sr
 //   /tmp/sr MODE NOISE FILES     MODE 0 no rule, 1 the upright watch (first34), 2 shoulders, the upright watch when side-on, 3 shoulders,
 //                                and side-on the whole box's height only near the one believed, for 5 s after the last shoulders
+// TAU=0.5: the smoothing of the height from the shoulders, s. APART=0.19: the share fixed.
 // TR=1: a line every half second. NOISE: spread of each shoulder point, as a share of the distance between them (0: exact). FACE=30: used up to this many degrees off.
 // low, high: the worst while the wearer has been in the picture for 2 s without a break of 0.7; blind: the same in all the other time.
 #include <algorithm>
@@ -42,7 +43,10 @@ int main(int c, char** a)
         UprightParams up; up.on = mode > 0;
         UprightWatch w(up);
         ShoulderParams sp; sp.on = mode >= 2;
-        if (getenv("DRIFT")) sp.drift = std::atof(getenv("DRIFT"));
+        if (getenv("APART")) sp.apart_frac = std::atof(getenv("APART"));
+        const auto env = [](const char* n, double& v) { if (getenv(n)) v = std::atof(getenv(n)); };
+        env("WANDER", sp.wander); env("SSD", sp.stand_sd); env("FSD", sp.feet_sd); env("JUMP", sp.jump_rate); env("HIDE", sp.hide_rate); env("LEAN", sp.lean); env("COUNT", sp.count); env("CARRY", sp.carry); env("SLIP", sp.unseen_slip); env("CARRYS", sp.carry_s); env("HMIN", sp.hidden_min);
+        const double tau_box = hp.tau_s, tau_sh = getenv("TAU") ? std::atof(getenv("TAU")) : hp.tau_s;
         ShoulderHeight mid(sp);
         std::ifstream in(a[f]);
         double t, hgt, tr, p, cx, cy, bw, bh, n, e, yaw, wk, u1, v1, u2, v2, turned, dist, down;
@@ -67,9 +71,11 @@ int main(int c, char** a)
             if (fix.ok && sh.settled()) {
                 ++used;
                 const double h = mid.update(t, shoulder_heights(fix, y2 < cam.height - edge ? y2 : -1.0, p, cam, rp.person_height_m, sp), hgt, ch);
+                sh.set_tau(tau_sh);
                 if (h > 0) sh.update(t, hgt, h, true, true);
+                sh.set_tau(tau_box);
                 chosen = h;
-                way = h <= 0 ? "too few" : mid.waits() ? "waits" : mid.way() == ShoulderHeight::Way::Stand ? "standing" : mid.way() == ShoulderHeight::Way::Feet ? "feet" : "kept";
+                way = h <= 0 ? "too few" : mid.way() == ShoulderHeight::Way::Stand ? "standing" : mid.way() == ShoulderHeight::Way::Feet ? "feet" : "kept";
                 range = fix.dist_m;
                 last_fix = t;
             } else if (whole && mode == 3 && sh.settled() && t - last_fix < 5.0) {

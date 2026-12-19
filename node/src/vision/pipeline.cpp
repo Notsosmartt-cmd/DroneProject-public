@@ -597,8 +597,8 @@ void VisionPipeline::check_crossing(const std::vector<Track>& tracks)
     int other = -1;
     double most = 0.0;
     for (const auto& tr : tracks) {
-        if (tr.id == lid) {
-            continue;
+        if (tr.id == lid || (!tr.matched && lock_.was_wearer(tr.id))) {
+            continue;  // their own old track, left behind when a wall hid their legs, set off seven alarms in 18 flights (finding 246)
         }
         const Box ob = tr.matched ? tr.last_box : tr.predicted();
         if (crossing_min_height_ratio_ > 0.0 && ob.h() < crossing_min_height_ratio_ * me->last_box.h()) {

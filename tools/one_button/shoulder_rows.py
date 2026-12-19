@@ -1,6 +1,7 @@
 """Recorded follow flights with the wearer's two shoulders drawn in from the simulator's truth, for shoulder_replay.cpp (wiki problem F21).
 
 In WSL, from the repo:  nice -n 19 python3 -P tools/one_button/shoulder_rows.py OUT_DIR SET [SET ...]
+FOUND=1: the shoulders the pose model found in that flight, not the true ones.
 One text file a flight: height_replay.flight()'s twelve columns, then the shoulders u1 v1 u2 v2 (px, exact), how far the wearer is turned
 from facing the drone or their back to it (deg, 0 to 90), the true distance lens to wearer (m), and how far they are down in a crouch (m)."""
 import glob
@@ -45,12 +46,36 @@ def rows(d):
     return np.column_stack([F, *out, turned, dist, down])
 
 
+def found(d, R):
+    """the shoulders the pose model found in flight instead of the true ones; turned 0: let through, 90: not. Pictures within 0.35 s after a
+    pair let through are left out, as the node goes by the shoulders then"""
+    import csv
+    V = [v for v in csv.DictReader(open(glob.glob(d + "/run_*_vision.csv")[0])) if v.get("stamp_s")]
+    stamp = {v["seq"]: float(v["stamp_s"]) for v in V}
+    S = {}
+    for v in V:
+        q = (v.get("shoulders") or "").split(":")
+        if len(q) == 7 and q[0] in stamp and float(q[5]) >= 0.5 and float(q[6]) >= 0.65:
+            S[round(stamp[q[0]], 3)] = list(map(float, q[1:5]))
+    out, last = [], -9.0
+    for r in R:
+        q = S.get(round(r[0], 3))
+        if q:
+            last = r[0]
+            out.append([*r[:12], *q, 0.0, *r[17:]])
+        elif r[0] - last > 0.35:
+            out.append([*r[:16], 90.0, *r[17:]])
+    return np.array(out)
+
+
 def one(a):
     d, out = a
     try:
         R = rows(d)
         if R is None:
             return f"{d}: no path"
+        if os.environ.get("FOUND"):
+            R = found(d, R)
         np.savetxt(f"{out}/{'_'.join(d.split('/')[-2:])}.txt", R, fmt="%.5f")
         mid = 0.5 * (R[:, 12] + R[:, 14])
         return "", float(np.median(mid - R[:, 4])), float(np.median(np.abs(mid - R[:, 4])) / np.median(R[:, 6]))

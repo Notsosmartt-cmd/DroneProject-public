@@ -101,6 +101,8 @@ public:
     // Nobody is locked, or the locked track has no box, and this one is taken for the wearer by place (control/find_again.hpp). It starts
     // with little credit: about a second of clear "not target" lets go again.
     void adopt(int track_id);
+    // This track was the wearer until they went on under another number: with no box it is their own ghost, not a person near them.
+    bool was_wearer(int track_id) const { return was_wearer_.count(track_id) > 0; }
 
     // Exposed for the unit tests.
     static double frame_evidence(const IdScores& s, double clip);
@@ -120,6 +122,7 @@ private:
     double empty_since_ = -1.0;  // when the locked track last lost its box (takeover_min_empty_s)
     int locks_ = 0;
     int last_dropped_ = -1;
+    std::map<int, bool> was_wearer_;
     double lost_trust_ = 0.0;   // of a locked track that ended, until the next lock; 0 after one dropped for "not target"
     std::string event_;
 };

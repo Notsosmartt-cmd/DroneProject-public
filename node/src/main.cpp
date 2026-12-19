@@ -345,6 +345,8 @@ int main(int argc, char** argv)
     const double shoulder_sure = cfg.num("shoulder_min_sure", 0.5);
     const double shoulder_facing = cfg.num("shoulder_facing", 0.65);   // wide over torso, below it: too far side-on
     const double shoulder_keep_s = cfg.num("shoulder_keep_s", 0.35);   // a distance stands this long, moved on with the drone
+    const double shoulder_tau = cfg.num("shoulder_tau_s", 0.3);        // the height from them is smooth already
+    const double box_tau = vhp.tau_s;
     ShoulderHeight shoulder_height(shp);
     long shoulder_seq = -1;
     double shoulder_t = -1e9, shoulder_dist = -1.0;
@@ -732,7 +734,9 @@ int main(int argc, char** argv)
                             const double h = shoulder_height.update(ts, shoulder_heights(fix, q.box.y2 < cam.height - rp.edge_px ? q.box.y2 : -1.0, ps.pitch_deg, cam,
                                                                                         rp.person_height_m, shp), read, read - seen_height.bias_m());
                             if (h > 0.0) {
+                                seen_height.set_tau(shoulder_tau);
                                 seen_height.update(ts, read, h, true, true);
+                                seen_height.set_tau(box_tau);
                                 cam_height_pic = h;
                             }
                             shoulder_t = ts;
