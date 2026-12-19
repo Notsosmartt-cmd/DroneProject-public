@@ -237,6 +237,28 @@
    "note": "Version 3.3 plus the level head under motion-capture poses and a higher print threshold for back views (env_render.py --v34). Test split = test-only scenes and held-out skies, as version 3.3.",
    "deprecated": true
   },
+  "torso2": {
+   "path": "synthetic_data/torso2_2026-12-18_upper_body",
+   "kind": "synthetic",
+   "scheme": "evidence3",
+   "status": "in progress",
+   "crops": "batches/{batch}/crops/{split}/{class}",
+   "splits": [
+    "train",
+    "val",
+    "test"
+   ],
+   "allowed": [
+    "train",
+    "val",
+    "test"
+   ],
+   "test_only_batches": [
+    "v3.6.2_modtest",
+    "v3.7_modtest"
+   ],
+   "note": "Upper-body crops as torso1, cut by torso_cut.py --pool from versions 3.6, 3.6.2 and 3.7 (asked for by the owner 2026-12-18; problem D18). One batch per source batch: v3.6.2_first, v3.7_first (training), v3.6_val1 (validation), v3.6.2_modtest, v3.7_modtest (test only). Labels: the sources' own rule (30 px of readable print for a firm back, shared_crop) measured inside the torso box."
+  },
   "torso1": {
    "path": "synthetic_data/torso1_2026-12-10_upper_body",
    "kind": "synthetic",
