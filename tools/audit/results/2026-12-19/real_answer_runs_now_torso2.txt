@@ -1,0 +1,19 @@
+now_torso2 seconds with the wearer's own track: {'IMG_2642': 292, 'IMG_2643': 127, 'IMG_2645': 49, 'IMG_2646': 67, 'IMG_2647': 37, 'IMG_2648': 25} tracks: 49 pictures: 5453
+  view F 200 px and taller  1180 pictures: target  91%, can't tell   0%, not target   9%
+  view F under 200 px        824 pictures: target  86%, can't tell   1%, not target  13%
+  view S 200 px and taller   821 pictures: target  82%, can't tell   2%, not target  16%
+  view S under 200 px        707 pictures: target  57%, can't tell   9%, not target  34%
+  view B 200 px and taller   724 pictures: target  69%, can't tell  10%, not target  21%
+  view B under 200 px        548 pictures: target  22%, can't tell  38%, not target  40%
+  view ? 200 px and taller   193 pictures: target  24%, can't tell  19%, not target  57%
+  view ? under 200 px        433 pictures: target  12%, can't tell  46%, not target  42%
+later by, s:   refused again when refused | refused when not | target again when target   (same track, the same view at both)
+   0.1    71% of 1138 |   8% of 3935 |  90%
+   0.2    64% of 1060 |  10% of 3719 |  88%
+   0.5    58% of  844 |  12% of 3107 |  84%
+   1.0    53% of  550 |  12% of 2183 |  84%
+   2.0    51% of  414 |  15% of 1545 |  80%
+   3.0    51% of  287 |  14% of 1266 |  78%
+   5.0    37% of  180 |  19% of  963 |  69%
+  10.0    23% of  137 |  22% of  538 |  69%
+runs of refusals: 428, middle 0.2 s, mean 0.3 s, longest 5.3 s; of the refused pictures, in runs of 1 s and more 25%, 3 s and more 9%

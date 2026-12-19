@@ -1,0 +1,176 @@
+{
+ "about": "2026-12-19: today's flight with the real Pi in the loop: the program, settings (package/pi-follow.txt) and videos exactly as they go on the drone; a straight walk, a turn of 90 and one of 45 degrees. 3 of 3.",
+ "cases": {
+  "line": {
+   "seed": 9341,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 0,
+   "person": {
+    "about": "today's flight: 9 m straight away, a turn of 0 degrees on the spot, 9 m on to the right",
+    "path": [
+     [
+      6.5,
+      0
+     ],
+     [
+      15.5,
+      0
+     ],
+     [
+      24.5,
+      0.0
+     ]
+    ],
+    "speed": 0.8,
+    "stops": {
+     "0": 76,
+     "2": 400
+    },
+    "face_drone": true
+   },
+   "follow_s": 72,
+   "then": "landmode",
+   "node": {},
+   "pi": true
+  },
+  "turn90": {
+   "seed": 9350,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 0,
+   "person": {
+    "about": "today's flight: 9 m straight away, a turn of 90 degrees on the spot, 9 m on to the left",
+    "path": [
+     [
+      6.5,
+      0.0
+     ],
+     [
+      15.5,
+      0.0
+     ],
+     [
+      15.5,
+      -9.0
+     ]
+    ],
+    "speed": 0.8,
+    "stops": {
+     "0": 76,
+     "2": 400
+    },
+    "face_drone": true
+   },
+   "follow_s": 72,
+   "then": "landmode",
+   "node": {},
+   "pi": true
+  },
+  "turn45": {
+   "seed": 9347,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5
+   },
+   "exit": "handover",
+   "hover_s": 0,
+   "person": {
+    "about": "today's flight: 9 m straight away, a turn of 45 degrees on the spot, 9 m on to the right",
+    "path": [
+     [
+      6.5,
+      0
+     ],
+     [
+      15.5,
+      0
+     ],
+     [
+      21.86,
+      6.36
+     ]
+    ],
+    "speed": 1.1,
+    "stops": {
+     "0": 76,
+     "2": 400
+    },
+    "face_drone": true
+   },
+   "follow_s": 72,
+   "then": "landmode",
+   "node": {},
+   "pi": true
+  }
+ }
+}

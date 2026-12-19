@@ -24,6 +24,8 @@ lifecycle_changed: 2026-12-19
 
 # Finding 266: With the shirt answered as on real photos from behind the straight follow falls from 93 to 74 percent
 
+**Corrected the same day:** the figures below assume that an answer stays about a second and use the back's share of refusals for every view. On the real clips refusals come back for 3 to 10 s, and the follow then does worse: [[projects/drone/findings/finding-268-refusals-counted-a-third-while-nobody|finding 268]], which also has the rule that mends it.
+
 ## What was found
 
 Every flight, in Gazebo and on the fast simulator, rests on a figure whose back the torso classifier calls the wearer 99 times in 100. On the real photos ([[projects/drone/findings/finding-262-the-real-crops-by-view-and|finding 262]] and the count of its session) the drone's pair of classifiers answers, for people of 200 px and more:

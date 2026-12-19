@@ -49,6 +49,7 @@ find_package(Threads REQUIRED)
 if(OpenCV_FOUND)
   add_library(node_vision STATIC
     src/vision/frame_source.cpp
+    src/vision/flight_recorder.cpp
     src/vision/camera_source.cpp
     src/vision/colour.cpp
     src/vision/pipeline.cpp

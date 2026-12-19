@@ -1,4 +1,5 @@
 # The Pi's program for a follow after the automatic take-off: bench.conf and these.
+# released 2026-12-19 for the bench tests and then the first real follow: first2 12 of 12, low33 8 of 8, first_pi 3 of 3 (finding 268)
 source=vision                     # the camera, not the scripted stand-in
 forward_enabled=true              # follows; false only turns toward the wearer
 camera_pitch_deg=-11.62          # 22 degrees down on the bench, less the level setting of pixhawk-takeoff.params; only together with it
@@ -8,3 +9,15 @@ visual_height_upright=true
 find_by_place_trust=12
 tracker_same_head=true            # legs gone behind a wall all at once: still the same person (finding 254)
 identity_part_against=0.25        # half hidden, an answer against the followed person counts a quarter (L19)
+identity_alone_against=0.33       # nobody else in view: a refusal of the followed person counts a third (L20; the real clips: no more time on strangers)
+# lost close by: stay turned that way, look where they walked on to; brake sooner, keep 2.2 m when they turn round (finding 264)
+stay_with_s=4
+walk_on_deg_s=90
+walk_on_stay_s=3
+follow_brake_react_s=0.3
+follow_catch_floor_m=2.2
+follow_catch_extra_m_s=0.5
+turned_back_m_s=2
+turned_within_m=3
+# two videos of every flight, from arming to 5 s after the motors stop, whoever flies (vision/flight_recorder.hpp)
+flight_videos=/home/drone/flight_videos

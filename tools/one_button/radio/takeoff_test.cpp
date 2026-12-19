@@ -113,7 +113,48 @@ TEST_F(TakeoffModel, mode_switch_elsewhere)
   ready(); sw(SB, -1); run(0.3); press(); run(1); is(STAB, LOW, LOW, "Stabilized");
   sw(SB, 0); run(0.3); press(); run(1); is(1500, LOW, LOW, "Altitude");
 }
-TEST_F(TakeoffModel, follow_already_on) { ready(); sw(SD, 1); run(0.3); press(); run(1); is(POS, LOW, HIGH, "Follow on"); }
+TEST_F(TakeoffModel, follow_already_on) { if (getenv("TAKEOFF_ONE")) return; ready(); sw(SD, 1); run(0.3); press(); run(1); is(POS, LOW, HIGH, "Follow on"); }
+// the one-press file (make_model.py --one): SD down before the press
+TEST_F(TakeoffModel, one_press_follows_by_itself)
+{
+  if (!getenv("TAKEOFF_ONE")) return;
+  ready(); sw(SD, 1); run(5); is(POS, LOW, LOW, "waiting with SD down: no Follow on the ground");
+  if (getenv("TAKEOFF_ONE_CSV")) csv = fopen(getenv("TAKEOFF_ONE_CSV"), "w");
+  run(1); sw(SE, 1);
+  double hold = 0, fol = 0;
+  for (int i = 0; i < 2300; i++) {
+    run(0.01);
+    if (i == 30) sw(SE, -1);
+    if (!fol && !hold) EXPECT_LT(us(8), 1000) << "no Follow in the take-off, at " << t;
+    if (!hold && i > 50 && abs(us(6) - HOLD) < 5) hold = t;
+    if (!fol && us(8) > 1900) fol = t;
+  }
+  EXPECT_GT(hold, 0); EXPECT_GE(fol - hold, 0.3); EXPECT_LE(fol - hold, 0.8);
+  is(HOLD, LOW, HIGH, "following by itself");
+  run(60); is(HOLD, LOW, HIGH, "goes on following");
+  sw(SD, -1); run(0.2); is(HOLD, LOW, LOW, "SD up: it stops and hovers");
+  sw(SD, 1); run(0.2); is(HOLD, LOW, HIGH, "SD down: it follows again");
+  run(10); sw(SC, 1); run(0.1); is(LAND, LOW, LOW, "SC down: Land and Follow off");
+  run(30); is(LAND, LOW, LOW, "stays Land");
+  if (csv) fclose(csv);
+  csv = nullptr;
+  sw(SD, -1); sw(SC, -1); run(0.5); sw(SB, 0); run(0.5); sw(SB, 1); run(1); is(POS, LOW, LOW, "ready for the next");
+  press(); run(5); is(TAKEOFF, HIGH, LOW, "the next take-off"); run(20); is(HOLD, LOW, LOW, "SD up: it hovers");
+}
+TEST_F(TakeoffModel, one_press_still_wants_the_rest)
+{
+  if (!getenv("TAKEOFF_ONE")) return;
+  ready(); sw(SD, 1); thr(-50); run(0.3); press(); run(1); EXPECT_NEAR(us(7), LOW, 4) << "throttle up";
+  thr(-100); sw(SB, 0); run(0.3); press(); run(1); EXPECT_NEAR(us(7), LOW, 4) << "SB not on Position";
+  sw(SB, 1); sw(SC, 1); run(0.3); press(); run(1); EXPECT_NEAR(us(7), LOW, 4) << "SC down";
+  sw(SC, -1); run(0.3); is(POS, LOW, LOW, "waiting"); press(); is(TAKEOFF, HIGH, LOW, "now it counts");
+}
+TEST_F(TakeoffModel, one_press_pilot_takes_over)
+{
+  if (!getenv("TAKEOFF_ONE")) return;
+  ready(); sw(SD, 1); run(0.3); press(); run(8); sw(SD, -1); run(14); is(HOLD, LOW, LOW, "SD up in the climb: it hovers after it");
+  thr(0); sw(SB, 0); run(0.2); is(1500, LOW, LOW, "SB: by hand");
+}
 TEST_F(TakeoffModel, second_press_in_the_climb)
 {
   ready(); press(); run(5); press(); run(5); is(TAKEOFF, HIGH, LOW, "climb"); run(10); is(HOLD, LOW, LOW, "20 s from the first press");

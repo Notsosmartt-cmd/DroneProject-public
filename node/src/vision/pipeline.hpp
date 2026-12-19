@@ -61,6 +61,7 @@
 
 #include "config.hpp"
 #include "target/sweep_source.hpp"  // Sighting
+#include "vision/flight_recorder.hpp"
 #include "vision/frame_source.hpp"
 #include "vision/ground_flow.hpp"
 #include "vision/identity_rules.hpp"
@@ -118,6 +119,7 @@ public:
     void stop();
     VisionOut latest(double now) const;
     void set_track_start(double t) { track_t0_ = t; }
+    FlightRecorder& recorder() { return recorder_; }     // the two videos of a flight (config flight_videos = a folder)
     // The drone's heading and pitch (deg) at a node-clock time, for the tracker's camera-motion compensation. Called
     // from the vision thread; set it before start().
     using AttitudeFn = std::function<bool(double t, double& yaw_deg, double& pitch_deg)>;
@@ -157,6 +159,7 @@ private:
 
     NowFn now_;
     std::unique_ptr<FrameSource> source_;
+    FlightRecorder recorder_;                            // after source_: it ends first, and it reads from source_
     VideoFrameSource* video_ = nullptr;
     std::unique_ptr<YoloDetector> detector_;
     std::unique_ptr<ShirtClassifier> classifier_;
@@ -178,6 +181,8 @@ private:
     bool skip_cut_ = false, skip_covered_ = false;
     double skip_edge_px_ = 4.0;
     double part_against_ = 1.0, part_ratio_ = 1.75;   // a box less than this many times as high as wide shows only part of them (whole: 2.0 in mid-step to 3.4)
+    double alone_against_ = 1.0;  // identity_alone_against (L20): an answer against the one followed counts this much while nobody else has been in view for 2 s
+    double others_seen_s_ = -1e9;
     int held_id_ = -1;
     bool torso_when_unsure_ = true;
     double torso_min_h_ = 200.0, torso_top_ = 0.10, torso_bottom_ = 0.58;

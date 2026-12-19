@@ -36,11 +36,12 @@ for k in sorted(want):
     old, kind = saved[k]
     if abs(float(old) - float(want[k])) > 1e-4:
         lines.append(f"1\t1\t{k}\t{want[k]}\t{kind}")
-files = {"pixhawk-takeoff.params": "\n".join(lines) + "\n", "takeoff_model.yml": (TOOLS / "radio/takeoff_model.yml").read_bytes().decode()}
+files = {"pixhawk-takeoff.params": "\n".join(lines) + "\n", "takeoff_model.yml": (TOOLS / "radio/takeoff_model_one.yml").read_bytes().decode()}
 # what the Pi's program is started with on top of its own file (node/config/bench.conf), one key=value a line. takeoff_case.py reads this very
 # file when a case flies with the real Pi ("pi": true).
 files["pi-follow.txt"] = "\n".join([
     "# The Pi's program for a follow after the automatic take-off: bench.conf and these.",
+    "# released 2026-12-19 for the bench tests and then the first real follow: first2 12 of 12, low33 8 of 8, first_pi 3 of 3 (finding 268)",
     "source=vision                     # the camera, not the scripted stand-in",
     "forward_enabled=true              # follows; false only turns toward the wearer",
     f"camera_pitch_deg={-(22.0 - HOVER_PITCH):.2f}          # 22 degrees down on the bench, less the level setting of pixhawk-takeoff.params; only together with it",
@@ -49,7 +50,19 @@ files["pi-follow.txt"] = "\n".join([
     "visual_height_upright=true",
     "find_by_place_trust=12",
     "tracker_same_head=true            # legs gone behind a wall all at once: still the same person (finding 254)",
-    "identity_part_against=0.25        # half hidden, an answer against the followed person counts a quarter (L19)"]) + "\n"
+    "identity_part_against=0.25        # half hidden, an answer against the followed person counts a quarter (L19)",
+    "identity_alone_against=0.33       # nobody else in view: a refusal of the followed person counts a third (L20; the real clips: no more time on strangers)",
+    "# lost close by: stay turned that way, look where they walked on to; brake sooner, keep 2.2 m when they turn round (finding 264)",
+    "stay_with_s=4",
+    "walk_on_deg_s=90",
+    "walk_on_stay_s=3",
+    "follow_brake_react_s=0.3",
+    "follow_catch_floor_m=2.2",
+    "follow_catch_extra_m_s=0.5",
+    "turned_back_m_s=2",
+    "turned_within_m=3",
+    "# two videos of every flight, from arming to 5 s after the motors stop, whoever flies (vision/flight_recorder.hpp)",
+    "flight_videos=/home/drone/flight_videos"]) + "\n"
 card = HERE / "FLIGHT_CARD.md"
 data = {n: t.encode() for n, t in files.items()} | ({card.name: card.read_bytes()} if card.exists() else {})
 data["SHA256SUMS"] = "".join(f"{hashlib.sha256(b).hexdigest()}  {n}\n" for n, b in sorted(data.items())).encode()

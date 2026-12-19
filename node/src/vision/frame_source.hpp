@@ -20,6 +20,7 @@
 
 struct Frame {
     cv::Mat bgr;
+    cv::Mat i420;           // the camera's picture as it came (brightness and colour apart), where the source gives it so; for the videos
     cv::Mat gray;           // the brightness alone, as the camera delivers it; only from latest_gray()
     long seq = -1;          // increases by one per frame received
     double stamp_s = 0.0;   // capture time on the source's clock (Gazebo: simulation time; video: frame / fps)
@@ -40,6 +41,8 @@ public:
     // is set and bgr left empty. Other sources give bgr as latest() does. For the ground speed, which needs brightness
     // only, at every frame: turning each one into colour and back cost the Pi about 10 ms (2026-12-12).
     bool latest_gray(Frame& out, long after_seq);
+    // The same as it came, nothing turned into colour: i420 or bgr is set. For the flight videos.
+    bool latest_raw(Frame& out, long after_seq);
     virtual std::string describe() const = 0;
     virtual bool finished() const { return false; }  // a video that has ended
     long received() const;

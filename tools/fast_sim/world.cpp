@@ -85,6 +85,8 @@ void World::load()
     }
     perfect_ = *env("FAST_PERFECT") != 0;
     real_not_ = *env("FAST_REAL") ? std::atof(env("FAST_REAL")) : -1.0;
+    real_stay_ = std::atof(env("FAST_STAY", "1"));
+    real_flicker_ = std::atof(env("FAST_FLICKER", "0"));
     for (int i = 0; i < rec_.n && off_at_ < 0; ++i) {
         if (rec_.r[std::size_t(i) * C + 18] > 0) {
             off_at_ = rec_.r[std::size_t(i) * C];
@@ -343,16 +345,26 @@ void World::take_picture()
         a.p_t = r.p_t, a.p_n = r.p_n, a.p_c = r.p_c;
         if (w == 0 && real_not_ >= 0.0 && a.valid) {
             // FAST_REAL: the wearer's shirt answered as on the real photos (finding 262: share called target by view and by size, the drone's
-            // pair of classifiers), not as on Gazebo's figure, whose back is target 99 times in 100. An answer stays for about a second. Of the
-            // rest this share is "not target", the others "can't tell"
+            // pair of classifiers), not as on Gazebo's figure, whose back is target 99 times in 100. An answer stays for about FAST_STAY seconds
+            // (1). Of the rest this share is "not target", the others "can't tell"; above 1: as counted for each view and size
+            // (2: the crops, tools/audit/results/2026-12-19/real_pair_answers_by_view.txt; 3: every picture of the replayed clips,
+            // tools/audit/real_answer_runs.py). FAST_FLICKER: the share of pictures that answer afresh, whatever the lasting answer is.
+            // As on the clips: FAST_STAY=7 FAST_FLICKER=0.26
             std::uniform_real_distribution<double> u(0.0, 1.0);
-            if (real_draw_ < 0.0 || u(rng_) < 1.0 / 15.0) {
+            if (real_draw_ < 0.0 || u(rng_) < 1.0 / (15.0 * real_stay_)) {
                 real_draw_ = u(rng_);
                 real_rest_ = u(rng_);
             }
             const bool large = a.y2 - a.y1 >= 200.0;
-            const double share = a.v.turned < 60 ? (large ? 0.87 : 0.77) : a.v.turned < 120 ? (large ? 0.76 : 0.58) : (large ? 0.47 : 0.17);
-            const int says = real_draw_ < share ? 0 : real_rest_ < real_not_ ? 1 : 2;
+            static const double T[2][6] = {{0.87, 0.77, 0.76, 0.58, 0.47, 0.17}, {0.91, 0.86, 0.82, 0.57, 0.69, 0.22}};
+            static const double R[2][6] = {{1.0, 22.0 / 23, 20.0 / 24, 40.0 / 42, 24.0 / 54, 48.0 / 83}, {1.0, 13.0 / 14, 16.0 / 18, 34.0 / 43, 21.0 / 31, 40.0 / 78}};
+            const int set = real_not_ > 2.5, bin = (a.v.turned < 60 ? 0 : a.v.turned < 120 ? 2 : 4) + (large ? 0 : 1);
+            const double share = T[set][bin], counted = R[set][bin];
+            double now = real_draw_, rest = real_rest_;
+            if (real_flicker_ > 0.0 && u(rng_) < real_flicker_) {
+                now = u(rng_), rest = u(rng_);
+            }
+            const int says = now < share ? 0 : rest < (real_not_ > 1.0 ? counted : real_not_) ? 1 : 2;
             a.p_t = says == 0 ? 0.92 : 0.03, a.p_n = says == 1 ? 0.85 : 0.04, a.p_c = 1.0 - a.p_t - a.p_n;
         }
     }

@@ -17,7 +17,7 @@ On the PC it is some twenty times faster than on the Pi and gives the same share
 MSYS_NO_PATHCONV=1 python -I tools/heavy_guard.py run --kind background NAME -- wsl.exe -d Ubuntu-24.04 -- bash -c 'BESIDE=1 LIBRARY=torso2 bash /mnt/g/DroneProject/tools/fast_sim/on_pc.sh fly BUILD --n 20 SET ...'
 ```
 
-`FAST_REAL=0.44` before it: the wearer's shirt answered as on the real photos, not as on Gazebo's easy figure (finding 266). Judge a change of the follow both ways.
+`FAST_REAL=3 FAST_STAY=7 FAST_FLICKER=0.26` before it: the wearer's shirt answered, and refused for as long, as on the real clips, not as on Gazebo's easy figure (findings 266 and 268). Judge a change of the follow both ways.
 
 The same seed is the same flight, to the last digit, so two versions can be compared flight by flight (`--out FILE.json`). `--trace DIR` keeps every picture of every flight.
 

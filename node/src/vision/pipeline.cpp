@@ -90,6 +90,7 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
     skip_covered_ = cfg.flag("identity_skip_covered", false);
     skip_edge_px_ = cfg.num("identity_skip_edge_px", 4.0);
     part_against_ = cfg.num("identity_part_against", 1.0);
+    alone_against_ = cfg.num("identity_alone_against", alone_against_);
     part_ratio_ = cfg.num("identity_part_ratio", 1.75);
     shift_tilt_cos_ = cfg.flag("yaw_tilt", false) ? std::cos(-cfg.num("camera_pitch_deg", 0.0) * 3.14159265358979323846 / 180.0) : 1.0;
     cam_delay_s_ = cfg.num("camera_delay_s", 0.0);
@@ -319,6 +320,9 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
     log_ << "t_s,seq,stamp_s,rx_s,done_s,detect_ms,identity_ms,n_det,locked_id,locked_seen,evidence,event,rec_index,"
             "tracks,truth,shoulders\n";
 
+    if (const std::string e = recorder_.setup(cfg, source_.get(), roll_.deg); !e.empty()) {
+        return e;
+    }
     if (!source_->start()) {
         return "cannot start " + source_->describe();
     }
@@ -731,6 +735,15 @@ void VisionPipeline::run()
         lock_.tracks_removed(tracker_.removed(), f.stamp_s);
         std::vector<int> alive, matched_ids;
         std::ostringstream tr_log;
+        std::vector<MarkedBox> marked;
+        // identity_alone_against (L20): on real photos a quarter of the wearer's back views are refused, and the lock let go of them. With
+        // others about it has to let go that fast (the clips); with nobody else in view there is nobody to mistake them for
+        for (const auto& tr : tracks) {
+            if (tr.id != lock_.locked_id() && tr.matched) {
+                others_seen_s_ = f.stamp_s;
+            }
+        }
+        const bool alone = lock_.locked_id() >= 0 && f.stamp_s - others_seen_s_ > 2.0;
         for (const auto& tr : tracks) {
             alive.push_back(tr.id);
             if (tr.matched) {
@@ -761,7 +774,7 @@ void VisionPipeline::run()
                 // identity_part_against (L19): the one followed, most of them behind a wall: the check sees half a person, and its now and then
                 // "not target" wore the trust down to a drop in plain view within 25 to 40 s
                 const bool part = tr.id == lock_.locked_id() && tr.last_box.h() < part_ratio_ * tr.last_box.w();
-                lock_.add_evidence(tr.id, s, f.stamp_s, part ? part_against_ : 1.0);
+                lock_.add_evidence(tr.id, s, f.stamp_s, std::min(part ? part_against_ : 1.0, alone && tr.id == lock_.locked_id() ? alone_against_ : 1.0));
             }
             const Box b = tr.matched ? tr.last_box : tr.predicted();
             std::snprintf(num, sizeof(num), "%d:%.0f:%.0f:%.0f:%.0f:%d:%.2f:", tr.id, b.cx(), b.cy(), b.w(), b.h(),
@@ -779,6 +792,18 @@ void VisionPipeline::run()
                 tr_log << num;
             } else {
                 tr_log << "::";
+            }
+            if (recorder_.on() && tr.matched) {
+                MarkedBox mb;
+                mb.box = tr.last_box;
+                mb.id = tr.id;
+                mb.sure = float(tr.score);
+                if (s.valid) {
+                    const double top = std::max({s.p_target, s.p_not, s.p_cant});
+                    mb.answer = top == s.p_target ? 't' : top == s.p_not ? 'n' : 'c';
+                    mb.sure = float(top);
+                }
+                marked.push_back(mb);
             }
         }
         if (const int d = doubt_id_.exchange(-1); d >= 0) {
@@ -913,6 +938,13 @@ void VisionPipeline::run()
         if (const TruthFigure* tf = find_target(figs)) {
             o.true_u = tf->box.cx();
             o.true_v = tf->box.cy();
+        }
+
+        if (recorder_.on()) {
+            for (auto& mb : marked) {
+                mb.followed = mb.id == lock_.locked_id() || (o.held && mb.id == o.track_id);
+            }
+            recorder_.detected(f, std::move(marked));
         }
 
         // Record the raw frame (boxes are drawn afterwards from this log).

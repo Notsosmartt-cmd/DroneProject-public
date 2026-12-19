@@ -23,14 +23,19 @@ change; sticks, kill (channel 5), protocol and receiver number stay. Tested on t
   L14  L13 for 0.5 s: Hold first, then Follow     channel 7 stays up until L7, 20 s: let go in the climb PX4 could stop the motors
   L17  L12 and Follow on
 
+--one (2026-12-19, the owner: one press, then it looks for me and follows): the press counts with SD down (Follow) too. SD down before
+the press: take-off, hover until 20 s after the press, then Follow by itself. SD up: it hovers, and SD is put down when wanted.
+  L13 waiting for the press (L1, SB on Position, no L6): channel 8 held down, so that Follow is never asked for on the ground
+
 Times are delays, never durations: in this firmware a duration runs on after its switch has gone, so moving SB would not have
 given the modes back for up to 20 s, and a second press would have got what was left of the first one's 20 s.
 """
 import re
 import sys
 
-early = "--early" in sys.argv
-src, dst = [a for a in sys.argv[1:] if a != "--early"][:2]
+early, one = "--early" in sys.argv, "--one" in sys.argv
+assert not (early and one)
+src, dst = [a for a in sys.argv[1:] if not a.startswith("--")][:2]
 t = open(src, encoding="utf-8", newline="").read()
 nl = "\r\n" if "\r\n" in t else "\n"
 t = t.replace("\r\n", "\n")
@@ -63,18 +68,21 @@ LS.append(("STICKY", "SC2,L5", "NONE", 0))          # Land asked since the press
 LS[7] = (LS[7][0], LS[7][1], f"!L{len(LS)}", 0)       # the take-off mode only while it was not
 LS[8] = ("AND", "L6,!L7", "NONE", 2)                 # the arm channel its full 20 s whatever the mode (as --early)
 LAND = "SC2"
+if one:
+    LS[2] = ("AND", "L1,SB2", "NONE", 0)
+    LS.append(("AND", "L1,SB2", "!L6", 0))
 new = blocks[:6]
 new += [mix(5, "MAX", -17, "L6", "REPL"), mix(5, "MAX", -50, "L8", "REPL")]        # Hold 1415 us, then Takeoff 1244 us over it
 new += [mix(5, "MAX", 50, LAND, "REPL")]                                          # Land 1756 us, last: over all of them
 new += [mix(6, "MAX", -100), mix(6, "MAX", 100, "L9", "REPL")]
-new += [mix(7, "SD"), mix(7, "MAX", -100, "L11", "REPL"), mix(7, "MAX", -100, LAND, "REPL")]   # and Follow off
+new += [mix(7, "SD"), mix(7, "MAX", -100, "L11", "REPL"), mix(7, "MAX", -100, LAND, "REPL")] + ([mix(7, "MAX", -100, f"L{len(LS)}", "REPL")] if one else [])   # and Follow off
 new += blocks[8:]
 ls = "logicalSw: \n" + "".join(f'   {i}:\n      func: FUNC_{f}\n      def: "{d}"\n      andsw: "{a}"\n      delay: {w}\n      duration: 0\n'
                                for i, (f, d, a, w) in enumerate(LS))
 after = rest[end:]
 k = after.index("flightModeData: ")                     # the firmware's own order: curves, points, logicalSw, ..., flightModeData
 out = head + "mixData: \n" + "".join(new) + after[:k] + ls + after[k:]
-out, n = re.subn(r'(header: \n(?:.*\n)*?   name: )"[^"]*"', r'\1"%s"' % ("TAKEOFF2" if early else "TAKEOFF"), out, count=1)
+out, n = re.subn(r'(header: \n(?:.*\n)*?   name: )"[^"]*"', r'\1"%s"' % ("TAKEOFF2" if early else "TAKEOFF1" if one else "TAKEOFF"), out, count=1)
 assert n == 1
 open(dst, "w", encoding="utf-8", newline="").write(out.replace("\n", nl))
 print(f"{dst}: {len(new)} mix lines, {len(LS)} logical switches")

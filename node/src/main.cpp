@@ -189,6 +189,7 @@ int main(int argc, char** argv)
     const double under_within_m = cfg.num("lost_under_within_m", 0.0);
     const double approach_min_height = cfg.num("approach_min_height_m", 0.0);  // 0 = off
     const bool announce = cfg.flag("announce", false);  // a sound and a message: the Pi is ready, the wearer is seen (on the ground only)
+    const bool video_always = cfg.flag("flight_video_always", false);  // bench only: film without the motors armed
     double announced_seen_t = -1e9;
     bool announced_ready = false;
     const bool up_by_width = cfg.flag("visual_height_up_by_width", false);
@@ -1099,6 +1100,28 @@ int main(int argc, char** argv)
                 announced_seen_t = t;
                 px4.announce("Pi sees the wearer", true);
                 say(t, "announced: wearer seen");
+            }
+        }
+#endif
+
+#ifdef HAVE_VISION
+        if (source_kind == "vision" && vision.recorder().on()) {
+            // the videos: from arming to a few seconds after the motors stop, whoever flies
+            char cap[160];
+            const double up_m = px4.relative_alt_m();
+            std::snprintf(cap, sizeof(cap), "%s  %s  %.1f m up\n%s", px4.flight_mode().c_str(), to_string(st), std::isfinite(up_m) ? up_m : 0.0,
+                          !vo.locked ? "looking for you" : !vo.s.seen ? "you are out of sight" : "you are in sight");
+            std::string line = cap;
+            if (vo.locked && vo.s.seen && last_range.range_m > 0.0) {
+                std::snprintf(cap, sizeof(cap), "  %.1f m away", last_range.range_m);
+                line += cap;
+            }
+            vision.recorder().armed(px4.armed() || video_always, t, line);
+            if (const std::string n = vision.recorder().take_news(); !n.empty()) {
+                say(t, n);
+                if (n.rfind("recording", 0) != 0) {      // saved, or no video: a sound, on the ground only
+                    px4.announce(n, false);
+                }
             }
         }
 #endif
