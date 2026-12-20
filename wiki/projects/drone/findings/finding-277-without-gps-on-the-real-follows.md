@@ -39,6 +39,10 @@ lifecycle_changed: 2026-12-20
 
 Settings were chosen on the first half of the flight and judged on the second.
 
+**Checked on the second follow of that day (flight 41, 33.5 s), everything fixed beforehand on the first:** 0.45 m/s as the program is, **0.27 corrected** (95%: 1.43 and 0.96), size 0.64 and 0.90. The gain holds and is smaller. Two stretches stay poor (0.46), the same ones as before the correction. In the hover after it: 0.06 m/s.
+
+**The time shift is no fault of the drone.** The 0.08 s above belongs to a rough setting of the two clocks. With the clocks set by the nose angle both recorded, the pictures are 0.065 s old on arrival, near the 0.095 s the drone already allows for.
+
 **2. What made the difference:** the program took the autopilot's turn between two pictures as exact. Letting it be up to some 0.3 degrees off, and solving for that from the ground itself, removed most of the error. The points above the ground (houses, trees) did not help. `gf_turn_sd_deg`, off by default, branch `ground-speed`.
 
 **3. The lens: not 11.6 degrees down, but no finer than that.** *Corrected 2026-12-20, the same day: the height used above had been worked out with the bench session's own lens angle, so its agreement with [[projects/drone/problems/F27-the-program-takes-the-camera-to-look|F27]] (0.7 up) proved nothing.* Done again with the height worked out from each angle tried (`lens_angle.py`, the wearer 1.80 m, nothing of the building lines):
@@ -71,7 +75,7 @@ Crouches and walls are not solved: there the distance rests on the shoulders, wh
 
 ## Limits
 
-One flight, one yard, daylight, one wearer. The height in the tables of points 1, 4 and 5 came from the video with the lens at 0.7 degrees up; with height and lens both at 0 the error is the same (0.18) and the size 1.06 instead of 1.00. On the drone the height would carry the wrong angle as well. The wearer was masked with boxes measured on the PC; the chip's own sit too high and leave shins and feet uncovered ([[projects/drone/problems/D20-the-turned-detector-on-the-chip-puts|D20]]). The real camera's delay is not yet in the simulated ground speed.
+Two flights, one yard, daylight, one wearer. The height in the tables of points 1, 4 and 5 came from the video with the lens at 0.7 degrees up; with height and lens both at 0 the error is the same (0.18) and the size 1.06 instead of 1.00. On the drone the height would carry the wrong angle as well. The wearer was masked with boxes measured on the PC; the chip's own sit too high and leave shins and feet uncovered ([[projects/drone/problems/D20-the-turned-detector-on-the-chip-puts|D20]]). The real camera's delay is not yet in the simulated ground speed.
 
 ## Record
 
