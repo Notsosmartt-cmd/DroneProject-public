@@ -59,12 +59,14 @@ So the rendered wearer hardly ever shows what the real back mostly is. Which of 
 
 - **Row 1's mark measures something else.** The fixed tests' back views are small ones (64 of 84 under 200 px, [[projects/drone/findings/finding-274-the-waiting-data-candidates-counted-again|finding 274]]); more stills can raise them without touching the refusals at the follow's sizes.
 - **No rendered test and no simulated flight judges this gap today.** Only real pictures show it, and they may stop a version, not pass it.
+- **The real photos may overstate it for the drone:** they are level views, which the stills hardly hold and the follow never has. The camera's own recordings would say.
 - **A first step that needs no render:** cover parts of the refused real crops (the hair, the arms, the trousers, the ground) and see where the "not target" goes away. It names what the stills lack before anything is rendered.
 
 ## What this does not show
 
 - The drone's own camera from 2 m up: the real crops are a phone's at eye level, on two days, of one wearer with long hair. The camera's own recordings of 2026-12-19 (`sim/flights/real/`, in the private list) are not labelled.
-- Whether the rendered refusals go with the camera's angle, the pose or the light: that count waits for the card (`back_refusals.py` prints it).
+- The camera's angle, which is confounded: of the 322 rendered back views from 200 px only 13 are seen level (under 10 degrees down), 249 from 10 to 25 degrees and 60 from steeper; every real crop is a phone's at eye level. The 13 are refused in 15, 15 and 0% (2 crops at most), the others in 0 to 6%. So the rendered tests hold almost no back view as the phone saw it, and the real photos none as the drone sees it (about 25 degrees down at 2.5 m behind, 2 m up). Counted 11:58.
+- Pose and light on rendered crops: 306 of the 322 walk. Low sun is refused most by the single runs (11 and 13% of 63 against 1 to 2% overcast), 5% by the averaged model.
 - The pair: the torso classifier answers only where the main one says "can't tell", so it cannot undo a refusal.
 
 ## Record

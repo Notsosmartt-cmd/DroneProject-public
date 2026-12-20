@@ -1,0 +1,84 @@
+heavy_guard: back_refusals waiting (2 threads beside 17 in use, 17 at most while something flies)
+heavy_guard: back_refusals waiting (cls_r3_all_192 has waited 24 minutes and goes first)
+heavy_guard: back_refusals waiting (20 GB of memory free, 14 of it promised, 12 wanted)
+heavy_guard: back_refusals waiting (9 GB of memory free, 12 wanted)
+heavy_guard: back_refusals waiting (11 GB of memory free, 12 wanted)
+heavy_guard: back_refusals waiting (11 GB of memory free, 12 wanted)
+heavy_guard: back_refusals waiting (10 GB of memory free, 12 wanted)
+heavy_guard: back_refusals starts 11:58:49
+
+today's: version 3.2 run 1: the wearer from behind answered target / can't tell / NOT TARGET
+  rendered, 0 to 100 px                          72 crops   18% /  50% /  32%
+  rendered, 100 to 200 px                        99 crops   34% /  55% /  11%
+  rendered, 200 to 550 px                        92 crops   30% /  63% /   7%
+  rendered, 550 to 99999 px                     230 crops   33% /  60% /   6%
+  real, 0 to 100 px                               2 crops    0% /   0% / 100%
+  real, 100 to 200 px                            21 crops   19% /  38% /  43%
+  real, 200 to 550 px                            84 crops   35% /  44% /  21%
+  real, 550 to 99999 px                          47 crops   49% /  23% /  28%
+  rendered, labelled target                     299 crops   45% /  45% /   9%
+  rendered, labelled can't tell                 194 crops    9% /  78% /  13%
+  real, park                                     59 crops   44% /  41% /  15%
+  real, playground                               36 crops   19% /  64% /  17%
+  real, parking lot at dusk                      19 crops   53% /  16% /  32%
+  real, mall                                     40 crops   32% /  15% /  52%
+  rendered 200 px+, camera -90 to 10 deg down    13 crops   15% /  69% /  15%
+  rendered 200 px+, camera 10 to 25 deg down    249 crops   31% /  63% /   6%
+  rendered 200 px+, camera 25 to 90 deg down     60 crops   43% /  52% /   5%
+  rendered 200 px+, walk                        306 crops   32% /  62% /   7%
+  rendered 200 px+, stand                        10 crops   50% /  50% /   0%
+  rendered 200 px+, turn                          6 crops   50% /  50% /   0%
+  rendered 200 px+, sun                          85 crops   38% /  51% /  12%
+  rendered 200 px+, low_sun                      63 crops   32% /  57% /  11%
+  rendered 200 px+, overcast                    174 crops   30% /  68% /   2%
+
+version 3.7 run 3, last 4 epochs averaged: the wearer from behind answered target / can't tell / NOT TARGET
+  rendered, 0 to 100 px                          72 crops   44% /  35% /  21%
+  rendered, 100 to 200 px                        99 crops   42% /  51% /   7%
+  rendered, 200 to 550 px                        92 crops   45% /  50% /   5%
+  rendered, 550 to 99999 px                     230 crops   61% /  37% /   3%
+  real, 0 to 100 px                               2 crops   50% /   0% /  50%
+  real, 100 to 200 px                            21 crops   29% /  33% /  38%
+  real, 200 to 550 px                            84 crops   33% /  35% /  32%
+  real, 550 to 99999 px                          47 crops   53% /  26% /  21%
+  rendered, labelled target                     299 crops   76% /  18% /   6%
+  rendered, labelled can't tell                 194 crops   14% /  77% /   8%
+  real, park                                     59 crops   31% /  34% /  36%
+  real, playground                               36 crops   22% /  50% /  28%
+  real, parking lot at dusk                      19 crops   58% /  11% /  32%
+  real, mall                                     40 crops   57% /  20% /  22%
+  rendered 200 px+, camera -90 to 10 deg down    13 crops   31% /  54% /  15%
+  rendered 200 px+, camera 10 to 25 deg down    249 crops   53% /  43% /   4%
+  rendered 200 px+, camera 25 to 90 deg down     60 crops   75% /  25% /   0%
+  rendered 200 px+, walk                        306 crops   57% /  40% /   4%
+  rendered 200 px+, stand                        10 crops   40% /  60% /   0%
+  rendered 200 px+, turn                          6 crops   67% /  33% /   0%
+  rendered 200 px+, sun                          85 crops   65% /  34% /   1%
+  rendered 200 px+, low_sun                      63 crops   56% /  32% /  13%
+  rendered 200 px+, overcast                    174 crops   52% /  47% /   1%
+
+version 3.7, five runs averaged: the wearer from behind answered target / can't tell / NOT TARGET
+  rendered, 0 to 100 px                          72 crops   33% /  50% /  17%
+  rendered, 100 to 200 px                        99 crops   46% /  47% /   6%
+  rendered, 200 to 550 px                        92 crops   40% /  55% /   4%
+  rendered, 550 to 99999 px                     230 crops   60% /  40% /   1%
+  real, 0 to 100 px                               2 crops    0% /   0% / 100%
+  real, 100 to 200 px                            21 crops   38% /  38% /  24%
+  real, 200 to 550 px                            84 crops   43% /  40% /  17%
+  real, 550 to 99999 px                          47 crops   60% /  21% /  19%
+  rendered, labelled target                     299 crops   74% /  21% /   5%
+  rendered, labelled can't tell                 194 crops   12% /  84% /   5%
+  real, park                                     59 crops   42% /  36% /  22%
+  real, playground                               36 crops   28% /  56% /  17%
+  real, parking lot at dusk                      19 crops   68% /  11% /  21%
+  real, mall                                     40 crops   60% /  22% /  18%
+  rendered 200 px+, camera -90 to 10 deg down    13 crops   38% /  62% /   0%
+  rendered 200 px+, camera 10 to 25 deg down    249 crops   51% /  47% /   2%
+  rendered 200 px+, camera 25 to 90 deg down     60 crops   70% /  28% /   2%
+  rendered 200 px+, walk                        306 crops   55% /  43% /   2%
+  rendered 200 px+, stand                        10 crops   40% /  60% /   0%
+  rendered 200 px+, turn                          6 crops   33% /  50% /  17%
+  rendered 200 px+, sun                          85 crops   56% /  41% /   2%
+  rendered 200 px+, low_sun                      63 crops   52% /  43% /   5%
+  rendered 200 px+, overcast                    174 crops   53% /  46% /   1%
+heavy_guard: back_refusals ended 11:59:01 (exit 0)
