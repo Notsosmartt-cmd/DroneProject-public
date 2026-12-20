@@ -41,7 +41,14 @@ Settings were chosen on the first half of the flight and judged on the second.
 
 **2. What made the difference:** the program took the autopilot's turn between two pictures as exact. Letting it be up to some 0.3 degrees off, and solving for that from the ground itself, removed most of the error. The points above the ground (houses, trees) did not help. `gf_turn_sd_deg`, off by default, branch `ground-speed`.
 
-**3. The lens.** The size is right with the lens 0 to 1 degree down from the Pixhawk's level (0.5 best). Independent of the building lines of [[projects/drone/problems/F27-the-program-takes-the-camera-to-look|F27]] (0.7 up) and in agreement with them: not the 11.62 in use.
+**3. The lens: not 11.6 degrees down, but no finer than that.** *Corrected 2026-12-20, the same day: the height used above had been worked out with the bench session's own lens angle, so its agreement with [[projects/drone/problems/F27-the-program-takes-the-camera-to-look|F27]] (0.7 up) proved nothing.* Done again with the height worked out from each angle tried (`lens_angle.py`, the wearer 1.80 m, nothing of the building lines):
+
+| Lens, degrees down | -5 | -2 | 0 | 2 | 4 | 6 | 8 | 11.62 |
+|---|---|---|---|---|---|---|---|---|
+| Size against GPS | 1.02 | 1.07 | 1.06 | 1.03 | 0.96 | 0.88 | 0.80 | 0.69 |
+| Middle error, m/s | 0.19 | 0.18 | 0.18 | 0.20 | 0.22 | 0.25 | 0.27 | 0.32 |
+
+Anything from about 5 up to 4 down fits about as well; by stretches of 13 s the right size falls between 3.6 up and 7.4 down. It speaks against 11.62 and does not choose within that range.
 
 **4. The autopilot's speed without GPS**, worked out with a plain filter on the recorded accelerometer (the attitude had GPS's help, so this is somewhat kind):
 
@@ -64,8 +71,8 @@ Crouches and walls are not solved: there the distance rests on the shoulders, wh
 
 ## Limits
 
-One flight, one yard, daylight, one wearer. The height came from the bench session's measurement on the video. The real camera's delay is not yet in the simulated ground speed.
+One flight, one yard, daylight, one wearer. The height in the tables of points 1, 4 and 5 came from the video with the lens at 0.7 degrees up; with height and lens both at 0 the error is the same (0.18) and the size 1.06 instead of 1.00. On the drone the height would carry the wrong angle as well. The wearer was masked with boxes measured on the PC; the chip's own sit too high and leave shins and feet uncovered ([[projects/drone/problems/D20-the-turned-detector-on-the-chip-puts|D20]]). The real camera's delay is not yet in the simulated ground speed.
 
 ## Record
 
-Branch `ground-speed`: `tools/ground_flow/real_video.py`, `turn_from_picture.py`, `real_filter.py`, `video_replay.cpp`, `tools/fast_sim/real_errors.py`.
+Branch `ground-speed`: `tools/ground_flow/real_video.py`, `turn_from_picture.py`, `real_filter.py`, `lens_angle.py`, `video_replay.cpp`, `tools/fast_sim/real_errors.py`.
