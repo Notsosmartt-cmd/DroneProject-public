@@ -108,6 +108,14 @@ class Set:
         if detector == "card" and not all(self.card.values()):
             sys.exit("these builds have no detector_server: " + ", ".join(b for b in builds if not knows.get(b)))
         self.card |= {c: detector != "processor" for c in self.alone if in_lane}       # there the picture sender finds the people (frame_sender)
+        # the drone's box shift (camera_box_shift, problem D20) corrects the chip's turned detector: the simulated detector must have that fault, and
+        # one detector serves the whole call, so sets with and without the shift are not flown together
+        shifted = {bool(self.cases[c].get("node", {}).get("camera_box_shift")) for c in self.queue + self.alone}
+        if len(shifted) > 1:
+            sys.exit("some cases have camera_box_shift and some do not: fly them in separate calls (one simulated detector serves a call)")
+        if shifted == {True} and os.environ.get("SIM_DETECTOR_TURNED") != "1":
+            os.environ["SIM_DETECTOR_TURNED"] = "1"
+            say("camera_box_shift in the cases: the simulated detector has the chip's fault (SIM_DETECTOR_TURNED=1)")
         self.detector, self.most, self.trial, self.started = Detector(), most, trial, 0
         self.slow, self.setup = {}, False
         self.threads, self.flying, self.beside, self.tries, self.failed = {}, set(), {}, {}, []

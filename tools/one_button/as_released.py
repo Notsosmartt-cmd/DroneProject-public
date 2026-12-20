@@ -35,6 +35,7 @@ SIM_ONLY = {"component", "world", "auto_takeoff", "start_offboard", "start_at_ho
 
 # given by takeoff_case.py and fly.py to every flight of their own accord, and off on the drone when no file there names them: new sets say so
 UNNAMED = {"find_again_s": 0, "escape_unseen_s": 0}
+REAL_TILT = 9.4      # the real lens, degrees down on the frame (problem F27; data/known-good-2026-12-20c)
 
 
 def not_on_drone(node):
@@ -74,6 +75,10 @@ def main(a):
     d = json.loads(Path(src).read_text(encoding="utf-8"))
     for c in d["cases"].values():
         c["node"] = {"shoulder_model": MODEL, **UNNAMED, **package(), **more}
+        if "camera_box_shift" in c["node"]:
+            # the drone's camera_pitch_deg (0.98 since 2026-12-20, 15:20) belongs to its lens at 9.4 degrees down on the frame: the simulated lens is put
+            # there and the program told by takeoff_case.py; the box shift needs the chip's fault in the simulated detector (takeoff_slots.py sees to it)
+            c["camera_tilt"] = REAL_TILT
     Path(dst).write_text(json.dumps(d, indent=1), encoding="utf-8")
     return 0
 
