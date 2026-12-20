@@ -6,14 +6,14 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C31
 area: data-candidate
-status: in-progress
+status: dropped
 track: software
 sources:
   - "conversation"
 created: 2026-12-20T16:07:23Z
-updated: 2026-12-20T17:36:04Z
+updated: 2026-12-20T18:44:49Z
 summary: >-
-  Row 3 of the next data version, tested without a render: 154 strangers' crops holding a piece of the wearer, left out by the shared-crop rule, are added to version 3.7's training stills
+  Row 3 of the next data version, tested without a render and dropped: 106 strangers' crops holding a piece of the wearer, added to version 3.7's set, change how often such strangers are let in by -0.5 points (-2.4 to +1.5)
 provenance:
   extracted: 0.8
   inferred: 0.15
@@ -78,3 +78,4 @@ Written 2026-12-20 before any training. Runs 6 to 10 at 192 px, `"keep_last_epoc
   | Real strangers let in, the wearer on 20 to 50% / half and more of the box | 13.5 / 23.9% | 10.6 / 21.1% | |
 
   A small move the right way on the strangers, not clear of zero, and about as much lost on the wearer where somebody stands in the box: what the look by eye expected of the crops that are mostly the wearer.
+- 2026-12-20, 13:45: **`cls_r3_less` (the 106 crops), the recipe that decides: mark 1 missed,** 7.1 to 6.6%, -0.5 (-2.4 to +1.5); marks 2 and 3 met, the real photos no clear loss and no gain ([[projects/drone/findings/finding-279-row-3-fails-its-test-a|finding 279]]). **Dropped:** a row whose test fails is out. The batches `shared1` stay as cut; no standing recipe reads them.

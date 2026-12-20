@@ -67,7 +67,6 @@ An agent can start any of these now, in this order. None needs the drone, the ca
 
 - **Several simulated flights at once** ([[projects/drone/problems/S34-only-one-simulated-flight-runs-at-a|S34]]): built and in use, four to five at once; left to measure is training on the graphics card beside them.
 - **Half hidden behind a wall the wearer is let go of after 20 s** ([[projects/drone/problems/L19-half-hidden-behind-a-wall-the-wearer|L19]]): the rules are built and passed the walls (`low28`, `low29`, 8 of 8 each); left is what they cost with strangers on the real clips.
-- **Row 3 of the next data version, tested on the stills there are** ([[projects/drone/problems/C31-a-strangers-box-that-holds-a-piece|C31]]; the owner, 2026-12-20: "Only test row 3"): strangers' crops that hold a piece of the wearer, left out by the shared-crop rule, added to version 3.7's set; marks written first; the two trainings run. No render.
 
 ## Found while iterating
 

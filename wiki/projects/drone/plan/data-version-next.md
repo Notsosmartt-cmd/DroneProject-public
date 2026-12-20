@@ -8,8 +8,8 @@ status: proposed
 sources:
   - "conversation: the owner, 2026-12-17 to 2026-12-19"
 created: 2026-12-19T13:50:00Z
-updated: 2026-12-20T16:43:46Z
-summary: "Version 3.7 whole is the base (the owner, 2026-12-19). Reviewed 2026-12-20: the largest gap is the wearer's real back refused at the follow's sizes (17 to 32% against 1 to 7% rendered), which no rendered test sees; more plain stills raise real finds but not refusals; rows 2 and 5 are one weakness (any light print reads as the shirt); row 3 is in test on the stills there are. Nothing is rendered; waits for the owner's yes"
+updated: 2026-12-20T18:44:48Z
+summary: "Version 3.7 whole is the base (the owner, 2026-12-19). Reviewed 2026-12-20: the largest gap is the wearer's real back refused at the follow's sizes (17 to 32% against 1 to 7% rendered), which no rendered test sees; more plain stills raise real finds but not refusals; rows 2 and 5 are one weakness (any light print reads as the shirt); row 3 failed its test on the stills there are and is out. Nothing is rendered; waits for the owner's yes"
 provenance:
   extracted: 0.8
   inferred: 0.15
@@ -47,7 +47,7 @@ Counts: [[projects/drone/findings/finding-274-the-waiting-data-candidates-counte
 |---|---|---|---|
 | 1. More plain stills from every side | Raises real finds (back 40, 52, 60%) but single runs of version 3.7 refuse as many real back views as version 3.2 (29 to 41% against 27 to 37%, [[projects/drone/findings/finding-267-every-single-run-refuses-a-quarter|finding 267]]). Rendered back views from 200 px are found in 95% and refused in 1 to 7% already; the fixed tests' back views are small ones | **yes for finds, not shown for refusals; its mark is wrong** | count the refusals of real back views on the growth sets there are (a quarter, half, all): if they do not fall, the row buys finds only |
 | 2. Strangers with prints and patterns, and 5. the look-alike in another print | **One weakness:** a light print on a top reads as the shirt. Rendered, the blue look-alike in another print is let in 12.5%, unchanged over three versions, and is 59 of 106 strangers let in. Real, white prints on dark tops rose from 9 to 31 of 40 looks when version 3.7 cut strangers with prints from 12 to 18% of the long-sleeved to 2% ([[projects/drone/findings/finding-243-the-nodes-older-torso-model-causes|finding 243]]). The patterned fleece is settled by the new torso classifier | **yes, as one row;** the real count is thin (two people, 16 labelled seconds) | the crops of strangers with another print there are, weighted up in a recipe: do the real strangers with prints and the rendered look-alike fall, with no loss of the wearer? |
-| 3. A stranger's box with a piece of the wearer | The gap is larger than written: 13.5% let in with the wearer on 20 to 50% of the box, 23.9% from half, against 2.9% alone; nearly all one clip. Training already holds 997 such "not target" crops; 154 were left out, 48 of them mostly the wearer | **in test** (C31), marks written first | the two trainings run |
+| 3. A stranger's box with a piece of the wearer | **Tested and failed** ([[projects/drone/findings/finding-279-row-3-fails-its-test-a|finding 279]]): the 106 left-out crops change how often such rendered strangers are let in by -0.5 points (-2.4 to +1.5); all 154 by -1.3 (-3.5 to +0.9) and cost the wearer 3 points. Training already held 997 such crops. The real gap is one clip and one companion, the person in the patterned fleece | **out** | none: the pattern is row 2's matter |
 | 4. The cloth from light to dark | Not counted again | as before | a tone step on the stills there are (`view_steps.py`, as training test T7), before any paired stills |
 | **6. New: the wearer's real back is refused** | From 200 px up refused on 17 to 32% of real crops, 1 to 7% of rendered ones; not the label, not one place, not closed by version 3.7; Gazebo does not show it. By eye the real back is a plain blue back, arms down, long hair over it; the rendered one shows a sleeve broadside | **the largest gap, and no row addresses it yet** | cover parts of the refused real crops and see where the refusal goes away; the camera's own recordings of 2026-12-19 labelled as a second real test |
 
@@ -59,6 +59,7 @@ Counts: [[projects/drone/findings/finding-274-the-waiting-data-candidates-counte
 
 | Idea | Its test | Result |
 |---|---|---|
+| A stranger's box with a piece of the wearer kept as "not target" (row 3, [[projects/drone/problems/C31-a-strangers-box-that-holds-a-piece|C31]]) | 106 such crops cut from the stills there are, added to version 3.7's set, five runs a side | such strangers let in 7.1 to 6.6%, -0.5 (-2.4 to +1.5) ([[projects/drone/findings/finding-279-row-3-fails-its-test-a|finding 279]], 2026-12-20) |
 | Call more back views "target" (46% of the rendered ones are "can't tell") | 120 rendered back views by eye, blind to the label | the rule agrees with the eye: of 72 "can't tell" the lettering is clear in 9 |
 | Stills only from behind, or back views at the middle sizes | version 3.7's follow job, 312 stills all from behind, against as many plain ones | 37 against 39% on real back views |
 | A job for crouching, bending, climbing | version 3.6's pose job on the 85 real crops not upright | 42 against 41%; the number of plain stills took them from 44 to 68% |
@@ -82,6 +83,6 @@ Counts: [[projects/drone/findings/finding-274-the-waiting-data-candidates-counte
 ## For the owner
 
 1. **Decided 2026-12-19:** version 3.7, all of it, is the base. It finds the wearer on 81.2% of the real photos against 69.0 (3.6) and 70.4% (3.2), and the whole does better than any part.
-2. Open: when to start it, and with which rows. After the review of 2026-12-20 none is ready to render: row 3 is in test, rows 1, 2 and 4 each have a test on the stills there are, and row 6 needs its cause named first.
+2. Open: when to start it, and with which rows. After the review of 2026-12-20 none is ready to render: row 3 failed its test and is out, rows 1, 2 and 4 each have a test on the stills there are, and row 6 needs its cause named first.
 
 Nothing in the drone's first flights waits for this version.

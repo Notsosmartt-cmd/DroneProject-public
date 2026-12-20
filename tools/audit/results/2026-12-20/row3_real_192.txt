@@ -1,0 +1,35 @@
+heavy_guard: row3_real starts 13:44:05
+
+cls_q_all_keep4_192: 5 models; let in over each one's own cut-off
+  real      no other box on it                            1785 crops    2.9%   let in, by clip: 2642 14.8, 2643 6.0, 2646 5.0, 2647 16.0, 2648 10.8
+  real      another stranger over 20%, wearer under 5%     979 crops    1.9%   let in, by clip: 2642 0.2, 2643 1.4, 2646 4.0, 2647 5.0, 2648 8.4
+  real      wearer 0.1 to 20%                              149 crops   10.2%   let in, by clip: 2642 14.2, 2646 0.4, 2647 0.6
+  real      wearer 20 to 50%                               132 crops   13.5%   let in, by clip: 2642 17.2, 2643 0.4, 2648 0.2
+  real      wearer 50% and more                             57 crops   23.9%   let in, by clip: 2642 12.4, 2643 0.6, 2646 0.4, 2648 0.2
+  rendered  no wearer                                     2689 crops    1.5%
+  rendered  wearer under 5%                                261 crops    0.5%
+  rendered  wearer 5 to 10%                                169 crops    2.2%
+  rendered  wearer 10% and more                            143 crops    3.5%
+
+cls_r3_less_192: 5 models; let in over each one's own cut-off
+  real      no other box on it                            1785 crops    3.9%   let in, by clip: 2642 10.8, 2643 7.2, 2646 6.8, 2647 32.6, 2648 11.6
+  real      another stranger over 20%, wearer under 5%     979 crops    3.9%   let in, by clip: 2642 0.2, 2643 1.4, 2646 7.0, 2647 16.8, 2648 12.6
+  real      wearer 0.1 to 20%                              149 crops    9.5%   let in, by clip: 2642 12.2, 2643 0.4, 2646 0.8, 2647 0.8
+  real      wearer 20 to 50%                               132 crops   11.1%   let in, by clip: 2642 13.4, 2643 0.4, 2646 0.2, 2647 0.6
+  real      wearer 50% and more                             57 crops   21.1%   let in, by clip: 2642 10.8, 2643 0.2, 2646 0.2, 2647 0.2, 2648 0.6
+  rendered  no wearer                                     2689 crops    1.5%
+  rendered  wearer under 5%                                261 crops    0.6%
+  rendered  wearer 5 to 10%                                169 crops    2.5%
+  rendered  wearer 10% and more                            143 crops    2.7%
+
+cls_r3_all_192: 5 models; let in over each one's own cut-off
+  real      no other box on it                            1785 crops    2.6%   let in, by clip: 2642 6.8, 2643 4.0, 2646 5.0, 2647 22.0, 2648 7.8
+  real      another stranger over 20%, wearer under 5%     979 crops    3.0%   let in, by clip: 2643 0.6, 2646 8.4, 2647 10.6, 2648 10.0
+  real      wearer 0.1 to 20%                              149 crops    7.8%   let in, by clip: 2642 10.6, 2646 0.8, 2647 0.2
+  real      wearer 20 to 50%                               132 crops   10.6%   let in, by clip: 2642 13.4, 2643 0.4, 2648 0.2
+  real      wearer 50% and more                             57 crops   21.1%   let in, by clip: 2642 11.2, 2646 0.2, 2648 0.6
+  rendered  no wearer                                     2689 crops    1.1%
+  rendered  wearer under 5%                                261 crops    0.9%
+  rendered  wearer 5 to 10%                                169 crops    1.5%
+  rendered  wearer 10% and more                            143 crops    2.5%
+heavy_guard: row3_real ended 13:44:07 (exit 0)
