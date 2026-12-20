@@ -28,6 +28,19 @@ def same(a, b):
         return str(a).lower() == str(b).lower()
 
 
+# what the simulator gives the program on purpose and the drone has otherwise: the place, the camera, the models, the speed of the Pi, the figure
+SIM_ONLY = {"component", "world", "auto_takeoff", "start_offboard", "start_at_home", "standby", "camera_topic", "run_s", "log_dir", "detector_server", "person_height_m", "vision_min_period_s",
+            "vision_extra_delay_s", "truth_port", "ground_flow", "gf_scale", "gf_min_period_s", "gf_height_offset_m", "gf_send_odometry"}
+
+
+def not_on_drone(node):
+    """The other way round: what a simulated flight gave the program and the drone lacks. On 2026-12-20 the real drone gave up looking after 6 s:
+    find_again_s 30 was in every simulated flight since walk30 and in no file on the drone (flight 41)."""
+    conf = (ln.split("#")[0].strip() for ln in (REPO / "node/config/bench.conf").read_text(encoding="utf-8").splitlines())
+    drone = {**{k.strip(): v.strip() for k, v in (ln.split("=", 1) for ln in conf if "=" in ln)}, **package()}
+    return {k: f"{v}, on the drone {drone.get(k, 'missing')}" for k, v in node.items() if k not in OWN | SIM_ONLY and not same(v, drone.get(k))}
+
+
 def differs(node):
     return {k: node.get(k, "missing") for k, v in package().items() if not same(node.get(k), v)}
 
@@ -45,6 +58,13 @@ def main(a):
                 for d, ks in seen.items():
                     bad += d != "{}"
                     print(f"{s} {what}: {len(ks)} cases", "as released" if d == "{}" else "DIFFER: " + d)
+                seen = {}
+                for k, c in cases.items():
+                    if what == "as flown" and not c.get("pi") and (n := get(k, c)) is not None and (m := not_on_drone(n)):
+                        seen.setdefault(json.dumps(m, sort_keys=True), []).append(k)
+                for d, ks in seen.items():
+                    bad += 1
+                    print(f"{s} as flown: {len(ks)} cases had settings THE DRONE DOES NOT HAVE: {d}")
         return bad > 0
     src, dst, more = a[0], a[1], dict(x.split("=", 1) for x in a[2:])
     d = json.loads(Path(src).read_text(encoding="utf-8"))

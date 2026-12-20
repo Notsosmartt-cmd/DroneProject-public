@@ -30,6 +30,11 @@ The drone flies the Pixhawk's own saved settings (real_params.py) plus ADDED, an
   wall             {"x", "y": m in the simulator's frame, "turned": deg, "h": m}: a wall 3 m wide that hides the wearer's legs (problem F21)
   node             other settings of the Pi's program {key: value}
   look             "textured": grass with a pattern on it, which the ground speed from the camera needs (problem F9)
+  compass          "right" (needs "trim"): PX4's own simulated compass, from the true attitude and PX4's map of the field, and the autopilot's level
+                   turned by SENS_BOARD_Y_OFF as on the real drone. Without it PX4 v1.18 reads Gazebo's compass a quarter turn off: nose-up
+                   looks like leaning sideways and bends the heading by 20 degrees or more (finding 278)
+  compass_off      [at rest, with the motors running], degrees clockwise (with "compass": "right"): how far the compass is off at the take-off
+                   heading, as a steady field in the drone's own axes. About [41, 61] on the real drone on 2026-12-19 (finding 278)
   gps_off          true: take-off and hover with GPS; once Follow is taken PX4 gets the ground speed (EKF2_EV_CTRL 4) and 2 s later no GPS at
                    all (EKF2_GPS_CTRL 0), landing included. Needs "node": {"ground_flow": "true", "gf_send_odometry": "true", ...}
   pi               true: the Pi's program runs on the real Pi (192.168.50.2), with the drone's own settings file (bench.conf) and only the
@@ -59,6 +64,7 @@ PI_SSH = ["ssh.exe", "-i", "C:\\Users\\you\\.ssh\\drone_pi", "-o", "BatchMode=ye
 PI_ONLY = {"connection": "udpin://0.0.0.0:14540", "component": "groundstation", "frame_source": "network", "truth_port": 0, "person_height_m": 1.72}   # 1.72: the simulated figure
 BAND = tuple(json.load(open(os.path.join(REPO, "sim", "flight_profile.json")))["follow"]["rungs"]["r25"]["band_m"])     # 1.8 to 3.2 m, as the ordinary follow
 BACK_S = (5.0, 10.0)     # back in range after being too near, too far: within these seconds (ordinary follows: about 1 and up to 8.5)
+SIM_DECL = 3.4      # PX4's map where the simulated lawn lies. The drone's saved one is its home's, 14 degrees away, and PX4 starts from it
 DRAG = 0.063        # wind force per kg and m/s: an estimate (0.015 m2 of drag area at 5 m/s), no log to fit it to
 
 
@@ -229,6 +235,13 @@ class KeepTime:
             self.log.flush()
 
 
+def iron(off):
+    """The steady field in the drone's axes that turns the compass by this many degrees at the take-off heading (east; the field at the
+    simulated place is 0.21 gauss along the ground, SIM_DECL east of north)"""
+    a = [math.radians(90 - SIM_DECL + d) for d in (0, off)]
+    return {"SIM_MAG_OFFSET_X": round(0.2136 * (math.cos(a[1]) - math.cos(a[0])), 4), "SIM_MAG_OFFSET_Y": round(0.2136 * (math.sin(a[0]) - math.sin(a[1])), 4)}
+
+
 def server_config(c, out, px4):
     """PX4's list of Gazebo systems plus wind, gusts included."""
     t = open(px4 + "/src/modules/simulation/gz_bridge/server.config").read()
@@ -252,7 +265,7 @@ def fly(out, name, c):
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
     rnd, alt = random.Random(c.get("seed", 1)), c.get("alt", 1.5)
-    variant = VARIANT[c.get("turn", 0.6)] + ("_trim" if c.get("trim") else "")
+    variant = VARIANT[c.get("turn", 0.6)] + ("_nomag" if c.get("compass") == "right" else "_trim" if c.get("trim") else "")
     world, pose = world_file(c, rnd)
     rate = clock_rate() if c.get("pi") else 1.0
     if c.get("pi"):
@@ -262,6 +275,9 @@ def fly(out, name, c):
         open(w, "w", encoding="utf-8").write(t.replace("<real_time_factor>1.0<", f"<real_time_factor>{1 / rate:.4f}<"))
     late = c.get("gps_late", 0)
     px = {**load(), **ADDED, "EKF2_EV_CTRL": 0, "MIS_TAKEOFF_ALT": alt, "SIM_GPS_USED": 0 if late else 10, **c.get("set", {})}
+    if c.get("compass") == "right":
+        assert c.get("trim") and c.get("turn", 0.6) == 0.6, "the model without Gazebo's compass is made for these only"
+        px |= {"SENS_EN_MAGSIM": 1, "SENS_BOARD_Y_OFF": 10.38, "EKF2_MAG_DECL": SIM_DECL, **iron(c.get("compass_off", [0, 0])[0])}
     if c.get("gps_zone"):
         px["SIM_GPS_ZONE"] = c["gps_zone"]
     start_volts = c.get("volts") or c.get("pack") or 12.0
@@ -378,6 +394,10 @@ def fly(out, name, c):
             r.wait(lambda: r.armed, 4)
         res["presses"], res["armed"] = presses, r.armed
         if r.armed:
+            if c.get("compass_off"):
+                for k, v in iron(c["compass_off"][1]).items():
+                    ob.px("param", "set", k, v)
+                r.note("test: motors running, the compass off by its second figure")
             if kind == "gps_climb":
                 r.wait(lambda: -r.z > 0.7, 20)
                 ob.px("param", "set", "SIM_GPS_USED", 0)

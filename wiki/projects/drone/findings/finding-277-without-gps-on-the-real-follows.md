@@ -1,0 +1,71 @@
+---
+title: >-
+  Finding 277: Without GPS on the real follow's video: the ground speed is 0.17 to 0.19 m/s off once the turn is corrected
+category: projects
+tags: [drone, finding, audit]
+node: finding
+id: 277
+number: 277
+status: recorded
+sources:
+  - "conversation"
+created: 2026-12-20T18:37:12Z
+updated: 2026-12-20T18:37:12Z
+summary: >-
+  Without GPS on the real follow's video: the ground speed is 0.17 to 0.19 m/s off once the turn is corrected
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-20
+---
+
+# Finding 277: Without GPS on the real follow's video: the ground speed is 0.17 to 0.19 m/s off once the turn is corrected
+
+*2026-12-20, the clean video of the first real follow ([[projects/drone/findings/finding-276-the-first-real-follow-94-seconds|finding 276]]) and `log_40.ulg`; no flight of its own. This is step 1 of [[projects/drone/findings/finding-273-what-gps-does-in-the-take|finding 273]], "watch only", done afterwards. Problem [[projects/drone/problems/F9-the-follow-fails-under-gps-error|F9]].*
+
+## What was found
+
+**1. The ground speed works on real pictures, worse than in Gazebo.** Against the autopilot's speed with GPS (GPS's own doubt 0.26 m/s), 91 s of follow at 14 pictures a second:
+
+| | Pictures with a reading | Middle error, m/s | 95% | Size against GPS |
+|---|---|---|---|---|
+| as the program is (lens -11.62, no shift in time) | 98% | 0.46 | 1.31 | 0.64 |
+| lens 2 degrees down, pictures 0.08 s later | 84% | 0.28 | 1.16 | 0.96 |
+| and the turn corrected, 0.2 s between pictures (first half / second half) | 97% / 93% | 0.17 / 0.19 | 0.46 / 0.58 | 1.00 |
+| Gazebo, for comparison | 97% | 0.04 | 0.2 | 1.01 |
+
+Settings were chosen on the first half of the flight and judged on the second.
+
+**2. What made the difference:** the program took the autopilot's turn between two pictures as exact. Letting it be up to some 0.3 degrees off, and solving for that from the ground itself, removed most of the error. The points above the ground (houses, trees) did not help. `gf_turn_sd_deg`, off by default, branch `ground-speed`.
+
+**3. The lens.** The size is right with the lens 0 to 1 degree down from the Pixhawk's level (0.5 best). Independent of the building lines of [[projects/drone/problems/F27-the-program-takes-the-camera-to-look|F27]] (0.7 up) and in agreement with them: not the 11.62 in use.
+
+**4. The autopilot's speed without GPS**, worked out with a plain filter on the recorded accelerometer (the attitude had GPS's help, so this is somewhat kind):
+
+| | Middle, m/s | Worst | Place lost in 30 s, middle / worst |
+|---|---|---|---|
+| program as it is | 0.31 / 0.53 | 1.74 | 4.1 / 9.4 m |
+| turn corrected | 0.13 / 0.13 | 0.40 | 1.7 / 3.5 m |
+| no ground speed at all | 2.6 / 3.6 | 4.3 | 107 / 118 m |
+
+**5. The follow with these errors**, fast simulator, 672 flights an arm, the shirt refused as often as on the real clips; share of good flights:
+
+| | GPS | program as it is | turn corrected |
+|---|---|---|---|
+| the rehearsal of the first flight (first2) | 99% | 93% | 99% |
+| straight walks with a stranger (line22) | 77% | 67% | 81% |
+| turning walks (walk53) | 50% | 32% | 52% |
+| crouches and walls (low33) | 98% | 39% | 24% |
+
+Crouches and walls are not solved: there the distance rests on the shoulders, which read too far ([[projects/drone/problems/F24-seen-at-an-angle-behind-a-wall|F24]]), and the speed error sets off swings. Some of those failures come from recordings that began below 1.6 m.
+
+## Limits
+
+One flight, one yard, daylight, one wearer. The height came from the bench session's measurement on the video. The real camera's delay is not yet in the simulated ground speed.
+
+## Record
+
+Branch `ground-speed`: `tools/ground_flow/real_video.py`, `turn_from_picture.py`, `real_filter.py`, `video_replay.cpp`, `tools/fast_sim/real_errors.py`.

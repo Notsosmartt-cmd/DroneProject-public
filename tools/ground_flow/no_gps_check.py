@@ -88,7 +88,7 @@ def flight(d):
 if __name__ == "__main__":
     for s in sys.argv[1:] or sys.exit(__doc__):
         ds = sorted(str(q.parent) for q in (ROOT / s).glob("*/result.json"))
-        with ProcessPoolExecutor(6) as ex:
+        with ProcessPoolExecutor(3) as ex:
             R = list(ex.map(flight, ds))
         (ROOT / s / "no_gps_check.json").write_text(json.dumps(R, indent=1))
         print("==", s)
