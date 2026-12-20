@@ -1,0 +1,32 @@
+
+box1_right: 12 good of 12; the drone's place by both logs agrees within 1.12 m
+  height from the picture, off by  middle +0.02 m, 90% from -0.11 to +0.09; middle of each flight -0.01 to +0.03
+  height it holds by, off by       middle -0.04 m, 90% from -0.17 to +0.08; middle of each flight -0.06 to -0.02
+  distance it follows by, off by   middle +0.00 m, 90% from -0.20 to +0.16; middle of each flight -0.04 to +0.05
+  true height                      middle +2.04 m, 90% from +1.90 to +2.19; middle of each flight +1.98 to +2.09
+  true distance                    middle +2.65 m, 90% from +2.28 to +4.66; middle of each flight +2.53 to +2.71
+  shirt answers on the followed person (12665): target 99.2%, not target 0.4%, can't tell 0.4%
+  each flight, middle: a000_v08_l picture +0.02, held -0.05, distance -0.01; a000_v08_r picture -0.01, held -0.05, distance -0.03; a000_v11_l picture +0.00, held -0.03, distance -0.04; a000_v11_r picture -0.01, held -0.04, distance +0.03; a045_v08_l picture +0.03, held -0.02, distance +0.05; a045_v08_r picture +0.01, held -0.04, distance -0.00; a045_v11_l picture +0.02, held -0.03, distance +0.04; a045_v11_r picture +0.01, held -0.05, distance -0.00; a090_v08_l picture +0.02, held -0.05, distance -0.03; a090_v08_r picture +0.01, held -0.05, distance -0.01; a090_v11_l picture +0.01, held -0.06, distance -0.04; a090_v11_r picture +0.02, held -0.02, distance +0.01
+
+box1_chip: 7 good of 12; the drone's place by both logs agrees within 1.57 m
+  height from the picture, off by  middle -0.23 m, 90% from -0.74 to -0.03; middle of each flight -0.50 to -0.18
+  height it holds by, off by       middle -0.29 m, 90% from -0.77 to -0.08; middle of each flight -0.52 to -0.22
+  distance it follows by, off by   middle +0.10 m, 90% from -0.17 to +0.33; middle of each flight +0.03 to +0.18
+  true height                      middle +2.31 m, 90% from +2.06 to +2.81; middle of each flight +2.19 to +2.60
+  true distance                    middle +2.56 m, 90% from +2.19 to +4.58; middle of each flight +2.38 to +2.71
+  shirt answers on the followed person (12590): target 96.9%, not target 1.0%, can't tell 2.2%
+  each flight, middle: a000_v08_l picture -0.22, held -0.28, distance +0.10; a000_v08_r picture -0.23, held -0.27, distance +0.06; a000_v11_l picture -0.29, held -0.34, distance +0.11; a000_v11_r picture -0.20, held -0.24, distance +0.08; a045_v08_l picture -0.24, held -0.28, distance +0.08; a045_v08_r picture -0.22, held -0.27, distance +0.09; a045_v11_l picture -0.28, held -0.35, distance +0.07; a045_v11_r picture -0.26, held -0.31, distance +0.03; a090_v08_l picture -0.18, held -0.22, distance +0.09; a090_v08_r picture -0.19, held -0.25, distance +0.18; a090_v11_l picture -0.50, held -0.52, distance +0.11; a090_v11_r picture -0.44, held -0.47, distance +0.14
+  NOT GOOD a000_v08_l {'height_m': [2.14, 2.55, 2.8], 'distance_m': [2.22, 2.43, 2.59], 'nearest_m': 1.78, 'too_near_s': 0.2, 'too_far_s': 3.3, 'still_following': True}
+  NOT GOOD a000_v11_l {'height_m': [2.3, 2.67, 2.91], 'distance_m': [2.2, 2.34, 2.46], 'nearest_m': 1.45, 'too_near_s': 1.0, 'too_far_s': 3.6, 'still_following': True}
+  NOT GOOD a000_v11_r {'height_m': [2.08, 2.34, 2.42], 'distance_m': [2.1, 2.43, 2.7], 'nearest_m': 1.37, 'too_near_s': 1.1, 'too_far_s': 4.4, 'still_following': True}
+  NOT GOOD a090_v11_l {'height_m': [2.26, 2.54, 2.63], 'distance_m': [2.13, 2.36, 2.53], 'nearest_m': 1.5, 'too_near_s': 0.8, 'too_far_s': 5.6, 'still_following': True}
+  NOT GOOD a090_v11_r {'height_m': [2.57, 2.71, 2.82], 'distance_m': [2.31, 2.39, 2.51], 'nearest_m': 1.95, 'too_near_s': 0.0, 'too_far_s': 3.9, 'still_following': True}
+
+box1_moved: 12 good of 12; the drone's place by both logs agrees within 1.95 m
+  height from the picture, off by  middle +0.02 m, 90% from -0.10 to +0.10; middle of each flight -0.02 to +0.04
+  height it holds by, off by       middle -0.03 m, 90% from -0.18 to +0.08; middle of each flight -0.07 to -0.01
+  distance it follows by, off by   middle -0.00 m, 90% from -0.23 to +0.17; middle of each flight -0.06 to +0.07
+  true height                      middle +2.03 m, 90% from +1.90 to +2.22; middle of each flight +1.98 to +2.10
+  true distance                    middle +2.63 m, 90% from +2.30 to +4.52; middle of each flight +2.49 to +2.78
+  shirt answers on the followed person (12649): target 99.1%, not target 0.3%, can't tell 0.6%
+  each flight, middle: a000_v08_l picture -0.02, held -0.07, distance -0.06; a000_v08_r picture +0.01, held -0.03, distance -0.03; a000_v11_l picture -0.01, held -0.06, distance -0.05; a000_v11_r picture +0.01, held -0.03, distance -0.03; a045_v08_l picture +0.02, held -0.03, distance +0.03; a045_v08_r picture +0.02, held -0.03, distance +0.01; a045_v11_l picture +0.02, held -0.01, distance -0.01; a045_v11_r picture +0.01, held -0.04, distance +0.03; a090_v08_l picture +0.04, held -0.01, distance +0.02; a090_v08_r picture +0.00, held -0.04, distance -0.02; a090_v11_l picture +0.04, held -0.01, distance +0.07; a090_v11_r picture -0.00, held -0.04, distance -0.04
