@@ -83,6 +83,26 @@ void World::load()
             off_[std::size_t(i) * 6 + 3 + c] = float(v / (hi - lo) - (at(hi, 7 + c) - at(lo, 7 + c)) / ((hi - lo) * 0.02));
         }
     }
+    // Without GPS (FAST_NOGPS=1; problem F9) the autopilot's speed comes from the camera in the drone's own axes and is turned into north and
+    // east by its own heading. A wrong heading then turns the whole way flown; it is no drift over the ground, as a recorded difference would
+    // be when replayed for a drone that flies another way. So only what is left without the turn is kept here, in the drone's true axes,
+    // and the believed place is the sum of the believed speed: nothing pulls it back.
+    no_gps_ = std::atoi(env("FAST_NOGPS", "0")) != 0;
+    for (int i = 0; no_gps_ && i < rec_.n; ++i) {
+        const auto at = [&](int j, int k) { return double(rec_.r[std::size_t(j) * C + k]); };
+        const int lo = std::max(0, i - w), hi = std::min(rec_.n - 1, i + w);
+        const double wrong = std::remainder(at(i, 10) - at(i, 13), 360.0) * RAD, yaw = at(i, 13) * RAD;
+        double b[2] = {0, 0}, g[2];
+        for (int c = 0; c < 2; ++c) {
+            for (int j = lo; j < hi; ++j) {
+                b[c] += at(j, 4 + c) / (hi - lo);
+            }
+            g[c] = (at(hi, 7 + c) - at(lo, 7 + c)) / ((hi - lo) * 0.02);
+        }
+        const double left[2] = {b[0] * std::cos(wrong) + b[1] * std::sin(wrong) - g[0], b[1] * std::cos(wrong) - b[0] * std::sin(wrong) - g[1]};
+        off_[std::size_t(i) * 6 + 3] = float(left[0] * std::cos(yaw) + left[1] * std::sin(yaw));    // ahead
+        off_[std::size_t(i) * 6 + 4] = float(left[1] * std::cos(yaw) - left[0] * std::sin(yaw));    // to the right
+    }
     perfect_ = *env("FAST_PERFECT") != 0;
     real_not_ = *env("FAST_REAL") ? std::atof(env("FAST_REAL")) : -1.0;
     real_stay_ = std::atof(env("FAST_STAY", "1"));
@@ -166,12 +186,22 @@ void World::advance()
             }
             d_.b[0] = d_.a[0], d_.b[1] = d_.a[1];
             d_.yaw = rec(t_, 10);
+            lost_[0] = off(t_, 0), lost_[1] = off(t_, 1);
         }
         t_ += 0.004;
         if (flying_) {
             const double none[3] = {0, 0, 0};
             const bool old = t_ - want_t_ > 0.6;
-            const double wrong[3] = {off(t_, 3), off(t_, 4), off(t_, 5)};
+            double wrong[3] = {off(t_, 3), off(t_, 4), off(t_, 5)};
+            if (no_gps_) {
+                const double turn = std::remainder(rec(t_, 10) - rec(t_, 13), 360.0) * RAD, yaw = d_.yaw * RAD - turn;
+                const double go[2] = {d_.v[0] * std::cos(turn) + d_.v[1] * std::sin(turn) - (wrong[0] * std::cos(yaw) - wrong[1] * std::sin(yaw)),
+                                      d_.v[1] * std::cos(turn) - d_.v[0] * std::sin(turn) - (wrong[0] * std::sin(yaw) + wrong[1] * std::cos(yaw))};
+                for (int c = 0; c < 2; ++c) {
+                    wrong[c] = d_.v[c] - go[c];
+                    lost_[c] += wrong[c] * 0.004;
+                }
+            }
             d_.step(fit_, 0.004, old ? none : want_, old ? 0.0 : want_[3], wrong);
         }
         for (int k = 7; k > 0; --k) {
@@ -180,7 +210,7 @@ void World::advance()
         if (flying_) {
             const double y = d_.yaw * RAD, af = d_.a[0] * std::cos(y) + d_.a[1] * std::sin(y), ar = d_.a[1] * std::cos(y) - d_.a[0] * std::sin(y),
                          vf = d_.v[0] * std::cos(y) + d_.v[1] * std::sin(y);
-            past_[0] = {d_.x[0] + off(t_, 0), d_.x[1] + off(t_, 1), d_.x[2] + off(t_, 2), d_.yaw, fit_.pitch0 + fit_.pitch_a * af + fit_.pitch_v * vf, fit_.roll_a * ar};
+            past_[0] = {d_.x[0] + (no_gps_ ? lost_[0] : off(t_, 0)), d_.x[1] + (no_gps_ ? lost_[1] : off(t_, 1)), d_.x[2] + off(t_, 2), d_.yaw, fit_.pitch0 + fit_.pitch_a * af + fit_.pitch_v * vf, fit_.roll_a * ar};
         } else {
             past_[0] = {rec(t_, 1), rec(t_, 2), rec(t_, 3), rec(t_, 10), rec(t_, 11), rec(t_, 12)};
         }

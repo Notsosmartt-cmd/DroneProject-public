@@ -29,6 +29,9 @@ The drone flies the Pixhawk's own saved settings (real_params.py) plus ADDED, an
                    simulated camera turns; the Pi's program is told with "node": {"camera_yaw_deg": ...}
   wall             {"x", "y": m in the simulator's frame, "turned": deg, "h": m}: a wall 3 m wide that hides the wearer's legs (problem F21)
   node             other settings of the Pi's program {key: value}
+  look             "textured": grass with a pattern on it, which the ground speed from the camera needs (problem F9)
+  gps_off          true: take-off and hover with GPS; once Follow is taken PX4 gets the ground speed (EKF2_EV_CTRL 4) and 2 s later no GPS at
+                   all (EKF2_GPS_CTRL 0), landing included. Needs "node": {"ground_flow": "true", "gf_send_odometry": "true", ...}
   pi               true: the Pi's program runs on the real Pi (192.168.50.2), with the drone's own settings file (bench.conf) and only the
                    settings in PI_ONLY changed. The PC plays the AI Camera: the person detector's boxes go with each picture, turned as
                    the mounted camera is, 15 a second, 95 ms old on arrival (finding 216); the shirt checks take what they take there
@@ -131,7 +134,7 @@ def where(who, sim_s):
 def world_file(c, rnd):
     """The lawn without its walking figures, with the case's wind and tilted ground."""
     import re
-    base = "shirt_follow_mpfb" if c.get("person") else "shirt_lawn"
+    base = "shirt_follow_mpfb" + ("_" + c["look"] if c.get("look") else "") if c.get("person") else "shirt_lawn"
     t = open(f"{REPO}/sim/gazebo/worlds/{base}.sdf", encoding="utf-8").read()
     if c.get("person"):
         for actor, who in (("target_blue", c["person"]), ("crosser_green", c.get("other") or {"bearing": 180, "away": 60, "turned": 0})):
@@ -395,7 +398,14 @@ def fly(out, name, c):
             if kind == "handover":
                 logic.set_follow(True)
                 res["follow_taken"] = r.wait(lambda: r.mode == "Offboard", 25)          # the radio lets it through when its 20 s are over
-                time.sleep(c.get("follow_s", 75))
+                t_follow = time.time()
+                if c.get("gps_off"):
+                    ob.px("param", "set", "EKF2_EV_CTRL", 4)
+                    time.sleep(2)
+                    ob.px("param", "set", "EKF2_GPS_CTRL", 0)
+                    r.note("test: GPS off, the ground speed in its place")
+                    res["gps_off"] = [ob.px("param", "show", "-q", k).split()[-1] for k in ("EKF2_EV_CTRL", "EKF2_GPS_CTRL")]
+                time.sleep(max(0.0, c.get("follow_s", 75) - (time.time() - t_follow)))
                 res["still_following"] = r.mode == "Offboard"
                 logic.set_follow(False) if c.get("then") != "landmode" else None   # the Land switch puts Follow off itself
                 time.sleep(0 if c.get("then") == "landmode" else 3)

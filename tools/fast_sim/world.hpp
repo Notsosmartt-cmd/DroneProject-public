@@ -36,6 +36,8 @@ private:
     double rec(double t, int c) const;
     double off(double t, int c) const;            // the autopilot's error at that time: place 0 to 2, speed 3 to 5
     std::vector<float> off_;
+    bool no_gps_ = false;                         // FAST_NOGPS: the speed comes from the camera, see load()
+    double lost_[2] = {0, 0};                     // and how far the believed place is off by now, m
     Person person(int who, double t) const;
     void advance();
     Lens lens() const;

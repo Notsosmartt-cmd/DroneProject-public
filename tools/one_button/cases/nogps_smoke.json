@@ -1,0 +1,86 @@
+{
+ "about": "smoke of nogps1",
+ "cases": {
+  "a045_v08_r": {
+   "seed": 9345,
+   "trim": true,
+   "gps_zone": 1,
+   "baro": true,
+   "set": {
+    "CA_ROTOR0_PX": 0.0884,
+    "CA_ROTOR0_PY": 0.0884,
+    "CA_ROTOR1_PX": -0.0884,
+    "CA_ROTOR1_PY": -0.0884,
+    "CA_ROTOR2_PX": 0.0884,
+    "CA_ROTOR2_PY": -0.0884,
+    "CA_ROTOR3_PX": -0.0884,
+    "CA_ROTOR3_PY": 0.0884,
+    "CA_ROTOR0_AX": 0,
+    "CA_ROTOR1_AX": 0,
+    "CA_ROTOR2_AX": 0,
+    "CA_ROTOR3_AX": 0,
+    "CA_ROTOR0_AZ": -1,
+    "CA_ROTOR1_AZ": -1,
+    "CA_ROTOR2_AZ": -1,
+    "CA_ROTOR3_AZ": -1,
+    "EKF2_HGT_REF": 0,
+    "EKF2_GPS_CTRL": 5,
+    "EKF2_REQ_HDRIFT": 0.3,
+    "EKF2_REQ_VDRIFT": 0.5,
+    "EKF2_EV_DELAY": 60,
+    "EKF2_MAG_TYPE": 1
+   },
+   "exit": "handover",
+   "hover_s": 0,
+   "person": {
+    "about": "today's flight: 9 m straight away, a turn of 45 degrees on the spot, 9 m on to the right",
+    "path": [
+     [
+      6.5,
+      0
+     ],
+     [
+      15.5,
+      0
+     ],
+     [
+      21.86,
+      6.36
+     ]
+    ],
+    "speed": 0.8,
+    "stops": {
+     "0": 76,
+     "2": 400
+    },
+    "face_drone": true
+   },
+   "follow_s": 72,
+   "build": "shirt_node_first51",
+   "then": "landmode",
+   "node": {
+    "visual_height_upright": "true",
+    "shoulder_model": "/mnt/g/DroneProject/sources/downloads/yolo/ncnn/yolo11n_pose_160_ncnn_model",
+    "find_by_place_trust": 12,
+    "tracker_same_head": "true",
+    "identity_part_against": 0.25,
+    "stay_with_s": 4,
+    "walk_on_deg_s": 90,
+    "walk_on_stay_s": 3,
+    "follow_brake_react_s": 0.3,
+    "follow_catch_floor_m": 2.2,
+    "follow_catch_extra_m_s": 0.5,
+    "turned_back_m_s": 2,
+    "turned_within_m": 3,
+    "identity_alone_against": 0.33,
+    "ground_flow": "true",
+    "gf_scale": 0.5,
+    "gf_min_period_s": 0.06,
+    "gf_height_offset_m": 0.08,
+    "gf_send_odometry": "true"
+   },
+   "look": "textured",
+   "gps_off": true
+  }
+ }
+}
