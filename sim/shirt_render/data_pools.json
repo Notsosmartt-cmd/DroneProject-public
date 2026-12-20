@@ -328,6 +328,20 @@
    ],
    "note": "Every person the stock detector found in 1,215 frames of six phone clips of 2026-12-12 (park, playground, parking lot, mall), labelled by what the crop shows and by who it is; crops/index.csv carries who, hidden_by_object, overlap, edge and height for filtering; frames.csv has the wearer's box in each frame. One recording day and a phone, so a reference set: test only, never train on it, and tune no rule on it without saying so. Record: its MANIFEST.md and wiki finding 204."
   },
+  "real_drone_2026-12-19_20": {
+   "path": "../../sources/downloads/real_drone_2026-12-19_20",
+   "kind": "real",
+   "scheme": "evidence3",
+   "status": "labelled by eye 2026-12-20 (the owner: \"Label the recordings\")",
+   "crops": "crops/{split}/{class}",
+   "splits": [
+    "test"
+   ],
+   "allowed": [
+    "test"
+   ],
+   "note": "Test only, private. The drone camera's own recordings: the first two daylight flights of 2026-12-20, the bench run and the night clips of 2026-12-19. 1,036 crops, 657 of the wearer; boxes of the stock detector. Scored by tools/audit/drone_scores.py; not among compare_rules.json's real tests."
+  },
   "v3.6": {
    "path": "synthetic_data/v3.6_2026-12-15_real_look_and_cover",
    "kind": "synthetic",

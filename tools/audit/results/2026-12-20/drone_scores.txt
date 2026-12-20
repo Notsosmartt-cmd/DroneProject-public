@@ -1,0 +1,77 @@
+heavy_guard: drone_scores starts 13:52:30
+follow: the video starts at 47.05 s of the flight's clock, boxes agree within 5 px; 238 crops have a box of the drone, 238 an answer
+pole: the video starts at 80.40 s of the flight's clock, boxes agree within 6 px; 222 crops have a box of the drone, 222 an answer
+
+1. target / can't tell / NOT TARGET, % (pair with the torso classifier; boxes of the stock detector)
+                                          today's: 3.2 run 1  3.7 run 3, last 4 epoc  3.7 run 4, last 4 epoc  3.7 run 5, last 4 epoc  3.7, five runs average
+daylight: front                    228          96 /   2 /   2          95 /   1 /   4          95 /   1 /   4          96 /   1 /   3          97 /   2 /   0
+daylight: side                      64          92 /   0 /   8          92 /   0 /   8          91 /   0 /   9          92 /   0 /   8          92 /   0 /   8
+daylight: BACK                      77          55 /  26 /  19          56 /  31 /  13          52 /  27 /  21          44 /  30 /  26          53 /  31 /  16
+  back, follow                      61          49 /  31 /  20          56 /  38 /   7          49 /  31 /  20          41 /  38 /  21          51 /  36 /  13
+  back, pole                        16          75 /   6 /  19          56 /   6 /  38          62 /  12 /  25          56 /   0 /  44          62 /  12 /  25
+  back, 200 px and taller           77          55 /  26 /  19          56 /  31 /  13          52 /  27 /  21          44 /  30 /  26          53 /  31 /  16
+indoors: front and side             69          88 /   0 /  12          86 /   0 /  14          88 /   0 /  12          87 /   0 /  13          83 /   0 /  17
+indoors: back                       20          65 /  25 /  10          30 /   0 /  70          65 /   5 /  30          35 /  35 /  30          70 /  15 /  15
+night (all front)                  171         100 /   0 /   0          99 /   1 /   0          97 /   2 /   1          99 /   0 /   1         100 /   0 /   0
+the wearer, nothing to be read      28           4 /  29 /  68           4 /  25 /  71           0 /  25 /  75           0 /  11 /  89           4 /  18 /  79
+other people, daylight              75           0 /   3 /  97           0 /   4 /  96           8 /   4 /  88           0 /   4 /  96           0 /   3 /  97
+other people, night                 80           6 /   0 /  94           0 /   1 /  99           1 /   4 /  95           1 /   4 /  95           1 /   1 /  98
+same person, white shirt, indoors  218           0 /   1 /  99           0 /   1 /  99           0 /   1 /  99           0 /   2 /  98           0 /   0 / 100
+the shirt held in the hand          52          13 /   4 /  83          10 /   0 /  90          10 /   0 /  90           8 /   0 /  92           8 /   2 /  90
+
+every run, daylight back views refused, all daylight views refused, others called target:
+  today's: 3.2 run 1                    19%    7%    0%
+  3.2 run 2                             38%   12%    0%
+  3.2 run 3                             18%   11%    0%
+  3.2 run 4                             21%   12%    0%
+  3.2 run 5                             30%   12%    0%
+  3.7 run 3, last 4 epochs averaged     13%    7%    0%
+  3.7 run 4, last 4 epochs averaged     21%    9%    8%
+  3.7 run 5, last 4 epochs averaged     26%    9%    0%
+  3.7, five runs averaged               16%    5%    0%
+
+2. boxes: the same 369 crops of the wearer in the two flights; the drone's boxes sit 66 px too high in the middle
+  today's: 3.2 run 1
+    all    369   right boxes  87 /   7 /   7   the drone's boxes  83 /   4 /  13   said in flight (369)  83 /   3 /  14
+    front  228   right boxes  96 /   2 /   2   the drone's boxes  94 /   3 /   3   said in flight (228)  95 /   3 /   2
+    side    64   right boxes  92 /   0 /   8   the drone's boxes  89 /   0 /  11   said in flight (64)  88 /   0 /  12
+    BACK    77   right boxes  55 /  26 /  19   the drone's boxes  45 /  10 /  44   said in flight (77)  42 /   6 /  52
+  3.7 run 3, last 4 epochs averaged
+    all    369   right boxes  86 /   7 /   7   the drone's boxes  77 /   8 /  15
+    front  228   right boxes  95 /   1 /   4   the drone's boxes  87 /   2 /  11
+    side    64   right boxes  92 /   0 /   8   the drone's boxes  72 /   3 /  25
+    BACK    77   right boxes  56 /  31 /  13   the drone's boxes  53 /  27 /  19
+  3.7 run 4, last 4 epochs averaged
+    all    369   right boxes  85 /   6 /   9   the drone's boxes  79 /   7 /  14
+    front  228   right boxes  95 /   1 /   4   the drone's boxes  88 /   2 /  10
+    side    64   right boxes  91 /   0 /   9   the drone's boxes  77 /   3 /  20
+    BACK    77   right boxes  52 /  27 /  21   the drone's boxes  57 /  25 /  18
+  3.7 run 5, last 4 epochs averaged
+    all    369   right boxes  84 /   7 /   9   the drone's boxes  80 /   7 /  13
+    front  228   right boxes  96 /   1 /   3   the drone's boxes  89 /   2 /   9
+    side    64   right boxes  92 /   0 /   8   the drone's boxes  84 /   2 /  14
+    BACK    77   right boxes  44 /  30 /  26   the drone's boxes  52 /  26 /  22
+  3.7, five runs averaged
+    all    369   right boxes  87 /   8 /   5   the drone's boxes  83 /   8 /   9
+    front  228   right boxes  97 /   2 /   0   the drone's boxes  91 /   3 /   6
+    side    64   right boxes  92 /   0 /   8   the drone's boxes  86 /   0 /  14
+    BACK    77   right boxes  53 /  31 /  16   the drone's boxes  57 /  29 /  14
+
+3. NOT TARGET, %: the drone's boxes, the same shifted down by problem D20's figures, right boxes; change from the drone's to the shifted ones
+  today's: 3.2 run 1                  all views        369   13%    8%    7%   -5 points (-9 to -1; 39 pieces of 5 s)
+  today's: 3.2 run 1                  BACK              77   44%   25%   19%   -19 points (-36 to -5; 14 pieces of 5 s)
+  today's: 3.2 run 1                  BACK, pole only   16   38%   19%   19%   -19 points (-56 to +0; 5 pieces of 5 s)
+    the drone's boxes here against its answers in flight: 91% the same; right boxes against the drone's boxes, back views: +25 points (+8 to +39; 14 pieces of 5 s)
+  3.7 run 3, last 4 epochs averaged   all views        369   15%    9%    7%   -6 points (-11 to -1; 39 pieces of 5 s)
+  3.7 run 3, last 4 epochs averaged   BACK              77   19%   17%   13%   -3 points (-12 to +7; 14 pieces of 5 s)
+  3.7 run 3, last 4 epochs averaged   BACK, pole only   16   38%   12%   38%   -25 points (-44 to -11; 5 pieces of 5 s)
+  3.7 run 4, last 4 epochs averaged   all views        369   14%    9%    9%   -5 points (-8 to -2; 39 pieces of 5 s)
+  3.7 run 4, last 4 epochs averaged   BACK              77   18%   18%   21%   +0 points (-7 to +7; 14 pieces of 5 s)
+  3.7 run 4, last 4 epochs averaged   BACK, pole only   16   31%   25%   25%   -6 points (-38 to +18; 5 pieces of 5 s)
+  3.7 run 5, last 4 epochs averaged   all views        369   13%   10%    9%   -2 points (-6 to +1; 39 pieces of 5 s)
+  3.7 run 5, last 4 epochs averaged   BACK              77   22%   19%   26%   -3 points (-12 to +7; 14 pieces of 5 s)
+  3.7 run 5, last 4 epochs averaged   BACK, pole only   16   38%   25%   44%   -12 points (-40 to +43; 5 pieces of 5 s)
+  3.7, five runs averaged             all views        369    9%    6%    5%   -3 points (-6 to +0; 39 pieces of 5 s)
+  3.7, five runs averaged             BACK              77   14%   13%   16%   -1 points (-9 to +5; 14 pieces of 5 s)
+  3.7, five runs averaged             BACK, pole only   16   19%   12%   25%   -6 points (-38 to +0; 5 pieces of 5 s)
+heavy_guard: drone_scores ended 13:53:20 (exit 0)
