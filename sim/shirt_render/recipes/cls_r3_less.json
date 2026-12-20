@@ -1,0 +1,134 @@
+{
+ "name": "cls_r3_less",
+ "task": "classify",
+ "scheme": "evidence3",
+ "about": "Row 3's test (C31): cls_q_all plus the strangers' crops left out by the shared-crop rule that hold a piece of the wearer, where the stranger is the larger.",
+ "train": [
+  {
+   "pool": "v3.2",
+   "split": "train",
+   "batches": [
+    "a"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  },
+  {
+   "pool": "v3.7",
+   "split": "train",
+   "batches": [
+    "first"
+   ]
+  },
+  {
+   "pool": "v3.6.2",
+   "split": "train",
+   "batches": [
+    "shared1"
+   ]
+  },
+  {
+   "pool": "v3.7",
+   "split": "train",
+   "batches": [
+    "shared1"
+   ]
+  }
+ ],
+ "val": [
+  {
+   "pool": "v3.6",
+   "split": "val",
+   "batches": [
+    "val1"
+   ]
+  },
+  {
+   "pool": "v3.2",
+   "split": "val",
+   "batches": [
+    "a"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "pool": "v3.6.2",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  },
+  {
+   "pool": "v3.7",
+   "split": "test",
+   "batches": [
+    "modtest"
+   ]
+  }
+ ],
+ "keep_last_epochs": 4,
+ "relabel": [
+  {
+   "pool": "v3.6.2",
+   "from": "not_target",
+   "to": "drop",
+   "roles": [
+    "train"
+   ],
+   "where": {
+    "wearer_part": [
+     "more"
+    ]
+   },
+   "why": "the wearer fills more of the box than the stranger: by eye the picture is the wearer in front, so 'not target' would contradict the wearer's own crop (C31)"
+  },
+  {
+   "pool": "v3.6.2",
+   "from": "cant_tell",
+   "to": "drop",
+   "roles": [
+    "train"
+   ],
+   "where": {
+    "wearer_part": [
+     "more"
+    ]
+   },
+   "why": "the wearer fills more of the box than the stranger: by eye the picture is the wearer in front, so 'not target' would contradict the wearer's own crop (C31)"
+  },
+  {
+   "pool": "v3.7",
+   "from": "not_target",
+   "to": "drop",
+   "roles": [
+    "train"
+   ],
+   "where": {
+    "wearer_part": [
+     "more"
+    ]
+   },
+   "why": "the wearer fills more of the box than the stranger: by eye the picture is the wearer in front, so 'not target' would contradict the wearer's own crop (C31)"
+  },
+  {
+   "pool": "v3.7",
+   "from": "cant_tell",
+   "to": "drop",
+   "roles": [
+    "train"
+   ],
+   "where": {
+    "wearer_part": [
+     "more"
+    ]
+   },
+   "why": "the wearer fills more of the box than the stranger: by eye the picture is the wearer in front, so 'not target' would contradict the wearer's own crop (C31)"
+  }
+ ]
+}
