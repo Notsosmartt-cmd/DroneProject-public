@@ -1,0 +1,46 @@
+---
+title: >-
+  F26: After an automatic landing the program starts to follow again on the ground
+category: projects
+tags: [drone, problem, follow]
+node: problem
+id: F26
+area: follow
+status: found
+track: software
+found_in: R044
+sources:
+  - "conversation"
+created: 2026-12-20T17:42:45Z
+updated: 2026-12-20T17:42:45Z
+summary: >-
+  After an automatic landing the program starts to follow again on the ground
+provenance:
+  extracted: 0.8
+  inferred: 0.15
+  ambiguous: 0.05
+base_confidence: 0.7
+lifecycle: draft
+lifecycle_changed: 2026-12-20
+---
+
+# F26: After an automatic landing the program starts to follow again on the ground
+
+## Problem and evidence
+
+After the landing of 2026-12-20 ([[projects/drone/findings/finding-276-the-first-real-follow-94-seconds|finding 276]]) the Pixhawk switched the motors off and reported the mode it had before the landing, "Offboard", though the owner's Follow switch was off. The program takes "Offboard" alone for the pilot's order (`Px4Link::offboard_active`), so it engaged on the ground, sent speeds (up to 2 m/s back) for 12 s and started to look for the wearer, until it gave up. With the motors off nothing moved. They would have to be armed for it to matter, and the press that arms takes off in another mode.
+
+## Fix
+
+Engage only when the Pixhawk also says armed and in the air (`armed()`, `in_air()` are there).
+
+## Test and pass mark
+
+In the simulator: after a landing with the switch the program stays idle until the next take-off, in 3 of 3; the one-press flight still engages, 12 of 12.
+
+## History
+
+- 2026-12-20: found in the first real follow.
+- 2026-12-20, 15:44 ([[projects/drone/findings/finding-283-the-first-real-follow-with-the|finding 283]]): happened again after the third follow's landing; motors off. Handed to the simulation session.
+- 2026-12-20, about 16:30: **taken on by the simulation session** (guard name b095cdda, "Drone takeoff/hover Gazebo simulation"), on a branch of its own; the evidence of the real flights 40 to 42 was handed to it (findings 276, 280, 283). The release of any fix to the drone stays with the session that holds the drone, and needs the owner's yes.
+- 2026-12-20 (handed over to the session of F9): it happens in every simulated flight too (40 of 40 looked at: "Disarmed by landing", then "tracking engaged (2)"). `engage_in_air_only` (branch `follow-fixes`, off by default): Offboard counts only while PX4 says the drone is in the air. Being flown (`f26_air`).
