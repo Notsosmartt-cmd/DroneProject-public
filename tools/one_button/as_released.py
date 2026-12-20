@@ -33,12 +33,16 @@ SIM_ONLY = {"component", "world", "auto_takeoff", "start_offboard", "start_at_ho
             "vision_extra_delay_s", "truth_port", "ground_flow", "gf_scale", "gf_min_period_s", "gf_height_offset_m", "gf_send_odometry"}
 
 
+# given by takeoff_case.py and fly.py to every flight of their own accord, and off on the drone when no file there names them: new sets say so
+UNNAMED = {"find_again_s": 0, "escape_unseen_s": 0}
+
+
 def not_on_drone(node):
     """The other way round: what a simulated flight gave the program and the drone lacks. On 2026-12-20 the real drone gave up looking after 6 s:
     find_again_s 30 was in every simulated flight since walk30 and in no file on the drone (flight 41)."""
     conf = (ln.split("#")[0].strip() for ln in (REPO / "node/config/bench.conf").read_text(encoding="utf-8").splitlines())
     drone = {**{k.strip(): v.strip() for k, v in (ln.split("=", 1) for ln in conf if "=" in ln)}, **package()}
-    return {k: f"{v}, on the drone {drone.get(k, 'missing')}" for k, v in node.items() if k not in OWN | SIM_ONLY and not same(v, drone.get(k))}
+    return {k: f"{v}, on the drone {drone.get(k, 'missing')}" for k, v in node.items() if k not in OWN | SIM_ONLY and not same(v, drone.get(k, UNNAMED.get(k)))}
 
 
 def differs(node):
@@ -69,7 +73,7 @@ def main(a):
     src, dst, more = a[0], a[1], dict(x.split("=", 1) for x in a[2:])
     d = json.loads(Path(src).read_text(encoding="utf-8"))
     for c in d["cases"].values():
-        c["node"] = {"shoulder_model": MODEL, **package(), **more}
+        c["node"] = {"shoulder_model": MODEL, **UNNAMED, **package(), **more}
     Path(dst).write_text(json.dumps(d, indent=1), encoding="utf-8")
     return 0
 
