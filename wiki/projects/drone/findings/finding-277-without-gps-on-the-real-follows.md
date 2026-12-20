@@ -71,6 +71,8 @@ Anything from about 5 up to 4 down fits about as well; by stretches of 13 s the 
 | turning walks (walk53) | 50% | 32% | 52% |
 | crouches and walls (low33) | 98% | 39% | 24% |
 
+**The last row is too dark** (corrected 2026-12-20, 14:08): the fast simulator gave the program a recorded ratio of shoulder width to torso length that did not belong to the moment simulated, so shoulders seen from the side passed for square-on. Mended on branch `ground-speed` (library `torso3`), low33 reads 51% with flight 40's error as it is, 86% with the lens's turn corrected as well, 63% with flight 41's; GPS 99%. The other rows move by a few percent.
+
 Crouches and walls are not solved: there the distance rests on the shoulders, which read too far ([[projects/drone/problems/F24-seen-at-an-angle-behind-a-wall|F24]]), and the speed error sets off swings. Some of those failures come from recordings that began below 1.6 m.
 
 ## Limits
