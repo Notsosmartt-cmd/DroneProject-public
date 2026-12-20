@@ -15,7 +15,7 @@ verdict_for: "3.5, 3.6"
 sources:
   - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
 created: 2026-12-10T05:58:57Z
-updated: 2026-12-17T17:54:46Z
+updated: 2026-12-20T16:43:46Z
 summary: >-
   The look-alike in a blue long-sleeve with another print is called target on 6.8% of its test crops, the highest of any role; training has one other print image.
 provenance:
@@ -74,6 +74,7 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 - 2026-12-15: version 3.6 approved by the owner, with this in it.
 - 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Kept, for its Gazebo test first.** The other prints help offline: taken out of version 3.5 they were accepted 87% against 70% (finding 118), and with version 3.6 people in another print are let in less on the real photos at equal strictness ([[projects/drone/findings/finding-224-why-version-3-6-loses-on-the|finding 224]]). What decides is the lock: the print look-alike crossings in Gazebo with version 3.6's models (L13) before any more are rendered.
 - 2026-12-17, 12:55: status waiting for L13's Gazebo test: everything an agent can do on the stills there are is done (findings 224 to 235).
+- 2026-12-20, counted again on version 3.7 ([[projects/drone/findings/finding-274-the-waiting-data-candidates-counted-again|finding 274]]): kept: let in on 12.5% of 472 rendered test crops, as by versions 3.2 (13.3%) and 3.6 (12.0%); it is 59 of the 106 strangers let in. From the front 15%, the side 25%, behind 4%. One weakness with strangers in white prints on dark tops ([[projects/drone/problems/C30-nobody-in-the-stills-wears-a-patterned|C30]]): a light print reads as the shirt.
 
 ## Links
 

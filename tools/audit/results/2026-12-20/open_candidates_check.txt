@@ -1,0 +1,81 @@
+6890 rendered test crops: the wearer labelled target 1235, strangers 5291; each model lets 2% of these strangers through
+                                                                    p_base       p_all       q_all
+
+THE WEARER FOUND (crops labelled target)
+  all                                                   1235          78.5%       93.7%       94.0%
+ C16 light
+  sun                                                    332          76.9%       94.2%       93.7%
+  low_sun                                                342          78.4%       93.7%       94.1%
+  overcast                                               561          79.5%       93.4%       94.2%
+  weather high_sun                                       104          72.7%       90.6%       92.9%
+ C17 among trees
+  winter_forest                                          235          72.5%       87.3%       87.1%
+  woodland_test                                          149          73.4%       95.0%       96.4%
+  every other test place                                 851          81.1%       95.3%       95.5%
+ C11 far front views
+  front, over 15 m                                       173          93.5%       99.1%       98.5%
+  front, 8 to 15 m                                       179          98.4%      100.0%      100.0%
+  front, to 8 m                                           83          94.5%       98.8%      100.0%
+ C19 half hidden
+  under half visible                                      39          81.5%       94.4%       97.4%
+  half to 90% visible                                    210          81.2%       93.9%       95.6%
+  90% and more                                           986          77.8%       93.7%       93.5%
+ C12 camera noise
+  noise to 1.2                                           410          80.2%       95.0%       94.4%
+  noise over 2.1                                         406          79.5%       92.9%       92.4%
+ views
+  front                                                  435          95.7%       99.4%       99.4%
+  side                                                   417          88.4%       96.5%       97.0%
+  back                                                   383          48.2%       84.2%       84.6%
+
+STRANGERS LET IN
+  all                                                   5291           2.0%        2.0%        2.0%
+ C15, C22 by what they wear
+  the same cloth without the print (C15)                1083           1.1%        1.4%        1.5%
+  blue long sleeve, another print (C22)                  472          13.3%       12.0%       12.5%
+  plain blue long sleeve                                 699           0.6%        0.6%        1.4%
+  navy                                                   730           1.8%        1.7%        1.3%
+  blue short sleeve                                      410           1.1%        1.7%        1.0%
+  another colour                                        1897           0.4%        0.5%        0.4%
+ C18 weather
+  snow                                                   364           6.1%        4.6%        5.1%
+  rain                                                   497           1.1%        1.6%        1.4%
+  haze                                                   712           1.9%        1.5%        1.2%
+  clear                                                 2527           1.8%        2.1%        2.0%
+ C31 the wearer in the box
+  10% and more of the box is the wearer                  143           8.3%        7.1%        4.2%
+  none of it                                            2689           2.2%        1.6%        1.8%
+
+CROSS-CHECKS
+  strangers: Winter Forest, no snowfall                  976           1.2%        1.8%        1.5%
+  strangers: snowfall, other places                      279           6.8%        4.5%        5.2%
+  strangers: snowfall, without the other print           319           4.8%        3.4%        3.4%
+  strangers: no snowfall, without the other print       4500           0.6%        0.8%        0.8%
+  wearer: snowfall, other places                          60          80.7%       98.0%       97.3%
+  wearer: Winter Forest, back views                       82          40.2%       68.5%       71.2%
+  wearer: Winter Forest, front and side                  153          89.8%       97.4%       95.6%
+  wearer: other places, back views                       301          50.4%       88.4%       88.3%
+  other print: seen from the front                       114          27.4%       13.5%       14.7%
+  other print: from the side                             136          19.9%       23.8%       24.9%
+  other print: from behind                               222           2.2%        4.1%        3.8%
+  wearer's back views, 0 to 100 px                        71          29.9%       63.4%       59.7%
+  wearer's back views, 100 to 200 px                      96          50.0%       81.2%       79.8%
+  wearer's back views, 200 to 550 px                      67          52.8%       91.0%       94.9%
+  wearer's back views, 550 to 9999 px                    149          53.7%       92.9%       95.0%
+
+THE WEARER'S BACK VIEWS BY TEST AND SIZE (labelled target)
+  v3.1 test: all sizes                                    28*         42.1%       79.3%       85.7%
+  v3.1 test: 0 to 200 px                                  15*         26.7%       74.7%       73.3%
+  v3.1 test: 200 to 9999 px                               13*         60.0%       84.6%      100.0%
+  v3.2 test: all sizes                                    35          41.7%       67.4%       63.4%
+  v3.2 test: 0 to 200 px                                  31          41.3%       63.2%       61.3%
+  v3.2 test: 200 to 9999 px                                4*         45.0%      100.0%       80.0%
+  v3.3 pilot test: all sizes                              21*         41.9%       81.9%       73.3%
+  v3.3 pilot test: 0 to 200 px                            18*         43.3%       78.9%       68.9%
+  v3.3 pilot test: 200 to 9999 px                          3*         33.3%      100.0%      100.0%
+  module test: all sizes                                  65          48.6%       77.2%       76.3%
+  module test: 0 to 200 px                                56          47.1%       74.3%       72.5%
+  module test: 200 to 9999 px                              9*         57.8%       95.6%      100.0%
+  module test 3.7: all sizes                             234          50.3%       89.4%       91.0%
+  module test 3.7: 0 to 200 px                            47          38.7%       77.4%       76.6%
+  module test 3.7: 200 to 9999 px                        187          53.3%       92.4%       94.7%

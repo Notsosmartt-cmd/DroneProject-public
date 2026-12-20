@@ -8,7 +8,7 @@ id: C15
 area: data-candidate
 taken_into: "3.7"
 verdict_for: "3.7"
-status: waiting
+status: done
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-054-version-3-2-beats-version-3-1-on]]"
@@ -20,7 +20,7 @@ blocked_by: "D1"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-19T13:44:10Z
+updated: 2026-12-20T16:43:47Z
 summary: >-
   The same cloth without the print accepted too often (12.2% against version 3.1's 5.1%; 11.2% at 192 px with a seed spread of 0.8-17.9%)
 provenance:
@@ -57,6 +57,7 @@ not yet: after a validation batch exists, count these look-alikes by view and di
 - 2026-12-17 (triage of the candidates): agreed in version 3.5 (row 7) but never built; 3.5's pilot rendered without it and 3.6 did not take it up, so it has no version to give a verdict for. What it is after, the plain cloth taken for the wearer, is close to [[projects/drone/problems/C28-other-people-in-the-stills-wear-blue|C28]] (strangers' tops, 3.7 row 4); weigh the two together.
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 - 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); this is its row 4 (weighed with C28).
+- 2026-12-20, counted again on version 3.7 ([[projects/drone/findings/finding-274-the-waiting-data-candidates-counted-again|finding 274]]): **closed:** the same cloth without the print is let in on 1.5% of 1,083 rendered test crops by version 3.7, under the 2% of all strangers.
 
 ## Links
 

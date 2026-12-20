@@ -16,7 +16,7 @@ blocked_by: "H5"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-10T04:41:12Z
+updated: 2026-12-20T16:43:46Z
 summary: >-
   Camera noise above the renders' range
 provenance:
@@ -48,6 +48,7 @@ not yet
 
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: waits on the camera).
 - 2026-12-12 11:40 ([[projects/drone/findings/finding-156-the-real-cameras-look-measured-and|finding 156]]): the real camera's noise is 0.6-2.2 levels, inside the renders' range, not above it.
+- 2026-12-20, counted again on version 3.7 ([[projects/drone/findings/finding-274-the-waiting-data-candidates-counted-again|finding 274]]): kept: the highest third of noise 92% found against 94% for the lowest, 2 points, not clear.
 
 ## Links
 

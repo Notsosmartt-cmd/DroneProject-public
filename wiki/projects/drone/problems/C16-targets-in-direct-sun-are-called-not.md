@@ -6,7 +6,7 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C16
 area: data-candidate
-status: waiting
+status: done
 lane: a data version
 track: software
 blocked_by: "D1"
@@ -15,7 +15,7 @@ verdict_for: "3.5, 3.6, 3.7"
 sources:
   - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
 created: 2026-12-10T05:48:01Z
-updated: 2026-12-19T13:44:10Z
+updated: 2026-12-20T16:43:47Z
 summary: >-
   In direct sun 26% of target crops are called not target, against 12-13% in overcast and low sun.
 provenance:
@@ -52,6 +52,7 @@ Not yet. First look at a sheet of the sunlit target crops called not target, to 
 - 2026-12-17, 11:18: training test T7 ([[projects/drone/findings/finding-232-brighter-shirt-in-training-lifts-the|finding 232]]): brighter cloth lifts the brightest real third (62 to 67%); darker whole pictures make the darkest real third worse (57 to 53%).
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 - 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); this is its row 7.
+- 2026-12-20, counted again on version 3.7 ([[projects/drone/findings/finding-274-the-waiting-data-candidates-counted-again|finding 274]]): **closed on rendered crops:** the wearer in sun is found in 94% of 332 test crops, overcast 94% of 561 (version 3.2: 77 and 80%). On the real photos the brightest third of the cloth is no longer missed more ([[projects/drone/findings/finding-261-what-version-3-7-still-misses-on|finding 261]]).
 
 ## Links
 

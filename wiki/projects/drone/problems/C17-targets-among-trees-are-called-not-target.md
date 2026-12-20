@@ -15,7 +15,7 @@ verdict_for: "3.5"
 sources:
   - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
 created: 2026-12-10T05:48:01Z
-updated: 2026-12-17T17:54:40Z
+updated: 2026-12-20T16:43:46Z
 summary: >-
   In the test-only Winter Forest 30% of target crops are called not target and in the test woodland 18%, against 8-13% in the open places.
 provenance:
@@ -49,6 +49,7 @@ Not yet. Version 3.2 already trains on one woodland layout (8 m spacing only: th
 - 2026-12-10: in version 3.5, agreed by the owner (version 3.5 with every row except row 6 (C10), and the torso-crop pool (C21)).
 - 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Not judged; a later version.** Agreed in version 3.5; its per-change test did not take the woodland out alone, and 3.6 and 3.6.2 do not weight it. Out of [[projects/drone/plan/data-version-3-7|3.7]]: a rendered fault with no sign on the real photos, which hold no trees around the wearer. Waits for a version made for the checkpoints among trees.
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
+- 2026-12-20, counted again on version 3.7 ([[projects/drone/findings/finding-274-the-waiting-data-candidates-counted-again|finding 274]]): kept, as back views: the test woodland is closed (96%); in Winter Forest front and side views are found in 96%, back views in 71% of 82 against 88% of 301 elsewhere.
 
 ## Links
 

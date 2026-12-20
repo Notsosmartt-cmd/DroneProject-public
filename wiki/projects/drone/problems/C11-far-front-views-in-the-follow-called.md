@@ -6,7 +6,7 @@ tags: [drone, problem, data-candidate]
 node: problem
 id: C11
 area: data-candidate
-status: waiting
+status: done
 lane: a data version
 relationships:
   - target: "[[projects/drone/findings/finding-071-distance-changes-how-well-side-views]]"
@@ -20,7 +20,7 @@ blocked_by: "D1"
 sources:
   - "local: docs/DATA_POOLS.md (candidate table, moved 2026-12-09)"
 created: 2026-12-10T04:04:54Z
-updated: 2026-12-17T17:54:39Z
+updated: 2026-12-20T16:43:47Z
 summary: >-
   Far views in the follow: front views over 15 m called "not target"
 provenance:
@@ -54,6 +54,7 @@ not yet: fly the follow again with the profile camera (synced 2026-12-09) before
 - Entered 2026-12-09 from the candidate table of `docs/DATA_POOLS.md` (state then: waits on the synced runs).
 - 2026-12-10: the follow sets of R011 start near the person (under 6 m 98% of the time), so far fronts were not seen; far views remain the version 3.5 pilot's and the video test's to judge.
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
+- 2026-12-20, counted again on version 3.7 ([[projects/drone/findings/finding-274-the-waiting-data-candidates-counted-again|finding 274]]): **closed:** front views over 15 m are found in 99% of 173 rendered test crops by version 3.7 (3.2: 94%).
 
 ## Links
 

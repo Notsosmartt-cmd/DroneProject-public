@@ -49,3 +49,4 @@ Its own part of the next version's test: strangers in patterned tops, at least 1
 ## History
 
 - 2026-12-18: opened while looking for the reason version 3.7 misses its mark on the node's chain.
+- 2026-12-20 ([[projects/drone/findings/finding-274-the-waiting-data-candidates-counted-again|finding 274]]): one weakness with [[projects/drone/problems/C22-a-blue-long-sleeve-with-another-print|C22]]: the rendered look-alike in another print is let in 12.5% by three versions alike. A test on the stills there are: the crops of strangers with another print weighted up in a recipe.

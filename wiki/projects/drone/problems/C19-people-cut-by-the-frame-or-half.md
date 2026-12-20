@@ -15,7 +15,7 @@ verdict_for: "3.5, 3.6, 3.7"
 sources:
   - "local: tools/audit/results/2026-12-10/slice_scores_v32_128.txt"
 created: 2026-12-10T05:48:01Z
-updated: 2026-12-19T13:44:10Z
+updated: 2026-12-20T16:43:46Z
 summary: >-
   Only 11 of 302 test targets are under half visible and none is cut by the frame, while the close follow cuts the feet on 6-26% of frames and the head on 4-16%.
 provenance:
@@ -76,6 +76,7 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 - 2026-12-17, verdict for the versions it went into (triage of the candidates, the owner: "Triage and add check"): **Mark not met.** People cut by the frame (3.5 row 12, no difference) and solid things in front (3.6 row 9; 3.6.2's cover job +3.7 on its own part, −4 to 11, real photos −1.8). On the real photos being cut or half hidden goes with no more misses ([[projects/drone/findings/finding-227-real-misses-go-with-bright-cloth|finding 227]]). The cover stills stay in the base; [[projects/drone/plan/data-version-3-7|3.7]] adds none until a test of 150 targets can judge them (row 8).
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 - 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); this is its row 8 (larger tests; its own cover stills are not rendered again).
+- 2026-12-20, counted again on version 3.7 ([[projects/drone/findings/finding-274-the-waiting-data-candidates-counted-again|finding 274]]): kept for the real crops only: on rendered crops the wearer under half visible is found in 97% of 39; real crops hidden by an object stay at 67 against 80%.
 
 ## Links
 

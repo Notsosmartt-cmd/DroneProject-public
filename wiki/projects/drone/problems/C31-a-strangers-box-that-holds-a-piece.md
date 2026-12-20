@@ -25,7 +25,7 @@ lifecycle_changed: 2026-12-20
 
 # C31: A stranger's box that holds a piece of the wearer is taken for the wearer
 
-## Problem and evidence
+## Evidence
 
 Counted 2026-12-20 (`tools/audit/shared_box_gap.py`, `shared_box_rendered.py`), version 3.7 at 192 px, five runs trained to the end with the last 4 epochs averaged, each at its own cut-off:
 
@@ -44,7 +44,7 @@ Counted 2026-12-20 (`tools/audit/shared_box_gap.py`, `shared_box_rendered.py`), 
 - Nearly all of the real ones are one clip (the park) and one companion.
 - Training is not empty of such crops, as finding 261 says: 997 "not target" strangers of versions 3.6.2 and 3.7 hold some of the wearer, 273 of them 10% or more. Only those where the stranger fills less than twice what the wearer fills are left out.
 
-## Fix
+## Candidate
 
 The 156 crops left out are cut from the stills there are into a batch of their own in each pool (`shared1`, `sim/shirt_render/shared_cut.py`): all 156 boxes found again as in the first cut, 2 in the print band, 154 cut, labelled by the version's own rule: 117 not target, 37 can't tell.
 
@@ -53,7 +53,7 @@ By eye: where the stranger is the larger (86 not target, 20 can't tell) the pict
 - `cls_r3_less`: version 3.7's set and the 106 where the stranger is the larger. **This one decides the row.**
 - `cls_r3_all`: version 3.7's set and all 154, the row as it was written.
 
-## Test and pass mark
+## Tested so far
 
 Written 2026-12-20 before any training. Runs 6 to 10 at 192 px, `"keep_last_epochs": 4`, against the same five seeds of version 3.7's set (`cls_q_all_keep4_192`). The row stands if all hold for `cls_r3_less`:
 

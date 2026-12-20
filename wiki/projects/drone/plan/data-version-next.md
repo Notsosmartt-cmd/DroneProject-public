@@ -8,8 +8,8 @@ status: proposed
 sources:
   - "conversation: the owner, 2026-12-17 to 2026-12-19"
 created: 2026-12-19T13:50:00Z
-updated: 2026-12-19T15:02:00Z
-summary: "Version 3.7 whole is the base (the owner, 2026-12-19). Every row rests on a gap counted on the real crops and a test: more plain stills of the wearer from every side (back views 40, 52, 60% with a quarter, half, all), strangers in printed and patterned tops, a stranger's box with a piece of the wearer kept as not target; taken out by their tests: relabelled back views, stills only from behind, a pose job. Waits for the owner's yes"
+updated: 2026-12-20T16:43:46Z
+summary: "Version 3.7 whole is the base (the owner, 2026-12-19). Reviewed 2026-12-20: the largest gap is the wearer's real back refused at the follow's sizes (17 to 32% against 1 to 7% rendered), which no rendered test sees; more plain stills raise real finds but not refusals; rows 2 and 5 are one weakness (any light print reads as the shirt); row 3 is in test on the stills there are. Nothing is rendered; waits for the owner's yes"
 provenance:
   extracted: 0.8
   inferred: 0.15
@@ -39,6 +39,22 @@ lifecycle_changed: 2026-12-19
 | 4 | The cloth from light to dark | the flattest third of the real crops is found 73% against 82%; the measure stands at 22% against the real 28% | paired stills | the count before training; in only if the pairs show it |
 | 5 | The look-alike in another print ([[projects/drone/problems/L13-a-walk-in-takeover-during-the-print|L13]]) | one simulated crossing in three | | no priority and no limiter for flying (the owner, 2026-12-19) |
 
+## Reviewed 2026-12-20 (the owner: "review and evaluate version 3.7 ... evaluate the current open items")
+
+Counts: [[projects/drone/findings/finding-274-the-waiting-data-candidates-counted-again|finding 274]] (the waiting candidates on version 3.7), [[projects/drone/findings/finding-275-at-the-follows-sizes-the-rendered|finding 275]] (the wearer's back refused, rendered against real), [[projects/drone/problems/C31-a-strangers-box-that-holds-a-piece|C31]] (row 3).
+
+| Row | What the review found | Stands? | Next step, without a render |
+|---|---|---|---|
+| 1. More plain stills from every side | Raises real finds (back 40, 52, 60%) but single runs of version 3.7 refuse as many real back views as version 3.2 (29 to 41% against 27 to 37%, [[projects/drone/findings/finding-267-every-single-run-refuses-a-quarter|finding 267]]). Rendered back views from 200 px are found in 95% and refused in 1 to 7% already; the fixed tests' back views are small ones | **yes for finds, not shown for refusals; its mark is wrong** | count the refusals of real back views on the growth sets there are (a quarter, half, all): if they do not fall, the row buys finds only |
+| 2. Strangers with prints and patterns, and 5. the look-alike in another print | **One weakness:** a light print on a top reads as the shirt. Rendered, the blue look-alike in another print is let in 12.5%, unchanged over three versions, and is 59 of 106 strangers let in. Real, white prints on dark tops rose from 9 to 31 of 40 looks when version 3.7 cut strangers with prints from 12 to 18% of the long-sleeved to 2% ([[projects/drone/findings/finding-243-the-nodes-older-torso-model-causes|finding 243]]). The patterned fleece is settled by the new torso classifier | **yes, as one row;** the real count is thin (two people, 16 labelled seconds) | the crops of strangers with another print there are, weighted up in a recipe: do the real strangers with prints and the rendered look-alike fall, with no loss of the wearer? |
+| 3. A stranger's box with a piece of the wearer | The gap is larger than written: 13.5% let in with the wearer on 20 to 50% of the box, 23.9% from half, against 2.9% alone; nearly all one clip. Training already holds 997 such "not target" crops; 154 were left out, 48 of them mostly the wearer | **in test** (C31), marks written first | the two trainings run |
+| 4. The cloth from light to dark | Not counted again | as before | a tone step on the stills there are (`view_steps.py`, as training test T7), before any paired stills |
+| **6. New: the wearer's real back is refused** | From 200 px up refused on 17 to 32% of real crops, 1 to 7% of rendered ones; not the label, not one place, not closed by version 3.7; Gazebo does not show it. By eye the real back is a plain blue back, arms down, long hair over it; the rendered one shows a sleeve broadside | **the largest gap, and no row addresses it yet** | cover parts of the refused real crops and see where the refusal goes away; the camera's own recordings of 2026-12-19 labelled as a second real test |
+
+**Waiting candidates counted again** (finding 274): closed on version 3.7: sun ([[projects/drone/problems/C16-targets-in-direct-sun-are-called-not|C16]]), far front views ([[projects/drone/problems/C11-far-front-views-in-the-follow-called|C11]]), the same cloth without the print ([[projects/drone/problems/C15-the-same-cloth-without-the-print-is|C15]]). Still there on rendered crops, with no real count: falling snow ([[projects/drone/problems/C18-in-snow-other-people-are-accepted-as|C18]], 5.1 against 2.0%). Winter Forest ([[projects/drone/problems/C17-targets-among-trees-are-called-not-target|C17]]) is back views.
+
+**What the rows are judged by has a hole:** the rendered tests cannot see row 6, the real photos may not pass anything, and a single run's real score is a draw. Until the camera's own pictures are a test, a row for the back can only be judged by real photos used as a count.
+
 ## Rows the counts took out (2026-12-19)
 
 | Idea | Its test | Result |
@@ -66,6 +82,6 @@ lifecycle_changed: 2026-12-19
 ## For the owner
 
 1. **Decided 2026-12-19:** version 3.7, all of it, is the base. It finds the wearer on 81.2% of the real photos against 69.0 (3.6) and 70.4% (3.2), and the whole does better than any part.
-2. Open: when to start it, and with which of rows 1 to 4.
+2. Open: when to start it, and with which rows. After the review of 2026-12-20 none is ready to render: row 3 is in test, rows 1, 2 and 4 each have a test on the stills there are, and row 6 needs its cause named first.
 
 Nothing in the drone's first flights waits for this version.
