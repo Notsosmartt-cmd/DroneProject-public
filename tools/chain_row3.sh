@@ -11,5 +11,7 @@ done
 bad=0; for p in "${P[@]}"; do wait "$p" || bad=1; done
 [ $bad = 0 ] || { echo "a training failed"; tail -n 5 sim/shirt_render/runs/audit/scoreboard/cls_r3_*_"$Z".train.log; exit 1; }
 N="cls_q_all_keep4_$Z cls_r3_less_$Z cls_r3_all_$Z"
-python -I tools/heavy_guard.py run --kind small row3_score -- bash -c "python -I tools/audit/compare_versions.py $N > $O/row3_compare_$Z.txt 2>&1; python -I tools/audit/shared_box_rendered.py $N > $O/row3_rendered_$Z.txt 2>&1; python -I tools/audit/shared_box_gap.py $N > $O/row3_real_$Z.txt 2>&1"
+for t in compare_versions:compare shared_box_rendered:rendered shared_box_gap:real; do
+  python -I tools/heavy_guard.py run --kind small "row3_${t#*:}" -- python -I "tools/audit/${t%%:*}.py" $N > "$O/row3_${t#*:}_$Z.txt" 2>&1
+done
 for f in compare rendered real; do echo "=== $f"; cat "$O/row3_${f}_$Z.txt"; done

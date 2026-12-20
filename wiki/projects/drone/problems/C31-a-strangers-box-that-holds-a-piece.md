@@ -11,7 +11,7 @@ track: software
 sources:
   - "conversation"
 created: 2026-12-20T16:07:23Z
-updated: 2026-12-20T16:07:23Z
+updated: 2026-12-20T17:36:04Z
 summary: >-
   Row 3 of the next data version, tested without a render: 154 strangers' crops holding a piece of the wearer, left out by the shared-crop rule, are added to version 3.7's training stills
 provenance:
@@ -65,3 +65,16 @@ Written 2026-12-20 before any training. Runs 6 to 10 at 192 px, `"keep_last_epoc
 ## History
 
 - 2026-12-20: gap counted, crops cut, marks written, training started.
+- 2026-12-20, 11:45: the second training (`cls_r3_less`) taken out of the queue for the other session's flights (their word); it is started again when they have landed.
+- 2026-12-20, 12:32: **`cls_r3_all` (all 154 crops), five runs, against version 3.7's set** (`tools/audit/results/2026-12-20/row3_all_*_192.txt`). It is not the recipe that decides the row.
+
+  | Count | 3.7's set | with all 154 | Change |
+  |---|---|---|---|
+  | Mark 1: rendered strangers with a piece of the wearer let in (214) | 7.1% | 5.8% | -1.3 (-3.7 to +0.8): not clear |
+  | the same with every left-out crop (239) | 12.1% | 9.7% | -2.3 (-5.0 to 0.0) |
+  | Mark 2: fixed rendered tests | 92.4% | 93.2% | +0.7 (-1 to 3): no loss |
+  | Mark 3: the wearer with somebody on 10% and more (146) | 92.1% | 89.0% | -3.0 (-6.6 to +0.1) |
+  | Real photos, the wearer found | 75.3% | 71.6% | -3.7 (-9 to 1): no clear loss |
+  | Real strangers let in, the wearer on 20 to 50% / half and more of the box | 13.5 / 23.9% | 10.6 / 21.1% | |
+
+  A small move the right way on the strangers, not clear of zero, and about as much lost on the wearer where somebody stands in the box: what the look by eye expected of the crops that are mostly the wearer.
