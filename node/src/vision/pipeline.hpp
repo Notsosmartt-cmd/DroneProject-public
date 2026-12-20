@@ -68,6 +68,7 @@
 #include "vision/lock.hpp"
 #include "vision/rejoin.hpp"
 #include "vision/sim_noise.hpp"
+#include "vision/box_shift.hpp"
 #include "vision/camera_roll.hpp"
 #include "vision/tracker.hpp"
 #include "vision/truth_source.hpp"
@@ -214,6 +215,7 @@ private:
     GfCost gf_cost_;
     std::thread gf_th_;
     CameraRoll roll_;             // camera_roll_deg
+    BoxShift box_shift_;          // camera_box_shift (problem D20)
     bool sim_roll_ = false;       // camera_sim_roll: an upright simulated picture turned to what the rolled sensor would give
     void as_the_sensor(Frame& f) const;   // camera_sim_roll
     // The part of the sensor's picture under an upright box, turned upright; box becomes its place in that piece.

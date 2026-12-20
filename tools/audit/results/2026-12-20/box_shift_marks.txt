@@ -1,0 +1,7 @@
+Sun Dec 20 14:19:48 EST 2026
+Marks for the simulated flights of the box shift (problem D20), written before the first flight.
+Sets box1_right, box1_chip, box1_moved: first2's twelve flights (same seeds), build shirt_node_boxshift, only the boxes differ.
+1. box1_moved: good flights (judge.py) no more than one under box1_right, and the wearer never lost for good more often.
+2. box1_moved: the program's height and distance against the true ones nearer to box1_right's error than to box1_chip's.
+3. Reported, no mark: box1_chip against box1_right (what the fault costs in flight).
+Not tested here: the lens at its real place and the wrong camera angle (F27). Twelve flights move by one or two from run to run.

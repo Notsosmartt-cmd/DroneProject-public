@@ -71,6 +71,9 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
     if (roll_.deg != 0 && roll_.deg != 90 && roll_.deg != 180 && roll_.deg != 270) {
         return "camera_roll_deg is 0, 90, 180 or 270";
     }
+    if (const std::string wrong = box_shift_.setup(cfg.str("camera_box_shift", "")); !wrong.empty()) {
+        return wrong;
+    }
     const bool on_side = roll_.deg == 90 || roll_.deg == 270;
     roll_.raw_w = static_cast<int>(on_side ? img_h_ : img_w_);
     roll_.raw_h = static_cast<int>(on_side ? img_w_ : img_h_);
@@ -702,6 +705,11 @@ void VisionPipeline::run()
                 }
             }
 #endif
+            if (detector_kind_ != "truth") {
+                for (auto& d : dets) {
+                    d.box = box_shift_.put(d.box, img_h_);      // the chip's boxes sit too high (box_shift.hpp, problem D20); off: unchanged
+                }
+            }
         }
         const auto t1 = std::chrono::steady_clock::now();
         if (attitude_ && motion_comp_) {

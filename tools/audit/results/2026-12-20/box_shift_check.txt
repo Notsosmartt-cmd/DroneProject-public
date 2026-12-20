@@ -1,0 +1,23 @@
+table 100:17,130:36,200:39,285:41,325:71 
+
+1. the box's middle against the right one, px (minus: too high); half of the boxes between the two figures in brackets
+follow: offset 46.83 s, 1602 of 1635 pictures paired, 1209 with the whole person inside
+      0 to  290 px tall   339   as flown  -41 (-45 to -37)    moved   -0 (-4 to +3)
+    290 to  320 px tall   104   as flown  -47 (-74 to -42)    moved   -1 (-23 to +11)
+    320 to 2000 px tall   766   as flown  -71 (-76 to -67)    moved   +0 (-5 to +4)
+pole: offset 80.16 s, 993 of 1068 pictures paired, 503 with the whole person inside
+      0 to  290 px tall   115   as flown  -39 (-43 to -36)    moved   +1 (-3 to +5)
+    290 to  320 px tall    43   as flown  -41 (-63 to -38)    moved   +8 (-5 to +19)
+    320 to 2000 px tall   345   as flown  -72 (-77 to -68)    moved   -1 (-6 to +3)
+flew5: offset 59.77 s, 23 of 23 pictures paired, 23 with the whole person inside
+    320 to 2000 px tall    23   as flown  -72 (-74 to -72)    moved   -2 (-3 to -1)
+flew6: offset 85.83 s, 158 of 161 pictures paired, 71 with the whole person inside
+      0 to  290 px tall    20   as flown  -40 (-55 to -30)    moved   -1 (-15 to +9)
+    290 to  320 px tall    17   as flown  -44 (-50 to -36)    moved  +13 (+0 to +22)
+    320 to 2000 px tall    34   as flown  -57 (-73 to -36)    moved  +14 (-3 to +35)
+nolift: offset 49.21 s, 51 of 52 pictures paired, 26 with the whole person inside
+    320 to 2000 px tall    26   as flown  -74 (-77 to -73)    moved   -3 (-6 to -2)
+
+2. feet below the picture (the right box ends at the lower edge)
+   follow: 324 pictures, at the edge as flown 0, moved 242; feet well inside: 1226, wrongly at the edge as flown 0, moved 0
+   pole: 482 pictures, at the edge as flown 0, moved 383; feet well inside: 478, wrongly at the edge as flown 0, moved 3

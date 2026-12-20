@@ -127,6 +127,12 @@ for n, w in MODELS[:1] + MODELS[5:]:
 # 3. the shift taken out again by problem D20's figures, learned on half of the follow: 41 px for a box under 270 px tall, 71 over 310, a line between
 down = [np.interp(h, [270, 310], [41, 71]) for h in hf]
 fixed = [[b[0], b[1] + d, b[2], b[3] + d] for b, d in ((R[i]["flown_box"], d) for i, d in zip(idx, down))]
+if "--as-built" in sys.argv:        # the program's own correction instead (node/src/vision/box_shift.hpp), as box_shift_check.py has it
+    sys.argv = sys.argv[:1]
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from box_shift_check import TABLE, put
+    print("shifted: as built, table", TABLE)
+    fixed = [put(R[i]["flown_box"]) for i in idx]
 X3, t3 = [cut(R[i], b) for i, b in zip(idx, fixed)], ask(S / "cls_torso2_128/seed3/weights/best.pt", [cut(R[i], up(b)) for i, b in zip(idx, fixed)])
 grp = np.unique([f"{R[i]['clip']}{int(float(R[i]['t_s'])) // 5}" for i in idx], return_inverse=True)[1]
 rng = np.random.default_rng(5)

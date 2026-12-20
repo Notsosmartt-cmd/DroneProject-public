@@ -19,7 +19,10 @@ import numpy as np
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PORT, CALLS = int(sys.argv[1]) if len(sys.argv) > 1 else 18770, 12
 SOCKET = f"/run/user/1000/sim_detector_{PORT}.sock"
-WEIGHTS = REPO + "/sources/downloads/yolo/yolo11n.pt"
+# SIM_DETECTOR_TURNED=1: as the drone's chip has it (problem D20): the detector turned for the sideways camera with plain padding, asked with
+# the picture turned; its boxes sit 17 to 71 px of 1280 too high. Without it nothing changes. For flights that should have the chip's fault
+TURNED = os.environ.get("SIM_DETECTOR_TURNED") == "1"
+WEIGHTS = REPO + "/sources/downloads/yolo/" + ("yolo11n_turned.pt" if TURNED else "yolo11n.pt")
 lock, count = threading.Lock(), [0, 0.0]
 
 
@@ -32,9 +35,13 @@ def load():
         with lock, torch.inference_mode():
             t = time.perf_counter()
             x = torch.from_numpy(bgr).cuda().flip(2).permute(2, 0, 1)[None].float() / 255
+            if TURNED:
+                x = torch.rot90(x, -1, [2, 3]).contiguous()             # clockwise: the world's up at the right edge
             y = m(x)
             y = (y[0] if isinstance(y, (list, tuple)) else y)[0]         # 84 rows (box, 80 classes; a person is the first) by 8400
             r = y[:5, y[4] >= min_score].T.contiguous().cpu().numpy().astype(np.float32)
+            if TURNED:                                                  # and the boxes back: x = y', y = 640 - x', width and height change places
+                r = np.ascontiguousarray(np.c_[r[:, 1], 640 - r[:, 0], r[:, 3], r[:, 2], r[:, 4]])
             count[0] += 1
             count[1] += time.perf_counter() - t
         return r

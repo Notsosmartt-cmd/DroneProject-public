@@ -37,6 +37,7 @@
 #include "target/udp_source.hpp"
 #include "control/ground_flow_geom.hpp"
 #include "vision/rejoin.hpp"
+#include "vision/box_shift.hpp"
 #include "vision/camera_roll.hpp"
 #include "vision/frame_wire.hpp"
 #include "vision/identity_rules.hpp"
@@ -2168,6 +2169,54 @@ TEST(imx_boxes_map_to_the_image_through_the_scaler_crop)
     b = imx_to_image(d, square, SensorRect{}, 1280, 960);
     CHECK(near(b.x1, (508 + 0.25 * 3040) * 1280 / 4056) && near(b.x2, (508 + 0.5 * 3040) * 1280 / 4056));
     CHECK(near(b.y1, 0.5 * 3040 * 960 / 3040));
+}
+
+// ---------- the chip's boxes put down again (camera_box_shift, problem D20) ----------
+
+TEST(box_shift_is_off_without_a_table)
+{
+    BoxShift s;
+    CHECK(s.setup("").empty() && !s.on());
+    const Box b = s.put(Box{400, 100, 500, 400}, 1280);
+    CHECK(near(b.x1, 400) && near(b.y1, 100) && near(b.x2, 500) && near(b.y2, 400));
+}
+
+TEST(box_shift_moves_a_box_down_by_its_height)
+{
+    BoxShift s;
+    CHECK(s.setup("100:18,200:38,300:68").empty() && s.on());
+    CHECK(near(s.down(50), 18) && near(s.down(150), 28) && near(s.down(200), 38) && near(s.down(250), 53) && near(s.down(900), 68));
+    Box b = s.put(Box{400, 500, 480, 700}, 1280);
+    CHECK(near(b.x1, 400) && near(b.x2, 480) && near(b.y1, 538) && near(b.y2, 738));
+    // half as many pixels of the same picture: half the shift
+    b = s.put(Box{200, 250, 240, 350}, 640);
+    CHECK(near(b.y1, 269) && near(b.y2, 369));
+}
+
+TEST(box_shift_keeps_to_the_picture)
+{
+    BoxShift s;
+    CHECK(s.setup("300:70").empty());
+    // feet below the picture: the chip's box ends 70 px short of the edge, the moved one at it, so they count as cut off
+    Box b = s.put(Box{400, 700, 560, 1210}, 1280);
+    CHECK(near(b.y1, 770) && near(b.y2, 1280));
+    b = s.put(Box{400, 700, 560, 1250}, 1280);
+    CHECK(near(b.y2, 1280));
+    b = s.put(Box{400, 700, 560, 1199}, 1280);
+    CHECK(near(b.y2, 1280));                       // within 12 px of the edge: at it
+    b = s.put(Box{400, 700, 560, 1190}, 1280);
+    CHECK(near(b.y2, 1260));
+    // begun at the top edge: where the head really is is not known, so the top stays at the edge
+    b = s.put(Box{400, 0, 560, 500}, 1280);
+    CHECK(near(b.y1, 0) && near(b.y2, 570));
+}
+
+TEST(box_shift_refuses_a_bad_table_and_stays_off)
+{
+    for (const char* bad : {"100", "100:", ":20", "100:a", "200:30,100:40", "100:30,100:40", "100:-5", "100:500", "100:20;200:30", "0:20", "100:20x"}) {
+        BoxShift s;
+        CHECK(!s.setup(bad).empty() && !s.on());
+    }
 }
 
 // ---------- simulated camera noise (sim_noise_sd) ----------
