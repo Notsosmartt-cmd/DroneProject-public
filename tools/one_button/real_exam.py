@@ -60,12 +60,14 @@ def gazebo(folder, length):
         f = from_log(R, txt, length)
         if not f:
             out.append(dict(case=os.path.basename(d.rstrip("/")), error="never engaged")); continue
-        u = ULog(d + "flight.ulg", ["vehicle_local_position", "vehicle_status"]); D = {x.name: x.data for x in u.data_list}
-        s = D["vehicle_status"]; ts = s["timestamp"] / 1e6; on = ts[np.argmax(s["nav_state"] == 14)]
-        lp = D["vehicle_local_position"]; tl = lp["timestamp"] / 1e6; q = (tl >= on + 8) & (tl < on + length)
-        wn, we = tc.where(res["case"]["person"], tl[q]); y = lp["heading"][q]
-        cn, ce = lp["x"][q] + .08 * np.cos(y), lp["y"][q] + .08 * np.sin(y)
-        f.update(case=os.path.basename(d.rstrip("/")), distance=float(np.median(np.hypot(wn - cn, we - ce))), height=float(np.median(-lp["z"][q] + .045)))
+        # the simulator's true place (as takeoff_case.handover() has it), not the drone's estimate, which drifts
+        u = ULog(d + "flight.ulg", ["vehicle_local_position_groundtruth", "vehicle_status", "vehicle_attitude_groundtruth"]); D = {(x.name, x.multi_id): x.data for x in u.data_list}
+        s = D[("vehicle_status", 0)]; ts = s["timestamp"] / 1e6; on = ts[np.argmax(s["nav_state"] == 14)]; arm = ts[np.argmax(s["arming_state"] == 2)]
+        g = D[("vehicle_local_position_groundtruth", 0)]; tl = g["timestamp"] / 1e6; ground = np.median(g["z"][tl < arm][-50:]); q = (tl >= on + 8) & (tl < on + length)
+        at = D[("vehicle_attitude_groundtruth", 0)]; w, x, y_, z_ = (np.interp(tl[q], at["timestamp"] / 1e6, at["q[%d]" % i]) for i in range(4)); y = np.arctan2(2 * (w * z_ + x * y_), 1 - 2 * (y_ * y_ + z_ * z_))
+        wn, we = tc.where(res["case"]["person"], tl[q]); gx, gy = g["x"][q] - g["x"][0], g["y"][q] - g["y"][0]
+        cn, ce = gx + .08 * np.cos(y), gy + .08 * np.sin(y)
+        f.update(case=os.path.basename(d.rstrip("/")), distance=float(np.median(np.hypot(wn - cn, we - ce))), height=float(np.median(ground - g["z"][q] + .045)))
         out.append(f)
     return out
 

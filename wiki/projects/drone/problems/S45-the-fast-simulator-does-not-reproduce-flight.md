@@ -41,3 +41,6 @@ The two other setups of the same run (3.2 m at 1.8 m; 4.0 m at 2.0 m, as the dro
 ## To look at
 - Which height rule lowers the simulated drone to 1.4 m with the wrong lens angle, and whether the drone's own log of flight 1 shows that rule asking.
 - Whether the Gazebo arm of the same setup (the hardware session's f1_* cases) reproduces 4.44 m and 1.85 m; if Gazebo does and the fast simulator does not, the gap is in the fast simulator's picture model.
+
+## History
+- 2026-12-21, 20:45 (S46's first Gazebo exam of flight 40, the rebuilt walk, 8 flights, save state 1, the lens at its real place): Gazebo too kept 3.68 m and 1.34 m up (held 100% in the middle), against flight 40's 4.43 m and 1.85 m: both simulators fail the same way, so the gap is not the fast simulator's own. In both, the program believed it held 2.0 m (real 2.04); its height from the picture was 0.19 m too high on the real wearer and 0.66 m too high on the simulated one. The likely cause: flight 40 flew on the chip's high boxes uncorrected (no box shift then), and neither exam had that fault (Gazebo's SIM_DETECTOR_TURNED is switched on only for cases with a box shift; the fast simulator has none). Gazebo is flying flight 40 again with the fault on (exam40chip).
