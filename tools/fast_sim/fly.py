@@ -53,6 +53,8 @@ def person_line(who, n):
 
 def case_file(c, start, folder, name):
     t = f"start {start}.drone {open(start + '.start').read().strip()}\nfollow_s {c.get('follow_s', 75)}\n"
+    if "times" in c["person"]:          # a timed walk (S46): its second start_s is the moment Follow comes on here
+        t += f"walk_at {c['person'].get('start_s', 0)}\n"
     if c.get("wall"):
         w = c["wall"]
         t += f"wall {w['y']} {w['x']} {90 - w.get('turned', 0)} {w['h']}\n"
@@ -124,8 +126,12 @@ def main():
     with tempfile.TemporaryDirectory(dir="/dev/shm") as folder:
         jobs = []
         for s in a.sets:
-            s, _, only = s.partition("/")
-            for k, c in json.load(open(f"{REPO}/tools/one_button/cases/{s}.json"))["cases"].items():
+            if s.endswith(".json"):         # a case file elsewhere (the rebuilt real follows are private: sim/flights/real/rebuilt, S46)
+                path, only, s = s, "", os.path.basename(s)[:-5]
+            else:
+                s, _, only = s.partition("/")
+                path = f"{REPO}/tools/one_button/cases/{s}.json"
+            for k, c in json.load(open(path))["cases"].items():
                 if (not only or k == only) and c.get("person") and not c.get("pi"):
                     jobs += [(a, s, k, c, i, random.Random(i * 1009 + 7).choice(starts), folder) for i in range(a.seed, a.seed + a.n)]
         with ThreadPoolExecutor(a.jobs) as pool:

@@ -53,6 +53,8 @@ void World::load()
                 std::cerr << "fast simulator: cannot read " << f << "\n";
                 _exit(3);
             }
+        } else if (key == "walk_at") {          // a timed walk: its second walk_at is when Follow comes on (S46)
+            s >> walk_at_;
         } else if (key == "follow_s") {
             s >> follow_s_;
         } else if (key == "wall") {
@@ -165,6 +167,9 @@ Person World::person(int who, double t) const
 {
     const auto& p = path_[who];
     const int n = int(p.size() / 4);
+    if (walk_at_ >= 0.0) {
+        t = std::max(0.0, t - off_at_ + walk_at_);
+    }
     const double x = std::fmod(t, lap_[who]) * 10.0;
     const int i = std::min(int(x), n - 1), j = std::min(i + 1, n - 1);
     const double f = std::min(1.0, x - i);

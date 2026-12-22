@@ -85,6 +85,8 @@ def walk(who):
     stand at the first point facing the drone (2026-12-17, the straight-line set). A corner
     takes a second, as people turn; a bend of less than 60 degrees is walked round without stopping. (Until walk10, 2026-12-16, the walker stood
     still for 0.3 s at every point of a circle, every 1.6 s, and the drone rocked after them.)"""
+    if "times" in who:
+        return timed_walk(who)
     pts = [(float(a), -float(b)) for a, b in who["path"]]
     v, stops = float(who["speed"]), {int(k): float(q) for k, q in who.get("stops", {}).items()}
     n = len(pts)
@@ -118,6 +120,23 @@ def walk(who):
         k = max(1, math.ceil((q[0] - p[0]) / 0.2))
         D += [tuple(u + (w - u) * i / k for u, w in zip(p, q)) for i in range(k)]
     return D + [T[-1]]
+
+
+def timed_walk(who):
+    """A walk rebuilt from a real flight (problem S46): at path point i at simulator second start_s + times[i]. Before the first point's time they
+    stand there facing the drone; after the last they stand where they ended (no loop). Facing: the way they move, held while they stand."""
+    pts = [(float(a), -float(b)) for a, b in who["path"]]
+    ts = [float(who.get("start_s", 0.0)) + float(q) for q in who["times"]]
+    yaw, T = math.atan2(-pts[0][1], -pts[0][0]), []
+    if ts[0] > 0:
+        T.append((0.0, *pts[0], yaw))
+    for i, (q, p) in enumerate(zip(ts, pts)):
+        if i:
+            dx, dy = p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]
+            if math.hypot(dx, dy) > 0.05:
+                yaw = yaw + math.remainder(math.atan2(dy, dx) - yaw, 2 * math.pi)
+        T.append((q, *p, yaw))
+    return T + [(ts[-1] + 900.0, *pts[-1], yaw)]
 
 
 def sunk(who, t):
@@ -415,6 +434,9 @@ def fly(out, name, c):
                 r.note("test: hovering" if ok else "test: NO STEADY HOVER: " + q.why)
                 res["ready"] = "yes" if ok else q.why
                 time.sleep(0 if c.get("early") else c.get("hover_s", 30))
+                if c.get("follow_at_s"):        # a timed walk (S46): Follow on at this simulator second, as the walk was timed
+                    r.wait(lambda: (r.boot_s or 0) >= c["follow_at_s"], 120)
+                    r.note("test: the simulator's second %.1f" % (r.boot_s or 0))
             if kind == "handover":
                 logic.set_follow(True)
                 res["follow_taken"] = r.wait(lambda: r.mode == "Offboard", 25)          # the radio lets it through when its 20 s are over

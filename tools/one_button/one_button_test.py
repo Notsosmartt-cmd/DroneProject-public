@@ -66,7 +66,7 @@ class Radio:
         self.seq, self.on, self.stop = 0, False, False
         self.ch = [1500, 1500, 1000, 1500, 1000, SLOT["pos"], 1000, 1000]
         self.mode, self.armed, self.z, self.vz = "?", False, 0.0, 0.0
-        self.pos, self.att = None, None
+        self.pos, self.att, self.boot_s = None, None, None
         self.msgs, self.t0, self.lock = [], time.time(), threading.Lock()
         self.f = open(out + "/events.csv", "w", newline="")
         self.w = csv.writer(self.f)
@@ -123,6 +123,7 @@ class Radio:
                     p = p.ljust(28, b"\0")
                     _ms, n_, e_, d_, vn, ve, vd = struct.unpack("<I6f", p[:28])
                     self.z, self.vz, self.pos = d_, vd, (time.time(), n_, e_, -d_, vn, ve, -vd)
+                    self.boot_s = _ms / 1000.0          # PX4's clock, the simulator's in lockstep
                 elif mid == 30:
                     _ms, roll, pitch = struct.unpack("<I2f", p.ljust(28, b"\0")[:12])
                     self.att = (time.time(), roll, pitch)

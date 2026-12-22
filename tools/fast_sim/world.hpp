@@ -46,6 +46,7 @@ private:
 
     Track rec_;
     double start_ = 25, off_at_ = -1, follow_s_ = 95, t_ = 0, gone_at_ = -1, px_lag_ = 0.010;
+    double walk_at_ = -1.0;           // a timed walk: the walk's second at Follow on (S46); below 0: the walk runs on the simulator's clock
     std::vector<double> path_[2];     // n e head down, 0.1 s apart, one lap
     double lap_[2] = {0, 0};
     Wall wall_;
