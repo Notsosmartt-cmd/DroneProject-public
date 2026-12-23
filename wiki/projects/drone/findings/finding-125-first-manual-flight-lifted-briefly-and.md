@@ -41,4 +41,4 @@ Horizontal local position remained invalid in the longer log, and there was no v
 
 ## Leads to
 
-[[projects/drone/findings/finding-126-first-flight-motor-commands-and-yaw|Motor and yaw findings]] · [[projects/drone/findings/finding-127-first-flight-battery-telemetry-showed-voltage|battery telemetry]] · [[projects/drone/drone-build-tracker|construction record]].
+[[projects/drone/findings/finding-126-first-flight-motor-commands-and-yaw|Motor and yaw findings]] · [[projects/drone/findings/finding-127-first-flight-battery-telemetry-showed-voltage|battery telemetry]] · construction record.

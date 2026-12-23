@@ -4,7 +4,7 @@
 # VIDEOS_DIR holds <clip>.avi. The first setup fills OUT/answers/<clip>.txt (slow); the others reuse it.
 set -u
 B=$1; OUT=$2; VID=$3; shift 3
-cd /mnt/g/DroneProject; mkdir -p "$OUT/answers"
+cd ${DRONE_REPO:-/mnt/g/DroneProject}; mkdir -p "$OUT/answers"
 for setup in "$@"; do name=${setup%%:*}; extra=${setup#*:}
   one() { v=$1; c=$(basename "$v" .avi); o="$OUT/$name/$c"; [ -f "$o/run.done" ] && return; rm -rf "$o"; mkdir -p "$o"
     wh=$(sed -n "s/^$c //p" "$VID/sizes.txt")      # sizes.txt beside the clips: "<clip> image_width=.. image_height=.."

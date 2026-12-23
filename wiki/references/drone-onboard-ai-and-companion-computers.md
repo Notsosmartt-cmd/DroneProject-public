@@ -61,7 +61,7 @@ The owner's acceptance gate for a Pi 4 (first set in the archived dog plan, now 
 - **Works on the Pi 4**, which removes the Pi 4 speed-gate risk (3.1 FPS CPU-only), and on a Pi Zero 2 W (about a 51-56 g rig). Results reach the Pi over the camera cable and can be read in C++ (rpicam-apps) or Python (Picamera2).
 - $74.95 at PiShop.us, $77 at Adafruit, $90.15 at SparkFun (with a Zero cable), all in stock on 2026-11-11.
 - Keep 640 input for distant targets: at 15 m a dog is about 25x30 px at 640 but 12-15 px at 320.
-- The owner has chosen to keep the Pi 4 as the companion computer. Details: [[references/drone-small-airframes-and-light-compute]].
+- The owner has chosen to keep the Pi 4 as the companion computer. Details: Small drone airframes and light onboard compute (US stock).
 
 ## Camera choice after the Pi 4 benchmark (2026-12-04)
 The Pi 4 passed the speed gate on its own CPU ([[references/drone-pi4-bench-metrics]]), so the plan points to Camera Module 3. Compared on 2026-12-04:

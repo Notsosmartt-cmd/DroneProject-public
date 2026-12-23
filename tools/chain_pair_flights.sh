@@ -8,7 +8,7 @@
 # Several at once, each in a slot of its own (tools/sim_slot.sh, problem S34): the straight-line sets through takeoff_set.sh, which finds the
 # number by itself; place and print as many at a time as the PC has room for (heavy_guard.py), AT_ONCE at most (the second argument, 6). A part the PC disturbed (tools/audit/pair_flights.py check) is
 # set aside and flown again, three times at most.
-REPO=/mnt/g/DroneProject; BOARD=$REPO/sim/shirt_render/runs/audit/scoreboard
+REPO=${DRONE_REPO:-/mnt/g/DroneProject}; BOARD=$REPO/sim/shirt_render/runs/audit/scoreboard
 BUILD_NAME=shirt_node_first38      # first37 plus detector_server; the close follow of part 1 flew with first37
 PORT=18791                         # this script's own person finder on the NVIDIA card (tools/sim_detector); its socket inside Ubuntu: SERVER
 SERVER=/run/user/1000/sim_detector_$PORT.sock

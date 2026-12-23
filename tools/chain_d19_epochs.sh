@@ -6,7 +6,7 @@
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export MSYS_NO_PATHCONV=1
 S=sim/shirt_render/runs/audit/scoreboard/cls_q_all_epd_128; N=sources/downloads/yolo/ncnn; L=tools/audit/results/2026-12-19/d19_real_chain.log
-T="128 classifier_torso_model=/mnt/g/DroneProject/$N/shirt_cls_torso2_128_s3_ncnn_model"
+T="128 classifier_torso_model=${DRONE_REPO:-/mnt/g/DroneProject}/$N/shirt_cls_torso2_128_s3_ncnn_model"
 A=()
 for s in ${SEEDS-3 4 5}; do
   for w in best mean_last4; do

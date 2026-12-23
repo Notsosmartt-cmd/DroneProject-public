@@ -2,7 +2,7 @@
 import csv,glob,os,pickle,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
-F="/mnt/g/DroneProject/sim/flights/takeoff/"; f=lambda x: float(x) if x not in ("",None) else np.nan; wrap=lambda v:(v+180)%360-180
+F=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))+"/sim/flights/takeoff/"; f=lambda x: float(x) if x not in ("",None) else np.nan; wrap=lambda v:(v+180)%360-180
 WAYS=[(w,v) for w in (0.3,0.4,0.5,0.7,1.0,1.5) for v in ("fit",)]+[(0.5,"same speed"),(0.4,"same speed"),(0.0,"stands")]
 def one(x):
     d=F+x["set"]+"/"+x["case"]; run=[q for q in glob.glob(d+"/run_*.csv") if "_vision" not in q and "_gf" not in q][0]; R=[r for r in csv.DictReader(open(run)) if r["state"] in("tracking","lost","holding")]

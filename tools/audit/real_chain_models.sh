@@ -14,7 +14,7 @@ B=$1; shift
 one() { IFS=: read -r name dir size <<< "$1"
   [ -d "$dir" ] || { echo "$name: no model at $dir"; return; }
   MSYS_NO_PATHCONV=1 wsl -d Ubuntu-24.04 -- nice -n 19 bash tools/audit/lock_variants.sh "$B" "sources/downloads/real_lock/models/$name" \
-    sources/downloads/real_lock/videos "x:classifier_model=/mnt/g/DroneProject/$dir classifier_size=$size" < /dev/null; }
+    sources/downloads/real_lock/videos "x:classifier_model=${DRONE_REPO:-/mnt/g/DroneProject}/$dir classifier_size=$size" < /dev/null; }
 S=(); for spec in "$@"; do [ "$spec" = _turn ] || S+=("$spec"); done
 for spec in "${S[@]}"; do while [ "$(jobs -rp | wc -l)" -ge "${JOBS:-2}" ]; do wait -n; done; one "$spec" & done; wait
 for spec in "${S[@]}"; do n=${spec%%:*}; [ -d "sources/downloads/real_lock/models/$n/x" ] && { echo "== $n"; python -I tools/audit/real_lock_score.py "models/$n/x"; }; done

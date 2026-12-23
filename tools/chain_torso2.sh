@@ -24,7 +24,7 @@ _score) python -I tools/audit/torso_pair.py score $R/torso2_pair.txt ;;
   n=$(sed -n 's/^PICKED run //p' $R/torso2_pick.txt); w=$S/cls_torso2_128/seed$n/weights
   [ -d $w/best_ncnn_model ] || python -I tools/audit/one_scale.py --export $w/best.pt 128 > $R/torso2_export.log 2>&1 || { echo "export failed"; exit 1; }
   lane torso2_score _score & sc=$!
-  T="128 classifier_torso_model=/mnt/g/DroneProject/$w/best_ncnn_model"; A=("now_torso2:sources/downloads/yolo/ncnn/shirt_cls_v3.2_a_128_s1_ncnn_model:$T")
+  T="128 classifier_torso_model=${DRONE_REPO:-/mnt/g/DroneProject}/$w/best_ncnn_model"; A=("now_torso2:sources/downloads/yolo/ncnn/shirt_cls_v3.2_a_128_s1_ncnn_model:$T")
   for s in 1 2 3 4 5; do A+=("v37_s${s}_torso2:$S/cls_q_all_128/seed$s/weights/best_ncnn_model:$T"); done
   bash tools/audit/real_chain_models.sh "$B" "${A[@]}" > $R/torso2_real_chain.log 2>&1; python -I tools/audit/real_chain_totals.py $R/torso2_real_chain.log
   wait $sc ;;

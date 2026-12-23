@@ -63,5 +63,4 @@ Meter: Klein MM300, dial on the diode/continuity position (reads voltage drop; b
 
 ## Related
 - [[projects/drone/drone-project-overview]]
-- [[synthesis/drone-qav250-verified-build-2026-11]]
 - [[concepts/drone-electronics-explained]]

@@ -55,12 +55,10 @@ Version (2.0, 2.1 or 2.1+) and which decks are fitted cannot be told from the fr
 ### The drone on his bench, about 4:30
 He says the plan was to hack mini drones and rewrite their code so they fly without a link to a computer.
 
-![[gb5_0430_drone-on-bench.png]]
 
 ### Size, about 4:37
 He holds one between his fingertips. The laptop behind shows a CAD model.
 
-![[gb5_0437_drone-in-hands.png]]
 
 ### The code, about 4:32
 Read from a blurry frame, so only the legible parts are described. The names `up`, `target_distance_from_ceiling`, `hoverFly`, `hover_z` and `baro_id` are legible; units are not.
@@ -70,34 +68,18 @@ Read from a blurry frame, so only the legible parts are described. The names `up
 - An outer fallback labelled "barometer mode".
 - Reading: a proportional height hold relative to the ceiling, with fallbacks. My interpretation, not stated by him.
 
-![[gb5_0432_code-upper.png]]
-
-![[gb5_0432_code-lower.png]]
 
 ### The decoy box and its doors, about 4:44 to 4:48
 He says lifting the lid lowers two doors and the drones wake and take off. The frames show a decoy retail-style box and a hinged door with glitter on it. How the drones are woken is not shown.
 
-![[gb5_0444_decoy-box-doors.png]]
-
-![[gb5_0448_door-with-glitter.png]]
 
 ### Flying with the glitter pouch, about 4:52 and 4:56
 A small film pouch hangs under the drone in a clear plastic holder, with a tape tab on top, and glitter trickles out of the bottom tip. The same kind of drone is shown in a living room and a kitchen. How the pouch opens is not shown.
 
-![[gb5_0452_drone-with-glitter-pouch.png]]
-
-![[gb5_0456_drone-pouch-kitchen.png]]
 
 ### The proximity test, about 5:00 to 5:11
 He says that if the proximity sensors register someone approaching, the drones fly themselves to a different part of the room. The frames show a staged scene: a person walks toward the camera in an apartment with a high wooden-beam ceiling, swings a broom, then a fly swatter up at the ceiling while glitter specks fall. The avoidance itself is not visible in the frames I sampled. The swatter pointing at the ceiling fits drones parked near it; that link is my inference.
 
-![[gb5_0500_person-approaches.png]]
-
-![[gb5_0503_broom-swing.png]]
-
-![[gb5_0508_swatter-at-ceiling.png]]
-
-![[gb5_0511_glitter-specks-falling.png]]
 
 ## What a Crazyflie can do (Bitcraze's pages, read 2026-12-06)
 | Item | Value | Source page |
@@ -152,7 +134,7 @@ My reading: every behaviour is a short reaction to a distance or height reading.
 - Bitcraze figures are from the 2.1+ product page; none were measured here.
 
 ## Compared with this project (2026-12-06)
-Project figures are from `STATUS.md`, `docs/STAGED_PLAN.md` and [[synthesis/drone-qav250-verified-build-2026-11]]; Crazyflie figures are from the sections above.
+Project figures are from `STATUS.md`, `docs/STAGED_PLAN.md` and QAV250 + Pi 4 verified build, November 2026; Crazyflie figures are from the sections above.
 
 | | Glitter Bomb 5.0 drone (Crazyflie 2.x) | This project (QAV250, Pixhawk 6C Mini, Pi 4) |
 |---|---|---|
@@ -174,12 +156,10 @@ Project figures are from `STATUS.md`, `docs/STAGED_PLAN.md` and [[synthesis/dron
   - it was trained on a person moving in a room and works less well in other settings;
   - the Crazyflie firmware does not use the estimate (an app has to);
   - it gives no measured network frame rate.
-  The only size and speed Bitcraze publishes for an on-board network is NanoFlowNet, an optical-flow network (170,881 parameters, 160 x 112 greyscale, 5.57 FPS), not a person detector. The README adds that GAP8's Autotiler can no longer be downloaded after GreenWaves went into liquidation in 2025, so some examples can only be built by someone who already has it. Nothing on the page suggests it can pick out one person by clothing, which is what the project's blue-shirt target needs. The project's earlier research also found the Crazyflie line uses its own radio protocol rather than MAVLink and cannot carry a Pi 4 (even the Brushless variant's listed 40 g payload; see [[references/drone-kits-and-platforms-compared]]).
-- **Going lighter inside this project's design** would mean dropping the Pi 4-only rule: the earlier research priced a Pi Zero 2 W with the AI Camera at about 51-56 g ([[references/drone-small-airframes-and-light-compute]]). That is the owner's decision.
+  The only size and speed Bitcraze publishes for an on-board network is NanoFlowNet, an optical-flow network (170,881 parameters, 160 x 112 greyscale, 5.57 FPS), not a person detector. The README adds that GAP8's Autotiler can no longer be downloaded after GreenWaves went into liquidation in 2025, so some examples can only be built by someone who already has it. Nothing on the page suggests it can pick out one person by clothing, which is what the project's blue-shirt target needs. The project's earlier research also found the Crazyflie line uses its own radio protocol rather than MAVLink and cannot carry a Pi 4 (even the Brushless variant's listed 40 g payload; see Drone kits and platforms compared (no soldering, Pi-capable)).
+- **Going lighter inside this project's design** would mean dropping the Pi 4-only rule: the earlier research priced a Pi Zero 2 W with the AI Camera at about 51-56 g (Small drone airframes and light onboard compute (US stock)). That is the owner's decision.
 
 ## Related
 - [[projects/drone/drone-project-overview]]
-- [[references/drone-small-airframes-and-light-compute]]
 - [[references/drone-vision-tracking-landscape]]
-- [[references/drone-kits-and-platforms-compared]]
 - [[concepts/flight-firmware-and-companion-control]]

@@ -9,7 +9,7 @@ os.environ.setdefault("YOLO_OFFLINE", "True")
 import numpy as np
 from ultralytics import YOLO
 
-REPO = Path("G:/DroneProject")
+REPO = Path(__file__).resolve().parents[2]
 SR = REPO / "sim/shirt_render"
 SETS = {"v3.2 test": SR / "synthetic_data/v3.2_2026-12-08_camera_grid/batches/a/crops",
         "v3.3 pilot test": SR / "synthetic_data/v3.3_2026-12-09_people_states/batches/pilot1/crops"}

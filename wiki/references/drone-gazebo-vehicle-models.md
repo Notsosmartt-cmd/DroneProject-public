@@ -113,4 +113,3 @@ The owner asked for the model with an inferred weight before the drone is weighe
 ## Related
 - [[references/drone-simulation-and-pi-setup]]
 - [[journal/drone-simulation-session-2026-12-03]]
-- [[synthesis/drone-qav250-verified-build-2026-11]]

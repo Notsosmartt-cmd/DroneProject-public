@@ -42,7 +42,7 @@ fi
 ssh -i "$HOME/.ssh/drone_pi" -o BatchMode=yes -o ConnectTimeout=5 drone@192.168.50.2 'test -x ~/venvs/yolo/bin/python' 2>/dev/null \
   && ok "the Pi answers and has its export tools" || bad "the Pi does not answer (the export step would fail)"
 
-if MSYS_NO_PATHCONV=1 wsl -d Ubuntu-24.04 bash -c "cd /mnt/g/DroneProject && BUILD=\$HOME/build/shirt_node_chain bash tools/chain_gates.sh /tmp/dry_gates" > /tmp/dry_gates.txt 2>&1; then
+if MSYS_NO_PATHCONV=1 wsl -d Ubuntu-24.04 bash -c "cd ${DRONE_REPO:-/mnt/g/DroneProject} && BUILD=\$HOME/build/shirt_node_chain bash tools/chain_gates.sh /tmp/dry_gates" > /tmp/dry_gates.txt 2>&1; then
   ok "Gazebo gates pass"
 else
   bad "Gazebo gates: $(grep -E '^(FAIL|BAD)' /tmp/dry_gates.txt | head -1)"

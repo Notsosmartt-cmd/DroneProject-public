@@ -20,7 +20,7 @@ export PX4_PARAM_SIM_GPS_ZONE=0
 export PX4_PARAM_SIM_GPS_USED=10
 
 START=$(date +%s)
-setsid bash /mnt/g/DroneProject/sim/gazebo/run_sim.sh --headless --server-gpu --no-qgc > "$OUT/sim.log" 2>&1 < /dev/null &
+setsid bash ${DRONE_REPO:-/mnt/g/DroneProject}/sim/gazebo/run_sim.sh --headless --server-gpu --no-qgc > "$OUT/sim.log" 2>&1 < /dev/null &
 RUNPID=$!
 echo "run_sim pid $RUNPID"
 

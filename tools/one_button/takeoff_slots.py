@@ -30,7 +30,7 @@ sys.path.insert(0, HERE)
 import steady  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(HERE))
-WSL_REPO = "/mnt/g/DroneProject"
+WSL_REPO = os.environ.get("DRONE_REPO", "/mnt/g/DroneProject")   # the repo as WSL sees it
 MAX, TRIES, MIN_SPEED = 6, 5, 0.97      # MAX: the guard lets through what fits; this keeps the waiting line short
 lock = threading.Lock()
 

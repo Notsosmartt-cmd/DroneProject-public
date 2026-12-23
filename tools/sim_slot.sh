@@ -13,7 +13,7 @@ set -eu
 KEEP=()
 while [ "${1:-}" = --keep ]; do KEEP+=("$2"); shift 2; done
 SLOT=$1; shift
-USER_=user HOME_=/home/user REPO=/mnt/g/DroneProject D=/var/tmp/sim_slots/$SLOT
+USER_=user HOME_=/home/user REPO=${DRONE_REPO:-/mnt/g/DroneProject} D=/var/tmp/sim_slots/$SLOT
 case $SLOT in ''|*[!A-Za-z0-9_-]*) echo "a slot is named with letters and digits" >&2; exit 2;; esac
 [ "$(id -u)" = 0 ] || { echo "run as root: wsl -d Ubuntu-24.04 -u root -- bash $0" >&2; exit 2; }
 if [ "${SIM_SLOT_IN:-}" != "$SLOT" ]; then

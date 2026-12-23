@@ -91,5 +91,5 @@ After a pass: [[projects/drone/problems/H3-no-serial-lead-from-the-pi-to|H3]]'s 
 ## Links
 
 - The wiring: `docs/BUILD_CHECKLIST.md` section 4, steps 3 and 8; the sheets in `docs/qav250-reference/`.
-- The physical state: [[projects/drone/drone-build-tracker]]. The list it sits on: [[projects/drone/plan/work-order-hardware|the hardware work order]].
+- The physical state: Drone build tracker (live page). The list it sits on: [[projects/drone/plan/work-order-hardware|the hardware work order]].
 - Index: [[projects/drone/problems/problems|all problems]]

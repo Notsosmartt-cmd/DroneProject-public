@@ -1,0 +1,13 @@
+# Python packages used by the tools, the training and the scoring. The versions are the ones they were run with.
+numpy==1.26.3
+scipy==1.15.3
+opencv-python==4.12.0.88
+pillow==11.3.0
+matplotlib==3.10.7
+psutil==7.1.3
+ultralytics==8.3.228
+torch==2.9.1          # run with the CUDA 13.0 build
+torchvision==0.24.1
+# flight logs and the link to the flight controller (run in WSL)
+pyulog==1.4.0
+pymavlink==2.4.50

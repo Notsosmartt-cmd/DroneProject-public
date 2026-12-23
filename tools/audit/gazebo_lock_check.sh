@@ -10,7 +10,7 @@
 # Logs: ~/node_logs/lock_ps_vision_<stamp>/ and ~/node_logs/lock_ps_follow_<stamp>/; tables from score_vision.py and
 # score_follow.py at the end of each set.
 set -u
-REPO=/mnt/g/DroneProject
+REPO=${DRONE_REPO:-/mnt/g/DroneProject}
 B=$HOME/build/shirt_node_lock
 LABEL=${1:-ps}
 [ $# -gt 0 ] && shift

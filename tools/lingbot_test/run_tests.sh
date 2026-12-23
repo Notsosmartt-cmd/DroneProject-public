@@ -3,7 +3,7 @@
 #   run_tests.sh <v1-long|v1-balanced|v1-long-sdpa|v2> <courthouse|university|loop|bund|apartment> [extra args]
 set -euo pipefail
 B=~/lingbot
-HERE=/mnt/g/DroneProject/tools/lingbot_test
+HERE=${DRONE_REPO:-/mnt/g/DroneProject}/tools/lingbot_test
 MODEL=${1:?model}
 SCENE=${2:?scene}
 shift 2

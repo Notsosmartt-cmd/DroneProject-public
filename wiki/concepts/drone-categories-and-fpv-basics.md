@@ -43,7 +43,7 @@ Other facts:
 - One builder put a Pi Zero on an F405 FPV-size frame: about 450 g and about 20 min (ArduPilot forum, March 2023).
 - Cheap F450 clones are called overly flexible in an ArduPilot forum thread.
 - Larger drones (10 inch and up, hex and octo) were not researched.
-- A Pi pushes most of these over 250 g, which triggers FAA registration (see [[references/drone-rules-and-local-flying]]).
+- A Pi pushes most of these over 250 g, which triggers FAA registration (see drone rules and local flying).
 
 ## What FPV is
 FPV means first-person view: the pilot flies from the drone's camera through goggles, fully by hand.
@@ -57,9 +57,7 @@ Goggles, the video transmitter, the on-screen display and freestyle skill. The P
 
 ## Related
 - [[concepts/flight-firmware-and-companion-control]]
-- [[references/drone-kits-and-platforms-compared]]
 - [[projects/drone/drone-project-overview]]
-- [[references/drone-learning-path]]
 
 ## Sources
 - [Oscar Liang: types of drones](https://oscarliang.com/types-of-drones)

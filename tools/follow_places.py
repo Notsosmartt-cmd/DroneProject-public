@@ -46,9 +46,9 @@ FLY = r"""
 set -u
 out=$HOME/node_logs/places_$1; set_=$2; build=$3; export PLACE_ARGS="$4"; export ASBUILT_TILT="$5" PLACE_WORLD="$6" PLACE_SECS="$7"
 mkdir -p "$out"; rm -f "$out/manifest.tsv"
-[ -f "$out/leg.sh" ] || cp /mnt/g/DroneProject/tools/chain_gazebo_leg.sh "$out/leg.sh"     # frozen: the repo's may change
-bash /mnt/g/DroneProject/sim/gazebo/stop_sim.sh > /dev/null 2>&1
-REPO_OVERRIDE=/mnt/g/DroneProject BUILD=$build bash "$out/leg.sh" "$out" "$set_" < /dev/null > "$out/driver.log" 2>&1
+[ -f "$out/leg.sh" ] || cp ${DRONE_REPO:-/mnt/g/DroneProject}/tools/chain_gazebo_leg.sh "$out/leg.sh"     # frozen: the repo's may change
+bash ${DRONE_REPO:-/mnt/g/DroneProject}/sim/gazebo/stop_sim.sh > /dev/null 2>&1
+REPO_OVERRIDE=${DRONE_REPO:-/mnt/g/DroneProject} BUILD=$build bash "$out/leg.sh" "$out" "$set_" < /dev/null > "$out/driver.log" 2>&1
 """
 KEEP = r"""
 set -u

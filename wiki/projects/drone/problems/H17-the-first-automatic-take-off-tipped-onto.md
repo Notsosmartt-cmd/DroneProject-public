@@ -101,7 +101,7 @@ In every good fit **the rear right motor gets the front left's order**. The Pixh
 
 **A check that settles nothing** (`push.py`): which way the drone turned each time one order rose. On the simulated flights as set it gives the right signs but hardly beyond its own scatter, and the changed-over one rolled over too soon to use. On the real flights front left comes out at +21 +-10 to the right, which speaks slightly **against** the change-over. So the change-over stays the best fit, not a proof.
 
-**A check without motors or battery:** the plugs' letters. On 2026-12-07 A was on AUX 1 (rear right), B on AUX 2 (front right), C on AUX 3 (rear left), D on AUX 4 (front left) ([[projects/drone/drone-electronics-map|electronics map]]). If A and D have changed places, the fault is found.
+**A check without motors or battery:** the plugs' letters. On 2026-12-07 A was on AUX 1 (rear right), B on AUX 2 (front right), C on AUX 3 (rear left), D on AUX 4 (front left) (electronics map). If A and D have changed places, the fault is found.
 
 **The change-over of two motors is ruled out** (2026-12-19, about 17:30). The owner: the plugs have not been moved since they were put in, and the same plugs and output settings flew on 14 December. The settings file for it is deleted. What stands against the sections above: the simulated drone stands on a square 20 cm wide, the real one on its narrow body (about 4 cm, from the photo from above), so the simulator cannot show this kind of tipping and its "no lean" with a dead front left motor proves nothing.
 

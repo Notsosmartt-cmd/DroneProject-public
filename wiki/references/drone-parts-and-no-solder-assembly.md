@@ -71,7 +71,7 @@ A 450-500 mm frame suits 10-inch props with about 900 KV on 4S, which is what th
 - **Handsets:** RadioMaster Pocket $54.99-80 (GetFPV about $71); TX12 Mark II ELRS $99.99; Zorro ELRS $119.99 on RadioMaster's chart and $145-149 at resellers.
 - **Receivers:** RP1 V2 $18.99-24.99, RP2 $18.99-24.99, RP3 $23.99-31.99. These are bare boards with solder pads. **RP3-H** ($19.99, or $25.99 at Pyrodrone) is the only pre-wired one found: a 4-wire JST-GH CRSF pigtail, dual antennas. Pixhawk TELEM ports are 6-pin GH, so the pigtail probably won't fit directly; whether a GH6-to-DuPont cable bridges this is unverified.
 - **ELRS (CRSF) needs a real serial port.** On the 6C and 6C Mini the RC IN pin is a timer input and cannot take CRSF. Use a Telem or GPS port (on the Mini, SERIAL1-4). Set `SERIALx_PROTOCOL=23` and `RSSI_TYPE=3`, enable the 420K baud bit in `RC_OPTIONS`; ArduPilot 4.1 or newer is required. FPV boards need the receiver on a UART's RX and TX pads (R2/T2 on SpeedyBee, R6/T6 on Kakute), which means soldering.
-- **Cheaper routes:** borrow any ELRS transmitter (the receiver only needs the same bind phrase), buy a used handset, or consider a FlySky i6X (price in [[references/drone-kits-and-platforms-compared]]; its SBUS output suits the 6C's RC port).
+- **Cheaper routes:** borrow any ELRS transmitter (the receiver only needs the same bind phrase), buy a used handset, or consider a FlySky i6X (price in Drone kits and platforms compared (no soldering, Pi-capable); its SBUS output suits the 6C's RC port).
 
 ## GPS and compass
 - Holybro M10 $43.99 (Holybro) or $57.99 (Pyrodrone); Holybro M9N $38.99 (Race Day Quads). Both have an IST8310 compass. The 10-pin GH version plugs into GPS1; the 6-pin fits GPS2. Matek M10Q-5883 $39.99-51.99.
@@ -81,7 +81,7 @@ A 450-500 mm frame suits 10-inch props with about 900 KV on 4S, which is what th
 - **Batteries** (4S 5000-5200 mAh, XT60): Tattu 5200 mAh 35C $62.99-85.49; ZOP 5000 mAh 60C $52.91; Turnigy 5200 mAh LiHV $95.19 (needs a LiHV-capable charger). For a 5-inch quad Oscar Liang lists 1300-1500 mAh on 4S.
 - **Chargers** (both with a built-in AC supply): SkyRC B6AC Neo $55.99-59.95 (60 W on AC); HOTA D6 Pro $118.95-151.99.
 - **Bags** range from about £4.90 to $26. Bags only slow a fire; Oscar Liang recommends a vented metal ammo box for storage.
-- **Safe handling:** charge at 1C with the balance lead connected, never unattended; store at 3.80-3.85 V per cell; land at about 3.5-3.6 V per cell; retire swollen packs to a recycling or hazardous-waste site. See also [[references/drone-rules-and-local-flying]].
+- **Safe handling:** charge at 1C with the balance lead connected, never unattended; store at 3.80-3.85 V per cell; land at about 3.5-3.6 V per cell; retire swollen packs to a recycling or hazardous-waste site. See also drone rules and local flying.
 - **Shipping:** USPS limits standalone batteries to domestic ground, 5 lb and under 100 Wh. A 4S 5 Ah pack is about 74 Wh (qualifies); a 6S 5 Ah pack is about 111 Wh (over, my calculation). eBay's US rules for LiPo packs were not found (unverified). Avoid buying used LiPo packs.
 
 ## Tools and hardware
@@ -110,12 +110,10 @@ No price sources found; rough estimate $25-40 for all:
 
 Total about **$670-830 without a radio**. A new Pocket adds $55-80; a borrowed one adds nothing. Alternative: Holybro's X500 V2 kit is listed at **$507.99** with a Pixhawk 6C or 6X (confirm which), an M10 GPS and a telemetry radio; adding receiver, Pi power, battery, charger and tools gives about $650-750.
 
-**Small, about 250-330 mm:** (correction, later on 2026-11-11: Holybro still sells the QAV250 **ARF** kit at $219, in stock, shipping from China; see [[references/drone-import-duty-and-used-parts]]). The best plug-in kit is the Holybro QAV250 Complete (6C Mini, PM06 V2, M10 GPS, video transmitter) at £524.99, or $517-657 (RCBuying). Frame weight is 347 g, and a Pi 4 build would likely fly at 0.6-1 kg (unverified). With receiver, Pi power, battery, charger and tools the total is about $650-800. The only cheaper route is a SpeedyBee or Kakute stack at $70-90, which needs soldering. A small build saves very little over the medium one, so choose by Pi mounting space.
+**Small, about 250-330 mm:** (correction, later on 2026-11-11: Holybro still sells the QAV250 **ARF** kit at $219, in stock, shipping from China; see Drone import duty from China and buying used parts (2026)). The best plug-in kit is the Holybro QAV250 Complete (6C Mini, PM06 V2, M10 GPS, video transmitter) at £524.99, or $517-657 (RCBuying). Frame weight is 347 g, and a Pi 4 build would likely fly at 0.6-1 kg (unverified). With receiver, Pi power, battery, charger and tools the total is about $650-800. The only cheaper route is a SpeedyBee or Kakute stack at $70-90, which needs soldering. A small build saves very little over the medium one, so choose by Pi mounting space.
 
 ## Related
-- [[references/drone-kits-and-platforms-compared]]
 - [[concepts/flight-firmware-and-companion-control]]
-- [[synthesis/drone-build-decision-2026-11]]
 - [[projects/drone/drone-project-overview]]
 
 ## Sources

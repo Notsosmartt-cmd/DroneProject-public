@@ -37,7 +37,7 @@ The December 7 construction test identified motors and the owner twice checked r
 
 - Original ULog: `G:/DroneProject/data/first-flight-review/log_7_2026-12-11-12-46-18.ulg`.
 - `G:/DroneProject/data/first-flight-review/long-attempt-sampled.csv` uses nearest logged samples at 0.2 s intervals; heading and gyro yaw derive from vehicle attitude and angular velocity. `flight-data.png` plots throttle, commands and voltage.
-- Prior construction observations: [[projects/drone/drone-build-tracker|build tracker]]; motor and wiring map [[projects/drone/drone-electronics-map|electronics map]].
+- Prior construction observations: build tracker; motor and wiring map electronics map.
 
 ## Leads to
 
@@ -53,7 +53,7 @@ Local OpenAI Whisper small and medium.en produced conflicting versions of speech
 
 ## Aircraft orientation and lowest-corner estimate
 
-The owner designated the camera-hole plate as the aircraft front; the earlier powered identification recorded M1 front right, M2 rear left, M3 front left and M4 rear right, as viewed from above. Reference photos: [front camera plate](../build-photos/2026-12-06_201400_pixhawk-mounted-04.jpg) and [Pixhawk on frame](../build-photos/2026-12-06_201359_pixhawk-mounted-01.jpg); mapping: [[projects/drone/drone-electronics-map|electronics map]] and [[projects/drone/drone-build-tracker|build tracker]]. The flight log retained the output mapping and board yaw configuration. These references fix aircraft-relative positions only if the physical wiring and designated front remained unchanged; the photos do not individually label motors in flight.
+The owner designated the camera-hole plate as the aircraft front; the earlier powered identification recorded M1 front right, M2 rear left, M3 front left and M4 rear right, as viewed from above. Reference photos: front camera plate and Pixhawk on frame; mapping: electronics map and build tracker. The flight log retained the output mapping and board yaw configuration. These references fix aircraft-relative positions only if the physical wiring and designated front remained unchanged; the photos do not individually label motors in flight.
 
 To infer low corners without relying on image left/right after yaw, `video-review/corner_orientation.py` reads each logged `vehicle_attitude` quaternion (body forward/right/down to world north/east/down), transforms four ideal equal-arm points M1=(+1,+1,0), M2=(-1,-1,0), M3=(+1,-1,0), M4=(-1,+1,0), and ranks their world-down coordinates. This estimates relative rotor-center heights over a level floor, not prop-tip heights or actual contact. It assumes a rigid airframe, the previously checked board/front orientation, level carpet, equal X-frame offsets and a suitable nearby logged attitude. A sensitivity sweep of assumed video-minus-log offsets 7.50–7.90 s in 0.05 s steps is not a statistical confidence interval.
 

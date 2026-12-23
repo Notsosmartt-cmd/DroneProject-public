@@ -65,7 +65,7 @@ OUT=${1:?out dir}
 shift
 mkdir -p "$OUT"
 export BUILD=${BUILD:-$HOME/build/shirt_node_chain}
-N=/mnt/g/DroneProject/sources/downloads/yolo/ncnn
+N=${DRONE_REPO:-/mnt/g/DroneProject}/sources/downloads/yolo/ncnn
 CLS=(identity=classifier "classifier_model=$N/shirt_cls_v3.2_a_128_s1_ncnn_model" classifier_size=128)
 CAM640=("detector_model=$N/yolo11n_640_ncnn_model" detector_size=640 detector_resize=squeeze)
 TUNED640=("detector_model=$N/det_v32ft416_640_ncnn_model" detector_size=640 detector_resize=squeeze)

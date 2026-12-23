@@ -9,7 +9,7 @@ id: rounds
 sources:
   - "local: tools/wiki_nodes.py"
 created: 2026-12-09T23:00:00Z
-updated: 2026-12-22T01:57:42Z
+updated: 2026-12-23T03:12:48Z
 summary: >-
   Index of the round pages, a linked list from the first round to the latest; the latest is where the work stands. Rebuilt by tools/wiki_nodes.py index.
 provenance:
@@ -18,7 +18,7 @@ provenance:
   ambiguous: 0.05
 base_confidence: 0.7
 lifecycle: draft
-lifecycle_changed: 2026-12-22
+lifecycle_changed: 2026-12-23
 ---
 
 # Rounds

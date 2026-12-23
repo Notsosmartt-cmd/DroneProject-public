@@ -1,10 +1,11 @@
 """Gazebo flights: the true distance and bearing beside what the program believed, turn by turn, into ~/fast_sim/gz_truth2.pkl (findings 270, 271)."""
 import csv,glob,json,math,os,pickle,re,sys
-sys.path.insert(0,"/mnt/g/DroneProject/tools/one_button")
+REPO=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))
+sys.path.insert(0,REPO+"/tools/one_button")
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 import numpy as np
-F="/mnt/g/DroneProject/sim/flights/takeoff/"
+F=REPO+"/sim/flights/takeoff/"
 f=lambda x: float(x) if x not in ("",None) else np.nan
 def one(job):
     import takeoff_case as tc
@@ -23,7 +24,7 @@ def one(job):
         walk=np.hypot(mx,my),fwd=(np.interp(t,tg,g["vx"])*np.cos(ya)+np.interp(t,tg,g["vy"])*np.sin(ya)),state=np.array([r["state"] for r in R]),src=np.array([r["range_source"] for r in R]),rng=np.array([f(r["range_m"]) for r in R]),fol=np.array([f(r["follow_range_m"]) for r in R]),
         cmd=np.array([f(r["forward_cmd_m_s"]) for r in R]),along=np.array([f(r["target_along_m_s"]) for r in R]),boxh=np.array([f(r["box_h"]) for r in R]),alt=np.array([f(r["alt_seen_m"]) for r in R]),ident=np.array([f(r["identity_score"]) for r in R]))
 if __name__=="__main__":
-    J=[(s,k) for s in ("walk48","walk50","walk53","walk54") for k in json.load(open(f"/mnt/g/DroneProject/tools/one_button/cases/{s}.json"))["cases"] if os.path.exists(F+s+"/"+k+"/flight.ulg")]
+    J=[(s,k) for s in ("walk48","walk50","walk53","walk54") for k in json.load(open(f"{REPO}/tools/one_button/cases/{s}.json"))["cases"] if os.path.exists(F+s+"/"+k+"/flight.ulg")]
     for n in range(5):
         try:
             with ProcessPoolExecutor(8) as ex: X=[x for x in ex.map(one,J,chunksize=3,timeout=300) if x]; break

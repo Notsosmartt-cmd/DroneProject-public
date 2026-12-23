@@ -1,0 +1,67 @@
+__pycache__/
+*.pyc
+.env
+*.local.*
+.venv*/
+build/
+
+# Obsidian's own state
+wiki/.obsidian/
+
+# downloads, logs and videos stay on the machine that made them: flight logs hold a position, videos show people
+sources/
+*.ulg
+*.MOV
+*.mov
+*.mp4
+!docs/video/*.mp4
+*.wav
+*.npy
+*.csv
+data/**/*.jpg
+data/**/*.jpeg
+data/**/*.png
+data/**/*.html
+data/**/lib/
+data/**/python-deps/
+sim/flights/
+tools/lingbot_test/results/**/*.ply
+
+# shirt photos, renders, training sets and models
+*.pt
+sim/shirt_render/source/
+sim/shirt_render/out/
+sim/shirt_render/dataset/
+sim/shirt_render/bench/
+sim/shirt_render/train_data/
+sim/shirt_render/classifier_data/
+sim/shirt_render/runs/
+sim/shirt_render/view/
+sim/shirt_render/twin/
+sim/shirt_render/twin_*.log
+sim/shirt_render/learning_curve/
+sim/shirt_render/*_v1/
+sim/shirt_render/synthetic_data/**
+!sim/shirt_render/synthetic_data/*/
+!sim/shirt_render/synthetic_data/*/MANIFEST.md
+!sim/shirt_render/synthetic_data/*/pool.json
+!sim/shirt_render/synthetic_data/*/batches/
+!sim/shirt_render/synthetic_data/*/batches/*/
+!sim/shirt_render/synthetic_data/*/batches/*/batch.json
+
+# downloaded scenes, and what is generated from them or from a private boundary file
+sim/environments/
+sim/gazebo/camera_models_noisy/
+sim/gazebo/models/*
+!sim/gazebo/models/qav250/
+!sim/gazebo/models/actor_shirt/
+!sim/gazebo/models/actor_mpfb_*/
+sim/gazebo/models/actor_*/build/
+sim/gazebo/worlds/scene_*
+sim/gazebo/worlds/site_*
+sim/gazebo/worlds/takeoff_case.sdf
+
+# the job queue of tools/heavy_guard.py
+/.heavy_lock
+/.heavy_lock_*
+/.heavy_jobs/

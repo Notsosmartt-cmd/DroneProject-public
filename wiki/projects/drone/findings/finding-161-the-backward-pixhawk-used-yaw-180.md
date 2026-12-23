@@ -30,7 +30,7 @@ lifecycle_changed: 2026-12-12
 
 ## What was found
 
-The owner reports an upright Pixhawk with its arrow toward the tail. The [mounting photo](../build-photos/2026-12-06_201359_pixhawk-mounted-01.jpg) shows the arrow away from the camera opening. The earlier [[projects/drone/drone-electronics-map|physical tilt checks]] agreed with the camera end as forward. These records predate the impact.
+The owner reports an upright Pixhawk with its arrow toward the tail. The mounting photo shows the arrow away from the camera opening. The earlier physical tilt checks agreed with the camera end as forward. These records predate the impact.
 
 All four PX4 1.18.0 logs show the same settings. The board rotation is correct for that installation. A 180° turn around the vertical axis flips the two horizontal axes and preserves the vertical axis. It cannot by itself reverse the gyro's yaw sign. ^[inferred]
 

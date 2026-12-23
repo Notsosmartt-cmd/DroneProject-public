@@ -37,7 +37,7 @@ SA (left) and SD (right) are buttons that lock in and light up. With the light o
 ## How it was measured
 
 - 2026-12-19, about 13:29: the owner moved SC, then SB, through every position with model TAKEOFF1 loaded. The Pi recorded the Pixhawk's radio channels over TELEM2 at 20 a second (`tools/pi_bench/switch_watch.py`; on the Pi `~/switch_test/one_press_131116.log`). Battery out, propellers off.
-- It agrees with the QGroundControl check of 2026-12-07 in the [[projects/drone/drone-build-tracker|build tracker]], which also uses the owner's words: SB up Position, middle Altitude, down Stabilized. SC had no job then.
+- It agrees with the QGroundControl check of 2026-12-07 in the build tracker, which also uses the owner's words: SB up Position, middle Altitude, down Stabilized. SC had no job then.
 - The manual (`Manuals/Pocket_A1.8.pdf`, page 1) and the photo in `Manuals/RadioMaster-Pocket-beginners-guide.pdf`, page 3, show where the switches are; neither says which end sends what.
 
 ## Links

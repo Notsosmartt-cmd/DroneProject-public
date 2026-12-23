@@ -90,7 +90,6 @@ The seller did not state them, so treat the 12 A SimonK ESC and FX2206-13 2000KV
 ## Related
 - [[references/drone-parts-and-no-solder-assembly]]
 - [[references/drone-onboard-ai-and-companion-computers]]
-- [[synthesis/drone-qav250-verified-build-2026-11]]
 - [[concepts/flight-firmware-and-companion-control]]
 - [[projects/drone/drone-project-overview]]
 
