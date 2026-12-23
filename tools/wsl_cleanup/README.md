@@ -13,7 +13,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\wsl_cleanup\wsl_cleanu
 `status` says whether a cleanup is due (10 GB of logs older than 2 days, or 20 GB of empty space in the disk file). `run`:
 
 1. refuses if WSL is in use (an open `wsl` command, a process of the Linux user, or Docker Desktop);
-2. moves `.ulg` logs older than 2 days to `B:\DroneProject-SimLogs\px4_sitl_default-rootfs-log\<date>\`, deleting each original only after the copy's sha256 matches;
+2. moves `.ulg` logs older than 2 days to `B:\DroneProject-SimLogs\`, deleting each original only after the copy's sha256 matches: those of `~/PX4-Autopilot` to `px4_sitl_default-rootfs-log\<date>\`, those of `~/PX4-gpsnoise` (flights with GPS noise, covered since 2026-12-22) to `px4_gpsnoise-rootfs-log\<date>\`;
 3. runs `fstrim`, shuts WSL down and starts the `DroneWslCompact` task;
 4. waits, checks that Ubuntu starts again and prints the size before and after.
 

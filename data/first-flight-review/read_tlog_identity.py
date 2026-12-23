@@ -1,7 +1,7 @@
 from pymavlink.dialects.v20 import common as mav
 from pathlib import Path
 from collections import Counter
-p=Path('/mnt/c/Users/you/Documents/QGroundControl/Telemetry/2026-12-12 12-37-52.tlog');a=mav.MAVLink(None);a.robust_parsing=True
+p=Path('/mnt/b/QGroundControl-Telemetry/2026-12-12 12-37-52.tlog');a=mav.MAVLink(None);a.robust_parsing=True
 sample={};systems=Counter()
 with p.open('rb') as f:
  f.seek(max(0,p.stat().st_size-3_000_000))

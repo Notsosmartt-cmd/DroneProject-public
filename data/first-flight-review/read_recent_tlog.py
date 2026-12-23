@@ -1,6 +1,6 @@
 from pymavlink.dialects.v20 import common as mav
 from pathlib import Path
-p=Path('/mnt/c/Users/you/Documents/QGroundControl/Telemetry/2026-12-12 12-37-52.tlog')
+p=Path('/mnt/b/QGroundControl-Telemetry/2026-12-12 12-37-52.tlog')
 parser=mav.MAVLink(None);parser.robust_parsing=True
 items=[];counts={}
 with p.open('rb') as f:
