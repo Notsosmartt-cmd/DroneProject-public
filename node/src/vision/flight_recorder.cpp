@@ -336,18 +336,47 @@ void FlightRecorder::run_marked()
             cv::putText(bgr, s, p, cv::FONT_HERSHEY_SIMPLEX, 0.45, cv::Scalar(0, 0, 0), 3);
             cv::putText(bgr, s, p, cv::FONT_HERSHEY_SIMPLEX, 0.45, c, 1);
         };
+        // The owner's standard since 2026-12-20 (problem P11): the wearer's box green and how sure the shirt check is of the shirt,
+        // everybody else a thin red box without words; two lines at the bottom, the first in the colour of the state, with the people counted.
+        const cv::Scalar green(60, 220, 60), red(60, 60, 230), amber(40, 210, 230), white(255, 255, 255);
         for (const auto& b : boxes) {
-            const cv::Scalar c = b.followed ? cv::Scalar(60, 220, 60) : b.answer == 'n' ? cv::Scalar(60, 60, 230) : b.answer == 't' ? cv::Scalar(230, 160, 40) : cv::Scalar(40, 210, 230);
             const cv::Rect r(int(b.box.x1 * k), int(b.box.y1 * k), int((b.box.x2 - b.box.x1) * k), int((b.box.y2 - b.box.y1) * k));
-            cv::rectangle(bgr, r, c, b.followed ? 3 : 1);
-            char s[64];
-            std::snprintf(s, sizeof(s), "%s%s %.0f%%", b.followed ? "YOU " : "", b.answer == 't' ? "shirt" : b.answer == 'n' ? "not the shirt" : b.answer == 'c' ? "unsure" : "person", b.sure * 100.0);
-            text(s, cv::Point(std::max(2, r.x), std::max(14, r.y - 5)), c);
+            cv::rectangle(bgr, r, b.followed ? green : red, b.followed ? 3 : 1);
+            if (b.followed) {
+                char s[32];
+                if (b.shirt >= 0.0F) {
+                    std::snprintf(s, sizeof(s), "YOU %.0f%%", b.shirt * 100.0);
+                } else {
+                    std::snprintf(s, sizeof(s), "YOU");
+                }
+                text(s, cv::Point(std::max(2, r.x), std::max(14, r.y - 5)), green);
+            }
         }
         std::istringstream lines(caption);
         std::string ln;
-        for (int at = sh - 28; std::getline(lines, ln); at += 18) {
-            text(ln, cv::Point(6, at), cv::Scalar(255, 255, 255));
+        for (int at = sh - 28, n = 0; std::getline(lines, ln); at += 18, ++n) {
+            cv::Scalar c = white;
+            if (n == 0) {          // "G|...", "A|..." or "R|...": the colour of the first line; then the people in view
+                if (ln.size() >= 2 && ln[1] == '|') {
+                    c = ln[0] == 'G' ? green : ln[0] == 'A' ? amber : ln[0] == 'R' ? red : white;
+                    ln = ln.substr(2);
+                }
+                // then, after tabs (P12): the processor's load in white, any warning (LOW V, HOT) in red
+                std::vector<std::string> part;
+                for (std::size_t i = 0, e; i <= ln.size(); i = e + 1) {
+                    e = std::min(ln.find('\t', i), ln.size());
+                    part.push_back(ln.substr(i, e - i));
+                }
+                part[0] += "   " + std::to_string(boxes.size()) + (boxes.size() == 1 ? " person" : " people");
+                int x = 6;
+                for (std::size_t i = 0; i < part.size(); ++i) {
+                    const std::string seg = (i ? "   " : "") + part[i];
+                    text(seg, cv::Point(x, at), i == 0 ? c : i == 1 ? white : red);
+                    x += cv::getTextSize(seg, cv::FONT_HERSHEY_SIMPLEX, 0.45, 1, nullptr).width;
+                }
+                continue;
+            }
+            text(ln, cv::Point(6, at), c);
         }
         cv::cvtColor(bgr, small, cv::COLOR_BGR2YUV_I420);
         if (e.fd < 0 && (e.frames > 0 || !open(e, flight_ + "/detect.ts", sw, sh, rate_marked_))) {

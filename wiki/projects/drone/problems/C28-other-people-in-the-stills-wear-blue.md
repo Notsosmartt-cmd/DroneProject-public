@@ -50,3 +50,4 @@ Nothing trained or rendered for it. The test, when a version takes it up: wrong 
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 - 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); this is its row 4.
 - 2026-12-19, verdict for version 3.7: **kept for the next version, in another shape:** dark tops 2.1% let in (1.4 wanted), blue 4.3% against 2.5; the plain tops made prints on strangers rarer, which became C30 ([[projects/drone/findings/finding-243-the-nodes-older-torso-model-causes|finding 243]]). Next: [[projects/drone/plan/data-version-next|the next version, proposed]].
+- 2026-12-21: in flights 44 and 45 the second person wore black; others scored over 0.5 in 14% of their pictures ([[projects/drone/findings/finding-290-what-the-six-real-follows-measure|finding 290]]).

@@ -1,0 +1,391 @@
+{
+ "flight": 41,
+ "start": "2026-12-20 13:21:34",
+ "log": "log_41.ulg",
+ "follow_ended_by": "the program: wearer not seen for 6 s",
+ "time_note": "seconds of the video; Pi clock = video + 80.15 = log + 74.08",
+ "modes_nav_state": [
+  [
+   -6.1,
+   17
+  ],
+  [
+   -0.7,
+   4
+  ],
+  [
+   14.2,
+   14
+  ],
+  [
+   48.4,
+   4
+  ],
+  [
+   96.1,
+   18
+  ],
+  [
+   104.4,
+   4
+  ]
+ ],
+ "armed_2": [
+  [
+   -6.1,
+   2
+  ],
+  [
+   104.4,
+   1
+  ]
+ ],
+ "landed": [
+  [
+   -6.2,
+   1
+  ],
+  [
+   -4.3,
+   0
+  ],
+  [
+   102.4,
+   1
+  ]
+ ],
+ "follow": {
+  "seconds": 33.2,
+  "flown_m": 29.0,
+  "farthest_from_start_m": 12.6,
+  "held_share": 0.807,
+  "not_held_start_and_seconds": [
+   [
+    38.8,
+    0.2
+   ],
+   [
+    41.3,
+    0.1
+   ],
+   [
+    42.3,
+    6.05
+   ]
+  ]
+ },
+ "height_over_feet_m": {
+  "asked": 2.0,
+  "believed": {
+   "middle": 2.32,
+   "p10": 2.13,
+   "p90": 3.51,
+   "least": 1.93,
+   "most": 3.85,
+   "samples": 504
+  },
+  "true": {
+   "middle": 1.62,
+   "p10": 1.51,
+   "p90": 1.82,
+   "least": 1.33,
+   "most": 1.97,
+   "samples": 139
+  },
+  "share_lens_under_head_top": 0.88,
+  "correction_at_its_2m_limit_share": 0.02
+ },
+ "distance_m": {
+  "asked": 2.5,
+  "believed": {
+   "middle": 4.08,
+   "p10": 2.38,
+   "p90": 5.24,
+   "least": 0.37,
+   "most": 6.03,
+   "samples": 397
+  },
+  "true": {
+   "middle": 4.13,
+   "p10": 3.21,
+   "p90": 5.22,
+   "least": 2.61,
+   "most": 5.64,
+   "samples": 139
+  },
+  "share_in_1_8_to_3_2": 0.1,
+  "believed_from": {
+   "ground": 0.33,
+   "shoulders": 0.32,
+   "width": 0.31,
+   "disagree": 0.03,
+   "jump": 0.01
+  },
+  "note": "true only where the whole body is in the picture, so nearest moments are missing"
+ },
+ "camera": {
+  "pictures_a_second": 14.1,
+  "longest_gap_s": 0.22,
+  "picture_to_answer_ms": {
+   "middle": 61.0,
+   "p10": 8.0,
+   "p90": 149.0,
+   "least": 6.0,
+   "most": 222.0,
+   "samples": 423
+  },
+  "people_in_view": {
+   "2": 89,
+   "3": 14,
+   "1": 234,
+   "0": 86
+  },
+  "wearer_in_view_share": 0.787,
+  "answers_on_wearer": {
+   "shirt": 253,
+   "not the shirt": 73,
+   "unsure": 7
+  },
+  "answers_on_others": {
+   "not the shirt": 96,
+   "unsure": 3,
+   "shirt": 6
+  },
+  "locked_track_ids": {
+   "4": 421,
+   "-1": 2
+  },
+  "wearer_cut_by_bottom_edge_share": 0.33,
+  "boxes_too_high_px": {
+   "under_270_tall": 38.0,
+   "over_310_tall": 72.0
+  },
+  "events": [
+   [
+    39.4,
+    "doubt 4 and lift 7 crossing"
+   ],
+   [
+    48.3,
+    "drop 4 track lost"
+   ]
+  ],
+  "range_jump_doubts": 3
+ },
+ "movement": {
+  "speed_m_s": {
+   "middle": 0.75,
+   "p10": 0.09,
+   "p90": 1.91,
+   "least": 0.02,
+   "most": 2.47,
+   "samples": 333
+  },
+  "speed_behind_order_m_s": {
+   "middle": 0.58,
+   "p10": 0.11,
+   "p90": 1.32,
+   "least": 0.02,
+   "most": 3.02,
+   "samples": 333
+  },
+  "climb_most_m_s": 2.69,
+  "sink_most_m_s": 0.77,
+  "nose_deg": {
+   "middle": -0.9,
+   "p10": -8.8,
+   "p90": 9.4,
+   "least": -11.8,
+   "most": 21.6,
+   "samples": 664
+  },
+  "lean_deg": {
+   "middle": 5.1,
+   "p10": 1.4,
+   "p90": 12.0,
+   "least": 0.1,
+   "most": 21.6,
+   "samples": 664
+  },
+  "turn_deg_s": {
+   "middle": 10.0,
+   "p10": 2.0,
+   "p90": 47.0,
+   "least": 0.0,
+   "most": 94.0,
+   "samples": 333
+  },
+  "forward_order_at_2_5_share": 0.05,
+  "forward_back_changes_a_minute": 29.0
+ },
+ "motors": {
+  "mean_order": [
+   0.49,
+   0.53,
+   0.53,
+   0.57
+  ],
+  "p95": [
+   0.57,
+   0.59,
+   0.6,
+   0.64
+  ],
+  "share_at_full": 0.009
+ },
+ "battery": {
+  "rest_before_v": 12.33,
+  "rest_after_v": 11.51,
+  "in_follow_v": {
+   "middle": 11.16,
+   "p10": 11.05,
+   "p90": 11.26,
+   "least": 10.48,
+   "most": 11.46,
+   "samples": 166
+  },
+  "in_follow_a": {
+   "middle": 12.9,
+   "p10": 11.5,
+   "p90": 14.2,
+   "least": 4.4,
+   "most": 33.0,
+   "samples": 166
+  },
+  "counted_mah": 386.0,
+  "lowest_percent_said": 1.0,
+  "warning_changes": [
+   [
+    -6.0,
+    0
+   ],
+   [
+    35.4,
+    1
+   ],
+   [
+    35.8,
+    0
+   ],
+   [
+    66.8,
+    1
+   ],
+   [
+    81.6,
+    2
+   ],
+   [
+    82.2,
+    3
+   ],
+   [
+    102.0,
+    2
+   ],
+   [
+    102.2,
+    1
+   ],
+   [
+    102.6,
+    0
+   ]
+  ]
+ },
+ "gps": {
+  "speed_error_m_s": {
+   "middle": 0.21,
+   "p10": 0.15,
+   "p90": 0.28,
+   "least": 0.12,
+   "most": 0.4,
+   "samples": 111
+  },
+  "place_error_m": {
+   "middle": 0.58,
+   "p10": 0.52,
+   "p90": 0.61,
+   "least": 0.49,
+   "most": 0.62,
+   "samples": 111
+  },
+  "satellites": {
+   "middle": 26.0,
+   "p10": 25.0,
+   "p90": 27.0,
+   "least": 22.0,
+   "most": 27.0,
+   "samples": 111
+  }
+ },
+ "vibration": {
+  "accel_metric": {
+   "middle": 0.5,
+   "p10": 0.38,
+   "p90": 0.64,
+   "least": 0.1,
+   "most": 0.93,
+   "samples": 111
+  },
+  "clipping": 0
+ },
+ "messages": [
+  [
+   -6.1,
+   "[navigator] Using default takeoff altitude: 1.5 m"
+  ],
+  [
+   -4.3,
+   "[commander] Takeoff detected"
+  ],
+  [
+   13.7,
+   "[commander] Disarming denied: not landed"
+  ],
+  [
+   35.4,
+   "[health_and_arming_checks] Low battery"
+  ],
+  [
+   38.5,
+   "[health_and_arming_checks] Low battery"
+  ],
+  [
+   41.1,
+   "[health_and_arming_checks] Low battery"
+  ],
+  [
+   43.6,
+   "[health_and_arming_checks] Low battery"
+  ],
+  [
+   53.5,
+   "[health_and_arming_checks] Low battery"
+  ],
+  [
+   81.5,
+   "[health_and_arming_checks] Critical battery"
+  ],
+  [
+   102.4,
+   "[commander] Landing detected"
+  ],
+  [
+   103.2,
+   "[health_and_arming_checks] Emergency battery level"
+  ],
+  [
+   104.4,
+   "[commander] Disarmed by landing"
+  ],
+  [
+   104.4,
+   "[vehicle_imu] ACC 0 (6946826) offset committed: [-0.036 -0.092 0.119]->[0.002 -0.050 0.130])"
+  ],
+  [
+   104.5,
+   "[vehicle_magnetometer] 0 (396809) EST:0 offset: [0.039, -0.011, -0.019]->[0.045, -0.006, -0.019] (full [0.056,"
+  ]
+ ]
+}

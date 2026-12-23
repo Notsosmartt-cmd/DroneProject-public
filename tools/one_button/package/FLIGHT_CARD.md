@@ -41,7 +41,7 @@ Go on only if this flight was calm.
 1. Reset: **SC up. SB up, then down again. Throttle at the bottom.**
 2. **SD down** (Follow), before the press.
 3. Stand 8 big steps ahead of the nose, facing it. Press **SE** once.
-4. **Stand still.** It climbs and hovers for 20 s. Then it looks for you, turning slowly if it has to, and comes to about **2.5 m from you, 2 m up**. Give it 15 s.
+4. **Stand still.** It climbs and hovers for 20 s. Then it looks for you, turning slowly if it has to, and comes to about **4 m from you, 2 m up** (4 m since 2026-12-21: nearer, the level camera loses you under the picture). Give it 15 s.
 5. **Straight walk:** turn your back to it and walk away slowly, about 20 steps. Stop. Stand still for 5 s. It may lean hard for a moment when it brakes: that is normal.
 6. **Land: SC down**, with clear ground under the drone.
 

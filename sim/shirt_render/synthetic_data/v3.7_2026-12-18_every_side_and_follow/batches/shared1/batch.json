@@ -1,0 +1,13 @@
+{
+ "made": "2026-12-20T11:06:19",
+ "by": "shared_cut.py",
+ "from": "first",
+ "what": "strangers' crops holding a piece of the wearer, left out of the first cut by the shared-crop rule; no new render",
+ "counts": {
+  "not_target, wearer more": 21,
+  "not_target, wearer less": 57,
+  "cant_tell, wearer more": 9,
+  "cant_tell, wearer less": 10
+ },
+ "not cut again": []
+}

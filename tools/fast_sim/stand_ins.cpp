@@ -22,6 +22,8 @@ bool Px4Link::offboard_active() const { return World::get().offboard(); }
 bool Px4Link::armed() const { return true; }
 bool Px4Link::in_air() const { return World::get().in_air(); }
 void Px4Link::announce(const std::string&, bool) {}
+double Px4Link::ground_speed_m_s() const { return 0.0; }       // the flight video's figures only (P11)
+double Px4Link::battery_v() const { return 12.0; }
 double Px4Link::relative_alt_m() const { return -World::get().pose().d; }
 std::string Px4Link::flight_mode() const { return offboard_active() ? "Offboard" : "Hold"; }
 bool Px4Link::pose(double& n, double& e, double& d, double& yaw, double& pitch, double* roll) const

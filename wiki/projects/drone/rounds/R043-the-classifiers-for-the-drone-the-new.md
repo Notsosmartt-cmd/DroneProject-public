@@ -10,10 +10,11 @@ kind: data
 status: done
 prev: "[[projects/drone/rounds/R042-the-new-torso-classifier-in-the-simulated]]"
 call: adopted
+next: "[[projects/drone/rounds/R044-the-averaged-main-classifier-with-the-new]]"
 sources:
   - "conversation"
 created: 2026-12-19T07:02:24Z
-updated: 2026-12-19T08:25:33Z
+updated: 2026-12-19T14:02:48Z
 summary: >-
   The classifiers for the drone: the new torso classifier in the flights of the follow logic
 provenance:

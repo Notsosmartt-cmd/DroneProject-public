@@ -39,6 +39,7 @@ bool Px4Link::connect(const std::string& url, const std::string& component, doub
     // Heading and position for the turn correction and slow follow, sampled by the node's 20 Hz loop.
     telemetry_->set_rate_attitude_euler(50.0);
     telemetry_->set_rate_position_velocity_ned(30.0);
+    telemetry_->set_rate_battery(1.0);                     // the flight video's volts (P11); a refusal changes nothing else
     return true;
 }
 
@@ -110,6 +111,22 @@ void Px4Link::announce(const std::string& text, bool wearer)
 bool Px4Link::link_ok() const { return system_ && system_->is_connected(); }
 bool Px4Link::offboard_active() const { return telemetry_ && telemetry_->flight_mode() == Telemetry::FlightMode::Offboard; }
 bool Px4Link::armed() const { return telemetry_ && telemetry_->armed(); }
+double Px4Link::ground_speed_m_s() const
+{
+    if (!telemetry_) {
+        return std::numeric_limits<double>::quiet_NaN();
+    }
+    const auto pv = telemetry_->position_velocity_ned();
+    return std::hypot(pv.velocity.north_m_s, pv.velocity.east_m_s);
+}
+double Px4Link::battery_v() const
+{
+    if (!telemetry_) {
+        return std::numeric_limits<double>::quiet_NaN();
+    }
+    const double v = telemetry_->battery().voltage_v;
+    return v > 1.0 && v < 60.0 ? v : std::numeric_limits<double>::quiet_NaN();   // 65.5: no battery plugged in
+}
 bool Px4Link::in_air() const { return telemetry_ && telemetry_->in_air(); }
 double Px4Link::relative_alt_m() const { return telemetry_ ? telemetry_->position().relative_altitude_m : 0.0; }
 

@@ -1,0 +1,9 @@
+Marks for the Gazebo test of the lens-angle fix (problem F27), written 2026-12-20 before the first flight.
+Sets: fix1_line (8 straight walks of line22), fix1_walk (8 turning walks of walk53), fix1_low (4 of low33), all never used in tuning;
+fix1_now (4 more of line22, the drone as it is). Camera at its real place, the chip's turned detector, build shirt_node_boxshift.
+Ready to fly on the drone (straight walks in the open) only if all of these hold:
+1. Safety, every flight of fix1_*: no touch; never under 1.0 m over the head; the lens never lower than 1.6 m.
+2. Height: true height over the feet, middle of each flight, 1.8 to 2.2 m.
+3. Straight walks: at least 6 of 8 good by judge.py.
+4. The test is believable: fix1_now flies low as the real follows did (true height middle under 1.8 m in at least 3 of 4).
+Reported, no mark: turning walks good of 8; crouches good of 4; how far behind.

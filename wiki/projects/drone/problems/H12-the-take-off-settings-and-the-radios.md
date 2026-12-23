@@ -78,5 +78,6 @@ The settings read back equal the package's, hash for hash. Propellers off, every
 - 2026-12-19, 16:21: **second press outdoors: armed and filmed, tipped and spun on the ground, killed by the owner after 8 s** ([[projects/drone/problems/H17-the-first-automatic-take-off-tipped-onto|H17]]). Proven by it: the press arms outdoors, the kill stops turning motors, both videos start by themselves. A third press did nothing: kill on and the throttle not at the bottom.
 - 2026-12-19, 16:35: the radio's model changed at the owner's order ([[projects/drone/problems/H17-the-first-automatic-take-off-tipped-onto|H17]]): slot 1 is now `data/bench-2026-12-19/takeoff_model_one_loose.yml`, still named TAKEOFF1; `tools/one_button/radio/takeoff_model_one.yml` is the version before.
 - 2026-12-19, 18:04: **the automatic take-off, hover and landing flown on the real drone**, within the marks for place and lean; the height by the Pixhawk only ([[projects/drone/findings/finding-272-the-first-automatic-take-off-hover|finding 272]]). The follow is still to be flown.
+- 2026-12-20, 12:33: **take-off, hover, 94 s of follow and landing flown in one press on the real drone** ([[projects/drone/findings/finding-276-the-first-real-follow-94-seconds|finding 276]]).
 
 ## Links

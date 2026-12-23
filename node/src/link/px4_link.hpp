@@ -27,6 +27,9 @@ public:
     void announce(const std::string& text, bool wearer);
     double relative_alt_m() const;
     std::string flight_mode() const;
+    // For the flight video only (problem P11): speed over the ground from PX4's estimate, and the battery's voltage; NaN while unknown.
+    double ground_speed_m_s() const;
+    double battery_v() const;
     // Latest local position (NED, m), heading and pitch (deg). False until PX4 has sent both.
     bool pose(double& north_m, double& east_m, double& down_m, double& yaw_deg, double& pitch_deg,
               double* roll_deg = nullptr) const;

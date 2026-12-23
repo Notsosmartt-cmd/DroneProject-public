@@ -24,6 +24,7 @@ struct MarkedBox {
     bool followed = false;
     char answer = '?';   // t target, n not target, c can't tell, ? not asked
     float sure = 0.0F;
+    float shirt = -1.0F; // how sure the shirt check is that this is the wearer's shirt, 0 to 1; -1 not asked (the video, P11)
     int id = 0;
 };
 

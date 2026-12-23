@@ -321,7 +321,7 @@ std::string VisionPipeline::setup(const Config& cfg, NowFn now, const std::strin
     log_.setf(std::ios::fixed);
     log_.precision(3);
     log_ << "t_s,seq,stamp_s,rx_s,done_s,detect_ms,identity_ms,n_det,locked_id,locked_seen,evidence,event,rec_index,"
-            "tracks,truth,shoulders\n";
+            "tracks,truth,shoulders,people\n";
 
     if (const std::string e = recorder_.setup(cfg, source_.get(), roll_.deg); !e.empty()) {
         return e;
@@ -743,6 +743,7 @@ void VisionPipeline::run()
         lock_.tracks_removed(tracker_.removed(), f.stamp_s);
         std::vector<int> alive, matched_ids;
         std::ostringstream tr_log;
+        int people = 0;     // people with a box in this picture: what the flight video counts (P11)
         std::vector<MarkedBox> marked;
         // identity_alone_against (L20): on real photos a quarter of the wearer's back views are refused, and the lock let go of them. With
         // others about it has to let go that fast (the clips); with nobody else in view there is nobody to mistake them for
@@ -788,6 +789,7 @@ void VisionPipeline::run()
             std::snprintf(num, sizeof(num), "%d:%.0f:%.0f:%.0f:%.0f:%d:%.2f:", tr.id, b.cx(), b.cy(), b.w(), b.h(),
                           tr.matched ? 1 : 0, lock_.evidence(tr.id));
             tr_log << (tr_log.tellp() > 0 ? "|" : "") << num;
+            people += tr.matched ? 1 : 0;
             if (s.valid) {
                 Told& q = told_[tr.id];
                 const double a = q.since < 0.0 ? 1.0 : 1.0 - std::exp(-std::max(0.0, f.stamp_s - q.last) / 0.4);
@@ -810,6 +812,7 @@ void VisionPipeline::run()
                     const double top = std::max({s.p_target, s.p_not, s.p_cant});
                     mb.answer = top == s.p_target ? 't' : top == s.p_not ? 'n' : 'c';
                     mb.sure = float(top);
+                    mb.shirt = float(s.p_target);
                 }
                 marked.push_back(mb);
             }
@@ -1002,7 +1005,7 @@ void VisionPipeline::run()
         const double id_ms = std::chrono::duration<double, std::milli>(t2 - t1).count();
         log_ << o.done_s << ',' << f.seq << ',' << f.stamp_s << ',' << f.rx_s << ',' << o.done_s << ',' << det_ms << ','
              << id_ms << ',' << dets.size() << ',' << o.track_id << ',' << (o.s.seen ? 1 : 0) << ',' << o.evidence
-             << ',' << lock_.take_event() << ',' << rec_index << ',' << tr_log.str() << ',' << truth_log.str() << ',' << sh_log << '\n';
+             << ',' << lock_.take_event() << ',' << rec_index << ',' << tr_log.str() << ',' << truth_log.str() << ',' << sh_log << ',' << people << '\n';
     }
     log_.flush();
     save_answers();

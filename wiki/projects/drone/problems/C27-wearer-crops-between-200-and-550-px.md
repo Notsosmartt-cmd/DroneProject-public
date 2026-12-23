@@ -50,3 +50,4 @@ Nothing trained or rendered for it. The test, when a version takes it up: `tools
 - 2026-12-17, 12:55: status waiting for the owner's review of data version 3.7 (D1): everything an agent can do on the stills there are is done (findings 224 to 235).
 - 2026-12-17, 15:16: the test before any render ran and failed (finding 236); proposed dropped, for the owner's review with version 3.7.
 - 2026-12-18, 03:04: the owner approved data version 3.7 ("Approve version 3.7"); this one is dropped: its test before any render failed (finding 236).
+- 2026-12-21: real evidence from the six follows: the wearer's shirt score is under 0.5 in 49% of pictures at 150-250 px and 27% at 250-400 px, against 9% over 400 px ([[projects/drone/findings/finding-290-what-the-six-real-follows-measure|finding 290]]). To be weighed with the found problems.

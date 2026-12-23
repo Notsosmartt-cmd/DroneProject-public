@@ -58,3 +58,4 @@ Not yet. First look at a sheet of the sunlit target crops called not target, to 
 
 - Index: [[projects/drone/problems/problems|all problems]] · the bundle it would join: [[projects/drone/plan/data-version-3-5|data version 3.5]]
 - 2026-12-19, verdict for version 3.7: **kept:** rendered with the brighter cloth, not tested apart; next step a count by sun on the tests there are ([[projects/drone/findings/finding-247-version-3-7s-gain-on-the-real|finding 247]]). Next: [[projects/drone/plan/data-version-next|the next version, proposed]].
+- 2026-12-21: real evidence of the near case: a wearer backlit by a low sun scored 0.0 in flight 45 and was lost for 12.8 s ([[projects/drone/findings/finding-289-at-4-m-the-drone-held|finding 289]], L23).

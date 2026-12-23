@@ -45,6 +45,9 @@ public:
     bool latest_raw(Frame& out, long after_seq);
     virtual std::string describe() const = 0;
     virtual bool finished() const { return false; }  // a video that has ended
+    // The camera chip's own figures for the system log (P12): its detector's time and its DSP's for the last picture, ms, and the
+    // pictures the camera numbered but never delivered since the start. False where the source has none.
+    virtual bool chip_stats(double& /*dnn_ms*/, double& /*dsp_ms*/, long& /*dropped*/) const { return false; }
     long received() const;
 
 protected:

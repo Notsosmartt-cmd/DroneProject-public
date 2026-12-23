@@ -27,6 +27,8 @@ The owner fixed the Raspberry Pi AI Camera (Sony IMX500) to the frame on 2026-12
 
 What has to change because of it, in order: [[projects/drone/plan/camera-mount-changes|what the mount changes]].
 
+**2026-12-20: the tilt is in doubt.** The first real follow's video puts the lens about 10 degrees down on the bench, not 22 ([[projects/drone/problems/F27-the-program-takes-the-camera-to-look|F27]]).
+
 ## As built
 
 | Item | As built | Source |

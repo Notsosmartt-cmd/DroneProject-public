@@ -38,6 +38,7 @@ An agent can start any of these now, in this order. None needs the drone, the ca
 6. **The shade of blue:** done 2026-12-17: the classifier does not read the exact shade (D4 closed, answered no); dropping the hue candidate C14 is in the review list below.
 7. **Later simulator work:** GPS and height errors are in the loop (problem S8 done, round R022); the follow fails under them (F9, found while iterating, below).
 8. **Records:** done (P2 and D7 closed 2026-12-10).
+9. **The six real follows as simulated flights and an exam for both simulators** ([[projects/drone/problems/S46-rebuild-the-six-real-follows-as-simulated|S46]], the owner's ask of 2026-12-21; handed to the simulation session).
 9. **Data version 3.5:** its pilot failed 2026-12-10. Its candidates got verdicts 2026-12-17 (C1, C3, C13, C20 done; C2, C5 dropped); the others are in the review list below.
 10. **Video test set 2:** rendered and scored (problems D8, C6 and D10 done; finding 117: with the node's own pipeline the lock holds at 2.5 m, thanks to the torso classifier).
 
@@ -74,12 +75,21 @@ Problems logged while working on something else, not yet weighed against the lis
 
 The chain of 2026-12-10 was evaluated on 2026-12-11 (round R024's page). Since then:
 
+- **The six real follows compiled** ([[projects/drone/findings/finding-290-what-the-six-real-follows-measure|finding 290]]): [[projects/drone/problems/S41-the-simulated-walks-never-go-faster-than|S41]] (walks too slow), [[projects/drone/problems/S42-the-simulated-second-person-stands-still-4|S42]] (second person stands still), [[projects/drone/problems/S43-neither-simulator-slows-the-picture-rate-with|S43]] (no slowdown with people), [[projects/drone/problems/S44-the-fast-simulator-knows-the-shirt-check|S44]] (fast simulator's shirt answers from old clips).
+- **Flight 1's setup in the fast simulator** (R044, 2026-12-21): [[projects/drone/problems/problems/S45-the-fast-simulator-does-not-reproduce-flight|S45]] (3.2 m and 1.40 m against flight 1's true 4.44 m and 1.85 m).
+- **Flights 44 and 45** ([[projects/drone/findings/finding-289-at-4-m-the-drone-held|finding 289]]): [[projects/drone/problems/L21-with-a-second-person-close-by-the|L21]] (a second person drops the wearer), [[projects/drone/problems/L22-the-shirt-check-costs-about-40-ms|L22]] (the shirt check slows the picture rate with more people), [[projects/drone/problems/L23-facing-into-a-low-sun-the-wearer|L23]] (backlit wearer).
 - **The camera's mount** ([[projects/drone/plan/camera-mount-changes|what the mount changes]]): the page with the order of work for D11 and the next three.
 - **The Gazebo figure's shirt is half as bright and far more saturated than the real one** ([[projects/drone/problems/S30-the-gazebo-figures-shirt-is-half-as|S30]], found 2026-12-15): [[projects/drone/findings/finding-203-the-real-footage-shows-the-renders|finding 203]].
 - **In turning walks the drone passes less than a metre over the wearer's head** ([[projects/drone/problems/F22-in-turning-walks-the-drone-passes-less|F22]], found in round R043): turns up to 90 degrees are safe ([[projects/drone/findings/finding-265-the-follow-carries-a-turn-of|finding 265]]), turning right round is not.
 - **At a brisk walk the drone stays half a metre too far behind** ([[projects/drone/problems/F23-at-a-brisk-walk-the-drone-stays|F23]], found in round R043).
 - **Real back views of the wearer are refused one time in four and the follow lets go** ([[projects/drone/problems/L20-real-back-views-of-the-wearer-are|L20]], found in round R044): the largest open question of the straight follow.
 - **Seen at an angle behind a wall the shoulders read too far** ([[projects/drone/problems/F24-seen-at-an-angle-behind-a-wall|F24]], found 2026-12-19): stands before the side step that prevents close passes (F22).
+- **The program takes the camera to look 12 degrees further down than it does** ([[projects/drone/problems/F27-the-program-takes-the-camera-to-look|F27]], found in the first real follow, 2026-12-20): flew too low, with the propellers at head height at times, and too far back. First to do, as one change with the next two; the owner asked to wait.
+- **The turned detector on the chip puts every box too high** ([[projects/drone/problems/D20-the-turned-detector-on-the-chip-puts|D20]], found 2026-12-20).
+- **The drone gives up looking after 6 seconds, the simulator looks for 30** ([[projects/drone/problems/F28-the-drone-gives-up-looking-after-6|F28]], found 2026-12-20 in the second real follow): two settings never reached the drone; the owner's yes is needed.
+- **The height correction stops at 2 m** ([[projects/drone/problems/F25-the-height-correction-stops-at-2-m|F25]], found 2026-12-20): not before F27.
+- **The battery warnings come far too early** ([[projects/drone/problems/H19-the-battery-warnings-come-far-too-early|H19]], found 2026-12-20): one Pixhawk setting, worked out on 14 flights; waits for the owner's yes.
+- **After a landing the program engages on the ground** ([[projects/drone/problems/F26-after-an-automatic-landing-the-program-starts|F26]], found 2026-12-20): harmless with the motors off.
 - [[projects/drone/problems/P10-the-field-cards-up-and-down-are|P10]]: The field card's up and down are the opposite of the owner's; a missing video sounds like a saved one (found in the bench tests, 2026-12-19)
 - [[projects/drone/problems/H15-a-bump-of-the-throttle-while-reaching|H15]]: a bump of the throttle while reaching for Land can take over from the autopilot (found in the bench tests, 2026-12-19)
 - [[projects/drone/problems/S37-the-simulated-drone-stands-on-a-20|S37]]: the simulated drone stands on a 20 cm square, the real one on its narrow body, so the simulator never shows it tipping at the take-off (found 2026-12-19)

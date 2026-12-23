@@ -28,6 +28,7 @@
 #include <thread>
 
 #include "config.hpp"
+#include "log/system_stats.hpp"
 #include "control/approach.hpp"
 #include "control/carried_range.hpp"
 #include "control/altitude_hold.hpp"
@@ -399,6 +400,18 @@ int main(int argc, char** argv)
         return 1;
     }
     say(0, "log " + log.path());
+    // The Pi's own figures once a second (P12): run_*_system.csv beside the run log. Off unless system_log = true (the drone's settings).
+    SystemStats sys_stats;
+    std::ofstream sys_log;
+    double sys_next_t = 0.0;
+    if (cfg.flag("system_log", false)) {
+        std::string sp_path = log.path();
+        sp_path = sp_path.substr(0, sp_path.size() - 4) + "_system.csv";
+        sys_log.open(sp_path);
+        sys_log << "t_s,cpu_pct,core0_pct,core1_pct,core2_pct,core3_pct,temp_c,arm_mhz,throttled,under_voltage,hot,mem_avail_mb,chip_dnn_ms,chip_dsp_ms,camera_dropped\n";
+        sys_stats.start();
+        say(0, "system log " + sp_path);
+    }
 #ifdef HAVE_VISION
     VisionPipeline vision;
     if (source_kind == "vision") {
@@ -1104,16 +1117,75 @@ int main(int argc, char** argv)
         }
 #endif
 
+        if (sys_log.is_open() && t >= sys_next_t) {      // the system log, once a second (P12)
+            sys_next_t = t + 1.0;
+            const SystemSnapshot ss = sys_stats.latest();
+            double dnn = -1.0, dsp = -1.0;
+            long dropped = -1;
+#ifdef HAVE_VISION
+            if (source_kind == "vision") {
+                vision.chip_stats(dnn, dsp, dropped);
+            }
+#endif
+            if (ss.valid) {
+                char b[320];
+                std::snprintf(b, sizeof(b), "%.2f,%.1f,%.1f,%.1f,%.1f,%.1f,%.1f,%.0f,0x%lx,%d,%d,%.0f,%.1f,%.1f,%ld\n", t, ss.cpu_pct, ss.core_pct[0], ss.core_pct[1],
+                              ss.core_pct[2], ss.core_pct[3], ss.temp_c, ss.arm_mhz, ss.throttled < 0 ? 0L : ss.throttled, ss.under_voltage_now ? 1 : 0, ss.hot_now ? 1 : 0,
+                              ss.mem_avail_mb, dnn, dsp, dropped);
+                sys_log << b << std::flush;
+            }
+        }
 #ifdef HAVE_VISION
         if (source_kind == "vision" && vision.recorder().on()) {
             // the videos: from arming to a few seconds after the motors stop, whoever flies
-            char cap[160];
-            const double up_m = px4.relative_alt_m();
-            std::snprintf(cap, sizeof(cap), "%s  %s  %.1f m up\n%s", px4.flight_mode().c_str(), to_string(st), std::isfinite(up_m) ? up_m : 0.0,
-                          !vo.locked ? "looking for you" : !vo.s.seen ? "you are out of sight" : "you are in sight");
+            // The owner's standard since 2026-12-20 (problem P11): "IN SIGHT  4.5 m" / "SEARCHING  12 s" / "NOT IN SIGHT" in colour (the
+            // recorder adds the people in view), then mode, height, speed, pictures a second, delay and volts. Drawing only: nothing here steers.
+            static long cap_seq = -1;
+            static double cap_lost_t = -1.0;
+            static std::deque<std::pair<double, double>> cap_frames;    // when a result came, and how long it took (s)
+            if (vo.seq != cap_seq) {
+                cap_seq = vo.seq;
+                if (vo.done_s > 0.0 && vo.capture_s > 0.0) {
+                    cap_frames.emplace_back(t, vo.done_s - vo.capture_s);
+                }
+            }
+            while (!cap_frames.empty() && t - cap_frames.front().first > 1.0) {
+                cap_frames.pop_front();
+            }
+            double delay_s = 0.0;
+            for (const auto& q : cap_frames) {
+                delay_s += q.second / double(cap_frames.size());
+            }
+            const bool on_now = st == State::Tracking || st == State::Lost || st == State::Holding;
+            const bool in_sight = vo.locked && vo.s.seen;
+            cap_lost_t = on_now && !in_sight ? (cap_lost_t < 0.0 ? t : cap_lost_t) : -1.0;
+            char cap[200];
+            if (in_sight) {
+                std::snprintf(cap, sizeof(cap), last_range.range_m > 0.0 ? "G|IN SIGHT  %.1f m" : "G|IN SIGHT", last_range.range_m);
+            } else if (on_now) {
+                std::snprintf(cap, sizeof(cap), "A|SEARCHING  %.0f s", t - cap_lost_t);
+            } else {
+                std::snprintf(cap, sizeof(cap), "R|NOT IN SIGHT");
+            }
             std::string line = cap;
-            if (vo.locked && vo.s.seen && last_range.range_m > 0.0) {
-                std::snprintf(cap, sizeof(cap), "  %.1f m away", last_range.range_m);
+            const std::string pm = px4.flight_mode();
+            const std::string mode = pm == "Offboard" ? "FOLLOW" : pm == "Hold" ? "HOVER" : pm == "Land" ? "LAND" : pm == "Takeoff" ? "TAKEOFF" : pm;
+            const double up_m = read_alt_m() - (visual_height ? seen_height.bias_m() : 0.0);
+            const double speed = px4.ground_speed_m_s(), volts = px4.battery_v();
+            std::snprintf(cap, sizeof(cap), "\n%s  %.1f m up  %.1f m/s  %d fps  %.0f ms", mode.c_str(), std::isfinite(up_m) ? up_m : 0.0,
+                          std::isfinite(speed) ? speed : 0.0, int(cap_frames.size()), 1000.0 * delay_s);
+            if (const SystemSnapshot ss = sys_stats.latest(); ss.valid) {   // CPU and any warning on the first line (P12); line holds only that line here
+                char w[32];
+                std::snprintf(w, sizeof(w), "\tCPU %.0f%%", ss.cpu_pct < 0 ? 0.0 : ss.cpu_pct);
+                line += w;
+                const std::string warn = std::string(ss.under_voltage_now ? "LOW V" : "") + (ss.under_voltage_now && ss.hot_now ? " " : "") + (ss.hot_now ? "HOT" : "");
+                if (!warn.empty()) {
+                    line += "\t" + warn;
+                }
+            }
+            line += cap;
+            if (std::isfinite(volts)) {
+                std::snprintf(cap, sizeof(cap), "  %.1f V", volts);
                 line += cap;
             }
             vision.recorder().armed(px4.armed() || video_always, t, line);

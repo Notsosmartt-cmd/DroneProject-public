@@ -9,7 +9,7 @@ id: rounds
 sources:
   - "local: tools/wiki_nodes.py"
 created: 2026-12-09T23:00:00Z
-updated: 2026-12-19T13:51:06Z
+updated: 2026-12-22T01:57:42Z
 summary: >-
   Index of the round pages, a linked list from the first round to the latest; the latest is where the work stands. Rebuilt by tools/wiki_nodes.py index.
 provenance:
@@ -18,14 +18,14 @@ provenance:
   ambiguous: 0.05
 base_confidence: 0.7
 lifecycle: draft
-lifecycle_changed: 2026-12-19
+lifecycle_changed: 2026-12-22
 ---
 
 # Rounds
 
 One page per round of [[projects/drone/plan/iteration-loop|the iteration loop]], in order; each page links the round before and after it. Start a round with `python -I tools/wiki_nodes.py new round "title" --kind logic|simulator|data|model|measure`. Rebuilt by `tools/wiki_nodes.py index`. Back to the [[projects/drone/drone-project-overview|project hub]].
 
-**Latest:** [[projects/drone/rounds/R043-the-classifiers-for-the-drone-the-new|R043]] (done): The classifiers for the drone: the new torso classifier in the flights of the follow logic
+**Latest:** [[projects/drone/rounds/R044-the-averaged-main-classifier-with-the-new|R044]] (done): The averaged main classifier with the new torso classifier, on the chain and in flight
 
 | Round | What | Kind | Status | Call |
 |---|---|---|---|---|
@@ -72,3 +72,4 @@ One page per round of [[projects/drone/plan/iteration-loop|the iteration loop]],
 | [[projects/drone/rounds/R041-smoke-test-the-moving-portrait-foreground-crossing|R041]] | Smoke test the moving portrait foreground crossing | simulator | done | needs data |
 | [[projects/drone/rounds/R042-the-new-torso-classifier-in-the-simulated|R042]] | The new torso classifier in the simulated follow, with today's main classifier and with version 3.7's run 3 | data | done | needs data |
 | [[projects/drone/rounds/R043-the-classifiers-for-the-drone-the-new|R043]] | The classifiers for the drone: the new torso classifier in the flights of the follow logic | data | done | adopted |
+| [[projects/drone/rounds/R044-the-averaged-main-classifier-with-the-new|R044]] | The averaged main classifier with the new torso classifier, on the chain and in flight | data | done | rejected |

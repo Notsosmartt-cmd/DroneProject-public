@@ -82,3 +82,4 @@ Order and commands: [[projects/drone/plan/data-version-3-6-build|the build order
 
 - Index: [[projects/drone/problems/problems|all problems]] · the bundle it would join: [[projects/drone/plan/data-version-3-5|data version 3.5]]
 - 2026-12-19, verdict for version 3.7: **kept:** nothing new rendered for it; no loss on 3.6.2's cover test ([[projects/drone/findings/finding-241-version-3-7-finds-the-wearer-on|finding 241]]). Next: [[projects/drone/plan/data-version-next|the next version, proposed]].
+- 2026-12-21: real evidence: when the drone climbs over a wearer walking back towards it, the wearer is cut by the bottom edge and the shirt check turns the head-and-shoulders view down (flight 45, about 91 s Pi time; [[projects/drone/findings/finding-289-at-4-m-the-drone-held|finding 289]]).

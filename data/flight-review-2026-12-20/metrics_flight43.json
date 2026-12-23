@@ -1,0 +1,391 @@
+{
+ "flight": 43,
+ "start": "2026-12-20 19:09:20",
+ "log": "log_43.ulg",
+ "follow_ended_by": "the pilot's sticks (took over), then landed by hand",
+ "time_note": "seconds of the video; Pi clock = video + 100.62 = log + 94.13",
+ "modes_nav_state": [
+  [
+   -6.6,
+   17
+  ],
+  [
+   -1.0,
+   4
+  ],
+  [
+   13.7,
+   14
+  ],
+  [
+   94.8,
+   2
+  ]
+ ],
+ "armed_2": [
+  [
+   -6.6,
+   2
+  ],
+  [
+   102.2,
+   1
+  ]
+ ],
+ "landed": [
+  [
+   -6.7,
+   1
+  ],
+  [
+   -4.8,
+   0
+  ],
+  [
+   100.2,
+   1
+  ]
+ ],
+ "follow": {
+  "seconds": 81.0,
+  "flown_m": 39.0,
+  "farthest_from_start_m": 16.0,
+  "held_share": 0.456,
+  "not_held_start_and_seconds": [
+   [
+    20.5,
+    0.25
+   ],
+   [
+    20.9,
+    0.1
+   ],
+   [
+    25.1,
+    0.45
+   ],
+   [
+    27.3,
+    1.55
+   ],
+   [
+    30.4,
+    1.0
+   ],
+   [
+    33.7,
+    0.65
+   ],
+   [
+    35.1,
+    28.4
+   ],
+   [
+    70.5,
+    1.1
+   ],
+   [
+    76.1,
+    0.25
+   ],
+   [
+    77.4,
+    0.35
+   ],
+   [
+    79.4,
+    9.95
+   ],
+   [
+    95.3,
+    0.0
+   ]
+  ]
+ },
+ "height_over_feet_m": {
+  "asked": 2.0,
+  "believed": {
+   "middle": 3.48,
+   "p10": 2.08,
+   "p90": 3.52,
+   "least": 1.93,
+   "most": 3.79,
+   "samples": 1461
+  },
+  "true": {
+   "middle": 2.4,
+   "p10": 2.1,
+   "p90": 3.98,
+   "least": 1.82,
+   "most": 4.72,
+   "samples": 178
+  },
+  "share_lens_under_head_top": 0.0,
+  "correction_at_its_2m_limit_share": 0.0
+ },
+ "distance_m": {
+  "asked": 2.5,
+  "believed": {
+   "middle": 3.82,
+   "p10": 2.35,
+   "p90": 6.81,
+   "least": 1.09,
+   "most": 9.23,
+   "samples": 693
+  },
+  "true": {
+   "middle": 4.8,
+   "p10": 3.52,
+   "p90": 7.98,
+   "least": 3.08,
+   "most": 10.81,
+   "samples": 178
+  },
+  "share_in_1_8_to_3_2": 0.01,
+  "believed_from": {
+   "disagree": 0.36,
+   "width": 0.19,
+   "ground": 0.19,
+   "shoulders": 0.13,
+   "carried": 0.13
+  },
+  "note": "true only where the whole body is in the picture, so nearest moments are missing"
+ },
+ "camera": {
+  "pictures_a_second": 14.1,
+  "longest_gap_s": 0.14,
+  "picture_to_answer_ms": {
+   "middle": 27.0,
+   "p10": 8.0,
+   "p90": 120.0,
+   "least": 6.0,
+   "most": 196.0,
+   "samples": 1082
+  },
+  "people_in_view": {
+   "2": 188,
+   "1": 379,
+   "0": 513,
+   "3": 2
+  },
+  "wearer_in_view_share": 0.432,
+  "answers_on_wearer": {
+   "shirt": 365,
+   "unsure": 21,
+   "not the shirt": 81
+  },
+  "answers_on_others": {
+   "not the shirt": 237,
+   "shirt": 28,
+   "unsure": 6
+  },
+  "locked_track_ids": {
+   "4": 190,
+   "6": 169,
+   "-1": 370,
+   "10": 115,
+   "11": 172,
+   "13": 66
+  },
+  "wearer_cut_by_bottom_edge_share": 0.4,
+  "boxes_too_high_px": {
+   "under_270_tall": -3.0,
+   "over_310_tall": -4.0
+  },
+  "events": [
+   [
+    28.8,
+    "lock 6 (replaces empty 4)"
+   ],
+   [
+    29.6,
+    "doubt 6 crossing"
+   ],
+   [
+    33.3,
+    "doubt 6 crossing"
+   ],
+   [
+    40.9,
+    "drop 6 track lost"
+   ],
+   [
+    63.4,
+    "lock 10"
+   ],
+   [
+    71.6,
+    "lock 11 (replaces empty 10)"
+   ],
+   [
+    76.3,
+    "doubt 11 and lift 12 crossing"
+   ],
+   [
+    78.1,
+    "doubt 11 crossing"
+   ],
+   [
+    85.3,
+    "drop 11 track lost"
+   ],
+   [
+    89.3,
+    "lock 13"
+   ]
+  ],
+  "range_jump_doubts": 0
+ },
+ "movement": {
+  "speed_m_s": {
+   "middle": 0.15,
+   "p10": 0.06,
+   "p90": 1.35,
+   "least": 0.0,
+   "most": 2.04,
+   "samples": 810
+  },
+  "speed_behind_order_m_s": {
+   "middle": 0.14,
+   "p10": 0.06,
+   "p90": 0.98,
+   "least": 0.0,
+   "most": 3.16,
+   "samples": 810
+  },
+  "climb_most_m_s": 2.65,
+  "sink_most_m_s": 0.64,
+  "nose_deg": {
+   "middle": 0.6,
+   "p10": -4.5,
+   "p90": 4.7,
+   "least": -12.3,
+   "most": 19.8,
+   "samples": 1620
+  },
+  "lean_deg": {
+   "middle": 2.1,
+   "p10": 0.7,
+   "p90": 8.0,
+   "least": 0.1,
+   "most": 20.0,
+   "samples": 1620
+  },
+  "turn_deg_s": {
+   "middle": 9.0,
+   "p10": 1.0,
+   "p90": 42.0,
+   "least": 0.0,
+   "most": 99.0,
+   "samples": 810
+  },
+  "forward_order_at_2_5_share": 0.0,
+  "forward_back_changes_a_minute": 13.0
+ },
+ "motors": {
+  "mean_order": [
+   0.52,
+   0.56,
+   0.54,
+   0.6
+  ],
+  "p95": [
+   0.59,
+   0.61,
+   0.62,
+   0.66
+  ],
+  "share_at_full": 0.0086
+ },
+ "battery": {
+  "rest_before_v": 12.3,
+  "rest_after_v": 11.42,
+  "in_follow_v": {
+   "middle": 10.76,
+   "p10": 10.56,
+   "p90": 10.89,
+   "least": 9.76,
+   "most": 11.25,
+   "samples": 405
+  },
+  "in_follow_a": {
+   "middle": 13.3,
+   "p10": 11.9,
+   "p90": 14.6,
+   "least": 4.1,
+   "most": 35.0,
+   "samples": 405
+  },
+  "counted_mah": 386.0,
+  "lowest_percent_said": 27.0,
+  "warning_changes": [
+   [
+    -6.4,
+    0
+   ]
+  ]
+ },
+ "gps": {
+  "speed_error_m_s": {
+   "middle": 0.21,
+   "p10": 0.13,
+   "p90": 0.25,
+   "least": 0.1,
+   "most": 0.36,
+   "samples": 109
+  },
+  "place_error_m": {
+   "middle": 0.55,
+   "p10": 0.46,
+   "p90": 0.66,
+   "least": 0.43,
+   "most": 0.74,
+   "samples": 109
+  },
+  "satellites": {
+   "middle": 25.0,
+   "p10": 24.0,
+   "p90": 26.0,
+   "least": 23.0,
+   "most": 26.0,
+   "samples": 109
+  }
+ },
+ "vibration": {
+  "accel_metric": {
+   "middle": 0.42,
+   "p10": 0.33,
+   "p90": 0.54,
+   "least": 0.22,
+   "most": 2.44,
+   "samples": 109
+  },
+  "clipping": 0
+ },
+ "messages": [
+  [
+   -4.8,
+   "[commander] Takeoff detected"
+  ],
+  [
+   13.2,
+   "[commander] Disarming denied: not landed"
+  ],
+  [
+   94.8,
+   "[commander] Pilot took over using sticks"
+  ],
+  [
+   100.2,
+   "[commander] Landing detected"
+  ],
+  [
+   100.8,
+   "Pi sees the wearer"
+  ],
+  [
+   102.2,
+   "[commander] Disarmed by landing"
+  ]
+ ]
+}

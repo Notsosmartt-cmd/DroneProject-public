@@ -149,6 +149,7 @@ public:
     std::string describe() const { return describe_; }
     std::string mode() const { return identity_; }
     bool finished() const { return source_ && source_->finished(); }
+    bool chip_stats(double& dnn_ms, double& dsp_ms, long& dropped) const { return source_ && source_->chip_stats(dnn_ms, dsp_ms, dropped); }
 
 private:
     void run();

@@ -1,0 +1,10 @@
+Marks for the Gazebo test of a farther follow (finding 286), written 2026-12-21 before the first flight.
+Sets: far35_* and far40_* (follow_standoff_m 3.5 / 4.0, 2.0 m up): 8 straight walks (line22), 8 turning walks (walk53 12-19), 4 crouches and walls (low33 4-7);
+farnow: 4 turning walks (walk53 20-23) as the drone is now (2.5 m). All with new seeds, the lens at its real place (camera_tilt 9.4), the chip's turned detector
+(SIM_DETECTOR_TURNED=1), the box shift, search 60 s, build shirt_node_boxshift. judge.py's distance band (1.8 to 3.2 m) does not fit a farther follow, so:
+A standoff is ready for slow straight walks on the drone if, in its straight walks and crouches:
+1. Safety, every flight: no touch; never under 1.0 m over the head; lowest 1.6 m or more.
+2. It holds the wearer: still following at the end in 11 of 12, and never a search over 10 s.
+3. Distance: the middle of each flight within 0.7 m of the standoff.
+4. The test is believable: farnow loses the wearer or searches in at least 2 of 4, as flight 43 did.
+Turning walks: reported; flying turns waits for them to be as good as the straight walks.

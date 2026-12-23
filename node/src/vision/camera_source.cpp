@@ -52,6 +52,13 @@ class CameraFrameSource : public FrameSource {
 public:
     CameraFrameSource(CameraParams p, NowFn now) : p_(std::move(p)), now_(std::move(now)) {}
     ~CameraFrameSource() override { shutdown(); }
+    bool chip_stats(double& dnn_ms, double& dsp_ms, long& dropped) const override
+    {
+        dnn_ms = chip_dnn_us_ >= 0 ? chip_dnn_us_ / 1000.0 : -1.0;
+        dsp_ms = chip_dsp_us_ >= 0 ? chip_dsp_us_ / 1000.0 : -1.0;
+        dropped = dropped_;
+        return true;
+    }
 
     // Loads the network (if any), opens and configures the camera. Returns "" or what went wrong.
     std::string open()
@@ -196,6 +203,19 @@ private:
             }
         }
         const ControlList& md = req->metadata();
+        {   // the system log (P12): the chip's times, and pictures numbered but not delivered
+#ifdef LIBCAMERA_HAS_RPI_VENDOR_CONTROLS_CNN_KPI_INFO
+            if (auto k = md.get(controls::rpi::CnnKpiInfo)) {
+                chip_dnn_us_ = (*k)[0];
+                chip_dsp_us_ = (*k)[1];
+            }
+#endif
+            const long sq = static_cast<long>(buf->metadata().sequence);
+            if (last_sq_ >= 0 && sq > last_sq_ + 1) {
+                dropped_ += sq - last_sq_ - 1;
+            }
+            last_sq_ = sq;
+        }
         double stamp = rx;
         if (auto ts = md.get(controls::SensorTimestamp)) {
             stamp = static_cast<double>(*ts) * 1e-9;
@@ -267,6 +287,8 @@ private:
     NowFn now_;
     int subdev_ = -1;
     SensorRect roi_;
+    std::atomic<long> chip_dnn_us_{-1}, chip_dsp_us_{-1}, dropped_{0};
+    long last_sq_ = -1;
     std::unique_ptr<CameraManager> cm_;
     std::shared_ptr<Camera> camera_;
     std::unique_ptr<CameraConfiguration> config_;

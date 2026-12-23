@@ -1,0 +1,1145 @@
+{
+ "about": "What the six real follows (flights 40-45) measure, for calibrating the simulators and judging models and data: one table per subject, same method for every flight.\nWrites real_follow_figures.json (no GPS, no pictures). MAVENV python (numpy, pyulog). Needs the private folders (data/private_files.json).\nVideo = the clean video measured on the PC (measure_video.py); \"true\" distance and height as in metrics.py (wearer 1.80 m, lens +1.0 deg, fy 979.8).",
+ "flights": {
+  "40": {
+   "setup": "original (angle believed 22 deg down, no box shift), 2.5 m asked",
+   "follow_s": 94.0,
+   "held_share": 0.97,
+   "losses": {
+    "per_minute": 3.8,
+    "under_1s_share": 0.83,
+    "over_5s": 0,
+    "lengths_s": {
+     "middle": 0.4,
+     "p10": 0.1,
+     "p90": 1.0,
+     "least": 0.0,
+     "most": 1.0,
+     "n": 6
+    }
+   },
+   "climbs_per_minute": 0.6,
+   "searches": 1,
+   "wearer_speed_along_view_m_s": {
+    "middle": 0.64,
+    "p10": 0.04,
+    "p90": 2.01,
+    "least": 0.0,
+    "most": 2.5,
+    "n": 1818
+   },
+   "forward_command_m_s": {
+    "middle": 0.66,
+    "p10": -1.05,
+    "p90": 2.3,
+    "least": -2.0,
+    "most": 2.5,
+    "n": 1818
+   },
+   "yaw_command_deg_s": {
+    "middle": 4.0,
+    "p10": 1.0,
+    "p90": 13.0,
+    "least": 0.0,
+    "most": 60.0,
+    "n": 1818
+   },
+   "believed_distance_m": {
+    "middle": 3.75,
+    "p10": 2.48,
+    "p90": 6.28,
+    "least": 0.62,
+    "most": 7.78,
+    "n": 1806
+   },
+   "people_in_view": {
+    "0": 0.01,
+    "1": 0.98,
+    "2": 0.01,
+    "3+": 0.0
+   },
+   "picture_rate_by_people": {
+    "1": 14.1
+   },
+   "identity_ms_by_people": {
+    "1": 46.0
+   },
+   "detect_ms": {
+    "middle": 3.0,
+    "p10": 2.0,
+    "p90": 7.0,
+    "least": 1.0,
+    "most": 76.0,
+    "n": 1316
+   },
+   "shirt_score": {
+    "wearer_under_half": 0.29,
+    "wearer_middle": 1.0,
+    "wearer_n": 1273,
+    "others_over_half": 0.55,
+    "others_n": 20
+   },
+   "true_distance_m": {
+    "middle": 4.43,
+    "p10": 3.04,
+    "p90": 6.67,
+    "least": 2.35,
+    "most": 8.98,
+    "n": 810
+   },
+   "true_height_over_feet_m": {
+    "middle": 1.85,
+    "p10": 1.38,
+    "p90": 2.26,
+    "least": 0.94,
+    "most": 3.14,
+    "n": 810
+   },
+   "chip_missed_by_person_height_px": {
+    "150-250": {
+     "share": 0.0,
+     "pictures": 64
+    },
+    "250-400": {
+     "share": 0.0,
+     "pictures": 363
+    },
+    "400-2000": {
+     "share": 0.0,
+     "pictures": 384
+    }
+   },
+   "chip_missed_cut_by_bottom_edge": {
+    "share": 0.01,
+    "pictures": 372
+   },
+   "chip_missed_by_true_distance_m": {
+    "2.5-3.2": {
+     "share": 0.0,
+     "pictures": 112
+    },
+    "3.2-4": {
+     "share": 0.0,
+     "pictures": 201
+    },
+    "4-5": {
+     "share": 0.0,
+     "pictures": 230
+    },
+    "5-7": {
+     "share": 0.0,
+     "pictures": 200
+    },
+    "7-20": {
+     "share": 0.0,
+     "pictures": 63
+    }
+   },
+   "pc_sees_nobody_when_chip_sees_nobody": 0.82,
+   "wearer_score_under_half_by_height_px": {
+    "150-250": {
+     "share": 0.57,
+     "pictures": 104
+    },
+    "250-400": {
+     "share": 0.41,
+     "pictures": 508
+    },
+    "400-2000": {
+     "share": 0.14,
+     "pictures": 643
+    }
+   },
+   "battery": {
+    "start_v": 12.35,
+    "current_a": {
+     "middle": 13.2,
+     "p10": 12.0,
+     "p90": 14.3,
+     "least": 4.5,
+     "most": 34.1,
+     "n": 470
+    },
+    "mah_per_minute": 219.0,
+    "least_v_per_cell": 3.38,
+    "sag_ohm_fit": 0.029
+   },
+   "ground_speed_m_s": {
+    "middle": 0.82,
+    "p10": 0.14,
+    "p90": 1.94,
+    "least": 0.01,
+    "most": 2.52,
+    "n": 940
+   },
+   "tilt_deg": {
+    "middle": 4.5,
+    "p10": 1.5,
+    "p90": 11.6,
+    "least": 0.0,
+    "most": 25.1,
+    "n": 1880
+   }
+  },
+  "41": {
+   "setup": "original, 2.5 m asked; other people about",
+   "follow_s": 33.2,
+   "held_share": 0.81,
+   "losses": {
+    "per_minute": 5.4,
+    "under_1s_share": 0.67,
+    "over_5s": 1,
+    "lengths_s": {
+     "middle": 0.2,
+     "p10": 0.1,
+     "p90": 4.9,
+     "least": 0.1,
+     "most": 6.1,
+     "n": 3
+    }
+   },
+   "climbs_per_minute": 3.6,
+   "searches": 1,
+   "wearer_speed_along_view_m_s": {
+    "middle": 0.98,
+    "p10": 0.16,
+    "p90": 2.38,
+    "least": 0.03,
+    "most": 2.5,
+    "n": 536
+   },
+   "forward_command_m_s": {
+    "middle": 0.91,
+    "p10": -1.1,
+    "p90": 2.33,
+    "least": -2.0,
+    "most": 2.5,
+    "n": 536
+   },
+   "yaw_command_deg_s": {
+    "middle": 8.0,
+    "p10": 1.0,
+    "p90": 37.0,
+    "least": 0.0,
+    "most": 60.0,
+    "n": 536
+   },
+   "believed_distance_m": {
+    "middle": 4.36,
+    "p10": 2.64,
+    "p90": 5.64,
+    "least": 0.37,
+    "most": 6.26,
+    "n": 536
+   },
+   "people_in_view": {
+    "0": 0.2,
+    "1": 0.55,
+    "2": 0.21,
+    "3+": 0.03
+   },
+   "picture_rate_by_people": {
+    "0": 14.1,
+    "1": 14.1,
+    "2": 10.3
+   },
+   "identity_ms_by_people": {
+    "1": 47.0,
+    "2": 90.0
+   },
+   "detect_ms": {
+    "middle": 3.0,
+    "p10": 1.0,
+    "p90": 7.0,
+    "least": 1.0,
+    "most": 22.0,
+    "n": 423
+   },
+   "shirt_score": {
+    "wearer_under_half": 0.24,
+    "wearer_middle": 1.0,
+    "wearer_n": 333,
+    "others_over_half": 0.04,
+    "others_n": 105
+   },
+   "true_distance_m": {
+    "middle": 4.12,
+    "p10": 3.22,
+    "p90": 5.22,
+    "least": 2.61,
+    "most": 5.64,
+    "n": 143
+   },
+   "true_height_over_feet_m": {
+    "middle": 1.62,
+    "p10": 1.51,
+    "p90": 1.82,
+    "least": 1.33,
+    "most": 1.97,
+    "n": 143
+   },
+   "chip_missed_by_person_height_px": {
+    "250-400": {
+     "share": 0.0,
+     "pictures": 50
+    },
+    "400-2000": {
+     "share": 0.0,
+     "pictures": 98
+    }
+   },
+   "chip_missed_cut_by_bottom_edge": {
+    "share": 0.0,
+    "pictures": 115
+   },
+   "chip_missed_by_true_distance_m": {
+    "2.5-3.2": {
+     "share": 0.0,
+     "pictures": 14
+    },
+    "3.2-4": {
+     "share": 0.0,
+     "pictures": 34
+    },
+    "4-5": {
+     "share": 0.0,
+     "pictures": 70
+    },
+    "5-7": {
+     "share": 0.0,
+     "pictures": 25
+    }
+   },
+   "pc_sees_nobody_when_chip_sees_nobody": 1.0,
+   "wearer_score_under_half_by_height_px": {
+    "250-400": {
+     "share": 0.29,
+     "pictures": 104
+    },
+    "400-2000": {
+     "share": 0.0,
+     "pictures": 111
+    }
+   },
+   "battery": {
+    "start_v": 12.33,
+    "current_a": {
+     "middle": 12.9,
+     "p10": 11.5,
+     "p90": 14.2,
+     "least": 4.4,
+     "most": 33.0,
+     "n": 166
+    },
+    "mah_per_minute": 218.0,
+    "least_v_per_cell": 3.49,
+    "sag_ohm_fit": 0.032
+   },
+   "ground_speed_m_s": {
+    "middle": 0.75,
+    "p10": 0.09,
+    "p90": 1.91,
+    "least": 0.02,
+    "most": 2.47,
+    "n": 333
+   },
+   "tilt_deg": {
+    "middle": 5.1,
+    "p10": 1.4,
+    "p90": 12.0,
+    "least": 0.1,
+    "most": 21.6,
+    "n": 664
+   }
+  },
+  "42": {
+   "setup": "angle and box fix, 2.5 m",
+   "follow_s": 19.0,
+   "held_share": 0.93,
+   "losses": {
+    "per_minute": 12.6,
+    "under_1s_share": 1.0,
+    "over_5s": 0,
+    "lengths_s": {
+     "middle": 0.2,
+     "p10": 0.1,
+     "p90": 0.7,
+     "least": 0.0,
+     "most": 0.9,
+     "n": 4
+    }
+   },
+   "climbs_per_minute": 3.2,
+   "searches": 1,
+   "wearer_speed_along_view_m_s": {
+    "middle": 0.79,
+    "p10": 0.12,
+    "p90": 2.25,
+    "least": 0.0,
+    "most": 2.5,
+    "n": 352
+   },
+   "forward_command_m_s": {
+    "middle": 0.8,
+    "p10": -0.46,
+    "p90": 2.21,
+    "least": -2.0,
+    "most": 2.45,
+    "n": 352
+   },
+   "yaw_command_deg_s": {
+    "middle": 7.0,
+    "p10": 2.0,
+    "p90": 14.0,
+    "least": 0.0,
+    "most": 33.0,
+    "n": 352
+   },
+   "believed_distance_m": {
+    "middle": 5.74,
+    "p10": 3.17,
+    "p90": 9.5,
+    "least": 2.54,
+    "most": 10.44,
+    "n": 352
+   },
+   "people_in_view": {
+    "0": 0.06,
+    "1": 0.93,
+    "2": 0.01,
+    "3+": 0.0
+   },
+   "picture_rate_by_people": {
+    "1": 14.1
+   },
+   "identity_ms_by_people": {
+    "1": 40.0
+   },
+   "detect_ms": {
+    "middle": 4.0,
+    "p10": 3.0,
+    "p90": 9.0,
+    "least": 1.0,
+    "most": 13.0,
+    "n": 266
+   },
+   "shirt_score": {
+    "wearer_under_half": 0.32,
+    "wearer_middle": 1.0,
+    "wearer_n": 246,
+    "others_over_half": 0.0,
+    "others_n": 1
+   },
+   "true_distance_m": {
+    "middle": 5.81,
+    "p10": 4.09,
+    "p90": 7.87,
+    "least": 3.68,
+    "most": 8.57,
+    "n": 58
+   },
+   "true_height_over_feet_m": {
+    "middle": 2.47,
+    "p10": 2.17,
+    "p90": 3.32,
+    "least": 1.89,
+    "most": 3.43,
+    "n": 58
+   },
+   "chip_missed_by_person_height_px": {
+    "150-250": {
+     "share": 0.0,
+     "pictures": 18
+    },
+    "250-400": {
+     "share": 0.0,
+     "pictures": 29
+    },
+    "400-2000": {
+     "share": 0.0,
+     "pictures": 11
+    }
+   },
+   "chip_missed_cut_by_bottom_edge": {
+    "share": 0.07,
+    "pictures": 85
+   },
+   "chip_missed_by_true_distance_m": {
+    "4-5": {
+     "share": 0.0,
+     "pictures": 22
+    },
+    "5-7": {
+     "share": 0.0,
+     "pictures": 14
+    },
+    "7-20": {
+     "share": 0.0,
+     "pictures": 19
+    }
+   },
+   "pc_sees_nobody_when_chip_sees_nobody": 0.62,
+   "wearer_score_under_half_by_height_px": {
+    "150-250": {
+     "share": 0.54,
+     "pictures": 104
+    },
+    "250-400": {
+     "share": 0.15,
+     "pictures": 98
+    },
+    "400-2000": {
+     "share": 0.0,
+     "pictures": 32
+    }
+   },
+   "battery": {
+    "start_v": 12.45,
+    "current_a": {
+     "middle": 12.8,
+     "p10": 11.4,
+     "p90": 13.9,
+     "least": 5.0,
+     "most": 35.5,
+     "n": 95
+    },
+    "mah_per_minute": 213.0,
+    "least_v_per_cell": 3.51,
+    "sag_ohm_fit": 0.029
+   },
+   "ground_speed_m_s": {
+    "middle": 0.98,
+    "p10": 0.11,
+    "p90": 1.83,
+    "least": 0.05,
+    "most": 2.11,
+    "n": 190
+   },
+   "tilt_deg": {
+    "middle": 5.7,
+    "p10": 0.9,
+    "p90": 11.4,
+    "least": 0.2,
+    "most": 18.4,
+    "n": 380
+   }
+  },
+  "43": {
+   "setup": "angle and box fix, 2.5 m",
+   "follow_s": 81.0,
+   "held_share": 0.46,
+   "losses": {
+    "per_minute": 8.9,
+    "under_1s_share": 0.58,
+    "over_5s": 2,
+    "lengths_s": {
+     "middle": 0.6,
+     "p10": 0.1,
+     "p90": 9.1,
+     "least": 0.0,
+     "most": 28.4,
+     "n": 12
+    }
+   },
+   "climbs_per_minute": 3.0,
+   "searches": 7,
+   "wearer_speed_along_view_m_s": {
+    "middle": 0.68,
+    "p10": 0.06,
+    "p90": 1.88,
+    "least": 0.0,
+    "most": 2.5,
+    "n": 738
+   },
+   "forward_command_m_s": {
+    "middle": 0.8,
+    "p10": -0.7,
+    "p90": 1.9,
+    "least": -2.0,
+    "most": 2.47,
+    "n": 738
+   },
+   "yaw_command_deg_s": {
+    "middle": 5.0,
+    "p10": 1.0,
+    "p90": 17.0,
+    "least": 0.0,
+    "most": 34.0,
+    "n": 738
+   },
+   "believed_distance_m": {
+    "middle": 4.2,
+    "p10": 2.6,
+    "p90": 6.74,
+    "least": 1.09,
+    "most": 9.23,
+    "n": 737
+   },
+   "people_in_view": {
+    "0": 0.47,
+    "1": 0.35,
+    "2": 0.17,
+    "3+": 0.0
+   },
+   "picture_rate_by_people": {
+    "0": 14.1,
+    "1": 14.1,
+    "2": 10.9
+   },
+   "identity_ms_by_people": {
+    "1": 43.0,
+    "2": 86.0
+   },
+   "detect_ms": {
+    "middle": 3.0,
+    "p10": 1.0,
+    "p90": 8.0,
+    "least": 1.0,
+    "most": 73.0,
+    "n": 1082
+   },
+   "shirt_score": {
+    "wearer_under_half": 0.22,
+    "wearer_middle": 1.0,
+    "wearer_n": 467,
+    "others_over_half": 0.1,
+    "others_n": 271
+   },
+   "true_distance_m": {
+    "middle": 5.07,
+    "p10": 3.54,
+    "p90": 8.03,
+    "least": 3.08,
+    "most": 10.97,
+    "n": 219
+   },
+   "true_height_over_feet_m": {
+    "middle": 2.47,
+    "p10": 2.12,
+    "p90": 4.03,
+    "least": 1.82,
+    "most": 4.88,
+    "n": 219
+   },
+   "chip_missed_by_person_height_px": {
+    "150-250": {
+     "share": 0.05,
+     "pictures": 61
+    },
+    "250-400": {
+     "share": 0.0,
+     "pictures": 112
+    },
+    "400-2000": {
+     "share": 0.0,
+     "pictures": 69
+    }
+   },
+   "chip_missed_cut_by_bottom_edge": {
+    "share": 0.12,
+    "pictures": 284
+   },
+   "chip_missed_by_true_distance_m": {
+    "3.2-4": {
+     "share": 0.0,
+     "pictures": 37
+    },
+    "4-5": {
+     "share": 0.0,
+     "pictures": 67
+    },
+    "5-7": {
+     "share": 0.0,
+     "pictures": 52
+    },
+    "7-20": {
+     "share": 0.05,
+     "pictures": 61
+    }
+   },
+   "pc_sees_nobody_when_chip_sees_nobody": 0.93,
+   "wearer_score_under_half_by_height_px": {
+    "150-250": {
+     "share": 0.36,
+     "pictures": 61
+    },
+    "250-400": {
+     "share": 0.24,
+     "pictures": 85
+    },
+    "400-2000": {
+     "share": 0.04,
+     "pictures": 123
+    }
+   },
+   "battery": {
+    "start_v": 12.3,
+    "current_a": {
+     "middle": 13.3,
+     "p10": 11.9,
+     "p90": 14.6,
+     "least": 4.1,
+     "most": 35.0,
+     "n": 405
+    },
+    "mah_per_minute": 224.0,
+    "least_v_per_cell": 3.25,
+    "sag_ohm_fit": 0.036
+   },
+   "ground_speed_m_s": {
+    "middle": 0.15,
+    "p10": 0.06,
+    "p90": 1.35,
+    "least": 0.0,
+    "most": 2.04,
+    "n": 810
+   },
+   "tilt_deg": {
+    "middle": 2.1,
+    "p10": 0.7,
+    "p90": 8.0,
+    "least": 0.1,
+    "most": 20.0,
+    "n": 1620
+   }
+  },
+  "44": {
+   "setup": "angle and box fix, 4 m; a second person; low sun",
+   "follow_s": 122.0,
+   "held_share": 0.76,
+   "losses": {
+    "per_minute": 12.3,
+    "under_1s_share": 0.8,
+    "over_5s": 1,
+    "lengths_s": {
+     "middle": 0.4,
+     "p10": 0.1,
+     "p90": 1.7,
+     "least": 0.1,
+     "most": 14.4,
+     "n": 25
+    }
+   },
+   "climbs_per_minute": 1.0,
+   "searches": 3,
+   "wearer_speed_along_view_m_s": {
+    "middle": 0.6,
+    "p10": 0.02,
+    "p90": 2.08,
+    "least": 0.0,
+    "most": 2.5,
+    "n": 1844
+   },
+   "forward_command_m_s": {
+    "middle": 0.8,
+    "p10": -0.77,
+    "p90": 2.48,
+    "least": -2.0,
+    "most": 2.5,
+    "n": 1844
+   },
+   "yaw_command_deg_s": {
+    "middle": 4.0,
+    "p10": 1.0,
+    "p90": 18.0,
+    "least": 0.0,
+    "most": 60.0,
+    "n": 1844
+   },
+   "believed_distance_m": {
+    "middle": 5.28,
+    "p10": 3.9,
+    "p90": 8.28,
+    "least": 1.04,
+    "most": 16.27,
+    "n": 1827
+   },
+   "people_in_view": {
+    "0": 0.12,
+    "1": 0.54,
+    "2": 0.21,
+    "3+": 0.13
+   },
+   "picture_rate_by_people": {
+    "0": 14.1,
+    "1": 14.1,
+    "2": 11.2,
+    "3": 10.8
+   },
+   "identity_ms_by_people": {
+    "1": 42.0,
+    "2": 82.0,
+    "3": 89.0
+   },
+   "detect_ms": {
+    "middle": 4.0,
+    "p10": 2.0,
+    "p90": 10.0,
+    "least": 1.0,
+    "most": 578.0,
+    "n": 1561
+   },
+   "shirt_score": {
+    "wearer_under_half": 0.16,
+    "wearer_middle": 1.0,
+    "wearer_n": 1148,
+    "others_over_half": 0.14,
+    "others_n": 892
+   },
+   "true_distance_m": {
+    "middle": 5.32,
+    "p10": 3.99,
+    "p90": 12.83,
+    "least": 2.64,
+    "most": 21.3,
+    "n": 938
+   },
+   "true_height_over_feet_m": {
+    "middle": 2.22,
+    "p10": 1.98,
+    "p90": 3.17,
+    "least": 1.11,
+    "most": 4.2,
+    "n": 938
+   },
+   "chip_missed_by_person_height_px": {
+    "0-150": {
+     "share": 0.12,
+     "pictures": 137
+    },
+    "150-250": {
+     "share": 0.01,
+     "pictures": 193
+    },
+    "250-400": {
+     "share": 0.0,
+     "pictures": 422
+    },
+    "400-2000": {
+     "share": 0.0,
+     "pictures": 301
+    }
+   },
+   "chip_missed_cut_by_bottom_edge": {
+    "share": 0.06,
+    "pictures": 357
+   },
+   "chip_missed_by_true_distance_m": {
+    "3.2-4": {
+     "share": 0.0,
+     "pictures": 94
+    },
+    "4-5": {
+     "share": 0.0,
+     "pictures": 320
+    },
+    "5-7": {
+     "share": 0.0,
+     "pictures": 221
+    },
+    "7-20": {
+     "share": 0.04,
+     "pictures": 297
+    }
+   },
+   "pc_sees_nobody_when_chip_sees_nobody": 0.79,
+   "wearer_score_under_half_by_height_px": {
+    "0-150": {
+     "share": 0.08,
+     "pictures": 76
+    },
+    "150-250": {
+     "share": 0.38,
+     "pictures": 116
+    },
+    "250-400": {
+     "share": 0.08,
+     "pictures": 325
+    },
+    "400-2000": {
+     "share": 0.01,
+     "pictures": 180
+    }
+   },
+   "battery": {
+    "start_v": 12.31,
+    "current_a": {
+     "middle": 13.3,
+     "p10": 11.8,
+     "p90": 14.5,
+     "least": 3.8,
+     "most": 37.6,
+     "n": 610
+    },
+    "mah_per_minute": 221.0,
+    "least_v_per_cell": 3.28,
+    "sag_ohm_fit": 0.028
+   },
+   "ground_speed_m_s": {
+    "middle": 0.61,
+    "p10": 0.08,
+    "p90": 2.18,
+    "least": 0.0,
+    "most": 2.5,
+    "n": 1220
+   },
+   "tilt_deg": {
+    "middle": 4.5,
+    "p10": 1.6,
+    "p90": 10.4,
+    "least": 0.0,
+    "most": 24.2,
+    "n": 2440
+   }
+  },
+  "45": {
+   "setup": "angle and box fix, 4 m; a second person; into a low sun; half-charged battery",
+   "follow_s": 83.0,
+   "held_share": 0.68,
+   "losses": {
+    "per_minute": 8.0,
+    "under_1s_share": 0.82,
+    "over_5s": 2,
+    "lengths_s": {
+     "middle": 0.5,
+     "p10": 0.2,
+     "p90": 10.1,
+     "least": 0.1,
+     "most": 12.8,
+     "n": 11
+    }
+   },
+   "climbs_per_minute": 2.9,
+   "searches": 6,
+   "wearer_speed_along_view_m_s": {
+    "middle": 1.18,
+    "p10": 0.08,
+    "p90": 2.39,
+    "least": 0.0,
+    "most": 2.5,
+    "n": 1125
+   },
+   "forward_command_m_s": {
+    "middle": 1.1,
+    "p10": -0.71,
+    "p90": 2.45,
+    "least": -2.0,
+    "most": 2.5,
+    "n": 1125
+   },
+   "yaw_command_deg_s": {
+    "middle": 5.0,
+    "p10": 1.0,
+    "p90": 22.0,
+    "least": 0.0,
+    "most": 54.0,
+    "n": 1125
+   },
+   "believed_distance_m": {
+    "middle": 5.74,
+    "p10": 4.21,
+    "p90": 8.04,
+    "least": 2.95,
+    "most": 11.49,
+    "n": 1125
+   },
+   "people_in_view": {
+    "0": 0.16,
+    "1": 0.56,
+    "2": 0.17,
+    "3+": 0.11
+   },
+   "picture_rate_by_people": {
+    "0": 13.9,
+    "1": 14.1,
+    "2": 11.9,
+    "3": 10.4
+   },
+   "identity_ms_by_people": {
+    "1": 39.0,
+    "2": 78.0,
+    "3": 89.0
+   },
+   "detect_ms": {
+    "middle": 4.0,
+    "p10": 2.0,
+    "p90": 9.0,
+    "least": 1.0,
+    "most": 92.0,
+    "n": 1077
+   },
+   "shirt_score": {
+    "wearer_under_half": 0.35,
+    "wearer_middle": 0.99,
+    "wearer_n": 710,
+    "others_over_half": 0.14,
+    "others_n": 560
+   },
+   "true_distance_m": {
+    "middle": 6.48,
+    "p10": 4.43,
+    "p90": 9.13,
+    "least": 3.71,
+    "most": 12.19,
+    "n": 584
+   },
+   "true_height_over_feet_m": {
+    "middle": 2.24,
+    "p10": 2.01,
+    "p90": 3.12,
+    "least": 1.47,
+    "most": 4.22,
+    "n": 584
+   },
+   "chip_missed_by_person_height_px": {
+    "0-150": {
+     "share": 0.38,
+     "pictures": 26
+    },
+    "150-250": {
+     "share": 0.0,
+     "pictures": 240
+    },
+    "250-400": {
+     "share": 0.0,
+     "pictures": 297
+    },
+    "400-2000": {
+     "share": 0.0,
+     "pictures": 61
+    }
+   },
+   "chip_missed_cut_by_bottom_edge": {
+    "share": 0.03,
+    "pictures": 252
+   },
+   "chip_missed_by_true_distance_m": {
+    "3.2-4": {
+     "share": 0.0,
+     "pictures": 20
+    },
+    "4-5": {
+     "share": 0.0,
+     "pictures": 127
+    },
+    "5-7": {
+     "share": 0.0,
+     "pictures": 189
+    },
+    "7-20": {
+     "share": 0.0,
+     "pictures": 248
+    }
+   },
+   "pc_sees_nobody_when_chip_sees_nobody": 0.89,
+   "wearer_score_under_half_by_height_px": {
+    "0-150": {
+     "share": 0.35,
+     "pictures": 17
+    },
+    "150-250": {
+     "share": 0.52,
+     "pictures": 195
+    },
+    "250-400": {
+     "share": 0.3,
+     "pictures": 220
+    },
+    "400-2000": {
+     "share": 0.09,
+     "pictures": 32
+    }
+   },
+   "battery": {
+    "start_v": 11.5,
+    "current_a": {
+     "middle": 14.0,
+     "p10": 12.4,
+     "p90": 15.3,
+     "least": 2.7,
+     "most": 34.1,
+     "n": 415
+    },
+    "mah_per_minute": 232.0,
+    "least_v_per_cell": 3.19,
+    "sag_ohm_fit": 0.024
+   },
+   "ground_speed_m_s": {
+    "middle": 0.63,
+    "p10": 0.07,
+    "p90": 2.14,
+    "least": 0.0,
+    "most": 2.43,
+    "n": 830
+   },
+   "tilt_deg": {
+    "middle": 4.8,
+    "p10": 1.0,
+    "p90": 10.6,
+    "least": 0.2,
+    "most": 26.3,
+    "n": 1660
+   }
+  }
+ },
+ "all_flights": {
+  "chip_missed_by_person_height_px": {
+   "0-150": {
+    "share": 0.16,
+    "pictures": 163
+   },
+   "150-250": {
+    "share": 0.01,
+    "pictures": 576
+   },
+   "250-400": {
+    "share": 0.0,
+    "pictures": 1273
+   },
+   "400-2000": {
+    "share": 0.0,
+    "pictures": 924
+   }
+  },
+  "wearer_score_under_half_by_height_px": {
+   "0-150": {
+    "share": 0.13,
+    "pictures": 93
+   },
+   "150-250": {
+    "share": 0.49,
+    "pictures": 580
+   },
+   "250-400": {
+    "share": 0.27,
+    "pictures": 1340
+   },
+   "400-2000": {
+    "share": 0.09,
+    "pictures": 1121
+   }
+  },
+  "chip_missed_by_true_distance_m": {
+   "2.5-3.2": {
+    "share": 0.0,
+    "pictures": 126
+   },
+   "3.2-4": {
+    "share": 0.0,
+    "pictures": 386
+   },
+   "4-5": {
+    "share": 0.0,
+    "pictures": 836
+   },
+   "5-7": {
+    "share": 0.0,
+    "pictures": 701
+   },
+   "7-20": {
+    "share": 0.02,
+    "pictures": 688
+   }
+  }
+ }
+}

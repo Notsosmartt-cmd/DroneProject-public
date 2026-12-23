@@ -44,7 +44,8 @@ files["pi-follow.txt"] = "\n".join([
     "# released 2026-12-19 for the bench tests and then the first real follow: first2 12 of 12, low33 8 of 8, first_pi 3 of 3 (finding 268)",
     "source=vision                     # the camera, not the scripted stand-in",
     "forward_enabled=true              # follows; false only turns toward the wearer",
-    f"camera_pitch_deg={-(22.0 - HOVER_PITCH):.2f}          # 22 degrees down on the bench, less the level setting of pixhawk-takeoff.params; only together with it",
+    f"camera_pitch_deg={-(9.4 - HOVER_PITCH):.2f}           # 9.4 degrees down on the bench as measured in the real follows (+1.0 against the Pixhawk's level; was taken as 22, F27), less the level setting of pixhawk-takeoff.params",
+    "camera_box_shift=100:17,130:36,200:39,285:41,325:71   # the chip's boxes sit too high: moved down by their height (D20); only together with the angle above",
     "# distance and height from the wearer's shoulders, and who they are when a wall hides half of them (F21; low14 and low15 8 of 8, line14 12 of 12)",
     "shoulder_model=/home/drone/models/yolo11n_pose_160_ncnn_model",
     "visual_height_upright=true",
@@ -56,13 +57,17 @@ files["pi-follow.txt"] = "\n".join([
     "stay_with_s=4",
     "walk_on_deg_s=90",
     "walk_on_stay_s=3",
+    "find_again_s=60                   # not found by the quick turn: hover and look right round for up to 60 s, then Hold (6 until 2026-12-20; the owner; F28)",
+    "follow_standoff_m=4.0                # 4 m behind (2.5 until 2026-12-21): with the lens nearly level a nearer follow loses the wearer under the picture (finding 286); Gazebo far40_*: 12 of 12 safe and following, no long search",
     "follow_brake_react_s=0.3",
     "follow_catch_floor_m=2.2",
     "follow_catch_extra_m_s=0.5",
     "turned_back_m_s=2",
     "turned_within_m=3",
     "# two videos of every flight, from arming to 5 s after the motors stop, whoever flies (vision/flight_recorder.hpp)",
-    "flight_videos=/home/drone/flight_videos"]) + "\n"
+    "flight_videos=/home/drone/flight_videos",
+    "# the Pi's own figures once a second into run_*_system.csv, CPU and warnings into the video (P12)",
+    "system_log=true"]) + "\n"
 card = HERE / "FLIGHT_CARD.md"
 data = {n: t.encode() for n, t in files.items()} | ({card.name: card.read_bytes()} if card.exists() else {})
 data["SHA256SUMS"] = "".join(f"{hashlib.sha256(b).hexdigest()}  {n}\n" for n, b in sorted(data.items())).encode()

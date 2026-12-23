@@ -48,3 +48,4 @@ Two ways, side by side:
 - 2026-12-19: found while the follow was flown with the real shares (round R044's count).
 - 2026-12-19, 11:42: built and judged ([[projects/drone/findings/finding-268-refusals-counted-a-third-while-nobody|finding 268]]): a refusal of the one followed counts a third while nobody else is in view (`identity_alone_against`, first51). Straight line 99%, back 94%, let go 1 and 5%; real clips 35 s on strangers as before. The mark's 1% is met on the line, not with the back to the drone at the start. In the package for today's flight.
 - 2026-12-19, 12:15: flown in Gazebo as released: `first2` 12 of 12, `low33` 8 of 8, `first_pi` 3 of 3 with the real Pi.
+- 2026-12-20: on the first real follow 25% of the answers on the wearer were "not the shirt", mostly from behind; the lock held through them ([[projects/drone/findings/finding-276-the-first-real-follow-94-seconds|finding 276]]).

@@ -55,6 +55,8 @@ The slam proposal said the follow does not need it. That is still so for the bas
 
 ## Order
 
+Measured on the real drone, 2026-12-19: what GPS does and how fast it drifts without it, [[projects/drone/findings/finding-273-what-gps-does-in-the-take|finding 273]].
+
 1. Ground speed first: finish the follow with GPS off.
 2. The VIO/SLAM timing test on the Pi (the proposal's step 1) when the owner says so. If nothing runs fast enough beside the detector, it stops there.
 3. If one passes, score it against the ground speed on the same simulated flights, the follow included, before it is fused.
