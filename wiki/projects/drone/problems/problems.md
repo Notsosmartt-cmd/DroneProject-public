@@ -9,7 +9,7 @@ id: problems
 sources:
   - "local: tools/wiki_nodes.py"
 created: 2026-12-09T23:00:00Z
-updated: 2026-12-23T03:12:48Z
+updated: 2026-12-23T16:31:00Z
 summary: >-
   Index of the problem pages: one page per problem with its evidence, fix, test and status. Rebuilt by tools/wiki_nodes.py index; do not edit by hand.
 provenance:

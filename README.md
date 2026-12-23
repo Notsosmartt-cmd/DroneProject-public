@@ -1,62 +1,70 @@
 # Shirt-following drone
 
-A 250 mm quadcopter that finds one person by the shirt they wear and follows them on foot. Everything it needs runs on the aircraft: a person detector on the camera's own chip, a shirt check and a C++ control program on a Raspberry Pi 4, and PX4 on the flight controller. The pilot presses one switch to start, and keeps the radio in hand the whole time.
+A 250 mm quadcopter that finds me by my shirt and follows me on foot. It all runs on board: person detection on the camera's chip, the shirt check and follow control on a Raspberry Pi 4, and flight control on a Pixhawk.
 
 [![The drone turning with the wearer on a tennis court, seen from the ground and from the drone](docs/video/follow-demo.gif)](docs/video/follow-demo.mp4)
 
-*Top: from the ground. Bottom: what the drone sees, with its own boxes and readings. The green box is the wearer. [Watch the 44-second video](docs/video/follow-demo.mp4), which goes on to a park with other people nearby. Their faces are blurred and the sound is left out.*
+*Top: from the ground. Bottom: from the drone, with me in the green box. [Longer clip, 44 s](docs/video/follow-demo.mp4). Other people's faces are blurred.*
 
-## Where it stands
+## Flights so far
 
-It takes off by itself, finds the wearer, follows them, and lands when the pilot flips a switch. It does not yet keep the distance it is asked to keep.
+Six follows on 20 and 21 December 2026, 7 min 12 s in total.
 
-| Date | Flight | Result |
-|---|---|---|
-| 2026-12-19 | First automatic take-off | Hovered 40 s and landed by itself ([finding 272](wiki/projects/drone/findings/finding-272-the-first-automatic-take-off-hover.md)) |
-| 2026-12-20 | First follow, 2.5 m asked | 94 s and 86 m flown. The wearer was held 97% of the time, at 4.4 m in the middle instead of 2.5 ([finding 276](wiki/projects/drone/findings/finding-276-the-first-real-follow-94-seconds.md)) |
-| 2026-12-21 | Two follows, 4 m asked | 122 s and 83 s. Held 76% and 68% of the time, at 5.3 m and 6.5 m ([finding 289](wiki/projects/drone/findings/finding-289-at-4-m-the-drone-held.md)) |
+| # | Follow | Locked on me | Distance asked | Distance kept (median) | What happened |
+|---|---|---|---|---|---|
+| 1 | 94 s | 97% | 2.5 m | 4.4 m | [First follow, 86 m flown](wiki/projects/drone/findings/finding-276-the-first-real-follow-94-seconds.md) |
+| 2 | 33 s | 81% | 2.5 m | 4.1 m | [Lost me at a pole, gave up after 6 s](wiki/projects/drone/findings/finding-280-the-second-real-follow-a-feeder.md) |
+| 3 | 19 s | 93% | 2.5 m | 5.8 m | [First flight with the camera angle corrected](wiki/projects/drone/findings/finding-283-the-first-real-follow-with-the.md) |
+| 4 | 81 s | 46% | 2.5 m | 5.1 m | [I kept dropping out of the bottom of the picture. I landed it by hand](wiki/projects/drone/findings/finding-286-after-the-angle-fix-the-drone.md) |
+| 5 | 122 s | 76% | 4 m | 5.3 m | [Second person walking next to me](wiki/projects/drone/findings/finding-289-at-4-m-the-drone-held.md) |
+| 6 | 83 s | 68% | 4 m | 6.5 m | [Low sun behind me, lost for 12.8 s](wiki/projects/drone/findings/finding-289-at-4-m-the-drone-held.md) |
 
-The losses in the last two flights came from a second person nearby, a low sun behind the wearer, and the wearer walking back towards the drone. All six real follows, measured the same way, are in [finding 290](wiki/projects/drone/findings/finding-290-what-the-six-real-follows-measure.md).
+Distances are measured from the video afterwards, not taken from the drone's own estimate. [Finding 290](wiki/projects/drone/findings/finding-290-what-the-six-real-follows-measure.md) compares all six.
 
-Known limits:
-- It trails a brisk walk.
-- Its shirt check often says "not the shirt" when it sees the plain back.
-- Each extra person in view slows the picture rate, from 14 pictures a second with one person to about 11 with two.
+One switch takes off, another lands. In the [first automatic hover](wiki/projects/drone/findings/finding-272-the-first-automatic-take-off-hover.md) it stayed within 0.34 m of its spot for 30 s.
+
+## What still goes wrong
+
+- **It hangs back.** Asked for 4 m, it kept 5.3 and 6.5 m. In Gazebo the same settings keep 4.0 m, and I don't know why yet. ([F23](wiki/projects/drone/problems/F23-at-a-brisk-walk-the-drone-stays.md), [finding 291](wiki/projects/drone/findings/finding-291-in-gazebo-flight-1s-geometry-at.md))
+- **It misses the shirt from behind.** In flights 1 and 2 it recognised 95% of front views, 88% of side views and 42% of back views. Part of that was boxes drawn too high, corrected since flight 3. ([finding 281](wiki/projects/drone/findings/finding-281-with-the-boxes-the-drone-uses.md))
+- **More people slow it down.** 14 pictures a second with one person in view, 10 to 12 with two or three. Each shirt check takes about 40 ms. ([L22](wiki/projects/drone/problems/L22-the-shirt-check-costs-about-40-ms.md))
+- **It can't see obstacles.** Nothing on it detects a pole or a tree.
 
 ## How it works
 
 ```
-AI Camera (IMX500)      Raspberry Pi 4, C++ node                               Pixhawk 6C Mini
-YOLO11n on the chip --> tracker --> shirt classifier --> lock --> follow  -->  PX4, Offboard mode
-person boxes            one track    target / not target   who     yaw, forward
-                        a person     / can't tell          it is   and climb speed
+AI Camera (IMX500)      Raspberry Pi 4, C++                                    Pixhawk 6C Mini
+YOLO11n on the chip --> tracker --> shirt check --> lock --> follow       -->  PX4, Offboard mode
+14 pictures a second    one track   yes / no /      who      turn, forward,
+                        a person    can't tell      it is    climb
 ```
 
-- **Lock, then remember.** Each track gathers evidence from the shirt classifier. The drone locks on when the score is clearly high and keeps following through views where the shirt cannot be read.
-- **Follow.** The person's place on the ground comes from the box and the drone's own pose. The node sends speeds, capped in the settings, over MAVLink.
-- **Safety.** If the wearer is lost it stops, then looks round for them. If the node stops, PX4's own failsafe takes over (tested in simulation). A landing switch and a motor kill switch are on the radio.
-- **Trained on rendered pictures.** The shirt classifier learns from Blender scenes with labels made by the renderer. Real footage is used to check it.
-- **Flown in simulation first.** PX4 runs in Gazebo with the same node and the same models as the aircraft, and with the real Pi in the loop.
+- **Shirt check:** two small classifiers, one for the whole person and one for the upper body. They were trained on 7,497 crops from Blender renders and no real photos. Real footage is only for testing.
+- **Lock:** answers add up over several pictures, so a few wrong ones don't lose me.
+- **Lost:** it stops, hovers and turns to look for up to 60 s.
+- **Program crash:** PX4's own failsafe takes over. Tested in simulation only.
+
+The same program flies in Gazebo, where it has done about 2,000 simulated flights. For quick comparisons there's a [simulator without pictures](tools/fast_sim/README.md) that runs 4,500 flights an hour on the Pi. Gazebo manages 49 on a desktop PC.
 
 ![The simulated wearer and a second person in Gazebo](docs/sim-reference/gazebo-shirt-person-closeups.jpg)
 
-## Hardware
+## Parts
 
 ![The drone from above: Pixhawk, Raspberry Pi 4 and camera on a Lumenier QAV250 frame](docs/img/drone-from-above.jpg)
 
-| Part | Used here |
+| Part | |
 |---|---|
 | Frame, motors, ESCs | Lumenier QAV250 (used), 5-inch propellers |
 | Flight controller | Holybro Pixhawk 6C Mini, PX4 v1.18.0 |
-| Companion computer | Raspberry Pi 4 (4 GB), Pi OS Lite 64-bit |
+| Computer | Raspberry Pi 4 (4 GB), Pi OS Lite 64-bit |
 | Camera | Raspberry Pi AI Camera (Sony IMX500) |
 | GPS | Holybro M9N |
-| Power | Two Holybro PM02 V3 modules, 3S 1800 mAh LiPo |
-| Radio | RadioMaster Pocket and R86C V2 receiver |
+| Power | 3S 1800 mAh LiPo, two Holybro PM02 V3 modules |
+| Radio | RadioMaster Pocket, R86C V2 receiver |
 
-## Build and test the node
+## Build and test
 
-The control logic and its tests need only CMake and a C++17 compiler:
+You need CMake and a C++17 compiler:
 
 ```bash
 cmake -S node -B build
@@ -64,45 +72,46 @@ cmake --build build --target node_tests route_tests
 ctest --test-dir build --output-on-failure
 ```
 
-The full node also uses MAVSDK, OpenCV and NCNN, and libcamera on the Pi. CMake uses what it finds and says what it leaves out. On the Pi, `tools/pi_bench/install_node_deps.sh` installs them.
+```
+1/2 Test #1: node_tests .......................   Passed    0.24 sec
+2/2 Test #2: route_tests ......................   Passed    0.00 sec
+```
 
-## Run it in simulation
+That's 2,291 checks. The full program also needs MAVSDK, OpenCV, NCNN and, on the Pi, libcamera. `tools/pi_bench/install_node_deps.sh` installs them there.
 
-The simulator needs PX4 v1.18.0 and Gazebo Harmonic. It has been run only in Ubuntu 24.04 under WSL 2 on Windows 11.
+## Run the simulator
+
+You need PX4 v1.18.0 and Gazebo Harmonic. I've only run it in Ubuntu 24.04 under WSL 2 on Windows 11.
+
+1. `pip install -r requirements.txt`
+2. Set `DRONE_REPO` to this folder's path in WSL. Without it the scripts look in `/mnt/g/DroneProject`.
+3. Set the three model paths in `node/config/sim.conf`. The model files aren't in the repo, so you'll need your own.
 
 ```bash
-bash sim/gazebo/run_sim.sh        # Gazebo, the project world and PX4
+bash sim/gazebo/run_sim.sh
 bash sim/gazebo/stop_sim.sh
 ```
 
-[docs/SIM_SETUP.md](docs/SIM_SETUP.md) has every command that has worked, with what it showed. Before the first run:
+[docs/SIM_SETUP.md](docs/SIM_SETUP.md) lists the commands that have worked and what each one printed.
 
-1. Install the Python packages: `pip install -r requirements.txt`.
-2. Set `DRONE_REPO` to the folder of this repo, as WSL sees it. Shell scripts fall back to `/mnt/g/DroneProject`, the path on the PC they were written on.
-3. Put the three model paths in `node/config/sim.conf` right. The model files are not in the repo.
-
-## What is in the repo
+## Folders
 
 | Folder | Contents |
 |---|---|
-| `node/` | The C++ node: vision, lock, follow controller, safety state machine, log, unit tests |
-| `sim/gazebo/` | The PX4 and Gazebo simulation: worlds, figures, the QAV250 model, patches |
-| `sim/shirt_render/` | Blender scripts for the training pictures, and the training and scoring scripts |
-| `tools/one_button/` | The automatic take-off: its settings package, simulated test cases and judging |
-| `tools/fast_sim/` | A picture-free simulator that runs the node's own follow code, thousands of flights an hour |
-| `tools/audit/` | Scripts behind the measured findings, with their saved outputs in `results/` |
-| `data/` | Reviews of the real flights: scripts, figures and saved flight-controller settings |
-| `docs/` | The [roadmap](docs/STAGED_PLAN.md), the [simulation guide](docs/SIM_SETUP.md) and the [data rules](docs/DATA_POOLS.md) |
-| `wiki/` | The working notes, one small page for each problem, round of work and measured finding. Start at the [overview](wiki/projects/drone/drone-project-overview.md) |
+| `node/` | The C++ program on the Pi, and its tests |
+| `sim/gazebo/` | Simulated worlds, people and the drone model |
+| `sim/shirt_render/` | Blender scripts for the training pictures, training and scoring |
+| `tools/one_button/` | Automatic take-off: settings, test cases, scoring |
+| `tools/fast_sim/` | The simulator without pictures |
+| `tools/audit/` | Scripts behind the findings, with their output |
+| `data/` | Flight reviews and saved flight-controller settings |
+| `docs/` | [Roadmap](docs/STAGED_PLAN.md), [simulator guide](docs/SIM_SETUP.md), [training data rules](docs/DATA_POOLS.md) |
+| `wiki/` | 289 findings, 172 problems and 44 rounds of work, one page each. Start at the [overview](wiki/projects/drone/drone-project-overview.md) |
 
-The notes were written while the work went on. They keep the wrong turns beside the corrections, and call the person who owns the drone "the owner".
+In the wiki, "the owner" is me and "the wearer" is whoever has the shirt on. Wrong turns are left in, with their corrections.
 
-**Not in the repo:** flight logs and the original videos, the photos of the shirt, the rendered training sets, model weights and downloaded scenes. Some notes mention these files, or pages that were left out. Many scripts under `data/` need the private logs and hold the paths of the PC they ran on; they are kept as a record of how each figure was made.
-
-## Safety
-
-This is an experiment. If you build on it, test with the propellers off first, keep a hand on the kill switch, and follow the rules for drones where you live.
+Flight logs, original videos, shirt photos, training pictures and model files are not included. Many scripts in `data/` need those logs and won't run without them.
 
 ## Licence
 
-The code and documents are under the [GNU AGPL v3.0](LICENSE). The figure models in `sim/gazebo/models/actor_*` use motion data that may not be used commercially, and have their own terms. See [CREDITS.md](CREDITS.md).
+[GNU AGPL v3.0](LICENSE), except the figures in `sim/gazebo/models/actor_*`, which are for non-commercial use only. See [CREDITS.md](CREDITS.md).
